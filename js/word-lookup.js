@@ -294,8 +294,9 @@
       var popupW = popup.offsetWidth;
       var popupH = popup.offsetHeight;
       var gap = 10;
+      var topClear = window.innerWidth <= 700 ? 12 : 74;
       var top = rect.top - popupH - gap;
-      if (top < vy + 74) {
+      if (top < vy + topClear) {
         top = rect.bottom + gap;
       }
       var maxTop = Math.max(vy + gap, vy + vh - popupH - gap);

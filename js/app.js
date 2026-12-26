@@ -13,6 +13,7 @@
     session: null,
     dict: { query: "", classFilter: "all", categoryFilter: "all", limit: 80 },
     widget: { open: false, query: "" },
+    menuOpen: false,
     authReady: false,
     user: null,
     login: { loading: false, errorMsg: "", errorCode: "" },
@@ -34,6 +35,10 @@
   var wordLookupPopup = document.getElementById("word-lookup-popup");
   var mainNav = document.getElementById("main-nav");
   var syncBadge = document.getElementById("cloud-sync-status");
+  var topbarEl = document.getElementById("topbar");
+  var menuToggle = document.getElementById("menu-toggle");
+  var menuClose = document.getElementById("menu-close");
+  var menuBackdrop = document.getElementById("menu-backdrop");
 
   var wordLookup = window.GlobasaWordLookup && wordLookupPopup && window.GLOBASA_WORDS ?
     window.GlobasaWordLookup.attach({
@@ -233,7 +238,22 @@
     });
   }
 
+  function setMenuOpen(open, restoreFocus) {
+    State.menuOpen = Boolean(open);
+    if (topbarEl) topbarEl.classList.toggle("is-menu-open", State.menuOpen);
+    document.body.classList.toggle("is-menu-open", State.menuOpen);
+    if (menuBackdrop) menuBackdrop.hidden = !State.menuOpen;
+    if (menuToggle) menuToggle.setAttribute("aria-expanded", State.menuOpen ? "true" : "false");
+    if (State.menuOpen) {
+      if (wordLookup) wordLookup.close();
+      if (State.widget.open) setWidgetOpen(false);
+    } else if (restoreFocus && menuToggle) {
+      try { menuToggle.focus({ preventScroll: true }); } catch (error) { menuToggle.focus(); }
+    }
+  }
+
   function renderLogin() {
+    if (State.menuOpen) setMenuOpen(false);
     if (widgetToggle) widgetToggle.hidden = true;
     if (State.widget.open) setWidgetOpen(false);
     if (wordLookup) wordLookup.close();
@@ -430,6 +450,7 @@
 
     view.innerHTML = html;
     document.title = title;
+    if (State.menuOpen) setMenuOpen(false);
     syncWidgetVisibility(route);
     if (wordLookup) wordLookup.refresh();
 
@@ -693,6 +714,11 @@
     var active = document.activeElement;
     var typing = isTextEntry(active);
 
+    if (event.key === "Escape" && State.menuOpen) {
+      setMenuOpen(false, true);
+      return;
+    }
+
     if (event.key === "Escape" && wordLookup && wordLookup.isOpen()) {
       wordLookup.close();
       return;
@@ -789,6 +815,30 @@
   });
 
   themeButton.addEventListener("click", toggleTheme);
+
+  if (menuToggle) {
+    menuToggle.addEventListener("click", function () {
+      setMenuOpen(!State.menuOpen);
+    });
+  }
+  if (menuClose) {
+    menuClose.addEventListener("click", function () {
+      setMenuOpen(false, true);
+    });
+  }
+  if (menuBackdrop) {
+    menuBackdrop.addEventListener("click", function () {
+      setMenuOpen(false);
+    });
+  }
+  if (window.matchMedia) {
+    var mobileMenuMq = window.matchMedia("(max-width: 700px)");
+    var onMobileMenuChange = function (event) {
+      if (!event.matches && State.menuOpen) setMenuOpen(false);
+    };
+    if (typeof mobileMenuMq.addEventListener === "function") mobileMenuMq.addEventListener("change", onMobileMenuChange);
+    else if (typeof mobileMenuMq.addListener === "function") mobileMenuMq.addListener(onMobileMenuChange);
+  }
 
   /* Warn before leaving an unfinished run through any in-app link. */
   document.addEventListener("click", function (event) {
