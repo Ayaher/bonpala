@@ -29,8 +29,22 @@
   var widgetClose = document.getElementById("dict-widget-close");
   var widgetSearch = document.getElementById("dict-widget-search");
   var widgetResults = document.getElementById("dict-widget-results");
+  var widgetKeyboardHost = document.getElementById("dict-widget-keyboard");
+  var widgetKbToggle = document.getElementById("dict-widget-kb-toggle");
   var mainNav = document.getElementById("main-nav");
   var syncBadge = document.getElementById("cloud-sync-status");
+
+  var widgetKb = window.GlobasaWidgetKeyboard && widgetPanel && widgetSearch && widgetKeyboardHost && widgetKbToggle ?
+    window.GlobasaWidgetKeyboard.attach({
+      panel: widgetPanel,
+      input: widgetSearch,
+      host: widgetKeyboardHost,
+      toggleBtn: widgetKbToggle,
+      onQueryChange: function (value) {
+        State.widget.query = value;
+        renderWidgetResults();
+      }
+    }) : null;
 
   function toast(message) {
     if (!toastEl) return;
@@ -88,15 +102,25 @@
         var active = document.activeElement;
         State.widget.returnFocus = active && active !== document.body && active !== widgetToggle && !widgetPanel.contains(active) ? active : null;
       }
+      if (widgetKb) widgetKb.onOpen();
       renderWidgetResults();
-      if (focusInput && widgetSearch) {
+      if (focusInput && widgetSearch && !(widgetKb && widgetKb.isCustomActive())) {
         try { widgetSearch.focus({ preventScroll: true }); } catch (error) { widgetSearch.focus(); }
       }
       return;
     }
+    if (widgetKb) widgetKb.onClose();
     if (wasOpen && restoreFocus) {
       var target = State.widget.returnFocus;
-      if (!target || !document.contains(target) || target.disabled) target = answerTextControl() || widgetToggle;
+      if (widgetKb && widgetKb.isMobile()) {
+        if (target && isTextEntry(target)) target = null;
+        if (target && (!document.contains(target) || target.disabled)) target = null;
+        if (!target && document.activeElement && widgetPanel.contains(document.activeElement) && typeof document.activeElement.blur === "function") {
+          document.activeElement.blur();
+        }
+      } else if (!target || !document.contains(target) || target.disabled) {
+        target = answerTextControl() || widgetToggle;
+      }
       if (target) {
         try { target.focus({ preventScroll: true }); } catch (error) { target.focus(); }
       }
@@ -141,6 +165,7 @@
   function focusAnswerControl() {
     var session = State.session;
     if (!session || session.submitted) return;
+    if (State.widget.open) return;
     if (widgetPanel && widgetPanel.contains(document.activeElement)) return;
     var target = view.querySelector("#translation-input") || view.querySelector(".blank-input");
     if (!target) return;
@@ -630,6 +655,7 @@
   if (widgetSearch) {
     widgetSearch.addEventListener("input", function () {
       State.widget.query = widgetSearch.value;
+      if (widgetKb) widgetKb.syncValue(widgetSearch.value);
       renderWidgetResults();
     });
     /* Enter resets the lookup so the next word can be typed straight away. */
@@ -639,6 +665,7 @@
       event.stopPropagation();
       widgetSearch.value = "";
       State.widget.query = "";
+      if (widgetKb) widgetKb.syncValue("");
       renderWidgetResults();
     });
   }

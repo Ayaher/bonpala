@@ -63,6 +63,7 @@ node tools/test_normalize.mjs      # focused normalization tests
 node tools/test_review.mjs          # spaced-review scheduler tests
 node tools/test_diff.mjs            # translation diff tests
 node tools/test_render.mjs           # no authoring marker reaches the markup
+node tools/test_widget_keyboard.mjs  # mobile dictionary keyboard helper tests
 ```
 
 ---
@@ -86,6 +87,7 @@ index.html
   ├── js/exercise-engine.js          answer evaluation + in-memory lesson sessions
   ├── js/review.js                   spaced-repetition scheduler
   ├── js/views.js                    all HTML rendering functions
+  ├── js/widget-keyboard.js          mobile-only custom keyboard for the dictionary widget
   └── js/app.js                      hash router, auth gate, event wiring, theme, boot
 ```
 
@@ -108,6 +110,7 @@ js/storage.js
 js/exercise-engine.js
 js/review.js
 js/views.js
+js/widget-keyboard.js
 js/app.js
 ```
 
@@ -126,6 +129,7 @@ js/app.js
 | `window.GlobasaEngine` | `js/exercise-engine.js` | Per-type evaluation and session scoring |
 | `window.GlobasaReview` | `js/review.js` | Spaced-review states, queue building, ladder updates |
 | `window.GlobasaViews` | `js/views.js` | Screen rendering functions |
+| `window.GlobasaWidgetKeyboard` | `js/widget-keyboard.js` | Mobile-only compact keyboard for the dictionary widget |
 
 Avoid adding more globals unless necessary. A new module can attach one namespaced object, like the existing modules do.
 
@@ -150,6 +154,7 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [js/exercise-engine.js](./js/exercise-engine.js) | Evaluation and scoring | Yes |
 | [js/review.js](./js/review.js) | Spaced-review scheduling | Yes, with `tools/test_review.mjs` updated |
 | [js/views.js](./js/views.js) | HTML for every screen | Yes |
+| [js/widget-keyboard.js](./js/widget-keyboard.js) | Mobile-only compact custom keyboard for the dictionary widget | Yes, with `tools/test_widget_keyboard.mjs` updated |
 | [js/app.js](./js/app.js) | Router, state, event delegation, theme | Yes |
 | [tools/build_words.py](./tools/build_words.py) | CSV → `data/words.js` | Yes |
 | [tools/validate_curriculum.mjs](./tools/validate_curriculum.mjs) | Content/schema validator | Yes |
@@ -161,6 +166,7 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [tools/test_review.mjs](./tools/test_review.mjs) | Scheduler tests | Yes |
 | [tools/test_diff.mjs](./tools/test_diff.mjs) | Diff tests | Yes |
 | [tools/test_render.mjs](./tools/test_render.mjs) | Marker-leak tests for every screen | Yes |
+| [tools/test_widget_keyboard.mjs](./tools/test_widget_keyboard.mjs) | Mobile dictionary keyboard helper tests | Yes |
 
 Source material at the repository root:
 
@@ -602,7 +608,8 @@ Learners can look words up without leaving an exercise. The widget is plain mark
 - State: `State.widget = { open, query, returnFocus }`. `setWidgetOpen()` toggles `hidden`, `aria-expanded`, and renders results; on open it remembers the focused element, and on `Escape`/close it restores that element (or the current translation box / first blank), falling back to the toggle for MCQ-only views. Leaving lesson context closes the panel without moving focus.
 - Results: `Views.dictionaryWidget(query)` in [js/views.js](./js/views.js) filters `GLOBASA_WORDS.entries` by word, class, or gloss (same fields as the full dictionary page), ranks exact word → word prefix → gloss exact → gloss word → word substring → gloss substring, and renders up to `WIDGET_LIMIT` (30) rows.
 - Row layout: Globasa word (large serif) with the word class pill, then the English gloss in smaller muted text. No table, no category column — this is a sideline lookup, not the full dictionary.
-- Styling: `.dict-widget*` and `.dw-*` in `css/styles.css`. The panel is fixed bottom-right on desktop, full-width above the toggle under 700px, and hidden in print.
+- Styling: `.dict-widget*` and `.dw-*` in `css/styles.css`. The panel is fixed bottom-right on desktop, full-width above the toggle on narrow desktop viewports, docked as a bottom sheet on touch-primary mobile devices (`.is-mobile-sheet`), and hidden in print.
+- Mobile custom keyboard: [js/widget-keyboard.js](./js/widget-keyboard.js) activates only on `(pointer: coarse) and (hover: none)` devices. It renders a compact `a–z`, `-`, `space`, `⌫` (hold-to-repeat), and `Clear` grid inside `#dict-widget-keyboard` and sets `inputmode="none"` on `#dict-widget-search` to suppress OS keyboards and autocorrect. A header **Device**/**Compact** toggle (`#dict-widget-kb-toggle`) switches to the system keyboard (`inputmode="search"`), and typing on a paired hardware keyboard falls back automatically. While open on mobile, `window.visualViewport` updates `--vv-bottom`/`--vv-height` so the sheet tracks the visible area above the OS keyboard, and closing skips refocusing text inputs so the OS keyboard stays closed.
 - Keyboard: `Enter` in the search field clears the query and returns the results to the empty state, keeping focus in the field so the next word can be typed immediately. The widget is not a form, so this never submits an answer.
 - No localStorage: the query resets on reload, and opening the widget has no effect on progress.
 
@@ -1398,6 +1405,7 @@ node tools/test_normalize.mjs
 node tools/test_review.mjs
 node tools/test_diff.mjs
 node tools/test_render.mjs
+node tools/test_widget_keyboard.mjs
 ```
 
 `validate_curriculum.mjs` is the gate for content changes. It loads the data with Node's `vm`, checks every curriculum invariant, validates the grammar summary sections/tables/study links, validates the tense cards/tables/practice links, and exits non-zero on failure. Do not merge content changes that skip it.
@@ -1409,6 +1417,8 @@ node tools/test_render.mjs
 `test_render.mjs` renders every page, every grammar chapter, every area, every lesson, and every exercise twice — unanswered and answered wrong — then fails if `{{…}}` or a backtick survives into the markup. It is the guard for the marker convention in §16.1: a view that escapes authored text with `esc()` instead of `prose()`/`inlineFormat()` shows up here, including inside attributes. It also asserts the dashboard's area links and challenge slot, `isChallenge()`/`nextConcept()` behaviour, and the mastered-results **Next concept** button.
 
 `test_diff.mjs` locks the diff contract: character marks inside replaced words, whole-word marks for unrelated words, punctuation never highlighted, HTML escaping, and closest-answer selection.
+
+`test_widget_keyboard.mjs` checks touch-device gating, full `a–z` + utility key coverage, and caret-aware `applyKey` editing behavior for the mobile dictionary keyboard.
 
 `test_review.mjs` runs the scheduler against an in-memory storage stub: ladder movement, the four lesson states, mastery initialisation, queue composition and quotas, question ranking, and per-lesson outcomes. It is the gate for any change to `js/review.js`.
 

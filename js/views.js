@@ -1177,7 +1177,7 @@
   function dictionaryWidget(query) {
     var q = String(query || "").trim().toLowerCase();
     if (!q) {
-      return '<p class="dw-empty"><strong>Look up a word</strong> while you answer. Search in Globasa or English; results show the word, its class, and its gloss. Press <kbd>' + shortcutLabel() + '</kbd> to reopen this panel, and <kbd>Esc</kbd> to close it.</p>';
+      return '<p class="dw-empty"><strong>Look up a word</strong> while you answer. Search in Globasa or English; results show the word, its class, and its gloss.<span class="dw-empty-kbd"> Press <kbd>' + shortcutLabel() + '</kbd> to reopen this panel, and <kbd>Esc</kbd> to close it.</span></p>';
     }
     var matches = W.entries.filter(function (entry) {
       return entry[0].toLowerCase().indexOf(q) !== -1 ||
