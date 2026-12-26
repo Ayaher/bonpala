@@ -1,0 +1,102 @@
+# Bonpala — Agent Instructions
+
+Bonpala is an offline-first, zero-build web app for practising the constructed language Globasa (86 concepts × 10 exercises = 860 total across 9 areas; 9,527 dictionary entries; optional Firebase Auth + Firestore cloud sync).
+
+## Hard Runtime Constraints
+
+- **No build step.** Do not introduce bundlers, transpilers, npm packages, TypeScript, ES module imports (`import`/`export`), local `fetch()`, external fonts, or icon packs.
+- **Classic scripts only.** Runtime files under `js/` and `data/` use ES5-style IIFEs (`"use strict"`, `var`, `function`) and attach a single `window.*` namespace so the app runs cleanly from both `file://` and `python3 -m http.server 8000`.
+- **Developer tools** live in `tools/` and may use Node ESM (`.mjs`) or Python 3 (`.py`).
+- **Never hand-edit `data/words.js`.** It is generated from `word-list.csv` via `python3 tools/build_words.py`.
+- **Never put `fetch()` or `import` in `index.html`, `js/`, or `data/`.** Only the Firebase compat CDN scripts are loaded externally.
+
+## Repository Map & Script Load Order
+
+Load order in `index.html` matters — each layer assumes earlier globals exist:
+
+| Script | Global | Responsibility |
+|---|---|---|
+| `data/words.js` | `window.GLOBASA_WORDS` | Generated dictionary (`[word, class, gloss, category]` arrays) |
+| `data/curriculum.js` | `window.GLOBASA_CURRICULUM` | 86 concepts × 10 exercises; `byId` and `totals` rebuilt at load time |
+| `data/grammar.js` | `window.GLOBASA_GRAMMAR` | Standalone grammar chapters, core rules, and study plan |
+| `data/tenses.js` | `window.GLOBASA_TENSES` | 15 verb-tense cards, tables, traps, and practice links |
+| Firebase 10.14.1 compat | `firebase` | Auth + Firestore SDK |
+| `js/firebase-config.js` | `window.FirebaseService` | Firebase config placeholders and auth/doc helpers |
+| `js/normalize.js` | `window.GlobasaNormalize` | Strict and tolerant answer normalization contract |
+| `js/diff.js` | `window.GlobasaDiff` | Word/character diff and closest-answer selection |
+| `js/storage.js` | `window.GlobasaStorage` | `localStorage` (`globasa.progress.v1`) + debounced Firestore sync |
+| `js/exercise-engine.js` | `window.GlobasaEngine` | Per-type evaluation, dynamic slot variants, session scoring |
+| `js/review.js` | `window.GlobasaReview` | Spaced-repetition scheduler (`1, 3, 7, 16, 35, 75` day ladder) |
+| `js/views.js` | `window.GlobasaViews` | HTML string renderers for every screen |
+| `js/widget-keyboard.js` | `window.GlobasaWidgetKeyboard` | Mobile touch-only compact keyboard for `#dict-widget` |
+| `js/word-lookup.js` | `window.GlobasaWordLookup` | Inline Globasa word lookup popup in exercises |
+| `js/app.js` | *(IIFE)* | Hash router, auth/loading gate, event delegation, theme, chrome |
+
+All styling lives in `css/styles.css` (design tokens at `:root`, dark mode via `[data-theme="dark"]`, breakpoints at `980px` and `700px`, print styles, `prefers-reduced-motion`).
+
+## Routing, Rendering & Escaping
+
+- **Hash routes** (handled by `parseRoute()` in `js/app.js`):
+  `#/`, `#/area/:areaId`, `#/lesson/:conceptId`, `#/exercise/:conceptId/:index`, `#/results/:conceptId`, `#/grammar`, `#/grammar/:chapterId`, `#/tenses` (alias for `#/grammar/tenses`), `#/dictionary`, `#/reference`, `#/settings`.
+- **Rendering:** `js/views.js` returns HTML strings into `#view`; interactions use delegated `data-action` / `submit` / `input` / `change` / `keydown` listeners in `js/app.js`.
+- **Escaping (mandatory — never inject raw HTML from data):**
+  - `Views.esc()` for raw text, attributes, and CSV words.
+  - `Views.gloss()` for dictionary glosses (escapes first, then turns `_hint_` into `<em>`).
+  - `Views.prose()` for `data/curriculum.js` text with `{{Globasa}}` markers (renders `<span class="gl">`).
+  - `Views.inlineFormat()` for `data/grammar.js` and `data/tenses.js` (`**bold**` and `` `code` ``).
+- **Do not use `#id` links for in-page jumps** (they collide with hash routing). Use `data-scroll="target-id"`.
+
+## Persistent Chrome & Key UI Conventions
+
+Elements outside `#view` in `index.html` survive route changes:
+
+- **Navigation & mobile drawer (`#topbar`):** Desktop (`> 700px`) shows a sticky horizontal topbar with nav + theme toggle. Mobile (`<= 700px`) turns the same `#topbar` into a **left-side** slide-over drawer toggled by `#menu-toggle` (with `#menu-backdrop` and centered SVG `#menu-close`). Hide `#menu-close` on desktop via `.icon-button.menu-close` (after `.icon-button`). Keep `#main-nav` `hidden` in HTML until auth resolves.
+- **Quick reference (`#/reference`):** Accessible only from **Grammar** (`#/grammar` hero button and chapter sidebar), not the topbar. Sets `navFor("grammar")`.
+- **Startup loading state:** `<main id="view">` starts with `.app-loading` spinner markup; `js/app.js` keeps it visible across `State.authReady` and `State.cloudReady` so signed-in users never see a blank dashboard before Firestore hydrates.
+- **Cloud sync errors:** There is no spinning sync indicator in the header. Sync runs silently and displays the dismissible `#sync-error-popup` only on `status === "error"` (auto-hidden on `status === "synced"`, close button, `Escape`, or sign-out).
+- **Floating dictionary widget (`#dict-widget`):** Visible only on `lesson` and `exercise` routes (`Ctrl`/`⌘` + `/`). On `(pointer: coarse) and (hover: none)` devices, `js/widget-keyboard.js` docks it as a bottom sheet with a compact `a–z`, `-`, `space`, `⌫`, `Clear` keyboard (`inputmode="none"`), a **Device**/**Compact** fallback toggle, hardware-keyboard auto-fallback, and `visualViewport` sizing (`--vv-bottom`/`--vv-height`).
+- **Inline word lookup (`#word-lookup-popup`):** Enabled by default (`settings.wordLookup !== false`), toggled in **Settings → Practice**, synced to Firestore. Desktop triggers on mouse hover (`140 ms` intent delay); mobile triggers on tap. Scope strictly to Globasa regions via `data-gl-lookup="all"` (passages except `bas-alphabet-6`, glossed fill lines/prompts, Challenge MCQ prompts) or `data-gl-lookup="inline"` (`span.gl` only). Never annotate `.options`, `.fill-gloss`, or `.feedback`. **Only one popup and one `.is-lookup-active` span may be open at a time.**
+- **Dashboard & area cards:**
+  - `.slot.is-started` uses a diagonal stripe texture; `.slot.is-challenge` always uses theme gold (striped when started, solid gold gradient when mastered) instead of area or green color.
+  - `.area-track-head .area-dot` uses `margin-top: 0; transform: translateY(-2px);` for optical vertical centering against the serif title.
+  - Each `.concept-card` on an area page is a full-card `<a class="concept-card" href="#/lesson/...">` (no nested anchor inside `<h3>`).
+  - Lesson pages show only **Notes** and **Model sentences** in a single-column `.lesson-grid` (no Exercise map, Sources, or Scoring cards).
+
+## Persistence, Scoring & Normalization
+
+- **Storage (`js/storage.js`):** Key `globasa.progress.v1` in `localStorage`, synced to Firestore `users/{uid}` with a `1500 ms` debounce. Settings live in `state.settings` (`theme`: `"auto"|"light"|"dark"`, `dynamic`: boolean default `false`, `wordLookup`: boolean default `true`). Never rename concept/exercise IDs or storage keys without updating `migrate()`.
+- **Sessions:** Runs live in memory only (`State.session`). Always read/evaluate rendered items through `Engine.instance(session, exercise)` so dynamic variants match what the user saw. Finalize a run via `allAnswered()` (never by comparing array index).
+- **Normalization (`js/normalize.js`):** Fill-in blanks use strict matching (NFC, lowercase, strip `\p{P}`, collapse spaces, trim). Translations additionally tolerate articles (except contrastive `a … the …`), contractions, UK/US spelling, and singular English nouns for plural references. Keep `js/normalize.js`, `tools/validate_curriculum.mjs`, and `tools/test_normalize.mjs` aligned.
+
+## Curriculum & Content Rules
+
+- Edit only the `areas` and `concepts` arrays in `data/curriculum.js` (keep valid JSON syntax; do not add static `byId`/`totals`).
+- Every concept must have **exactly 10 exercises**, unique concept/exercise IDs, globally unique prompts, ≥2 notes, ≥2 examples, ≥1 ref, ≥3 MCQs, ≥3 production items (translate/fill), and ≥1 passage MCQ (`passage` > 20 chars).
+- Every MCQ has exactly **5 unique options**: full sentences with terminal punctuation for passage items; bare answer forms (no question restatement) for recall items.
+- Use `{{…}}` **only** for Globasa words inside English prose — never in `answer`, `accept`, `blanks`, `passage`, or standalone pure-Globasa lines. Keep `dyn` slot `pool[0]` reproducing the authored default byte-for-byte.
+- Challenge concepts (`chal-*`) must pass `tools/check_lexicon.mjs` against `resources/word-list.csv`.
+- Reading concepts (`read-sNN-*`) must match verbatim excerpts and sentence pairs from `more-resources-2/Thirty Short Stories in Globasa.md`.
+
+## Verification
+
+Run these checks after code, style, or content edits:
+
+```bash
+for f in js/*.js data/*.js; do node --check "$f" || exit 1; done
+node tools/validate_curriculum.mjs
+node tools/check_lexicon.mjs
+node tools/test_normalize.mjs
+node tools/test_review.mjs
+node tools/test_diff.mjs
+node tools/test_render.mjs
+node tools/test_widget_keyboard.mjs
+node tools/test_word_lookup.mjs
+```
+
+Also smoke-test both light/dark themes and desktop (`> 700px`) / mobile (`<= 700px`) layouts when changing CSS or interactive chrome.
+
+## Deeper References
+
+- [ARCHITECTURE.md](./ARCHITECTURE.md) — full data schemas, extension recipes, and checklists.
+- [bonpala_agent_specification_advanced_globasa_exercise_generation.md](./bonpala_agent_specification_advanced_globasa_exercise_generation.md) — authoring spec for Challenge concepts.
+- Keep `AGENTS.md`, `.github/copilot-instructions.md`, and `ARCHITECTURE.md` in sync when changing architecture, globals, routes, or invariants.
