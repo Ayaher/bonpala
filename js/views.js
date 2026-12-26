@@ -354,7 +354,7 @@
     var sections =
       '<section class="area-index-block" aria-labelledby="area-index-heading">' +
         '<div class="section-head">' +
-          '<div><h2 id="area-index-heading">Lessons</h2><p>Each square is one lesson. Pick a topic to open its lessons.</p></div>' +
+          '<div><h2 id="area-index-heading">Areas</h2><p>Each square is one lesson. Pick an area to see its lessons.</p></div>' +
           '<div class="slot-legend" aria-hidden="true">' +
             '<span class="slot-legend-item"><span class="slot is-new"></span>New</span>' +
             '<span class="slot-legend-item"><span class="slot is-started"></span>Started</span>' +
