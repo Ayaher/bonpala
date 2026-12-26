@@ -578,11 +578,14 @@
       var fillHint = current.gloss ?
         "Complete the sentence so that it means the English line above." :
         "Type the missing word or phrase into each blank.";
+      var fillLookup = current.gloss ? "all" : "inline";
       body = (current.gloss ? '<div class="fill-gloss"><span class="fill-gloss-label">English</span><span>' + prose(current.gloss) + '</span></div>' : "") +
-        '<div class="fill-line">' + inputs.join("") + '</div><p class="instruction">' + fillHint + '</p>';
+        '<div class="fill-line" data-gl-lookup="' + fillLookup + '">' + inputs.join("") + '</div><p class="instruction">' + fillHint + '</p>';
     }
 
-    var passage = current.passage ? '<div class="passage"><span class="passage-label">Read the passage</span>' + prose(current.passage) + '</div>' : "";
+    var promptLookup = (challenge && current.type === "mcq") || (current.type === "fill" && Boolean(current.gloss)) ? "all" : "inline";
+    var passageLookupAttr = current.id === "bas-alphabet-6" ? "" : ' data-gl-lookup="all"';
+    var passage = current.passage ? '<div class="passage"' + passageLookupAttr + '><span class="passage-label">Read the passage</span>' + prose(current.passage) + '</div>' : "";
     var backLink = item.review
       ? '<a class="ghost" href="#/">Back to dashboard</a>'
       : '<a class="ghost" href="#/lesson/' + esc(item.id) + '">Back to lesson</a>';
@@ -616,7 +619,7 @@
         '<div class="progress" style="margin-bottom:16px"><div class="progress-track"><div class="progress-bar" style="width:' + pct + '%"></div></div></div>' +
         '<form class="exercise-card' + (challenge ? " is-challenge" : "") + '" id="answer-form" novalidate>' +
           '<span class="eyebrow">' + (challenge ? "Challenge · " : "") + esc(typeLabel(current.type)) + '</span>' +
-          '<h1>' + prose(current.prompt) + '</h1>' +
+          '<h1 data-gl-lookup="' + promptLookup + '">' + prose(current.prompt) + '</h1>' +
           passage +
           '<div class="prompt">' + (current.type === "mcq" ? "Choose the best answer." : current.type === "translate" ? "Write your translation." : "Complete the sentence.") + '</div>' +
           body +
@@ -1296,6 +1299,7 @@
   function settings() {
     navFor("settings");
     var dynamicOn = window.GlobasaStorage.getDynamic();
+    var lookupOn = window.GlobasaStorage.getWordLookup();
     return (
       '<div class="crumbs"><a href="#/">Dashboard</a><span class="sep">/</span><span>Settings</span></div>' +
       '<header class="lesson-header">' +
@@ -1312,6 +1316,13 @@
               '<input type="checkbox" id="dynamic-toggle"' + (dynamicOn ? " checked" : "") + '>' +
               '<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>' +
               '<span class="switch-text"><strong>Dynamic questions</strong><span>Swap numbers, subjects and forms on every attempt. Takes effect from your next run.</span></span>' +
+            '</label>' +
+          '</div>' +
+          '<div class="setting-row">' +
+            '<label class="switch" for="word-lookup-toggle">' +
+              '<input type="checkbox" id="word-lookup-toggle"' + (lookupOn ? " checked" : "") + '>' +
+              '<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>' +
+              '<span class="switch-text"><strong>Inline word lookup</strong><span>Hover (desktop) or tap (mobile) Globasa words in exercise prompts and passages to see their dictionary entry.</span></span>' +
             '</label>' +
           '</div>' +
         '</section>' +
@@ -1382,6 +1393,7 @@
 
   window.GlobasaViews = {
     esc: esc,
+    gloss: gloss,
     dashboard: dashboard,
     areaPage: areaPage,
     nextConcept: nextConcept,

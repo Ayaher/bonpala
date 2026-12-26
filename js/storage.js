@@ -30,7 +30,7 @@
       version: VERSION,
       concepts: {},
       lastConcept: null,
-      settings: { theme: "auto" }
+      settings: { theme: "auto", wordLookup: true }
     };
   }
 
@@ -172,6 +172,16 @@
   function setDynamic(on) {
     var state = read();
     state.settings.dynamic = Boolean(on);
+    write(state);
+  }
+
+  function getWordLookup() {
+    return read().settings.wordLookup !== false;
+  }
+
+  function setWordLookup(on) {
+    var state = read();
+    state.settings.wordLookup = Boolean(on);
     write(state);
   }
 
@@ -333,6 +343,8 @@
     setTheme: setTheme,
     getDynamic: getDynamic,
     setDynamic: setDynamic,
+    getWordLookup: getWordLookup,
+    setWordLookup: setWordLookup,
     reset: reset,
     exportState: exportState,
     initCloudSync: initCloudSync,

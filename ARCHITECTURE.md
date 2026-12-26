@@ -64,6 +64,7 @@ node tools/test_review.mjs          # spaced-review scheduler tests
 node tools/test_diff.mjs            # translation diff tests
 node tools/test_render.mjs           # no authoring marker reaches the markup
 node tools/test_widget_keyboard.mjs  # mobile dictionary keyboard helper tests
+node tools/test_word_lookup.mjs      # inline Globasa word lookup tests
 ```
 
 ---
@@ -88,6 +89,7 @@ index.html
   ├── js/review.js                   spaced-repetition scheduler
   ├── js/views.js                    all HTML rendering functions
   ├── js/widget-keyboard.js          mobile-only custom keyboard for the dictionary widget
+  ├── js/word-lookup.js              inline Globasa word lookup popup for exercises
   └── js/app.js                      hash router, auth gate, event wiring, theme, boot
 ```
 
@@ -111,6 +113,7 @@ js/exercise-engine.js
 js/review.js
 js/views.js
 js/widget-keyboard.js
+js/word-lookup.js
 js/app.js
 ```
 
@@ -130,6 +133,7 @@ js/app.js
 | `window.GlobasaReview` | `js/review.js` | Spaced-review states, queue building, ladder updates |
 | `window.GlobasaViews` | `js/views.js` | Screen rendering functions |
 | `window.GlobasaWidgetKeyboard` | `js/widget-keyboard.js` | Mobile-only compact keyboard for the dictionary widget |
+| `window.GlobasaWordLookup` | `js/word-lookup.js` | Inline Globasa word lookup popup in exercises |
 
 Avoid adding more globals unless necessary. A new module can attach one namespaced object, like the existing modules do.
 
@@ -155,6 +159,7 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [js/review.js](./js/review.js) | Spaced-review scheduling | Yes, with `tools/test_review.mjs` updated |
 | [js/views.js](./js/views.js) | HTML for every screen | Yes |
 | [js/widget-keyboard.js](./js/widget-keyboard.js) | Mobile-only compact custom keyboard for the dictionary widget | Yes, with `tools/test_widget_keyboard.mjs` updated |
+| [js/word-lookup.js](./js/word-lookup.js) | Inline Globasa word lookup popup for exercise prompts and passages | Yes, with `tools/test_word_lookup.mjs` updated |
 | [js/app.js](./js/app.js) | Router, state, event delegation, theme | Yes |
 | [tools/build_words.py](./tools/build_words.py) | CSV → `data/words.js` | Yes |
 | [tools/validate_curriculum.mjs](./tools/validate_curriculum.mjs) | Content/schema validator | Yes |
@@ -167,6 +172,7 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [tools/test_diff.mjs](./tools/test_diff.mjs) | Diff tests | Yes |
 | [tools/test_render.mjs](./tools/test_render.mjs) | Marker-leak tests for every screen | Yes |
 | [tools/test_widget_keyboard.mjs](./tools/test_widget_keyboard.mjs) | Mobile dictionary keyboard helper tests | Yes |
+| [tools/test_word_lookup.mjs](./tools/test_word_lookup.mjs) | Inline word lookup indexing, tokenization, and default-setting tests | Yes |
 
 Source material at the repository root:
 
@@ -612,6 +618,15 @@ Learners can look words up without leaving an exercise. The widget is plain mark
 - Mobile custom keyboard: [js/widget-keyboard.js](./js/widget-keyboard.js) activates only on `(pointer: coarse) and (hover: none)` devices. It renders a compact `a–z`, `-`, `space`, `⌫` (hold-to-repeat), and `Clear` grid inside `#dict-widget-keyboard` and sets `inputmode="none"` on `#dict-widget-search` to suppress OS keyboards and autocorrect. A header **Device**/**Compact** toggle (`#dict-widget-kb-toggle`) switches to the system keyboard (`inputmode="search"`), and typing on a paired hardware keyboard falls back automatically. While open on mobile, `window.visualViewport` updates `--vv-bottom`/`--vv-height` so the sheet tracks the visible area above the OS keyboard, and closing skips refocusing text inputs so the OS keyboard stays closed.
 - Keyboard: `Enter` in the search field clears the query and returns the results to the empty state, keeping focus in the field so the next word can be typed immediately. The widget is not a form, so this never submits an answer.
 - No localStorage: the query resets on reload, and opening the widget has no effect on progress.
+
+### 6.3.1b Inline word lookup
+
+Learners can inspect Globasa words directly inside exercise prompts, passages, and fill-in sentences without opening the full dictionary widget. The popup (`<div id="word-lookup-popup">`) lives outside `#view` in [index.html](./index.html) and is managed by [js/word-lookup.js](./js/word-lookup.js).
+
+- Scope: `Views.exercise()` marks Globasa-only containers with `data-gl-lookup="all"` (passages except the English pronunciation note `bas-alphabet-6`, glossed fill-in sentences/prompts, and Challenge MCQ prompts) or `data-gl-lookup="inline"` (only `span.gl` spans from `{{…}}` markers). Question options (`.options`), `.fill-gloss`, and `.feedback` are never annotated.
+- Matching: `buildIndex()` indexes `GLOBASA_WORDS.entries` strictly by lowercased Globasa headword, supporting homonyms, multi-word expressions (greedy longest match without crossing punctuation), optional parenthetical prefixes such as `(fe) ban mara`, and hyphen-split compound fallback.
+- Interaction & single popup: desktop triggers on mouse hover (`pointerover` with a short 140 ms intent delay) and mobile triggers on tap (`click`). Only one popup instance and one highlighted `.gl-lookup.is-lookup-active` span exist at any time. The popup closes on its `×` button, clicking/tapping elsewhere, pressing `Escape`, opening the floating dictionary widget, or navigating away.
+- Persistence: controlled by **Inline word lookup** (`#word-lookup-toggle`) on the Settings page, stored under `settings.wordLookup` (default `true`) in `localStorage` and synced to Firestore with the rest of `settings`.
 
 ### 6.3.2 Keyboard answering
 
@@ -1406,6 +1421,7 @@ node tools/test_review.mjs
 node tools/test_diff.mjs
 node tools/test_render.mjs
 node tools/test_widget_keyboard.mjs
+node tools/test_word_lookup.mjs
 ```
 
 `validate_curriculum.mjs` is the gate for content changes. It loads the data with Node's `vm`, checks every curriculum invariant, validates the grammar summary sections/tables/study links, validates the tense cards/tables/practice links, and exits non-zero on failure. Do not merge content changes that skip it.
@@ -1419,6 +1435,8 @@ node tools/test_widget_keyboard.mjs
 `test_diff.mjs` locks the diff contract: character marks inside replaced words, whole-word marks for unrelated words, punctuation never highlighted, HTML escaping, and closest-answer selection.
 
 `test_widget_keyboard.mjs` checks touch-device gating, full `a–z` + utility key coverage, and caret-aware `applyKey` editing behavior for the mobile dictionary keyboard.
+
+`test_word_lookup.mjs` checks the `settings.wordLookup` default/migration, Globasa-only dictionary indexing (including multi-word expressions, parenthetical prefixes, and homonyms), and `tokenizeText()` boundary rules.
 
 `test_review.mjs` runs the scheduler against an in-memory storage stub: ladder movement, the four lesson states, mastery initialisation, queue composition and quotas, question ranking, and per-lesson outcomes. It is the gate for any change to `js/review.js`.
 

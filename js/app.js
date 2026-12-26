@@ -31,8 +31,19 @@
   var widgetResults = document.getElementById("dict-widget-results");
   var widgetKeyboardHost = document.getElementById("dict-widget-keyboard");
   var widgetKbToggle = document.getElementById("dict-widget-kb-toggle");
+  var wordLookupPopup = document.getElementById("word-lookup-popup");
   var mainNav = document.getElementById("main-nav");
   var syncBadge = document.getElementById("cloud-sync-status");
+
+  var wordLookup = window.GlobasaWordLookup && wordLookupPopup && window.GLOBASA_WORDS ?
+    window.GlobasaWordLookup.attach({
+      view: view,
+      popup: wordLookupPopup,
+      entries: window.GLOBASA_WORDS.entries,
+      formatGloss: Views.gloss,
+      escapeHtml: Views.esc,
+      isEnabled: function () { return Storage.getWordLookup(); }
+    }) : null;
 
   var widgetKb = window.GlobasaWidgetKeyboard && widgetPanel && widgetSearch && widgetKeyboardHost && widgetKbToggle ?
     window.GlobasaWidgetKeyboard.attach({
@@ -98,6 +109,7 @@
     if (widgetToggle) widgetToggle.setAttribute("aria-expanded", State.widget.open ? "true" : "false");
     if (widgetPanel) widgetPanel.hidden = !State.widget.open;
     if (State.widget.open) {
+      if (wordLookup) wordLookup.close();
       if (!wasOpen) {
         var active = document.activeElement;
         State.widget.returnFocus = active && active !== document.body && active !== widgetToggle && !widgetPanel.contains(active) ? active : null;
@@ -224,6 +236,7 @@
   function renderLogin() {
     if (widgetToggle) widgetToggle.hidden = true;
     if (State.widget.open) setWidgetOpen(false);
+    if (wordLookup) wordLookup.close();
     view.innerHTML = Views.login({
       isLoading: State.login.loading,
       errorMsg: State.login.errorMsg,
@@ -418,6 +431,7 @@
     view.innerHTML = html;
     document.title = title;
     syncWidgetVisibility(route);
+    if (wordLookup) wordLookup.refresh();
 
     if (State.lastHash !== window.location.hash) {
       State.lastHash = window.location.hash;
@@ -624,6 +638,10 @@
     if (event.target && event.target.id === "dynamic-toggle") {
       window.GlobasaStorage.setDynamic(event.target.checked);
       toast(event.target.checked ? "Dynamic questions on — applies from your next run." : "Dynamic questions off — original wording restored.");
+    } else if (event.target && event.target.id === "word-lookup-toggle") {
+      window.GlobasaStorage.setWordLookup(event.target.checked);
+      if (wordLookup) wordLookup.setEnabled(event.target.checked);
+      toast(event.target.checked ? "Inline word lookup on." : "Inline word lookup off.");
     } else if (event.target && event.target.id === "dict-class") {
       State.dict.classFilter = event.target.value;
       State.dict.limit = 80;
@@ -674,6 +692,11 @@
 
     var active = document.activeElement;
     var typing = isTextEntry(active);
+
+    if (event.key === "Escape" && wordLookup && wordLookup.isOpen()) {
+      wordLookup.close();
+      return;
+    }
 
     if (event.key === "Escape" && State.widget.open) {
       setWidgetOpen(false, false, true);
