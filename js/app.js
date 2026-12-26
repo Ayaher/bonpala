@@ -15,6 +15,7 @@
     widget: { open: false, query: "" },
     menuOpen: false,
     authReady: false,
+    cloudReady: false,
     user: null,
     login: { loading: false, errorMsg: "", errorCode: "" },
     lastHash: null,
@@ -275,6 +276,14 @@
     }, 10);
   }
 
+  function renderLoading(label) {
+    view.innerHTML =
+      '<div class="app-loading" role="status" aria-live="polite">' +
+        '<span class="app-spinner" aria-hidden="true"></span>' +
+        '<p class="app-loading-text">' + Views.esc(label || "Loading…") + '</p>' +
+      '</div>';
+  }
+
   function handleAuthState(user) {
     State.user = user || null;
     State.authReady = true;
@@ -285,15 +294,20 @@
     updateChrome();
 
     if (!State.user) {
+      State.cloudReady = true;
       hideSyncError();
       Storage.clearCloudSession().catch(function () {});
       renderRoute();
       return;
     }
 
+    State.cloudReady = false;
+    renderLoading("Loading your progress…");
     Storage.initCloudSync(State.user.uid).then(function () {
+      State.cloudReady = true;
       renderRoute();
     }).catch(function (error) {
+      State.cloudReady = true;
       showSyncError(error && error.message ? error.message : "Could not load cloud progress.");
       renderRoute();
     });
@@ -368,11 +382,15 @@
 
   function renderRoute() {
     if (!State.authReady) {
-      view.innerHTML = '<div class="empty"><span class="eyebrow">Loading</span><h1 style="margin:8px 0">Checking session…</h1></div>';
+      renderLoading("Loading…");
       return;
     }
     if (!State.user) {
       renderLogin();
+      return;
+    }
+    if (!State.cloudReady) {
+      renderLoading("Loading your progress…");
       return;
     }
 
@@ -881,6 +899,7 @@
 
   applyTheme();
   updateChrome();
+  renderLoading("Loading…");
   if (syncErrorClose) {
     syncErrorClose.addEventListener("click", hideSyncError);
   }

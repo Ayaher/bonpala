@@ -22,9 +22,11 @@
           <span class="brand-mark" aria-hidden="true"><img src="globasa.svg" alt=""></span>
           <span class="brand-text">Bon<em>pala</em></span>
         </a>
-        <button class="icon-button menu-close" id="menu-close" type="button" aria-label="Close menu">×</button>
+        <button class="icon-button menu-close" id="menu-close" type="button" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
       </div>
-      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation" hidden>
         <a href="#/" data-nav="dashboard">Dashboard</a>
         <a href="#/grammar" data-nav="grammar">Grammar</a>
         <a href="#/dictionary" data-nav="dictionary">Dictionary</a>
@@ -38,7 +40,12 @@
     </div>
   </header>
 
-  <main class="shell view" id="view" tabindex="-1"></main>
+  <main class="shell view" id="view" tabindex="-1">
+    <div class="app-loading" role="status" aria-live="polite">
+      <span class="app-spinner" aria-hidden="true"></span>
+      <p class="app-loading-text">Loading…</p>
+    </div>
+  </main>
 
   <footer class="shell footer">
     <p>Bonpala</p>
