@@ -2,8 +2,8 @@
    Content is authored from the supplied grammar and beginner lessons. */
 window.GLOBASA_GRAMMAR = {
   "title": "Globasa Grammar in Brief",
-  "subtitle": "A standalone study summary of the main rules, with examples you can read in one sitting.",
-  "intro": "This page summarizes the core grammar needed to read, write, and speak everyday Globasa. It is intentionally shorter than the full grammar: use it to learn the system, then practise the patterns in the exercise curriculum. Page references point to the supplied Complete Globasa Grammar.",
+  "subtitle": "A concise guide to how Globasa works, with examples for each topic.",
+  "intro": "Use these chapters to look up rules as you go or read through the basics before practising. Page numbers refer to the Complete Globasa Grammar.",
   "coreRules": [
     {
       "title": "Words never change form",

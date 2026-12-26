@@ -201,10 +201,10 @@
       complete ? '<span class="status-pill done">Complete</span>' :
       count ? '<span class="status-pill">In progress</span>' : '<span class="status-pill">New</span>';
     return (
-      '<article class="concept-card area-' + esc(item.area) + (challenge ? " is-challenge" : "") + (complete ? " is-complete" : "") + (masteredCard ? " is-mastered" : "") + '">' +
+      '<a class="concept-card area-' + esc(item.area) + (challenge ? " is-challenge" : "") + (complete ? " is-complete" : "") + (masteredCard ? " is-mastered" : "") + '" href="#/lesson/' + esc(item.id) + '">' +
         '<div class="concept-top">' +
           '<span class="area-dot" aria-hidden="true"></span>' +
-          '<h3><a href="#/lesson/' + esc(item.id) + '">' + esc(item.title) + '</a></h3>' +
+          '<h3>' + esc(item.title) + '</h3>' +
           status +
         '</div>' +
         '<p class="blurb">' + prose(item.blurb) + '</p>' +
@@ -218,7 +218,7 @@
           '<div class="progress-track"><div class="progress-bar" style="width:' + pct + '%"></div></div>' +
         '</div>' +
         (challenge ? '<span class="challenge-watermark" aria-hidden="true">★</span>' : "") +
-      '</article>'
+      '</a>'
     );
   }
 
@@ -301,9 +301,9 @@
       reviewHtml =
         '<section class="review-card is-idle">' +
           '<div>' +
-            '<span class="eyebrow">Spaced review</span>' +
-            '<h2>Review unlocks after your first lesson</h2>' +
-            '<p>Once a lesson has answers on record it joins the rotation: lessons still being learned come first, and mastered lessons return on a widening gap of ' + review.LADDER.join(", ") + ' days.</p>' +
+            '<span class="eyebrow">Review</span>' +
+            '<h2>Finish a lesson to start reviewing</h2>' +
+            '<p>Once you\'ve tried a lesson, its questions show up here. Mastered lessons come back every ' + review.LADDER.join(", ") + ' days.</p>' +
           '</div>' +
         '</section>';
     } else {
@@ -313,25 +313,24 @@
         headline = plan.due > 0
           ? plural(plan.dueCount, "lesson") + " due for review"
           : plural(plan.learning, "lesson") + " ready to practise";
-        detail = (plan.learning ? plural(plan.learning, "lesson") + " still being learned" : "nothing left half-learned") +
-          (plan.due ? " · " + plural(plan.due, "mastered lesson") + " due again" : "") +
-          ". One run asks 20 questions: up to " + review.BUDGET.learning + " from lessons you have not mastered, up to " + review.BUDGET.mastered + " from mastered lessons that have fallen due.";
+        detail = (plan.learning ? plural(plan.learning, "lesson") + " in progress" : "All started lessons mastered") +
+          (plan.due ? " · " + plural(plan.due, "mastered lesson") + " due" : "") +
+          ". A review session mixes up to 20 questions from these lessons.";
       } else {
-        headline = "Nothing due right now";
-        detail = plural(plan.scheduled, "lesson") + " on the schedule" +
-          (plan.nextTitle ? ", next up " + plan.nextTitle + " in " + plural(plan.nextDays || 0, "day") : "") +
-          ". You can still run a mixed practice and it will count.";
+        headline = "All caught up";
+        detail = plural(plan.scheduled, "lesson") + " scheduled" +
+          (plan.nextTitle ? " — next is " + plan.nextTitle + " in " + plural(plan.nextDays || 0, "day") : "") +
+          ". You can still do a quick mixed session anytime.";
       }
       reviewHtml =
         '<section class="review-card">' +
           '<div>' +
-            '<span class="eyebrow">Spaced review</span>' +
+            '<span class="eyebrow">Review</span>' +
             '<h2>' + esc(headline) + '</h2>' +
             '<p>' + esc(detail) + '</p>' +
           '</div>' +
           '<div class="review-card-side">' +
             '<button class="primary" type="button" data-action="start-review">' + (plan.dueCount > 0 ? "Start review" : "Practise anyway") + '</button>' +
-            '<span class="review-ladder" aria-label="Review intervals in days">' + review.LADDER.join(" · ") + ' days</span>' +
           '</div>' +
         '</section>';
     }
@@ -342,13 +341,12 @@
       continueHtml =
         '<section class="continue-card">' +
           '<div>' +
-            '<span class="eyebrow">Pick up where you left off</span>' +
+            '<span class="eyebrow">Last lesson</span>' +
             '<h2>' + esc(lastConcept.title) + '</h2>' +
             '<p>' + answeredCount(lastRecord) + ' of 10 exercises answered · ' + esc(scoreLabel(lastRecord)) + '</p>' +
           '</div>' +
           '<div class="button-row">' +
             '<a class="primary" href="#/lesson/' + esc(lastConcept.id) + '">Resume lesson</a>' +
-            '<a class="secondary" href="#/dictionary">Browse dictionary</a>' +
           '</div>' +
         '</section>';
     }
@@ -356,7 +354,7 @@
     var sections =
       '<section class="area-index-block" aria-labelledby="area-index-heading">' +
         '<div class="section-head">' +
-          '<div><h2 id="area-index-heading">Lessons by area</h2><p>Each square is one concept. Open an area to see its full cards, notes, and exercise maps.</p></div>' +
+          '<div><h2 id="area-index-heading">Lessons</h2><p>Each square is one lesson. Pick a topic to open its lessons.</p></div>' +
           '<div class="slot-legend" aria-hidden="true">' +
             '<span class="slot-legend-item"><span class="slot is-new"></span>New</span>' +
             '<span class="slot-legend-item"><span class="slot is-started"></span>Started</span>' +
@@ -375,22 +373,22 @@
     return (
       '<section class="hero">' +
         '<div>' +
-          '<span class="eyebrow">Bonpala · ' + C.totals.concepts + ' lessons · ' + C.totals.exercises + ' sentences</span>' +
-          '<h1>Learn Globasa by <em>writing it</em>.</h1>' +
-          '<p class="lead">Ten questions a lesson, every one of them a whole sentence you have to make sense of or produce: pick the reading a passage supports, translate in either direction, or type the word that is missing. Each answer comes back with the reason it holds, so a miss becomes a note instead of a guess.</p>' +
+          '<span class="eyebrow">' + C.totals.concepts + ' lessons · ' + C.totals.exercises + ' exercises</span>' +
+          '<h1>Practise <em>Globasa</em></h1>' +
+          '<p class="lead">Short 10-question lessons covering grammar, vocabulary, and short stories. Read passages, translate both ways, and fill in missing words.</p>' +
           '<div class="hero-actions">' +
             '<a class="primary" href="#/lesson/' + esc(startConcept.id) + '">' + (answered ? "Continue learning" : "Start learning") + '</a>' +
           '</div>' +
         '</div>' +
-        '<aside class="hero-art" aria-label="How a lesson works">' +
-          '<h2>Inside a lesson</h2>' +
-          '<p>Ten questions in a new order every attempt, each with an explanation.</p>' +
+        '<aside class="hero-art" aria-label="How lessons work">' +
+          '<h2>How lessons work</h2>' +
+          '<p>10 questions per lesson, shuffled on each try.</p>' +
           '<div class="hero-art-list">' +
-            '<div class="hero-art-item"><span class="dot"></span><div><strong>Read and decide</strong><span>Five full sentences; one matches what the passage actually says.</span></div></div>' +
-            '<div class="hero-art-item"><span class="dot"></span><div><strong>Translate both ways</strong><span>English into Globasa and back, compared with punctuation and spacing set aside.</span></div></div>' +
-            '<div class="hero-art-item"><span class="dot"></span><div><strong>Close the gap</strong><span>Type the missing word or particle, with the English line pinning down the meaning.</span></div></div>' +
-            '<div class="hero-art-item"><span class="dot"></span><div><strong>Learn from the miss</strong><span>Every answer names the rule that decided it.</span></div></div>' +
-            '<div class="hero-art-item"><span class="dot"></span><div><strong>Retry without penalty</strong><span>Questions reshuffle each run; only your best score is kept.</span></div></div>' +
+            '<div class="hero-art-item"><span class="dot"></span><div><strong>Reading</strong><span>Choose the meaning that matches a short passage.</span></div></div>' +
+            '<div class="hero-art-item"><span class="dot"></span><div><strong>Translation</strong><span>Translate between English and Globasa.</span></div></div>' +
+            '<div class="hero-art-item"><span class="dot"></span><div><strong>Fill in the blank</strong><span>Type the missing word to match the English line.</span></div></div>' +
+            '<div class="hero-art-item"><span class="dot"></span><div><strong>Explanations</strong><span>See why an answer is right or wrong after each question.</span></div></div>' +
+            '<div class="hero-art-item"><span class="dot"></span><div><strong>Best score kept</strong><span>Retry any lesson as often as you like.</span></div></div>' +
           '</div>' +
         '</aside>' +
       '</section>' +
@@ -411,7 +409,6 @@
     if (!item) return notFound("That lesson does not exist.");
     var record = recordFor(item.id);
     var count = answeredCount(record);
-    var order = lessonOrder(item);
     var areaItem = area(item.area);
     var challenge = isChallenge(item);
     var actionLabel = count === 0
@@ -426,24 +423,7 @@
       return '<div class="example"><span class="gl">' + esc(pair[0]) + '</span><span class="en">' + prose(pair[1]) + '</span></div>';
     }).join("");
 
-    var map = order.map(function (id, position) {
-      var exercise = item.exercises[authoredIndex(item, id)];
-      var status = statusFor(record, exercise.id);
-      return (
-        '<a class="exercise-item is-' + status + '" href="#/exercise/' + esc(item.id) + '/' + authoredIndex(item, id) + '">' +
-          '<span class="num">' + (position + 1) + '</span>' +
-          '<span>' + typeLabel(exercise.type) + '</span>' +
-        '</a>'
-      );
-    }).join("");
-
-    var refs = item.refs.map(function (ref) { return '<span class="chip gold">' + esc(ref) + '</span>'; }).join("");
     var reviewChip = window.GlobasaReview.dueLabel(record);
-    var sourceNote = item.area === "nuances"
-      ? 'This concept is drawn from the author\'s follow-up notes on Globasa, which expand on the <a href="https://xwexi.globasa.net/eng/gramati" target="_blank" rel="noopener noreferrer">Complete Globasa Grammar</a>. Read the rules in the <a href="#/grammar">Grammar summary</a>, or use the <a href="#/reference">Quick reference</a> for the table view.'
-      : item.area === "reading"
-      ? 'This lesson quotes short excerpts from <em>Thirty Short Stories in Globasa</em>; the published English sentence pairs are the translation keys. Read the notes above, or use the <a href="#/reference">Quick reference</a> for grammar tables.'
-      : 'This concept is drawn from the <a href="https://xwexi.globasa.net/eng/gramati" target="_blank" rel="noopener noreferrer">Complete Globasa Grammar</a> and the beginner lessons. Read the rules in the <a href="#/grammar">Grammar summary</a>' + (item.area === "tenses" ? ', open the <a href="#/grammar/tenses">verb-tense lab</a>' : '') + ', or use the <a href="#/reference">Quick reference</a> for the table view.';
 
     return (
       '<div class="crumbs"><a href="#/">Dashboard</a><span class="sep">/</span><a href="#/area/' + esc(areaItem.id) + '">' + esc(areaItem.title) + '</a><span class="sep">/</span><span>' + esc(item.title) + '</span></div>' +
@@ -464,15 +444,8 @@
         '</div>' +
       '</header>' +
       '<div class="lesson-grid">' +
-        '<div>' +
-          '<section class="panel"><h2>' + notesHeading + '</h2><ul class="notes">' + notes + '</ul></section>' +
-          '<section class="panel"><h2>Model sentences</h2><div class="examples">' + examples + '</div></section>' +
-          '<section class="panel"><h2>Sources</h2><p>' + sourceNote + '</p><div class="chips" style="margin-top:12px">' + refs + '</div></section>' +
-        '</div>' +
-        '<aside>' +
-          '<section class="panel"><h2>Exercise map</h2><div class="exercise-map">' + map + '</div></section>' +
-          '<section class="panel"><h2>Scoring</h2><p>Each exercise is worth one point. Your first answer in a run sets that run\'s score; your best run is kept. Retrying never erases a better score.</p><p style="margin-top:8px">A lesson is mastered at 10/10; after that it returns for spaced review at 1, 3, 7, 16, 35 and 75 days, stepping back one rung whenever a review question is missed.</p><p style="margin-top:8px">Questions are reshuffled on every attempt, so the order changes while MCQs stay first, then translations, then fill-ins.</p></section>' +
-        '</aside>' +
+        '<section class="panel"><h2>' + notesHeading + '</h2><ul class="notes">' + notes + '</ul></section>' +
+        '<section class="panel"><h2>Model sentences</h2><div class="examples">' + examples + '</div></section>' +
       '</div>'
     );
   }
@@ -863,9 +836,9 @@
     var chapters = [{
       id: "core",
       kind: "core",
-      title: "Core rules at a glance",
-      source: "Ten rules that carry most sentences",
-      lead: "If you remember nothing else, remember these. Each one is expanded and practised in the other chapters.",
+      title: "Core rules",
+      source: "Overview",
+      lead: "Ten key rules that cover most everyday Globasa sentences.",
       href: "#/grammar/core"
     }];
     G.sections.forEach(function (section) {
@@ -885,7 +858,7 @@
         id: "tenses",
         kind: "tenses",
         title: "Verb tenses, without conjugation",
-        source: "Standalone study · Grammar pp. 55–58",
+        source: "Grammar pp. 55–58",
         lead: T.subtitle,
         href: "#/grammar/tenses"
       });
@@ -895,7 +868,7 @@
         id: "study",
         kind: "study",
         title: G.studyPlan.title,
-        source: "How to use this material",
+        source: "Study order",
         lead: G.studyPlan.intro,
         href: "#/grammar/study"
       });
@@ -923,14 +896,17 @@
     }).join("");
     return (
       '<div class="grammar-hero" id="g-grammar-top">' +
-        '<span class="eyebrow">Standalone study · Complete Globasa Grammar</span>' +
-        '<h1>Globasa Grammar <em>in Brief</em></h1>' +
+        '<span class="eyebrow">Grammar</span>' +
+        '<h1>Globasa <em>Grammar</em></h1>' +
         '<p class="lead">' + esc(G.subtitle) + '</p>' +
         '<p class="grammar-intro">' + inlineFormat(G.intro) + '</p>' +
-        '<p class="grammar-credit">Full grammar and language resources: <a href="https://xwexi.globasa.net/eng/gramati" target="_blank" rel="noopener noreferrer">Complete Globasa Grammar</a> · <a href="https://globasa.net" target="_blank" rel="noopener noreferrer">globasa.net</a></p>' +
+        '<p class="grammar-credit">Source: <a href="https://xwexi.globasa.net/eng/gramati" target="_blank" rel="noopener noreferrer">Complete Globasa Grammar</a> · <a href="https://globasa.net" target="_blank" rel="noopener noreferrer">globasa.net</a></p>' +
+        '<div class="button-row" style="margin-top:16px">' +
+          '<a class="secondary" href="#/reference">Quick reference tables</a>' +
+        '</div>' +
       '</div>' +
       '<section class="grammar-chapter-index" aria-labelledby="grammar-chapters-heading">' +
-        '<div class="section-head"><div><h2 id="grammar-chapters-heading">Chapters</h2><p>' + chapters.length + ' short chapters. Open any of them on its own page; the sidebar keeps the rest one click away.</p></div></div>' +
+        '<div class="section-head"><div><h2 id="grammar-chapters-heading">Chapters</h2><p>Pick a chapter to read.</p></div></div>' +
         '<div class="grammar-index">' + cards + '</div>' +
       '</section>'
     );
@@ -968,7 +944,7 @@
         '<div class="button-row"><a class="ghost" href="#/grammar">All chapters</a></div>' +
       '</header>' +
       '<div class="grammar-layout">' +
-        '<aside class="grammar-toc"><h2>Chapters</h2><nav>' + nav + '</nav>' + localToc + '</aside>' +
+        '<aside class="grammar-toc"><h2>Chapters</h2><nav>' + nav + '</nav><h2 class="grammar-toc-sub">Tables</h2><nav><a href="#/reference">Quick reference</a></nav>' + localToc + '</aside>' +
         '<div class="grammar-content" id="g-chapter-top">' + content + chapterNav + '</div>' +
       '</div>'
     );
@@ -1107,12 +1083,12 @@
 
     return (
       '<div class="crumbs"><a href="#/">Dashboard</a><span class="sep">/</span><span>Dictionary</span></div>' +
-      '<span class="eyebrow">Official word list</span>' +
+      '<span class="eyebrow">' + W.count.toLocaleString() + ' entries</span>' +
       '<h1 style="font-size:clamp(32px,4vw,46px);margin:8px 0 8px">Dictionary</h1>' +
-      '<p class="reference-intro">All ' + W.count.toLocaleString() + ' entries from the official <a href="https://github.com/Globasa-Team/cdn-files/blob/main/api2/word-list.csv" target="_blank" rel="noopener noreferrer"><code>word-list.csv</code></a>, with Globasa word class, English gloss, and source category. Search in English or Globasa.</p>' +
+      '<p class="reference-intro">Search in Globasa or English. Entries come from the official <a href="https://github.com/Globasa-Team/cdn-files/blob/main/api2/word-list.csv" target="_blank" rel="noopener noreferrer"><code>word-list.csv</code></a>.</p>' +
       '<div class="dictionary-toolbar">' +
         '<label class="sr-only" for="dict-search">Search dictionary</label>' +
-        '<input class="search-input" id="dict-search" type="search" placeholder="Search word, gloss, or class…" value="' + esc(state.dict.query) + '" autocomplete="off">' +
+        '<input class="search-input" id="dict-search" type="search" placeholder="Search in Globasa or English…" value="' + esc(state.dict.query) + '" autocomplete="off">' +
         '<label class="sr-only" for="dict-class">Word class</label>' +
         '<select class="select" id="dict-class">' + classOptions + '</select>' +
         '<label class="sr-only" for="dict-category">Category</label>' +
@@ -1138,7 +1114,7 @@
       '<button class="secondary" type="button" data-action="dict-more">Show more</button>' :
       '<span></span>';
     return (
-      '<p class="dictionary-meta">' + filtered.length.toLocaleString() + ' matching entries · showing ' + shown.length.toLocaleString() + '</p>' +
+      '<p class="dictionary-meta">' + filtered.length.toLocaleString() + ' results' + (filtered.length > shown.length ? ' · showing ' + shown.length.toLocaleString() : '') + '</p>' +
       '<div class="table-wrap">' +
         '<table class="dict-table"><thead><tr><th>Word</th><th>Class</th><th>English</th><th class="hide-mobile">Category</th></tr></thead><tbody>' +
         (rows || '<tr><td colspan="4"><div class="empty"><h2>No matches</h2><p>Try a shorter search or clear a filter.</p></div></td></tr>') +
@@ -1238,7 +1214,7 @@
   ];
 
   function reference() {
-    navFor("reference");
+    navFor("grammar");
     var head = "<tr><th>Row / suffix</th>" + corrColumns.map(function (col) { return "<th>" + esc(col.label) + "</th>"; }).join("") + "</tr>";
     var body = corrRows.map(function (row) {
       var cells = row[1].map(function (cell) {
@@ -1268,10 +1244,11 @@
     }).join("");
 
     return (
-      '<div class="crumbs"><a href="#/">Dashboard</a><span class="sep">/</span><span>Quick reference</span></div>' +
+      '<div class="crumbs"><a href="#/">Dashboard</a><span class="sep">/</span><a href="#/grammar">Grammar</a><span class="sep">/</span><span>Quick reference</span></div>' +
       '<span class="eyebrow">Tables &amp; patterns</span>' +
       '<h1 style="font-size:clamp(32px,4vw,46px);margin:8px 0 8px">Quick reference</h1>' +
-      '<p class="reference-intro">The full correlative table, the word-class shorthand used by the dictionary, and the sentence patterns this curriculum drills. For the rules behind the tables, read the <a href="#/grammar">Grammar summary</a>.</p>' +
+      '<p class="reference-intro">Correlatives, dictionary word-class labels, relative clauses, and basic word order in one place.</p>' +
+      '<div class="button-row" style="margin-top:14px"><a class="ghost" href="#/grammar">Back to Grammar</a></div>' +
       '<h2 style="font-size:25px;margin:22px 0 10px">Table of correlatives</h2>' +
       '<div class="corr-wrap"><table class="corr-table"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
       '<div class="reference-grid">' +
