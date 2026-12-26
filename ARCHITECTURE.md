@@ -582,7 +582,7 @@ Hash routing is used so the app works from `file://` without a server rewrite.
 | `#/settings` | Settings: dynamic questions, reset progress, sign out | `Views.settings()` |
 | anything else | Not found | `Views.notFound()` |
 
-`parseRoute()` in `app.js` is the single place to add a new route. `renderRoute()` chooses the view function and sets `document.title`. The Settings page is the only place that mutates app-wide preferences or the signed-in session; the topbar keeps navigation, the sync indicator, and the theme toggle.
+`parseRoute()` in `app.js` is the single place to add a new route. `renderRoute()` chooses the view function and sets `document.title`. The Settings page owns app-wide preferences and the signed-in session. On desktop, the topbar shows navigation and the theme toggle; on mobile (`<= 700px`), it collapses into a left-side slide-over drawer toggled by `#menu-toggle`. **Quick reference** (`#/reference`) is linked from **Grammar** (`#/grammar` and the chapter sidebar) rather than the topbar. Cloud sync runs silently in the background and surfaces a dismissible `#sync-error-popup` only if a sync fails.
 
 ### 6.3 Rendering model
 
@@ -743,10 +743,10 @@ URLs and storage stay keyed by the authored exercise index and id; only the *seq
 
 - `typeBlocks()` groups the exercises by `type` in authored appearance order (currently MCQ → translate → fill).
 - `lessonOrder(concept, attempt)` shuffles each block independently and concatenates them, so the recognition → production ramp is preserved while positions vary.
-- The shuffle is seeded from `hashSeed(conceptId + ":" + record.runs)`. It is therefore deterministic: the lesson map, the exercise header ("Exercise n of 10"), the progress bar, and the run sequence always agree, and the order is stable across page reloads.
+- The shuffle is seeded from `hashSeed(conceptId + ":" + record.runs)`. It is therefore deterministic: the exercise header ("Exercise n of 10"), the progress bar, and the run sequence always agree, and the order is stable across page reloads.
 - `Storage.finishLesson()` increments `runs`, so the next attempt automatically gets a new order. There is no extra storage field to migrate, and resetting progress also resets the order.
 - `Views.lessonOrder()` returns ids; `Views.sessionOrder()` prefers the snapshot in `session.order` so the running attempt never reshuffles mid-run (for example after the final submission increments `runs`).
-- A run is always ten questions. `startLesson()` opens at position 1 of the order, and `nextUnansweredIndex()` wraps to any exercise still unanswered, so entering from a deep link or the exercise map cannot produce a short run. The "See results" label is derived from the remaining unanswered set, not from a position.
+- A run is always ten questions. `startLesson()` opens at position 1 of the order, and `nextUnansweredIndex()` wraps to any exercise still unanswered, so entering from a deep link cannot produce a short run. The "See results" label is derived from the remaining unanswered set, not from a position.
 
 If you add an exercise type, update `submitAnswer()` in `app.js` to collect the new response shape, and update `Views.exercise()` to render it.
 
@@ -786,7 +786,7 @@ Scoring semantics:
 
 - One point per exercise.
 - The **current run's** score is `Object.keys(session.results)` filtered by `true`.
-- `Storage.recordAnswer` records the latest attempt's correctness and increments `attempts` for that exercise. This drives the lesson exercise map.
+- `Storage.recordAnswer` records the latest attempt's correctness and increments `attempts` for that exercise.
 - `Storage.finishLesson` stores `lastScore`, keeps the maximum `bestScore`, increments `runs`, and records `lastRunAt`.
 - The tenth answered exercise finalizes the run even if the user never clicks "See results"; `session.finished` prevents double-counting.
 - A retry never lowers `bestScore`.
@@ -902,12 +902,14 @@ API:
 | `setLastConcept(id)` | Set continue-card target |
 | `setReview(id, review)` | Write the spaced-review schedule for a lesson |
 | `getTheme()` / `setTheme(theme)` | `auto`, `light`, `dark` |
-| `reset()` | Clear all progress and reset settings to `auto` |
+| `getDynamic()` / `setDynamic(on)` | Toggle dynamic question variants (default `false`) |
+| `getWordLookup()` / `setWordLookup(on)` | Toggle inline Globasa word lookup (default `true`) |
+| `reset()` | Clear all progress and reset settings to defaults |
 | `exportState()` | Deep copy for debugging/export |
 | `initCloudSync(uid)` | Hydrate from Firestore (remote wins) or write first cloud snapshot |
 | `flushCloudSave()` | Immediately push pending dirty local state |
 | `clearCloudSession()` | Flush pending writes and clear authenticated sync context |
-| `onSyncStatus(fn)` | Subscribe to `synced` / `syncing` / `error` / `offline` status updates |
+| `onSyncStatus(fn)` | Subscribe to `synced` / `syncing` / `error` / `offline` updates (UI shows `#sync-error-popup` on `error` and hides it on `synced`) |
 | `isAvailable()` | False if localStorage access failed |
 
 Fallback behaviour: if `localStorage` throws (private mode, restricted file origin), the module keeps an in-memory state so the app remains usable for the session; the boot code shows a toast that progress cannot be saved.
@@ -992,9 +994,9 @@ A review queue lives only in memory. Reloading or opening a deep link to `#/exer
 
 ### UI surfaces
 
-- Dashboard `review-card`: due count, mix explanation, ladder legend, and the start button (`data-action="start-review"`).
+- Dashboard `review-card`: due count, mix explanation, and the start button (`data-action="start-review"`).
 - Lesson cards: `review due` / `review in N days` chip once mastered.
-- Lesson page and lesson results: the same chip, plus a line in the Scoring panel.
+- Lesson page and lesson results: the same chip.
 - Review results: per-lesson outcome (`next in N days`, `retry tomorrow`, `still learning`).
 
 ### Changing the algorithm
@@ -1197,7 +1199,7 @@ Fix all errors. Warnings should be reviewed, not blindly ignored. In particular,
 
 1. Open `index.html` (or the local server).
 2. Confirm the card appears in the right area with 10 exercises.
-3. Open the lesson; check notes, examples, chips, and exercise map.
+3. Open the lesson; check notes, examples, and chips.
 4. Submit one MCQ, one translation, and one fill (including a multi-blank one if you added it).
 5. Confirm feedback, explanation, Next, results, and persistence after reload.
 6. Check the dashboard totals update automatically.
@@ -1243,7 +1245,7 @@ Because every concept must have exactly 10 exercises, **replace** an item rather
 
 ### Reordering exercises
 
-The order controls the runner and exercise map. Keep a sensible progression: concept recognition → interpretation → production. Moving items is safe, but note that scores are per current run, not per position.
+The order controls the runner sequence. Keep a sensible progression: concept recognition → interpretation → production. Moving items is safe, but note that scores are per current run, not per position.
 
 ### Changing a concept id or area
 
@@ -1323,17 +1325,17 @@ All styling is in [css/styles.css](./css/styles.css). There are no external font
 - Dark mode is implemented with `[data-theme="dark"]` overrides. The theme is set on `<html>` by `applyTheme()` / `toggleTheme()` in `app.js`; `Storage` persists `auto`, `light`, or `dark`.
 - Layout is CSS Grid with breakpoints at `980px` and `700px`.
 - `prefers-reduced-motion` is respected.
-- On the signed-out login screen the topbar hides the navigation and sync indicator, leaving only the brand and the theme toggle. The `hidden` attributes are backed by explicit `display: none` rules because `.brand`, `.main-nav`, and `.sync-indicator` set their own `display`.
-- Main components: `.topbar`, `.hero`, `.stats-grid`, `.stat`, `.stat--lessons`, `.stat--exercises`, `.stat--perfect`, `.stat-art`, `.stat-value`, `.stat-total`, `.stat-suffix`, `.stat-label`, `.stat-meter`, `.stat-meter-fill`, `.continue-card`, `.area-index`, `.area-track`, `.slot-strip`, `.slot`, `.slot-legend`, `.area-hero`, `.concept-grid`, `.concept-card`, `.progress-score`, `.lesson-header`, `.lesson-grid`, `.panel`, `.settings-grid`, `.settings-actions`, `.grammar-index`, `.grammar-chapter-card`, `.grammar-chapter-head`, `.grammar-chapter-nav`, `.exercise-card`, `.options`, `.option`, `.option-key`, `.feedback`, `.results-card`, `.score-ring`, `.dict-table`, `.corr-table`.
+- On the signed-out login screen the topbar hides `.main-nav`, leaving only the brand and the theme toggle. The `hidden` attribute is backed by an explicit `display: none` rule because `.main-nav` sets its own `display`. On mobile (`<= 700px`), `.topbar` becomes a left-side slide-over drawer toggled by `#menu-toggle`.
+- Main components: `.topbar`, `.menu-toggle`, `.menu-backdrop`, `.sync-error-popup`, `.hero`, `.stats-grid`, `.stat`, `.stat--lessons`, `.stat--exercises`, `.stat--perfect`, `.stat-art`, `.stat-value`, `.stat-total`, `.stat-suffix`, `.stat-label`, `.stat-meter`, `.stat-meter-fill`, `.continue-card`, `.area-index`, `.area-track`, `.slot-strip`, `.slot`, `.slot-legend`, `.area-hero`, `.concept-grid`, `.concept-card`, `.progress-score`, `.lesson-header`, `.lesson-grid`, `.panel`, `.settings-grid`, `.settings-actions`, `.grammar-index`, `.grammar-chapter-card`, `.grammar-chapter-head`, `.grammar-chapter-nav`, `.exercise-card`, `.options`, `.option`, `.option-key`, `.feedback`, `.results-card`, `.score-ring`, `.dict-table`, `.corr-table`, `.word-lookup-popup`, `.dw-keyboard`.
 - Dashboard stats: `statCard({ label, value, total, suffix, tone, icon })` in [js/views.js](./js/views.js) renders `value/total` plus a decorative `role="progressbar"` meter (with `aria-valuemin/max/now`); `.stat-label` already names the card, so the bar needs no extra text and shows no percentage. Each tone sets `--stat-accent` / `--stat-soft`, which tint the card background, border, total, label and meter fill:
   - `lessons` → `--accent` (teal), icon `book`
   - `exercises` → `--gold`, icon `check`
   - `perfect` → `--indigo`, icon `star`
   The `.stat-art` watermark is one of the inline SVGs in `STAT_ICONS` (no external icon pack), positioned bottom-right at `opacity: .16` — add a new icon by adding a path set there and passing its key. There is deliberately no average-score card; record-level detail lives on each concept card.
-- The dashboard renders one compact `.area-track` per area: its name, mastered count, and a `.slot-strip` with one `.slot` per concept. Slots are decorative (`aria-hidden`) and read `is-new`, `is-started`, or `is-mastered`; challenge concepts (`chal-*`) also get `is-challenge` (gold border only). The strip uses a responsive grid and fills at least 60% of the row width (100% on narrow screens). The link's `aria-label` carries the area summary. Clicking a row opens `#/area/<id>`, rendered by `Views.areaPage()`, which reuses the full `.concept-card` grid.
+- The dashboard renders one compact `.area-track` per area: its name, mastered count, and a `.slot-strip` with one `.slot` per concept. Slots are decorative (`aria-hidden`) and read `is-new`, `is-started` (diagonal stripe texture to read as unfinished), or `is-mastered` (solid green). Challenge concepts (`chal-*`) also get `is-challenge`, keeping a gold border and filling in theme gold (striped when started, solid gold gradient when mastered) rather than area or green colors. The strip uses a responsive grid and fills at least 60% of the row width (100% on narrow screens). The link's `aria-label` carries the area summary. Clicking a row opens `#/area/<id>`, rendered by `Views.areaPage()`, where each `.concept-card` is a full-card `<a>` link to `#/lesson/<id>`.
 - Concept cards (area pages) show `N of 10 answered` plus `scoreLabel(record)`, which prints `best 8/10`, `no score yet`, or `all answers correct` for a mastered lesson (the numbers are dropped because 10/10 is implied). Keep that helper as the single source of score wording.
 - Challenge styling is driven by `isChallenge()` in [js/views.js](./js/views.js), which checks the `chal-` id prefix rather than the title (some reading stories mention “challenge”). The `is-challenge` class is applied to the dashboard slot, concept card, lesson header, exercise wrap/card, and results card. Challenge chips were intentionally removed: the gold treatment and the “Challenge” title carry the meaning. CSS uses `--gold`/`--gold-soft`, so dark mode follows automatically.
-- The Settings page (`Views.settings()`) owns app-wide controls: the `#dynamic-toggle` switch, the reset-progress button, and the sign-out button. Sign-out uses the delegated `data-action="sign-out"` handler in `app.js`; the topbar keeps only navigation, the sync indicator, and the theme toggle.
+- The Settings page (`Views.settings()`) owns app-wide controls: the `#dynamic-toggle` switch, the `#word-lookup-toggle` switch, the reset-progress button, and the sign-out button. Sign-out uses the delegated `data-action="sign-out"` handler in `app.js`; the topbar keeps only navigation and the theme toggle.
 - Grammar and tense components: `.grammar-hero`, `.grammar-layout`, `.grammar-toc`, `.grammar-section`, `.grammar-core-card`, `.grammar-rule`, `.grammar-table`, `.study-steps`, `.tense-grid`, `.tense-card`, `.tense-marker`, `.tense-practice-card`. The print block hides navigation and the TOC.
 - Each area defines one `--area-accent` token (`.area-word-classes`, `.area-syntax`, …). It tints the concept-card background gradient, the card border (stronger on hover), and the `.area-dot`. Dark-theme overrides exist for the four areas whose accent is a dark hex (`tenses`, `foundations`, `vocabulary`, `nuances`). Without a custom rule the `--accent` fallback applies.
 - Concept-card titles are centred (`.concept-card h3 { flex: 1; text-align: center }`) so single-line and wrapped titles share one alignment; the area dot sits at the far left and the status pill at the far right.
@@ -1446,7 +1448,7 @@ node tools/test_word_lookup.mjs
 2. Complete a full lesson using correct answers; confirm 10/10 and results. Confirm the results screen offers **Next concept** (`N`) and that it opens the next lesson overview.
 3. Submit a wrong MCQ, wrong translation, and wrong fill; confirm red feedback, correct answer, and explanation.
 4. Submit a multi-blank fill; confirm partial mismatch is marked incorrect and both expected answers are shown.
-5. Reload after completing a lesson; confirm best score, attempt count, and exercise map persist.
+5. Reload after completing a lesson; confirm best score and attempt count persist.
 6. Use Reset all progress; confirm all counts return to zero and the continue card disappears.
 7. Master a lesson (10/10), confirm the results chip reads "review in 1 day" and the area page card counts it. Open a challenge concept and confirm the gold treatment follows the dashboard slot, lesson, exercise, and results screens. Start a review, answer everything correctly, and confirm the results screen advances that lesson one rung.
 8. Open a lesson with mixed notes and confirm Globasa words stand in the citation face while English stays in the body face; open a pure-Globasa prompt and confirm nothing switches.
@@ -1509,7 +1511,7 @@ These are deliberately not implemented; the architecture leaves room for them:
   - Complete Globasa Grammar — <https://xwexi.globasa.net/eng/gramati>
   - Official word list — <https://github.com/Globasa-Team/cdn-files/blob/main/api2/word-list.csv>
   - Menalari dictionary — <https://menalari.globasa.net/eng/>
-- Credit surfaces are `index.html` (footer), `Views.dictionary()` intro, the grammar and tense heroes (`.grammar-credit`), the lesson Sources panel, and the README. If you add a new page that presents language data, add a credit line there and keep these URLs in one shape.
+- Credit surfaces are `index.html` (footer), `Views.dictionary()` intro, the grammar and tense heroes (`.grammar-credit`), and the README. If you add a new page that presents language data, add a credit line there and keep these URLs in one shape.
 - All external links use `target="_blank" rel="noopener noreferrer"`; the app must stay fully usable offline, so never load remote assets or fonts.
 - `refs` values point to those sources for further reading; they are not runtime dependencies.
 - Exercise sentences should be authored or adapted, not copied wholesale from unrelated copyrighted textbooks.

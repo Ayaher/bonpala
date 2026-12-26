@@ -34,7 +34,9 @@
   var widgetKbToggle = document.getElementById("dict-widget-kb-toggle");
   var wordLookupPopup = document.getElementById("word-lookup-popup");
   var mainNav = document.getElementById("main-nav");
-  var syncBadge = document.getElementById("cloud-sync-status");
+  var syncErrorPopup = document.getElementById("sync-error-popup");
+  var syncErrorMessage = document.getElementById("sync-error-message");
+  var syncErrorClose = document.getElementById("sync-error-close");
   var topbarEl = document.getElementById("topbar");
   var menuToggle = document.getElementById("menu-toggle");
   var menuClose = document.getElementById("menu-close");
@@ -209,24 +211,22 @@
     return Boolean(Firebase && Firebase.isConfigured && Firebase.isConfigured());
   }
 
-  function setSyncBadge(status, message) {
-    if (!syncBadge) return;
-    var labelByStatus = {
-      synced: "Cloud sync synced",
-      syncing: "Cloud sync in progress",
-      error: "Cloud sync error",
-      offline: "Cloud sync offline"
-    };
-    var label = labelByStatus[status] || labelByStatus.offline;
-    syncBadge.className = "sync-indicator is-" + status;
-    syncBadge.setAttribute("aria-label", label);
-    syncBadge.title = message || label;
+  function showSyncError(message) {
+    if (!syncErrorPopup) return;
+    if (syncErrorMessage) {
+      syncErrorMessage.textContent = message || "Could not sync progress to the cloud.";
+    }
+    syncErrorPopup.hidden = false;
+  }
+
+  function hideSyncError() {
+    if (!syncErrorPopup) return;
+    syncErrorPopup.hidden = true;
   }
 
   function updateChrome() {
     var signedIn = Boolean(State.user);
     if (mainNav) mainNav.hidden = !signedIn;
-    if (syncBadge) syncBadge.hidden = !signedIn;
   }
 
   function signOut() {
@@ -285,17 +285,16 @@
     updateChrome();
 
     if (!State.user) {
-      setSyncBadge("offline");
+      hideSyncError();
       Storage.clearCloudSession().catch(function () {});
       renderRoute();
       return;
     }
 
-    setSyncBadge("syncing");
     Storage.initCloudSync(State.user.uid).then(function () {
       renderRoute();
     }).catch(function (error) {
-      toast(error && error.message ? error.message : "Could not load cloud progress.");
+      showSyncError(error && error.message ? error.message : "Could not load cloud progress.");
       renderRoute();
     });
   }
@@ -714,6 +713,11 @@
     var active = document.activeElement;
     var typing = isTextEntry(active);
 
+    if (event.key === "Escape" && syncErrorPopup && !syncErrorPopup.hidden) {
+      hideSyncError();
+      return;
+    }
+
     if (event.key === "Escape" && State.menuOpen) {
       setMenuOpen(false, true);
       return;
@@ -877,8 +881,13 @@
 
   applyTheme();
   updateChrome();
+  if (syncErrorClose) {
+    syncErrorClose.addEventListener("click", hideSyncError);
+  }
+
   Storage.onSyncStatus(function (status, message) {
-    setSyncBadge(status, message);
+    if (status === "error") showSyncError(message);
+    else if (status === "synced") hideSyncError();
   });
 
   if (Firebase && Firebase.onAuthChange) {

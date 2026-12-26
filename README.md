@@ -45,16 +45,17 @@ Progress is cached in `localStorage` under `globasa.progress.v1`, then synced to
 - **Dynamic questions (optional)**: flip *Dynamic questions* on the Settings page and 47 items start swapping their numbers, subjects, objects or paradigm rows on every attempt — a retry asks about a different pronoun, a different number, a different correlative. The variant is seeded per attempt, so it stays put across reloads and scoring always checks the same wording the question showed. With the switch off every item renders exactly as authored.
 - **Safe leaving**: if you navigate away (or reload the tab) in the middle of a run, the app asks for confirmation before discarding the attempt.
 - **Keyboard answering**: `1`–`5` pick a multiple-choice option, `Enter` checks the answer and then advances, `Ctrl/⌘ + Enter` checks a translation, and fill-in blanks submit with `Enter`. Press the dictionary shortcut (`Ctrl + /`, or `Ctrl + ⌘ + /` on Apple devices) to open the widget and `Esc` to close it. On a lesson page, `X` starts or retries the lesson and `Esc` goes back to the dashboard; on the results screen, `R` retries the lesson, `Esc` opens the lesson notes, `D` returns to the dashboard, and `N` opens the next concept's overview once the current concept is mastered. Every one of those buttons shows its key.
-- **Fresh order on every attempt**: MCQ options shuffle each session, and the ten questions reshuffle within their blocks (MCQs, then translations, then fill-ins) while keeping the exercise map and numbering in sync.
+- **Fresh order on every attempt**: MCQ options shuffle each session, and the ten questions reshuffle within their blocks (MCQs, then translations, then fill-ins) while keeping numbering in sync.
 - **Spaced review**: once a lesson is mastered it rejoins a review rotation — a 20-question mixed run pulls up to 12 questions from lessons you have not mastered and up to 8 from mastered lessons that have fallen due, then moves each lesson up or down a shared interval ladder (1, 3, 7, 16, 35, 75 days) depending on whether every question asked from it was answered correctly.
-- **Progress persistence**: completed exercises, per-exercise attempt counts, last run, best score, attempt count, review schedule, last-opened lesson, and theme.
-- **Compact dashboard**: one row per area shows the area name and a square per concept — hollow for new, tinted for started, green for mastered, and gold-bordered for the challenge. Clicking a row opens the area page with the full lesson cards. Three stat cards (lessons complete, exercises answered, perfect lessons) read `value/total` with a bar and a watermark icon, each in its own accent colour. Per-lesson best scores and attempt counts stay on the area-page cards, where the wording reads `best 8/10` — or just `all answers correct` once a lesson is mastered.
+- **Progress persistence**: completed exercises, per-exercise attempt counts, last run, best score, attempt count, review schedule, last-opened lesson, theme, and practice settings (dynamic questions, inline word lookup). Cloud sync runs silently and shows a dismissible error popup only if syncing fails.
+- **Compact dashboard**: one row per area shows the area name and a square per concept — hollow for new, diagonally striped for started, green for mastered, and gold-bordered/gold-filled for challenges (striped when started, solid gold when mastered). Clicking a row opens the area page, where each full lesson card is clickable. Three stat cards (lessons complete, exercises answered, perfect lessons) read `value/total` with a bar and a watermark icon, each in its own accent colour. Per-lesson best scores and attempt counts stay on the area-page cards, where the wording reads `best 8/10` — or just `all answers correct` once a lesson is mastered.
 - **Dictionary browser** for all **9,527** entries from `word-list.csv`, searchable by Globasa word, English gloss, or word class, and filterable by class and source category.
-- **In-lesson dictionary widget**: a floating panel available on lesson and exercise pages. It searches the same data by Globasa or English and shows compact rows (word, word class, gloss) so you can check a word without leaving the exercise. Press `Enter` in its search field to clear it for the next lookup.
+- **In-lesson dictionary widget**: a floating panel available on lesson and exercise pages. It searches the same data by Globasa or English and shows compact rows (word, word class, gloss) so you can check a word without leaving the exercise. On mobile touch devices it docks as a bottom sheet with a compact custom keyboard (no OS autocorrect) and a toggle back to the device keyboard; on desktop, press `Enter` in its search field to clear it for the next lookup.
+- **Inline word lookup**: hover (desktop) or tap (mobile) Globasa words directly inside exercise prompts, passages, and fill-in sentences (never on question options) to show a single dictionary popup for the matched word or expression. Controlled in **Settings → Practice** and synced to Firebase (on by default).
 - **Grammar & tenses** (`Grammar`): a chapter index where every topic opens on its own page — core rules, sounds, word classes, verb categories, function words, pronouns, correlatives, numbers, verb forms, word order, relative clauses, word formation, common traps, the 15-card verb-tense lab, and a seven-step study path with lesson links.
-- **Quick reference** view with the complete correlative table, the word-class legend, relative-clause patterns, and the rigid-syntax checklist.
-- **Settings** (`Settings`): dynamic questions, reset progress, and sign out.
-- Responsive layout, keyboard-accessible controls, light/dark theme, and reduced-motion support.
+- **Quick reference** view (opened from **Grammar**) with the complete correlative table, the word-class legend, relative-clause patterns, and the rigid-syntax checklist.
+- **Settings** (`Settings`): dynamic questions, inline word lookup, reset progress, and sign out.
+- Responsive layout with a left-side slide-over navigation drawer on mobile (`<= 700px`), keyboard-accessible controls, light/dark theme, and reduced-motion support.
 
 ## Scoring
 
@@ -139,7 +140,9 @@ js/storage.js               Versioned localStorage store
 js/exercise-engine.js       Per-type answer checking and session scoring
 js/review.js                Spaced-review scheduler (ladder, queue building, outcomes)
 js/views.js                 Dashboard, lesson, exercise, results, grammar (with tenses), dictionary, quick reference, settings
-js/app.js                   Hash router, theme, event wiring
+js/widget-keyboard.js       Mobile-only compact custom keyboard for the dictionary widget
+js/word-lookup.js           Inline Globasa word lookup popup for exercise prompts and passages
+js/app.js                   Hash router, theme, mobile drawer, event wiring
 data/words.js               Generated compact dictionary (9,527 entries)
 data/curriculum.js          Authored 86-concept, 860-exercise curriculum
 data/grammar.js             Authored standalone grammar summary
@@ -154,6 +157,8 @@ tools/test_normalize.mjs    Focused normalization tests
 tools/test_review.mjs       Spaced-review scheduler tests
 tools/test_diff.mjs         Translation diff tests
 tools/test_render.mjs       Marker-leak tests across every rendered screen
+tools/test_widget_keyboard.mjs Mobile dictionary keyboard helper tests
+tools/test_word_lookup.mjs  Inline word lookup indexing, tokenization, and default-setting tests
 word-list.csv               Source dictionary
 ENG_KompletoGramati_mesi8_nyan2026.pdf   Source grammar
 ENG_Darsulari.pdf           Source beginner lessons
@@ -177,6 +182,8 @@ node tools/test_normalize.mjs
 node tools/test_review.mjs
 node tools/test_diff.mjs
 node tools/test_render.mjs
+node tools/test_widget_keyboard.mjs
+node tools/test_word_lookup.mjs
 ```
 
 The validator enforces exactly 10 exercises per concept, unique IDs and prompts, five unique options per MCQ with one valid index (full sentences whenever the item has a passage), placeholder/blank parity, the normalization contract, the grammar summary schema/study-plan links, and the tense-card schema/practice links. For the reading area it also parses `more-resources-2/Thirty Short Stories in Globasa.md` and verifies that every passage, completed fill, and translation answer is verbatim text from the cited story, with the intended 4 + 1 + 2 + 3 exercise mix. The lexicon check verifies every Globasa token in the Challenge concepts against `resources/word-list.csv`, accepting only exact roots, hyphenated compounds, and official affix derivations. Challenge concept blurbs are written in Globasa because the checker validates each blurb token.
@@ -194,6 +201,6 @@ Bonpala is an unofficial practice companion. All language material belongs to th
 - `ENG_Darsulari.pdf` — *Globasa Lessons for Beginners*, used for vocabulary progression and lesson references.
 - The official *500 maxim pimpan genlexi ji fiko* list, used to select high-frequency vocabulary for the vocabulary area.
 
-These URLs also appear in the app footer and next to the content they support (dictionary intro, grammar and tense heroes, lesson Sources panel), so the credits stay visible without a dedicated page.
+These URLs also appear in the app footer and next to the content they support (dictionary intro, grammar and tense heroes), so the credits stay visible without a dedicated page.
 
 The app is a study aid; for authoritative usage questions, consult the grammar and the official dictionary.
