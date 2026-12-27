@@ -1,8 +1,9 @@
 ---
 title: Correlatives
 chapter: 5
-source: 'Complete Globasa Grammar, ENG_KompletoGramati_mesi8_nyan2026.pdf (August 2026 edition)'
-upstream: 'https://xwexi.globasa.net/eng/gramati/tabellexi'
+date: '2026-10-26'
+source: 'Complete Globasa Grammar (live Markdown from xwexi.globasa.net)'
+upstream: 'https://xwexi.globasa.net/eng/gramati/tabellexi.md'
 ---
 
 # Correlatives
@@ -13,9 +14,9 @@ upstream: 'https://xwexi.globasa.net/eng/gramati/tabellexi'
 |---|---|---|---|---|---|---|---|---|
 | ***any noun*** | **ke...**  which | **hin...**  this... | **den...**  that... | **ban...** some... certain... | **moy...** every... each... | **nil...** no... none of... | **alo...** another... a different... | **sama...** (the) same... |
 | ***thing***    **to** - it | **keto** what which one | **hinto** this (thing),  this one | **dento** that (thing),  that one | **banto** something | **moyto** everything | **nilto** nothing none | **aloto** something else, the other one | **samato** the same thing |
-| ***plural thing***    **oto** - they | **keoto** what things which ones | **hinoto** these (things),  these ones | **denoto** those (things),  those ones | **banoto** some things | **moyoto** all things | **niloto** none of them | **alooto** some/the other things | **samaoto** the same things |
+| ***plural thing***    **oto** - they | **keoto** what things which ones | **hinoto** these (things),  these ones | **denoto** those (things),  those ones | **banoto** some things | **moyoto** they all, all of them | **niloto** none of them | **alooto** some, the other things | **samaoto** the same things |
 | ***animate being***   **te** - s/he or any life form | **kete** who which one | **hinte** this one | **dente** that one | **bante** somebody | **moyte** everybody | **nilte** nobody | **alote** somebody else, the other one | **samate** the same one |
-| ***plural animate being***   **ete** - they | **keete** who which ones | **hinete** these ones | **denete** those ones | **banete** some of them | **moyete** they all | **nilete** none of them | **aloete** some/the other ones, others | **samaete** the same ones |
+| ***plural animate being***   **ete** - they | **keete** who which ones | **hinete** these ones | **denete** those ones | **banete** some of them | **moyete** they all, all of them | **nilete** none of them | **aloete** some, the other ones, others | **samaete** the same ones |
 | ***possession***  **-su** - possessive suffix | **kesu** whose | **hinsu** this one's | **densu** that one's | **bansu** somebody's | **moysu** everybody's | **nilsu** nobody's | **alosu** somebody else's, the other one's | **samasu** the same person's |
 | ***kind, way***   **-pul** - adj/adv suffix | **kepul** what kind of, like what; how (in what way) | **hinpul** this kind of, like this; (in) this way | **denpul** that kind of, like that; (in) that way | **banpul** some kind of; in some way | **moypul** every kind of; in every way | **nilpul** no kind of; in no way | **alopul** a different kind of; differently, in a different way | **samapul** the same kind of; in the same way |
 | ***degree***   **-mo** - adv suffix | **kemo** how (to what degree) | **hinmo** to this degree yay, yea | **denmo** to that degree as, so, such | **banmo** to a certain degree, somewhat | **moymo** to every degree | **nilmo** to no degree | **alomo** to a different degree | **samamo** to the same degree |

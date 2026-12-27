@@ -1,8 +1,9 @@
 ---
 title: 'Word Order: Sentence Structure'
 chapter: 9
-source: 'Complete Globasa Grammar, ENG_KompletoGramati_mesi8_nyan2026.pdf (August 2026 edition)'
-upstream: 'https://xwexi.globasa.net/eng/gramati/jumleli-estrutur'
+date: '2026-08-08'
+source: 'Complete Globasa Grammar (live Markdown from xwexi.globasa.net)'
+upstream: 'https://xwexi.globasa.net/eng/gramati/jumleli-estrutur.md'
 ---
 
 # Word Order: Sentence Structure

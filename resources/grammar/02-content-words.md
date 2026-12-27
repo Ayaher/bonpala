@@ -1,8 +1,9 @@
 ---
 title: 'Content Words: Nouns, Verbs, Adjectives and Adverbs'
 chapter: 2
-source: 'Complete Globasa Grammar, ENG_KompletoGramati_mesi8_nyan2026.pdf (August 2026 edition)'
-upstream: 'https://xwexi.globasa.net/eng/gramati/inharelexi'
+date: '2026-07-24'
+source: 'Complete Globasa Grammar (live Markdown from xwexi.globasa.net)'
+upstream: 'https://xwexi.globasa.net/eng/gramati/inharelexi.md'
 ---
 
 # Content Words: Nouns, Verbs, Adjectives and Adverbs

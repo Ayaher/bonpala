@@ -1,8 +1,9 @@
 ---
 title: 'Verb Forms'
 chapter: 7
-source: 'Complete Globasa Grammar, ENG_KompletoGramati_mesi8_nyan2026.pdf (August 2026 edition)'
-upstream: 'https://xwexi.globasa.net/eng/gramati/falelexili-morfo'
+date: '2026-08-07'
+source: 'Complete Globasa Grammar (live Markdown from xwexi.globasa.net)'
+upstream: 'https://xwexi.globasa.net/eng/gramati/falelexili-morfo.md'
 ---
 
 # Verb Forms

@@ -1,8 +1,9 @@
 ---
 title: 'Word Order: Phrase Structure'
 chapter: 8
-source: 'Complete Globasa Grammar, ENG_KompletoGramati_mesi8_nyan2026.pdf (August 2026 edition)'
-upstream: 'https://xwexi.globasa.net/eng/gramati/jumlemonli-estrutur'
+date: '2026-07-24'
+source: 'Complete Globasa Grammar (live Markdown from xwexi.globasa.net)'
+upstream: 'https://xwexi.globasa.net/eng/gramati/jumlemonli-estrutur.md'
 ---
 
 # Word Order: Phrase Structure

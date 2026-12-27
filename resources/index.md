@@ -9,27 +9,49 @@ Local, git-ignored reference corpus consolidated for LLM agents working on Bonpa
 ## Authority order
 
 1. `word-list.csv` — authority for exact spelling, word class, and English glosses.
-2. `grammar/` — primary grammar reference (Complete Globasa Grammar, August 2026 edition).
+2. `grammar/` — primary grammar reference (live *Complete Globasa Grammar* mirrored from <https://xwexi.globasa.net/eng/gramati>).
 3. `author-notes/` — clarifications by the language author from r/Globasa and official guides. If any note conflicts with `grammar/`, prefer `grammar/`.
 4. `stories/` — read-only reading material, quoted verbatim by `read-*` concepts in `data/curriculum.js`.
 
 ## Grammar (`grammar/`)
 
-| File | Chapter title |
-|---|---|
-| `grammar/01-alphabet-and-pronunciation.md` | Alphabet and Pronunciation |
-| `grammar/02-content-words.md` | Content Words: Nouns, Verbs, Adjectives and Adverbs |
-| `grammar/03-function-words.md` | Function Words: Conjunctions, Prepositions and Function Adverbs |
-| `grammar/04-pronouns.md` | Pronouns |
-| `grammar/05-correlatives.md` | Correlatives |
-| `grammar/06-numbers-and-months.md` | Numbers and Months |
-| `grammar/07-verb-forms.md` | Verb Forms |
-| `grammar/08-word-order-phrase-structure.md` | Word Order: Phrase Structure |
-| `grammar/09-word-order-sentence-structure.md` | Word Order: Sentence Structure |
-| `grammar/10-word-formation.md` | Word Formation |
-| `grammar/11-truncated-morphemes.md` | Truncated Morphemes |
-| `grammar/12-abbreviations.md` | Abbreviations |
-| `grammar/13-word-classes.md` | Word Classes |
+| File | Chapter title | Upstream slug | Upstream date |
+|---|---|---|---|
+| `grammar/01-alphabet-and-pronunciation.md` | Alphabet and Pronunciation | `abece-ji-lafuzu` | `2026-07-21` |
+| `grammar/02-content-words.md` | Content Words: Nouns, Verbs, Adjectives and Adverbs | `inharelexi` | `2026-07-24` |
+| `grammar/03-function-words.md` | Function Words: Conjunctions, Prepositions and Function Adverbs | `gramatilexi` | `2026-08-03` |
+| `grammar/04-pronouns.md` | Pronouns | `pornamelexi` | `2026-08-03` |
+| `grammar/05-correlatives.md` | Correlatives | `tabellexi` | `2026-10-26` |
+| `grammar/06-numbers-and-months.md` | Numbers and Months | `numer-ji-mesi` | `2026-08-04` |
+| `grammar/07-verb-forms.md` | Verb Forms | `falelexili-morfo` | `2026-08-07` |
+| `grammar/08-word-order-phrase-structure.md` | Word Order: Phrase Structure | `jumlemonli-estrutur` | `2026-07-24` |
+| `grammar/09-word-order-sentence-structure.md` | Word Order: Sentence Structure | `jumleli-estrutur` | `2026-08-08` |
+| `grammar/10-word-formation.md` | Word Formation | `lexikostrui` | `2026-07-28` |
+| `grammar/11-truncated-morphemes.md` | Truncated Morphemes | `ofkatado-morfomon` | `2026-07-24` |
+| `grammar/12-abbreviations.md` | Abbreviations | `kurtogixey` | `2026-07-21` |
+| `grammar/13-word-classes.md` | Word Classes | `lexiklase` | `2026-07-21` |
+
+## Updating `resources/grammar/` from the live site
+
+The official Globasa learning site serves clean Markdown directly when `.md` is appended to the grammar index or any chapter URL:
+
+- Index: <https://xwexi.globasa.net/eng/gramati.md>
+- Chapter: `https://xwexi.globasa.net/eng/gramati/<slug>.md`
+
+To check for or apply upstream updates:
+
+1. **Preview changes** without modifying local files:
+   ```bash
+   python3 tools/sync_grammar.py --diff
+   ```
+   (Use `--check` for a summary only; both exit `1` if any chapter differs or is missing, `0` if up to date.)
+2. **Apply the sync**:
+   ```bash
+   python3 tools/sync_grammar.py
+   ```
+3. **What the script automates:** strips the Grav site footer/navigation and duplicate `[](#)#` heading, drops audio (`.mp3`/`.ogg`/`.wav`), dictionary (`menalari.globasa.net`), and Wikipedia/Wikimedia links, rewrites cross-chapter links to local `./NN-*.md` paths, verifies local link targets and single-H1 structure, and preserves each chapter's upstream `title` and `date` in YAML front matter.
+4. **If the script warns about added or removed chapter slugs** on `gramati.md`, update `CHAPTERS` in `tools/sync_grammar.py` and the table above in `resources/index.md`.
+5. **After updating `resources/grammar/`**, review the `--diff` output for substantive grammar changes and check whether `data/grammar.js`, `data/tenses.js`, or `data/curriculum.js` need corresponding updates (and update the `Upstream date` column above).
 
 ## Author notes (`author-notes/`)
 
@@ -65,21 +87,8 @@ Local, git-ignored reference corpus consolidated for LLM agents working on Bonpa
 
 - `word-list.csv` — full official dictionary (9,527 entries); source for `data/words.js`.
 - `word-list-sample.csv` — small sample excerpt of the dictionary CSV.
-- `500 maxim pimpan genulexi ji fikso — Vocabulary List — Globasa Dictionary.csv` — high-frequency vocabulary list used to prioritize vocabulary rotation.
+- `500-maxim-pimpan-genulexi-ji-fikso.csv` — high-frequency vocabulary list used to prioritize vocabulary rotation.
 
 ## Provenance
 
-`grammar/` transcribes the official PDF `ENG_KompletoGramati_mesi8_nyan2026.pdf` (<https://xwexi.globasa.net/eng/gramati/ENG_KompletoGramati_mesi8_nyan2026.pdf>). The Markdown files were built from the official per-chapter Markdown served by `xwexi.globasa.net` and checked word-by-word against the PDF text. Audio, dictionary (`menalari.globasa.net`), and Wikipedia/Wikimedia links were removed, and cross-chapter links were rewritten to local `./NN-*.md` paths.
-
-The February 2025 `gramati-fe-globasa` repository (`books/eng`) is outdated (~3,000 words of drift compared with the August 2026 PDF) and was not used.
-
-### Known upstream changes after the PDF
-
-In `grammar/05-correlatives.md` (`tabellexi`), the live site was updated after the August 2026 PDF; the PDF wording is kept here:
-
-| Correlative | Kept (PDF) | Live site (2026-10-26) |
-|---|---|---|
-| `moyoto` | `all things` | `they all, all of them` |
-| `moyete` | `they all` | `they all, all of them` |
-| `alooto` | `some/the other things` | `some, the other things` |
-| `aloete` | `some/the other ones, others` | `some, the other ones, others` |
+`grammar/` mirrors the live per-chapter Markdown served directly by `xwexi.globasa.net` (via `tools/sync_grammar.py`), superseding the earlier `ENG_KompletoGramati_mesi8_nyan2026.pdf` snapshot so post-PDF upstream corrections (such as the October 2026 correlative table clarifications) are reflected directly.

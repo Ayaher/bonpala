@@ -99,5 +99,5 @@ Also smoke-test both light/dark themes and desktop (`> 700px`) / mobile (`<= 700
 
 - [ARCHITECTURE.md](../ARCHITECTURE.md) — full data schemas, extension recipes, and checklists.
 - [bonpala_agent_specification_advanced_globasa_exercise_generation.md](../bonpala_agent_specification_advanced_globasa_exercise_generation.md) — authoring spec for Challenge concepts.
-- [resources/index.md](../resources/index.md) — local (git-ignored) language references: grammar (Markdown transcription of the Complete Globasa Grammar), author notes, stories, lexicon.
+- [resources/index.md](../resources/index.md) — local (git-ignored) language references: live-synced Complete Globasa Grammar Markdown (update via `python3 tools/sync_grammar.py`), author notes, stories, lexicon.
 - Keep `.github/copilot-instructions.md`, `AGENTS.md`, and `ARCHITECTURE.md` in sync when changing architecture, globals, routes, or invariants.

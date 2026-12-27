@@ -153,6 +153,7 @@ tools/check_lexicon.mjs     Token-level Globasa lexicon/derivation check for Cha
 tools/review_challenges.mjs Review worksheet and mechanical flag triage for authored exercises
 tools/lexicon-lib.mjs       Shared lexicon helpers for the Node tools
 tools/lookup_words.mjs      Word-class/gloss lookup against resources/word-list.csv
+tools/sync_grammar.py       Syncs resources/grammar/ from live xwexi.globasa.net Markdown
 tools/test_normalize.mjs    Focused normalization tests
 tools/test_review.mjs       Spaced-review scheduler tests
 tools/test_diff.mjs         Translation diff tests
@@ -193,12 +194,12 @@ The validator enforces exactly 10 exercises per concept, unique IDs and prompts,
 Bonpala is an unofficial practice companion. All language material belongs to the Globasa project.
 
 - **Globasa home** — <https://globasa.net> for the language, community, and learning resources.
-- **Complete Globasa Grammar** — <https://xwexi.globasa.net/eng/gramati>. The official PDF edition `ENG_KompletoGramati_mesi8_nyan2026.pdf` (transcribed to Markdown in `resources/grammar/`) is the source for the grammar summary, the tense lab, and the page references on every lesson (correlative table p. 42, relative clauses pp. 68–72, sentence structure pp. 73–81, word classes p. 97).
+- **Complete Globasa Grammar** — <https://xwexi.globasa.net/eng/gramati>. `resources/grammar/` mirrors the live per-chapter Markdown from `https://xwexi.globasa.net/eng/gramati` (refreshable via `python3 tools/sync_grammar.py`), while lesson page references cite the official PDF pagination (correlative table p. 42, relative clauses pp. 68–72, sentence structure pp. 73–81, word classes p. 97).
 - **Official word list** — <https://github.com/Globasa-Team/cdn-files/blob/main/api2/word-list.csv>. `resources/word-list.csv` (word class, English gloss, source category) generates `data/words.js` and both dictionary views.
 - **Menalari** — <https://menalari.globasa.net/eng/> for authoritative word lookups.
 - **Author follow-up notes** — the *Nuances & style* area is built from the language author's own posts on `-ing` forms, number, states and passives, derivation, clause types, style, and the 150 canonical sentences. The mirrored copies live in [`resources/author-notes/`](./resources/author-notes).
 - **Thirty Short Stories in Globasa** — the *Reading real Globasa* area quotes short excerpts from the thirty stories by Vanege and the Globasa community, mirrored in [`resources/stories/`](./resources/stories). The published English sentence pairs are used as the translation keys.
-- The official *500 maxim pimpan genlexi ji fiko* list, used to select high-frequency vocabulary for the vocabulary area.
+- The official *500 maxim pimpan genulexi ji fikso* list (`resources/500-maxim-pimpan-genulexi-ji-fikso.csv`), used to select high-frequency vocabulary for the vocabulary area.
 
 These URLs also appear in the app footer and next to the content they support (dictionary intro, grammar and tense heroes), so the credits stay visible without a dedicated page.
 

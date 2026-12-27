@@ -1,8 +1,9 @@
 ---
 title: 'Word Formation'
 chapter: 10
-source: 'Complete Globasa Grammar, ENG_KompletoGramati_mesi8_nyan2026.pdf (August 2026 edition)'
-upstream: 'https://xwexi.globasa.net/eng/gramati/lexikostrui'
+date: '2026-07-28'
+source: 'Complete Globasa Grammar (live Markdown from xwexi.globasa.net)'
+upstream: 'https://xwexi.globasa.net/eng/gramati/lexikostrui.md'
 ---
 
 # Word Formation
@@ -289,7 +290,7 @@ The nouns and adjectives listed above as *quasi-affixes* are the most frequently
 
 ## Hyphenation in Compounds
 
-Hyphenation may be applied as described in the latest subreddit post on the [recommendation for the use of hyphens in compounds](https://www.reddit.com/r/Globasa/comments/1qpmo7z/final_revision_to_hyphenation_rules/).
+Hyphenation may be applied as described in the latest post on the [recommendation for the use of hyphens in compounds](https://www.reddit.com/r/Globasa/comments/1qpmo7z/final_revision_to_hyphenation_rules/).
 
 ## Proper Noun Compounds
 

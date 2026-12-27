@@ -167,6 +167,7 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [tools/review_challenges.mjs](./tools/review_challenges.mjs) | Exercise review worksheet and mechanical flag triage | Yes |
 | [tools/lexicon-lib.mjs](./tools/lexicon-lib.mjs) | Shared lexicon loader for the Node tools | Yes |
 | [tools/lookup_words.mjs](./tools/lookup_words.mjs) | Word-class/gloss lookup against `resources/word-list.csv` | Yes |
+| [tools/sync_grammar.py](./tools/sync_grammar.py) | Syncs `resources/grammar/` from live `xwexi.globasa.net` Markdown | Yes |
 | [tools/test_normalize.mjs](./tools/test_normalize.mjs) | Normalization tests | Yes |
 | [tools/test_review.mjs](./tools/test_review.mjs) | Scheduler tests | Yes |
 | [tools/test_diff.mjs](./tools/test_diff.mjs) | Diff tests | Yes |
@@ -177,10 +178,10 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 Source material under `resources/` (git-ignored; see `resources/index.md`):
 
 - `resources/word-list.csv` — official dictionary; input to the generator.
-- `resources/grammar/` — Markdown transcription of the official *Complete Globasa Grammar* (August 2026 edition).
+- `resources/grammar/` — live-synced Markdown mirror of the official *Complete Globasa Grammar* from `xwexi.globasa.net` (refresh via `python3 tools/sync_grammar.py`).
 - `resources/author-notes/` — author follow-up posts and official guides.
 - `resources/stories/` — *Thirty Short Stories in Globasa* (reading source).
-- The official *500 maxim pimpan genlexi ji fiko* list — frequency guide for vocabulary-area content.
+- `resources/500-maxim-pimpan-genulexi-ji-fikso.csv` — official *500 maxim pimpan genulexi ji fikso* frequency list for vocabulary-area content.
 
 These files are **not parsed at runtime**. Curriculum content is hand-authored, and the `refs` fields are human-readable citations back to the source material.
 

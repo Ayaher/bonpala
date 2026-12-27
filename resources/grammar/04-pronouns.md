@@ -1,8 +1,9 @@
 ---
 title: Pronouns
 chapter: 4
-source: 'Complete Globasa Grammar, ENG_KompletoGramati_mesi8_nyan2026.pdf (August 2026 edition)'
-upstream: 'https://xwexi.globasa.net/eng/gramati/pornamelexi'
+date: '2026-08-03'
+source: 'Complete Globasa Grammar (live Markdown from xwexi.globasa.net)'
+upstream: 'https://xwexi.globasa.net/eng/gramati/pornamelexi.md'
 ---
 
 # Pronouns
