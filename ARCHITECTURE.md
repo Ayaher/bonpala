@@ -144,8 +144,10 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | File | Responsibility | Safe to edit by hand? |
 |---|---|---|
 | [index.html](./index.html) | App shell, nav, footer, script order | Yes |
+| [manifest.webmanifest](./manifest.webmanifest) | Web App Manifest for standalone mobile PWA installation | Yes |
+| [icons/](./icons/) | Generated PWA & Apple touch icon PNGs exported from `globasa.svg` | Generated |
 | [globasa.svg](./globasa.svg) | Header logo and SVG favicon | Yes |
-| [globasa-1867x2000.png](./globasa-1867x2000.png) | Apple touch icon | Yes |
+| [globasa-1867x2000.png](./globasa-1867x2000.png) | Legacy high-resolution Globasa emblem PNG | Yes |
 | [css/styles.css](./css/styles.css) | Design tokens, components, responsive rules | Yes |
 | [data/words.js](./data/words.js) | Generated dictionary | **No** — regenerate |
 | [data/curriculum.js](./data/curriculum.js) | Authored concepts and exercises | **Yes** — source of truth |

@@ -24,6 +24,8 @@
 
   var view = document.getElementById("view");
   var themeButton = document.getElementById("theme-toggle");
+  var themeColorMeta = document.getElementById("theme-color-meta");
+  var THEME_COLORS = { light: "#f7f4ec", dark: "#101614" };
   var toastEl = document.getElementById("toast");
   var toastTimer = null;
   var widgetToggle = document.getElementById("dict-widget-toggle");
@@ -196,16 +198,22 @@
     return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
 
+  function setResolvedTheme(resolved) {
+    var theme = resolved === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", theme);
+    if (themeColorMeta) themeColorMeta.setAttribute("content", THEME_COLORS[theme]);
+  }
+
   function applyTheme() {
     var saved = Storage.getTheme();
-    document.documentElement.setAttribute("data-theme", saved === "auto" ? systemTheme() : saved);
+    setResolvedTheme(saved === "auto" ? systemTheme() : saved);
   }
 
   function toggleTheme() {
     var current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
     var next = current === "dark" ? "light" : "dark";
     Storage.setTheme(next);
-    document.documentElement.setAttribute("data-theme", next);
+    setResolvedTheme(next);
   }
 
   function authEnabled() {
@@ -860,6 +868,13 @@
     };
     if (typeof mobileMenuMq.addEventListener === "function") mobileMenuMq.addEventListener("change", onMobileMenuChange);
     else if (typeof mobileMenuMq.addListener === "function") mobileMenuMq.addListener(onMobileMenuChange);
+
+    var colorSchemeMq = window.matchMedia("(prefers-color-scheme: dark)");
+    var onColorSchemeChange = function () {
+      if (Storage.getTheme() === "auto") applyTheme();
+    };
+    if (typeof colorSchemeMq.addEventListener === "function") colorSchemeMq.addEventListener("change", onColorSchemeChange);
+    else if (typeof colorSchemeMq.addListener === "function") colorSchemeMq.addListener(onColorSchemeChange);
   }
 
   /* Warn before leaving an unfinished run through any in-app link. */
