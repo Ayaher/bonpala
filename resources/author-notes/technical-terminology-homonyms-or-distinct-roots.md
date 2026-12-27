@@ -1,0 +1,16 @@
+---
+title: Technical terminology - homonyms or distinct roots?
+---
+Recently, it was decided that Globasa will avoid using doublets for technical terminology. As a result, we eliminated the root form _**ikoni**_ (computer icon), while keeping the root word [ikono](https://menalari.globasa.net/eng/lexi/ikono) with its literal, figurative and technical meanings (_religious, popular, computer_), as seen in multiple languages.
+
+That leaves us with two options for technical terminology: homonyms (e.g., [maux](https://menalari.globasa.net/eng/lexi/maux)) and distinct roots (e.g, [biskiti](https://menalari.globasa.net/eng/lexi/biskiti) vs [kuki](https://menalari.globasa.net/eng/lexi/kuki)). How do we decide which option to adopt for a given case?
+
+The homonym option is clear if the Globasa root for the ordinary word is a cognate with the source word loaned as the technical word into other languages. This is the case with the Globasa word **maux** (mouse: animal or hand-held device). Other examples of such homonym: [emula](https://menalari.globasa.net/eng/lexi/emula), [protokol](https://menalari.globasa.net/eng/lexi/protokol), [terminal](https://menalari.globasa.net/eng/lexi/terminal). Derived word homonyms are also possible: [imaje-krea](https://menalari.globasa.net/eng/lexi/imajekrea) (depict, render), [perfiksa](https://menalari.globasa.net/eng/lexi/perfiksa) (mount).
+
+How about something like [biskiti](https://www.reddit.com/r/Globasa/comments/nza6cd/lexili_seleti_cookie/) (cookie: culinary) vs [kuki](https://www.reddit.com/r/Globasa/comments/xh8ivd/lexiseleti_http_cookie/) (cookie: computing)? **Biskiti** had support from 10 language families, as opposed to 8 for **kuki**, so we went with **biskiti** for the edible cookie. Later on, we selected **kuki** for the technical term.
+
+Couldn't we instead use **kuki** for both meanings? Since the form **kuki** was supported by 8 language families for the edible cookie, close enough to the 10 language families for the technical term, I would normally say that's close enough to reject **biskiti** in favor using only one form: **kuki**. However, in this case, it's probably a good idea to avoid the minimal pair **kuki**/**koki** for culinary vocabulary.
+
+Alternatively, couldn't we use **biskiti** for both meanings? We could certainly consider that option if the equivalent was supported in at least some languages. It looks like only Turkish uses the word for the "edible cookie" (çerez) for both meanings. In light of that, we should leave **biskiti**/**kuki** as is but keep an eye on other such cases down the road.
+
+Another similar case is [mahi](https://menalari.globasa.net/eng/lexi/mahi) (fish) vs [fixin](https://menalari.globasa.net/eng/lexi/fixin) (phishing). In this case, a form such as _**fix**_ is not even an option for the animal. If so, couldn't we use **dumahi** and discard **fixin**? Once again, we could consider that option only if the equivalent was supported in at least some languages. It looks like only Mandarin uses the word for "fishing" (釣魚), but not by itself. Instead, a more specific phrasal term is used, for example "fishing attack" (钓鱼式攻击). In light of that, I think this case also calls for two distinct root words in Globasa: **mahi**/**fixin**.

@@ -174,14 +174,15 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [tools/test_widget_keyboard.mjs](./tools/test_widget_keyboard.mjs) | Mobile dictionary keyboard helper tests | Yes |
 | [tools/test_word_lookup.mjs](./tools/test_word_lookup.mjs) | Inline word lookup indexing, tokenization, and default-setting tests | Yes |
 
-Source material at the repository root:
+Source material under `resources/` (git-ignored; see `resources/index.md`):
 
-- `word-list.csv` — official dictionary; input to the generator.
-- `ENG_KompletoGramati_mesi8_nyan2026.pdf` — grammar source.
-- `ENG_Darsulari.pdf` — beginner lessons source.
+- `resources/word-list.csv` — official dictionary; input to the generator.
+- `resources/grammar/` — Markdown transcription of the official *Complete Globasa Grammar* (August 2026 edition).
+- `resources/author-notes/` — author follow-up posts and official guides.
+- `resources/stories/` — *Thirty Short Stories in Globasa* (reading source).
 - The official *500 maxim pimpan genlexi ji fiko* list — frequency guide for vocabulary-area content.
 
-The PDFs are **not parsed at runtime**. Curriculum content is hand-authored, and the `refs` fields are human-readable citations back to the source material.
+These files are **not parsed at runtime**. Curriculum content is hand-authored, and the `refs` fields are human-readable citations back to the source material.
 
 ---
 
@@ -407,7 +408,7 @@ If you add a lesson, satisfy all of these before considering it done.
 
 ### 5.7 Reading lessons: *Thirty Short Stories in Globasa*
 
-The `reading` area is a distinct content layer built from *Thirty Short Stories in Globasa* ([more-resources-2/Thirty Short Stories in Globasa.md](./more-resources-2/Thirty%20Short%20Stories%20in%20Globasa.md)). The file contains 30 stories plus an author preface, with 930 aligned Globasa/English sentence pairs. The preface (story 0) is not taught.
+The `reading` area is a distinct content layer built from *Thirty Short Stories in Globasa* ([resources/stories/thirty-short-stories-in-globasa.md](./resources/stories/thirty-short-stories-in-globasa.md)). The file contains 30 stories plus an author preface, with 930 aligned Globasa/English sentence pairs. The preface (story 0) is not taught.
 
 - **One concept per story**, 30 concepts × 10 exercises = 300 exercises.
 - Concept ids encode the source story: `read-s01-balutajozi`, `read-s22-okonenabil-piu`, …, `read-s11-kacupa-ji-piu`. The **concept order** is difficulty order (short, simple narratives first; long, dialogue-heavy stories last), not story order. `refs[0]` must cite `Thirty Short Stories — Story N`.
@@ -1503,8 +1504,8 @@ These are deliberately not implemented; the architecture leaves room for them:
 ## 21. Source and content policy
 
 - The curriculum is an original study aid based on the supplied *Complete Globasa Grammar* and *Globasa Lessons for Beginners*.
-- The `nuances` area is built from the author's own follow-up posts, mirrored under `more-resources/`. Lesson sentences taken from those posts are used verbatim; new sentences are original and reuse the same pattern with vocabulary verified against `word-list.csv`.
-- The `reading` area quotes short excerpts from *Thirty Short Stories in Globasa* by Vanege and the Globasa community, mirrored under `more-resources-2/`. Passages are one to three sentences, never whole stories; the published English sentence pairs are the translation keys. Every lesson cites its source story in `refs`.
+- The `nuances` area is built from the author's own follow-up posts, mirrored under `resources/author-notes/`. Lesson sentences taken from those posts are used verbatim; new sentences are original and reuse the same pattern with vocabulary verified against `resources/word-list.csv`.
+- The `reading` area quotes short excerpts from *Thirty Short Stories in Globasa* by Vanege and the Globasa community, mirrored under `resources/stories/`. Passages are one to three sentences, never whole stories; the published English sentence pairs are the translation keys. Every lesson cites its source story in `refs`.
 - `refs` for the nuances area cite the note they came from (for example `Author notes: Translating -ing words`) plus the grammar page range that backs it up.
 - Canonical upstream URLs, credited in the app footer and inline where the content lives:
   - Globasa home — <https://globasa.net>

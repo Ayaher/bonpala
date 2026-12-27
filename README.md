@@ -159,10 +159,10 @@ tools/test_diff.mjs         Translation diff tests
 tools/test_render.mjs       Marker-leak tests across every rendered screen
 tools/test_widget_keyboard.mjs Mobile dictionary keyboard helper tests
 tools/test_word_lookup.mjs  Inline word lookup indexing, tokenization, and default-setting tests
-word-list.csv               Source dictionary
-ENG_KompletoGramati_mesi8_nyan2026.pdf   Source grammar
-ENG_Darsulari.pdf           Source beginner lessons
-more-resources-2/           Thirty Short Stories in Globasa (reading source)
+resources/word-list.csv     Source dictionary
+resources/grammar/          Complete Globasa Grammar (Markdown)
+resources/author-notes/     Author follow-up posts and official guides
+resources/stories/          Thirty Short Stories in Globasa (reading source)
 ```
 
 ## Regenerate or validate
@@ -186,19 +186,18 @@ node tools/test_widget_keyboard.mjs
 node tools/test_word_lookup.mjs
 ```
 
-The validator enforces exactly 10 exercises per concept, unique IDs and prompts, five unique options per MCQ with one valid index (full sentences whenever the item has a passage), placeholder/blank parity, the normalization contract, the grammar summary schema/study-plan links, and the tense-card schema/practice links. For the reading area it also parses `more-resources-2/Thirty Short Stories in Globasa.md` and verifies that every passage, completed fill, and translation answer is verbatim text from the cited story, with the intended 4 + 1 + 2 + 3 exercise mix. The lexicon check verifies every Globasa token in the Challenge concepts against `resources/word-list.csv`, accepting only exact roots, hyphenated compounds, and official affix derivations. Challenge concept blurbs are written in Globasa because the checker validates each blurb token.
+The validator enforces exactly 10 exercises per concept, unique IDs and prompts, five unique options per MCQ with one valid index (full sentences whenever the item has a passage), placeholder/blank parity, the normalization contract, the grammar summary schema/study-plan links, and the tense-card schema/practice links. For the reading area it also parses `resources/stories/thirty-short-stories-in-globasa.md` and verifies that every passage, completed fill, and translation answer is verbatim text from the cited story, with the intended 4 + 1 + 2 + 3 exercise mix. The lexicon check verifies every Globasa token in the Challenge concepts against `resources/word-list.csv`, accepting only exact roots, hyphenated compounds, and official affix derivations. Challenge concept blurbs are written in Globasa because the checker validates each blurb token.
 
 ## Sources & credits
 
 Bonpala is an unofficial practice companion. All language material belongs to the Globasa project.
 
 - **Globasa home** — <https://globasa.net> for the language, community, and learning resources.
-- **Complete Globasa Grammar** — <https://xwexi.globasa.net/eng/gramati>. The bundled `ENG_KompletoGramati_mesi8_nyan2026.pdf` is the source for the grammar summary, the tense lab, and the page references on every lesson (correlative table p. 42, relative clauses pp. 68–72, sentence structure pp. 73–81, word classes p. 97).
-- **Official word list** — <https://github.com/Globasa-Team/cdn-files/blob/main/api2/word-list.csv>. `word-list.csv` (word class, English gloss, source category) generates `data/words.js` and both dictionary views.
+- **Complete Globasa Grammar** — <https://xwexi.globasa.net/eng/gramati>. The official PDF edition `ENG_KompletoGramati_mesi8_nyan2026.pdf` (transcribed to Markdown in `resources/grammar/`) is the source for the grammar summary, the tense lab, and the page references on every lesson (correlative table p. 42, relative clauses pp. 68–72, sentence structure pp. 73–81, word classes p. 97).
+- **Official word list** — <https://github.com/Globasa-Team/cdn-files/blob/main/api2/word-list.csv>. `resources/word-list.csv` (word class, English gloss, source category) generates `data/words.js` and both dictionary views.
 - **Menalari** — <https://menalari.globasa.net/eng/> for authoritative word lookups.
-- **Author follow-up notes** — the *Nuances & style* area is built from the language author's own posts on `-ing` forms, number, states and passives, derivation, clause types, style, and the 150 canonical sentences. The mirrored copies live in [`more-resources/`](./more-resources).
-- **Thirty Short Stories in Globasa** — the *Reading real Globasa* area quotes short excerpts from the thirty stories by Vanege and the Globasa community, mirrored in [`more-resources-2/`](./more-resources-2). The published English sentence pairs are used as the translation keys.
-- `ENG_Darsulari.pdf` — *Globasa Lessons for Beginners*, used for vocabulary progression and lesson references.
+- **Author follow-up notes** — the *Nuances & style* area is built from the language author's own posts on `-ing` forms, number, states and passives, derivation, clause types, style, and the 150 canonical sentences. The mirrored copies live in [`resources/author-notes/`](./resources/author-notes).
+- **Thirty Short Stories in Globasa** — the *Reading real Globasa* area quotes short excerpts from the thirty stories by Vanege and the Globasa community, mirrored in [`resources/stories/`](./resources/stories). The published English sentence pairs are used as the translation keys.
 - The official *500 maxim pimpan genlexi ji fiko* list, used to select high-frequency vocabulary for the vocabulary area.
 
 These URLs also appear in the app footer and next to the content they support (dictionary intro, grammar and tense heroes), so the credits stay visible without a dedicated page.

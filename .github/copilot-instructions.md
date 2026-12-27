@@ -7,7 +7,7 @@ Bonpala is an offline-first, zero-build web app for practising the constructed l
 - **No build step.** Do not introduce bundlers, transpilers, npm packages, TypeScript, ES module imports (`import`/`export`), local `fetch()`, external fonts, or icon packs.
 - **Classic scripts only.** Runtime files under `js/` and `data/` use ES5-style IIFEs (`"use strict"`, `var`, `function`) and attach a single `window.*` namespace so the app works from both `file://` and `python3 -m http.server 8000`.
 - **Developer tools** live in `tools/` and may use Node ESM (`.mjs`) or Python 3 (`.py`).
-- **Never hand-edit `data/words.js`.** Regenerate it from `word-list.csv` using `python3 tools/build_words.py`.
+- **Never hand-edit `data/words.js`.** Regenerate it from `resources/word-list.csv` using `python3 tools/build_words.py`.
 - **Never add `fetch()` or ES module imports** to `index.html`, `js/`, or `data/`. Only the Firebase compat CDN scripts are loaded externally.
 
 ## Repository Map & Script Load Order
@@ -75,7 +75,7 @@ Elements outside `#view` in `index.html` survive route changes:
 - Every MCQ has exactly **5 unique options**: full sentences with terminal punctuation for passage items; bare answer forms (no question restatement) for recall items.
 - Use `{{…}}` **only** for Globasa words inside English prose — never in `answer`, `accept`, `blanks`, `passage`, or standalone pure-Globasa lines. Keep `dyn` slot `pool[0]` reproducing the authored default byte-for-byte.
 - Challenge concepts (`chal-*`) must pass `tools/check_lexicon.mjs` against `resources/word-list.csv`.
-- Reading concepts (`read-sNN-*`) must match verbatim excerpts and sentence pairs from `more-resources-2/Thirty Short Stories in Globasa.md`.
+- Reading concepts (`read-sNN-*`) must match verbatim excerpts and sentence pairs from `resources/stories/thirty-short-stories-in-globasa.md`.
 
 ## Verification
 
@@ -99,4 +99,5 @@ Also smoke-test both light/dark themes and desktop (`> 700px`) / mobile (`<= 700
 
 - [ARCHITECTURE.md](../ARCHITECTURE.md) — full data schemas, extension recipes, and checklists.
 - [bonpala_agent_specification_advanced_globasa_exercise_generation.md](../bonpala_agent_specification_advanced_globasa_exercise_generation.md) — authoring spec for Challenge concepts.
+- [resources/index.md](../resources/index.md) — local (git-ignored) language references: grammar (Markdown transcription of the Complete Globasa Grammar), author notes, stories, lexicon.
 - Keep `.github/copilot-instructions.md`, `AGENTS.md`, and `ARCHITECTURE.md` in sync when changing architecture, globals, routes, or invariants.

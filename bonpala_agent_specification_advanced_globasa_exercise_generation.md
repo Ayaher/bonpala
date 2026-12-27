@@ -30,11 +30,10 @@ Always consult these local files before and during authoring:
 |---|---|
 | `resources/word-list.csv` | **Authoritative lexicon** (9,527 entries). Must be queried for exact spelling, `WordClass`, and `TranslationEng`. |
 | `resources/500 maxim pimpan genulexi ji fikso — Vocabulary List — Globasa Dictionary.csv` | Local high-frequency list used to prioritize vocabulary rotation. |
-| `resources/ENG_KompletoGramati_mesi8_nyan2026.pdf` | Official *Complete Globasa Grammar* — authority for syntax, clause structure, tenses, correlatives, and derivation. |
-| `resources/ENG_Darsulari.pdf` | Official *Globasa Lessons for Beginners* — idiomatic phrasing and baseline patterns. |
-| `more-resources/` | Author's follow-up nuance notes (`-ing`, `plu`/number, stative vs. passive, `-gi`/`-cu`, `(fe)ki`, `hu denloka` vs. `denloka hu`, `ji` parsing, 150 canonical sentences). |
+| `resources/grammar/` | Markdown transcription of the official *Complete Globasa Grammar*, Aug 2026 — authority for syntax, clause structure, tenses, correlatives, and derivation. |
+| `resources/author-notes/` | Author's follow-up nuance notes (`-ing`, `plu`/number, stative vs. passive, `-gi`/`-cu`, `(fe)ki`, `hu denloka` vs. `denloka hu`, `ji` parsing, 150 canonical sentences). |
 | `data/grammar.js` & `data/tenses.js` | Structured, machine-readable summaries of Globasa grammar and all 15 verb tenses already in the repo. |
-| `more-resources-2/Thirty Short Stories in Globasa.md` | **Read-only provenance source** for the `reading` area (`read-*`). Do **not** alter `read-*` exercises with non-verbatim text; `tools/validate_curriculum.mjs` enforces strict verbatim matching on `read-*`. |
+| `resources/stories/thirty-short-stories-in-globasa.md` | **Read-only provenance source** for the `reading` area (`read-*`). Do **not** alter `read-*` exercises with non-verbatim text; `tools/validate_curriculum.mjs` enforces strict verbatim matching on `read-*`. |
 | `ARCHITECTURE.md` | Exact app schemas, `{{...}}` marker rules, `dyn` invariants, and test commands. |
 
 ### 2.2 Mandatory 5-Stage Generation Workflow
@@ -486,14 +485,14 @@ Follow these hard technical constraints from `ARCHITECTURE.md` so the app never 
    - If you replace an existing exercise that has a `"dyn"` block with a new passage-based interpretive MCQ, **remove the `"dyn"` property completely** from that exercise object so stale placeholders or pools do not fail validation.
    - If you keep or author a `"dyn"` block, ensure `pool[0]` reproduces the exact default item and `explanation` uses matching placeholders.
 5. **Protecting `read-*` Provenance:**
-   - Do **not** modify `read-*` concepts with original LLM sentences; the validator parses `more-resources-2/Thirty Short Stories in Globasa.md` and requires verbatim matches.
+   - Do **not** modify `read-*` concepts with original LLM sentences; the validator parses `resources/stories/thirty-short-stories-in-globasa.md` and requires verbatim matches.
    - If adding brand-new concepts or a new advanced area (e.g., `"id": "immersion"`), update:
      - `areas` and `concepts` in `data/curriculum.js` (do NOT hand-edit static `totals` or `byId`—keep the bootstrap at the bottom),
      - optional `.area-<id>` accent color in `css/styles.css` (with `[data-theme="dark"]` override if dark),
      - the explicit concept/exercise total guard in `tools/validate_curriculum.mjs`,
      - prose counts in `README.md` and `ARCHITECTURE.md`.
 6. **Never Hand-Edit `data/words.js`:** It is generated from `resources/word-list.csv` via `python3 tools/build_words.py`.
-7. **Zero External Content Dependencies:** Use only bundled repository sources (`resources/`, `more-resources/`, `more-resources-2/`) for grammar and vocabulary content. Do not pull linguistic content from external sites, APIs, or model memory. This rule is about content provenance, not runtime implementation details.
+7. **Zero External Content Dependencies:** Use only bundled repository sources (`resources/`) for grammar and vocabulary content. Do not pull linguistic content from external sites, APIs, or model memory. This rule is about content provenance, not runtime implementation details.
 
 ---
 
@@ -505,8 +504,8 @@ When executing a batch upgrade or authoring new concepts inside this repository,
 TASK: Upgrade concept "<CONCEPT_ID>" (or author new concept "<CONCEPT_ID>") in data/curriculum.js.
 
 1. Read the concept's existing notes, refs, and relevant pages/files in:
-   - data/grammar.js, data/tenses.js, more-resources/
-   - resources/ENG_KompletoGramati_mesi8_nyan2026.pdf and resources/ENG_Darsulari.pdf (if needed for edge cases)
+   - data/grammar.js, data/tenses.js, resources/author-notes/
+   - resources/grammar/*.md (if needed for edge cases)
 2. Select complexity level from Section 3.4 (default: L3–L4; L4–L5 for relatives/vocabulary/nuances).
 3. Select 15–25 distinct target words from resources/word-list.csv (prioritizing resources/500 maxim pimpan genulexi ji fikso — Vocabulary List — Globasa Dictionary.csv) relevant to realistic everyday/work/travel/social scenarios.
 4. Author exactly 10 exercises:
