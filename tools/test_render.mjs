@@ -34,6 +34,8 @@ const FILES = [
   "js/storage.js",
   "js/exercise-engine.js",
   "js/review.js",
+  "js/word-lookup.js",
+  "js/text-reader.js",
   "js/views.js"
 ];
 
@@ -69,6 +71,24 @@ check("grammar", grammarHtml);
 check("settings", settingsHtml);
 check("reference", views.reference());
 check("dictionary", views.dictionary(dictState));
+const readerEditHtml = views.reader({ reader: { text: "", mode: "edit" } });
+check("reader/edit", readerEditHtml);
+if (!readerEditHtml.includes('id="reader-input"') || !readerEditHtml.includes('id="reader-read-btn"')) {
+  failures.push("reader/edit: input or read button missing");
+}
+const readerReadHtml = views.reader({
+  reader: { text: 'Mi lubi nendoste.\n<script>alert("x")</script>', mode: "read" }
+});
+check("reader/read", readerReadHtml);
+if (!readerReadHtml.includes('data-gl-lookup-force="true"')) {
+  failures.push("reader/read: missing data-gl-lookup-force container");
+}
+if (!readerReadHtml.includes("is-derived-lookup")) {
+  failures.push("reader/read: missing derived lookup span");
+}
+if (readerReadHtml.includes("<script>") || !readerReadHtml.includes("&lt;script&gt;")) {
+  failures.push("reader/read: failed to escape raw HTML");
+}
 
 const grammarData = sandbox.window.GLOBASA_GRAMMAR;
 const grammarChapterIds = ["core"].concat(grammarData.sections.map((section) => section.id)).concat(["tenses", "study"]);

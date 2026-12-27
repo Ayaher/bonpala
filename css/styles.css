@@ -1222,7 +1222,8 @@ textarea:focus, .text-input:focus, .select:focus, .search-input:focus { outline:
 
 @media print {
   .dict-widget, .dict-widget-toggle, .dw-keyboard, .word-lookup-popup { display: none !important; }
-  .has-word-lookup .gl-lookup { text-decoration: none; background: transparent; box-shadow: none; }
+  .has-word-lookup .gl-lookup,
+  .reader-output .gl-lookup { text-decoration: none; background: transparent; box-shadow: none; }
 }
 
 /* Inline Globasa word lookup (exercise prompts and passages) */
@@ -1249,6 +1250,25 @@ textarea:focus, .text-input:focus, .select:focus, .search-input:focus { outline:
   color: var(--accent-strong);
   text-decoration-color: var(--accent);
   box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.has-word-lookup .gl-lookup:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.has-word-lookup .gl-lookup.is-derived-lookup {
+  text-decoration-color: color-mix(in srgb, var(--gold) 72%, transparent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .has-word-lookup .gl-lookup.is-derived-lookup:hover {
+    background: color-mix(in srgb, var(--gold-soft) 85%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold-soft) 85%, transparent);
+  }
+}
+.has-word-lookup .gl-lookup.is-derived-lookup.is-lookup-active {
+  background: var(--gold-soft);
+  color: var(--gold);
+  text-decoration-color: var(--gold);
+  box-shadow: 0 0 0 2px var(--gold-soft);
 }
 
 .word-lookup-popup[hidden] { display: none; }
@@ -1316,6 +1336,121 @@ textarea:focus, .text-input:focus, .select:focus, .search-input:focus { outline:
 .wlp-entries { display: grid; gap: 8px; margin-top: 7px; }
 .wlp-entry + .wlp-entry { padding-top: 8px; border-top: 1px solid var(--line); }
 .wlp-entry .wlp-gloss { margin-top: 3px; }
+.wlp-derived-notice {
+  margin-top: 6px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.wlp-derived-formula {
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--ink);
+}
+.wlp-part-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.wlp-part-word {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.wlp-part-sub { margin-top: 4px; }
+.wlp-part-sub + .wlp-part-sub { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
+
+/* Reader view (#/reader) */
+.reader-header { margin: 4px 0 20px; }
+.reader-header h1 { font-size: clamp(32px, 4vw, 46px); margin: 8px 0 8px; }
+.reader-header h1 em { color: var(--accent); font-style: italic; }
+.reader-header .lead { color: var(--muted); font-size: 16px; max-width: 62ch; }
+.reader-card { display: block; }
+.reader-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.reader-toolbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.reader-toolbar-meta .meta {
+  color: var(--muted);
+  font-size: 13px;
+}
+.reader-mode-switch {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  gap: 2px;
+}
+.reader-mode-btn {
+  border: 0;
+  border-radius: 7px;
+  padding: 6px 14px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+}
+.reader-mode-btn:hover { color: var(--ink); }
+.reader-mode-btn.is-active {
+  background: var(--card);
+  color: var(--accent);
+  box-shadow: 0 1px 3px rgba(30, 40, 37, 0.1);
+}
+[data-theme="dark"] .reader-mode-btn.is-active {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+.reader-textarea {
+  display: block;
+  width: 100%;
+  min-height: 240px;
+  resize: vertical;
+  padding: 16px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.65;
+  margin-bottom: 16px;
+  outline: none;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.reader-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.reader-output {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  margin-bottom: 16px;
+}
+.reader-output .gl-lookup {
+  padding: 2px 0;
+  margin: -2px 0;
+}
+@media (pointer: coarse) and (hover: none) {
+  .reader-output { line-height: 1.82; }
+}
 
 .noscript { padding: 20px; border: 1px solid var(--danger); background: var(--danger-soft); border-radius: var(--radius); margin-top: 20px; }
 
@@ -1731,6 +1866,9 @@ code .gl { font-family: inherit; font-size: inherit; font-style: inherit; }
   .dictionary-toolbar { grid-template-columns: 1fr; }
   .exercise-card, .lesson-header, .area-hero, .results-card { padding: 18px; }
   .reading-text { padding: 16px; font-size: 17px; line-height: 1.68; }
+  .reader-output { line-height: 1.82; }
+  .reader-textarea { min-height: 200px; padding: 14px; font-size: 16px; }
+  .reader-toolbar { gap: 10px; }
   .fill-line { font-size: 17px; line-height: 2.6; }
   .blank-input { width: 130px; }
   .dict-table .hide-mobile { display: none; }

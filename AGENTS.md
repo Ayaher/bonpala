@@ -27,9 +27,10 @@ Load order in `index.html` matters — each layer assumes earlier globals exist:
 | `js/storage.js` | `window.GlobasaStorage` | `localStorage` (`globasa.progress.v1`) + debounced Firestore sync |
 | `js/exercise-engine.js` | `window.GlobasaEngine` | Per-type evaluation, dynamic slot variants, session scoring |
 | `js/review.js` | `window.GlobasaReview` | Spaced-repetition scheduler (`1, 3, 7, 16, 35, 75` day ladder) |
+| `js/word-lookup.js` | `window.GlobasaWordLookup` | Inline Globasa word lookup popup (and forced/derived lookup) |
+| `js/text-reader.js` | `window.GlobasaTextReader` | Pure tokenizer, affix-decomposition fallback, and HTML annotator for `#/reader` |
 | `js/views.js` | `window.GlobasaViews` | HTML string renderers for every screen |
 | `js/widget-keyboard.js` | `window.GlobasaWidgetKeyboard` | Mobile touch-only compact keyboard for `#dict-widget` |
-| `js/word-lookup.js` | `window.GlobasaWordLookup` | Inline Globasa word lookup popup in exercises |
 | `js/app.js` | *(IIFE)* | Hash router, auth/loading gate, event delegation, theme, chrome |
 
 All styling lives in `css/styles.css` (design tokens at `:root`, dark mode via `[data-theme="dark"]`, breakpoints at `980px` and `700px`, print styles, `prefers-reduced-motion`).
@@ -37,7 +38,7 @@ All styling lives in `css/styles.css` (design tokens at `:root`, dark mode via `
 ## Routing, Rendering & Escaping
 
 - **Hash routes** (handled by `parseRoute()` in `js/app.js`):
-  `#/`, `#/area/:areaId`, `#/lesson/:conceptId`, `#/reading/:conceptId`, `#/exercise/:conceptId/:index`, `#/results/:conceptId`, `#/grammar`, `#/grammar/:chapterId`, `#/tenses` (alias for `#/grammar/tenses`), `#/dictionary`, `#/reference`, `#/settings`.
+  `#/`, `#/area/:areaId`, `#/lesson/:conceptId`, `#/reading/:conceptId`, `#/exercise/:conceptId/:index`, `#/results/:conceptId`, `#/grammar`, `#/grammar/:chapterId`, `#/tenses` (alias for `#/grammar/tenses`), `#/dictionary`, `#/reader`, `#/reference`, `#/settings`.
 - **Rendering:** `js/views.js` returns HTML strings into `#view`; interactions use delegated `data-action` / `submit` / `input` / `change` / `keydown` listeners in `js/app.js`.
 - **Escaping (mandatory — never inject raw HTML from data):**
   - `Views.esc()` for raw text, attributes, and CSV words.
@@ -55,7 +56,7 @@ Elements outside `#view` in `index.html` survive route changes:
 - **Startup loading state:** `<main id="view">` starts with `.app-loading` spinner markup; `js/app.js` keeps it visible across `State.authReady` and `State.cloudReady` so signed-in users never see a blank dashboard before Firestore hydrates.
 - **Cloud sync errors:** There is no spinning sync indicator in the header. Sync runs silently and displays the dismissible `#sync-error-popup` only on `status === "error"` (auto-hidden on `status === "synced"`, close button, `Escape`, or sign-out).
 - **Floating dictionary widget (`#dict-widget`):** Visible only on `lesson`, `reading`, and `exercise` routes (`Ctrl`/`⌘` + `/`). On `(pointer: coarse) and (hover: none)` devices, `js/widget-keyboard.js` docks it as a bottom sheet with a compact `a–z`, `-`, `space`, `⌫`, `Clear` keyboard (`inputmode="none"`), a **Device**/**Compact** fallback toggle, hardware-keyboard auto-fallback, and `visualViewport` sizing (`--vv-bottom`/`--vv-height`).
-- **Inline word lookup (`#word-lookup-popup`):** Enabled by default (`settings.wordLookup !== false`), toggled in **Settings → Practice**, synced to Firestore. Desktop triggers on mouse hover (`140 ms` intent delay) and dismisses on mouse exit from the word boundary (or popup); mobile triggers on tap. Scope strictly to Globasa regions via `data-gl-lookup="all"` (complete-text reading view `.reading-text` and Globasa title span, passages except `bas-alphabet-6`, glossed fill lines/prompts, Challenge MCQ prompts) or `data-gl-lookup="inline"` (`span.gl` only). Never annotate `.options`, `.fill-gloss`, or `.feedback`. **Only one popup and one `.is-lookup-active` span may be open at a time.**
+- **Inline word lookup (`#word-lookup-popup`):** Enabled by default (`settings.wordLookup !== false`), toggled in **Settings → Practice**, synced to Firestore. Desktop triggers on mouse hover (`140 ms` intent delay) and dismisses on mouse exit from the word boundary (or popup); mobile triggers on tap; focused `.gl-lookup` spans also toggle with `Enter`/`Space`. Scope strictly to Globasa regions via `data-gl-lookup="all"` (complete-text reading view `.reading-text` and Globasa title span, passages except `bas-alphabet-6`, glossed fill lines/prompts, Challenge MCQ prompts) or `data-gl-lookup="inline"` (`span.gl` only). Never annotate `.options`, `.fill-gloss`, or `.feedback`. The **Reader** (`#/reader`) uses `data-gl-lookup-force="true"` so lookup stays enabled regardless of `settings.wordLookup`, persists its pasted draft locally under `globasa.reader.draft.v1` (not synced to Firestore), and falls back to affix decomposition (gold-underlined `.is-derived-lookup`, explicitly marked *"Not in dictionary · Possible breakdown"*). **Only one popup and one `.is-lookup-active` span may be open at a time.**
 - **Dashboard & area cards:**
   - `.slot.is-started` uses a diagonal stripe texture; `.slot.is-challenge` always uses theme gold (striped when started, solid gold gradient when mastered) instead of area or green color.
   - `.area-track-head .area-dot` uses `margin-top: 0; transform: translateY(-2px);` for optical vertical centering against the serif title.
@@ -91,6 +92,7 @@ node tools/test_diff.mjs
 node tools/test_render.mjs
 node tools/test_widget_keyboard.mjs
 node tools/test_word_lookup.mjs
+node tools/test_text_reader.mjs
 ```
 
 Also smoke-test both light/dark themes and desktop (`> 700px`) / mobile (`<= 700px`) layouts when changing CSS or interactive chrome.

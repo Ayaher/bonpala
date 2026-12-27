@@ -211,11 +211,16 @@
     var escapeHtml = typeof opts.escapeHtml === "function" ? opts.escapeHtml : defaultEscape;
     var formatGloss = typeof opts.formatGloss === "function" ? opts.formatGloss : defaultGloss;
     var isEnabledFn = typeof opts.isEnabled === "function" ? opts.isEnabled : function () { return true; };
+    var resolveDerived = typeof opts.resolveDerived === "function" ? opts.resolveDerived : null;
 
     var enabled = Boolean(isEnabledFn());
     var activeEl = null;
     var hoverTimer = null;
     var pendingEl = null;
+
+    function isLookupActiveFor(el) {
+      return Boolean(el) && (enabled || Boolean(el.closest && el.closest("[data-gl-lookup-force]")));
+    }
 
     function clearHoverTimer() {
       if (hoverTimer !== null) {
@@ -273,6 +278,49 @@
         '<div class="wlp-entries">' + items + '</div>';
     }
 
+    function renderDerived(word, parts) {
+      var formula = parts.map(function (part) { return part.text; }).join(" + ");
+      var items = parts.map(function (part) {
+        var entries = Array.isArray(part.entries) ? part.entries : [];
+        if (entries.length <= 1) {
+          var single = entries[0] || ["", "", ""];
+          return (
+            '<div class="wlp-entry">' +
+              '<div class="wlp-part-head">' +
+                '<span class="wlp-part-word">' + escapeHtml(part.text) + '</span>' +
+                '<span class="dw-class">' + escapeHtml(single[1]) + '</span>' +
+              '</div>' +
+              '<div class="wlp-gloss">' + formatGloss(single[2]) + '</div>' +
+            '</div>'
+          );
+        }
+        var subItems = entries.map(function (entry) {
+          return (
+            '<div class="wlp-part-sub">' +
+              '<span class="dw-class">' + escapeHtml(entry[1]) + '</span>' +
+              '<div class="wlp-gloss">' + formatGloss(entry[2]) + '</div>' +
+            '</div>'
+          );
+        }).join("");
+        return (
+          '<div class="wlp-entry">' +
+            '<div class="wlp-part-head">' +
+              '<span class="wlp-part-word">' + escapeHtml(part.text) + '</span>' +
+            '</div>' +
+            subItems +
+          '</div>'
+        );
+      }).join("");
+      popup.innerHTML =
+        '<div class="wlp-head">' +
+          '<span class="wlp-word">' + escapeHtml(word) + '</span>' +
+          '<button class="wlp-close" id="word-lookup-close" type="button" aria-label="Close definition">\u00d7</button>' +
+        '</div>' +
+        '<div class="wlp-derived-notice">Not in dictionary \u00b7 Possible breakdown</div>' +
+        '<div class="wlp-derived-formula">' + escapeHtml(formula) + '</div>' +
+        '<div class="wlp-entries">' + items + '</div>';
+    }
+
     function positionPopup() {
       if (!activeEl || popup.hidden) return;
       if (!document.contains(activeEl)) {
@@ -311,18 +359,34 @@
     }
 
     function openFor(el) {
-      if (!enabled || !el) return;
+      if (!isLookupActiveFor(el)) return;
       var key = el.getAttribute("data-lookup");
-      var matches = key ? index.byWord[key] : null;
-      if (!matches || !matches.length) return;
-      close();
-      activeEl = el;
-      activeEl.classList.add("is-lookup-active");
-      renderEntries(key, matches);
-      popup.style.visibility = "hidden";
-      popup.hidden = false;
-      positionPopup();
-      popup.style.visibility = "";
+      if (key) {
+        var matches = index.byWord[key];
+        if (!matches || !matches.length) return;
+        close();
+        activeEl = el;
+        activeEl.classList.add("is-lookup-active");
+        renderEntries(key, matches);
+        popup.style.visibility = "hidden";
+        popup.hidden = false;
+        positionPopup();
+        popup.style.visibility = "";
+        return;
+      }
+      var derivedKey = el.getAttribute("data-lookup-derived");
+      if (derivedKey && resolveDerived) {
+        var parts = resolveDerived(derivedKey);
+        if (!parts || !parts.length) return;
+        close();
+        activeEl = el;
+        activeEl.classList.add("is-lookup-active");
+        renderDerived(el.textContent || derivedKey, parts);
+        popup.style.visibility = "hidden";
+        popup.hidden = false;
+        positionPopup();
+        popup.style.visibility = "";
+      }
     }
 
     function applyEnabledState(nextEnabled) {
@@ -333,9 +397,9 @@
     }
 
     view.addEventListener("pointerover", function (event) {
-      if (!enabled || event.pointerType !== "mouse") return;
+      if (event.pointerType !== "mouse") return;
       var el = event.target && event.target.closest ? event.target.closest(".gl-lookup") : null;
-      if (!el || el === activeEl || el === pendingEl) return;
+      if (!el || !isLookupActiveFor(el) || el === activeEl || el === pendingEl) return;
       clearHoverTimer();
       pendingEl = el;
       hoverTimer = window.setTimeout(function () {
@@ -361,9 +425,21 @@
     });
 
     view.addEventListener("click", function (event) {
-      if (!enabled) return;
       var el = event.target && event.target.closest ? event.target.closest(".gl-lookup") : null;
-      if (!el) return;
+      if (!el || !isLookupActiveFor(el)) return;
+      clearHoverTimer();
+      if (el === activeEl) {
+        close();
+      } else {
+        openFor(el);
+      }
+    });
+
+    view.addEventListener("keydown", function (event) {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      var el = event.target && event.target.closest ? event.target.closest(".gl-lookup") : null;
+      if (!el || !isLookupActiveFor(el)) return;
+      event.preventDefault();
       clearHoverTimer();
       if (el === activeEl) {
         close();

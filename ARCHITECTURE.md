@@ -65,6 +65,7 @@ node tools/test_diff.mjs            # translation diff tests
 node tools/test_render.mjs           # no authoring marker reaches the markup
 node tools/test_widget_keyboard.mjs  # mobile dictionary keyboard helper tests
 node tools/test_word_lookup.mjs      # inline Globasa word lookup tests
+node tools/test_text_reader.mjs      # Reader tokenizer, affix fallback & HTML tests
 ```
 
 ---
@@ -87,9 +88,10 @@ index.html
   ├── js/storage.js                  local cache + Firestore sync layer
   ├── js/exercise-engine.js          answer evaluation + in-memory lesson sessions
   ├── js/review.js                   spaced-repetition scheduler
+  ├── js/word-lookup.js              inline Globasa word lookup popup (and forced/derived lookup)
+  ├── js/text-reader.js              pure tokenizer, affix fallback, and annotator for #/reader
   ├── js/views.js                    all HTML rendering functions
   ├── js/widget-keyboard.js          mobile-only custom keyboard for the dictionary widget
-  ├── js/word-lookup.js              inline Globasa word lookup popup for exercises
   └── js/app.js                      hash router, auth gate, event wiring, theme, boot
 ```
 
@@ -111,9 +113,10 @@ js/diff.js
 js/storage.js
 js/exercise-engine.js
 js/review.js
+js/word-lookup.js
+js/text-reader.js
 js/views.js
 js/widget-keyboard.js
-js/word-lookup.js
 js/app.js
 ```
 
@@ -133,7 +136,8 @@ js/app.js
 | `window.GlobasaReview` | `js/review.js` | Spaced-review states, queue building, ladder updates |
 | `window.GlobasaViews` | `js/views.js` | Screen rendering functions |
 | `window.GlobasaWidgetKeyboard` | `js/widget-keyboard.js` | Mobile-only compact keyboard for the dictionary widget |
-| `window.GlobasaWordLookup` | `js/word-lookup.js` | Inline Globasa word lookup popup in exercises |
+| `window.GlobasaWordLookup` | `js/word-lookup.js` | Inline Globasa word lookup popup (and forced/derived lookup) |
+| `window.GlobasaTextReader` | `js/text-reader.js` | Pure tokenizer, affix-decomposition fallback, and HTML annotator for `#/reader` |
 
 Avoid adding more globals unless necessary. A new module can attach one namespaced object, like the existing modules do.
 
@@ -161,7 +165,8 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [js/review.js](./js/review.js) | Spaced-review scheduling | Yes, with `tools/test_review.mjs` updated |
 | [js/views.js](./js/views.js) | HTML for every screen | Yes |
 | [js/widget-keyboard.js](./js/widget-keyboard.js) | Mobile-only compact custom keyboard for the dictionary widget | Yes, with `tools/test_widget_keyboard.mjs` updated |
-| [js/word-lookup.js](./js/word-lookup.js) | Inline Globasa word lookup popup for exercise prompts and passages | Yes, with `tools/test_word_lookup.mjs` updated |
+| [js/word-lookup.js](./js/word-lookup.js) | Inline Globasa word lookup popup for exercise prompts, passages, and the Reader | Yes, with `tools/test_word_lookup.mjs` updated |
+| [js/text-reader.js](./js/text-reader.js) | Pure tokenizer, affix-decomposition fallback, HTML annotator, and local draft helper for `#/reader` | Yes, with `tools/test_text_reader.mjs` updated |
 | [js/app.js](./js/app.js) | Router, state, event delegation, theme | Yes |
 | [tools/build_words.py](./tools/build_words.py) | CSV → `data/words.js` | Yes |
 | [tools/validate_curriculum.mjs](./tools/validate_curriculum.mjs) | Content/schema validator | Yes |
@@ -583,6 +588,7 @@ Hash routing is used so the app works from `file://` without a server rewrite.
 | `#/grammar/:chapterId` | One grammar chapter (`core`, section id, `tenses`, or `study`) | `Views.grammar(chapterId)` |
 | `#/tenses` | Compatibility alias for `#/grammar/tenses` | `Views.grammar("tenses")` |
 | `#/dictionary` | Dictionary browser | `Views.dictionary(state)` |
+| `#/reader` | Interactive Globasa text reader with Edit / Read switch | `Views.reader(state)` |
 | `#/reference` | Quick reference tables | `Views.reference()` |
 | `#/settings` | Settings: dynamic questions, reset progress, sign out | `Views.settings()` |
 | anything else | Not found | `Views.notFound()` |
@@ -633,6 +639,7 @@ Learners can inspect Globasa words directly inside exercise prompts, passages, a
 - Matching: `buildIndex()` indexes `GLOBASA_WORDS.entries` strictly by lowercased Globasa headword, supporting homonyms, multi-word expressions (greedy longest match without crossing punctuation), optional parenthetical prefixes such as `(fe) ban mara`, and hyphen-split compound fallback.
 - Interaction & single popup: desktop triggers on mouse hover (`pointerover` with a short 140 ms intent delay) and dismisses automatically when the mouse leaves the active word boundary (or the popup, if it overlapped the word); mobile triggers on tap (`click`). Only one popup instance and one highlighted `.gl-lookup.is-lookup-active` span exist at any time. The popup also closes on its `×` button, clicking/tapping elsewhere, pressing `Escape`, opening the floating dictionary widget, or navigating away.
 - Persistence: controlled by **Inline word lookup** (`#word-lookup-toggle`) on the Settings page, stored under `settings.wordLookup` (default `true`) in `localStorage` and synced to Firestore with the rest of `settings`.
+- Reader (`#/reader`): [js/text-reader.js](./js/text-reader.js) renders pasted Globasa text with an Edit / Read switch inside a `data-gl-lookup-force="true"` container, so lookup remains enabled even if `settings.wordLookup` is off. Unlisted words that decompose cleanly into dictionary affixes + a ≥3-letter root get `.is-derived-lookup` (gold underline) and show *"Not in dictionary · Possible breakdown"* in the popup; unrecognized words remain plain text. The last pasted draft is stored locally in `globasa.reader.draft.v1` (separate from `globasa.progress.v1`, never synced to Firestore).
 
 ### 6.3.2 Keyboard answering
 

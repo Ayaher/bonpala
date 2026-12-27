@@ -168,7 +168,9 @@ function makeElement(tag, { className = "", attrs = {}, rect = { left: 100, top:
     },
     matches: (selector) => selector.split(",").some((part) => {
       const s = part.trim();
-      return s.startsWith(".") ? classes.has(s.slice(1)) : el.tagName === s.toUpperCase();
+      if (s.startsWith(".")) return classes.has(s.slice(1));
+      if (s.startsWith("[") && s.endsWith("]")) return s.slice(1, -1) in attrs;
+      return el.tagName === s.toUpperCase();
     }),
     closest: (selector) => {
       let cur = el;
@@ -479,6 +481,97 @@ check("view gets has-word-lookup when enabled on reading view", enabledReading.v
 const disabledReading = makeReadingAttachHarness(false);
 check("reading-text <p> is NOT annotated when word lookup is disabled", disabledReading.lookups.length, 0);
 check("view omits has-word-lookup when disabled on reading view", disabledReading.viewEl.classList.contains("has-word-lookup"), false);
+
+/* 8. Forced lookup containers, derived breakdowns, and keyboard toggling */
+{
+  const forcedTimers = new Map();
+  let timerSeq = 1;
+  const view = makeElement("main", { className: "view" });
+  const popup = makeElement("div", { className: "word-lookup-popup" });
+  popup.hidden = true;
+
+  const forcedWrap = makeElement("div", { className: "reader-output", attrs: { "data-gl-lookup-force": "true" } });
+  const exactWord = makeElement("span", { className: "gl-lookup", attrs: { "data-lookup": "doste" } });
+  exactWord.textContent = "doste";
+  const derivedWord = makeElement("span", { className: "gl-lookup is-derived-lookup", attrs: { "data-lookup-derived": "nendoste" } });
+  derivedWord.textContent = "nendoste";
+  forcedWrap.appendChild(exactWord);
+  forcedWrap.appendChild(derivedWord);
+  view.appendChild(forcedWrap);
+
+  const regularWord = makeElement("span", { className: "gl-lookup", attrs: { "data-lookup": "mi" } });
+  regularWord.textContent = "mi";
+  view.appendChild(regularWord);
+
+  let resolvedArg = null;
+  const docStub = {
+    contains: (node) => view.contains(node) || popup.contains(node),
+    addEventListener: () => {}
+  };
+  const sb = {
+    document: docStub,
+    window: {
+      innerWidth: 1200,
+      innerHeight: 800,
+      addEventListener: () => {},
+      setTimeout: (fn) => { const id = timerSeq++; forcedTimers.set(id, fn); return id; },
+      clearTimeout: (id) => { forcedTimers.delete(id); }
+    },
+    console
+  };
+  vm.createContext(sb);
+  vm.runInContext(fs.readFileSync(path.join(root, "data/words.js"), "utf8"), sb);
+  vm.runInContext(fs.readFileSync(path.join(root, "js/word-lookup.js"), "utf8"), sb);
+
+  const forcedLookup = sb.window.GlobasaWordLookup.attach({
+    view,
+    popup,
+    entries: sb.window.GLOBASA_WORDS.entries,
+    isEnabled: () => false,
+    resolveDerived: (key) => {
+      resolvedArg = key;
+      if (key !== "nendoste") return null;
+      return [
+        { kind: "prefix", text: "nen-", key: "nen-", entries: [["nen-", "pfx", "pfx: un-, non-", "affix"]] },
+        { kind: "root", text: "doste", key: "doste", entries: [["doste", "n/v", "n: friend", "root"]] }
+      ];
+    }
+  });
+  forcedLookup.refresh();
+
+  // Regular (non-forced) word stays disabled
+  view.dispatch("click", { target: regularWord });
+  check("non-forced word ignores click when disabled", forcedLookup.isOpen(), false);
+
+  // Forced exact word works when disabled
+  view.dispatch("click", { target: exactWord });
+  check("forced container exact word opens when disabled", forcedLookup.isOpen(), true);
+  check("forced exact word popup shows headword", popup.innerHTML.includes("doste"), true);
+  forcedLookup.close();
+
+  // Forced derived word calls resolveDerived and shows not-in-dictionary banner
+  view.dispatch("click", { target: derivedWord });
+  check("derived lookup passes key to resolveDerived", resolvedArg, "nendoste");
+  check("derived lookup opens popup", forcedLookup.isOpen(), true);
+  check("derived popup shows not-in-dictionary notice", popup.innerHTML.includes("Not in dictionary · Possible breakdown"), true);
+  check("derived popup shows formula", popup.innerHTML.includes("nen- + doste"), true);
+  forcedLookup.close();
+
+  // Keyboard Enter and Space toggle lookup
+  let prevented = false;
+  view.dispatch("keydown", { key: "Enter", target: exactWord, preventDefault: () => { prevented = true; } });
+  check("Enter opens focused lookup word", forcedLookup.isOpen(), true);
+  check("Enter prevents default", prevented, true);
+  view.dispatch("keydown", { key: "Enter", target: exactWord, preventDefault: () => {} });
+  check("second Enter closes active lookup word", forcedLookup.isOpen(), false);
+
+  prevented = false;
+  view.dispatch("keydown", { key: " ", target: derivedWord, preventDefault: () => { prevented = true; } });
+  check("Space opens focused derived lookup word", forcedLookup.isOpen(), true);
+  check("Space prevents default", prevented, true);
+  view.dispatch("keydown", { key: " ", target: derivedWord, preventDefault: () => {} });
+  check("second Space closes active derived lookup word", forcedLookup.isOpen(), false);
+}
 
 if (failed) {
   console.error(`\n${failed} word lookup test(s) failed.`);

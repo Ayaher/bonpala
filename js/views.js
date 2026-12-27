@@ -1337,6 +1337,59 @@
     );
   }
 
+  function reader(state) {
+    navFor("reader");
+    var readerState = state && state.reader ? state.reader : { text: "", mode: "edit" };
+    var text = typeof readerState.text === "string" ? readerState.text : "";
+    var hasText = Boolean(text.trim());
+    var mode = readerState.mode === "read" && hasText ? "read" : "edit";
+    var TR = window.GlobasaTextReader;
+    var wordCount = TR ? TR.countWords(text) : 0;
+    var countLabel = wordCount ? plural(wordCount, "word") : "No text yet";
+    var bodyHtml;
+
+    if (mode === "edit") {
+      bodyHtml =
+        '<label class="sr-only" for="reader-input">Globasa text</label>' +
+        '<textarea class="reader-textarea" id="reader-input" placeholder="Paste or type Globasa text here\u2026" spellcheck="false">' + esc(text) + '</textarea>' +
+        '<div class="actions">' +
+          '<button class="primary" id="reader-read-btn" type="button" data-action="reader-read"' + (hasText ? "" : " disabled") + '>Read text</button>' +
+          '<span class="key-hint">Ctrl/\u2318 + Enter to read \u00b7 Saved locally on this device</span>' +
+        '</div>';
+    } else {
+      var annotated = TR ? TR.renderAnnotatedHtml(text, TR.defaultIndex(), esc) : "<p>" + esc(text) + "</p>";
+      bodyHtml =
+        '<p class="reading-hint">Hover or tap any underlined word for its definition. Gold-underlined words are not in the dictionary and show a possible affix breakdown.</p>' +
+        '<div class="reading-text reader-output has-word-lookup" data-gl-lookup-force="true">' + annotated + '</div>' +
+        '<div class="actions">' +
+          '<button class="secondary" type="button" data-action="reader-mode" data-mode="edit">Edit text</button>' +
+          '<button class="ghost" type="button" data-action="reader-clear">Clear</button>' +
+        '</div>';
+    }
+
+    return (
+      '<div class="crumbs"><a href="#/">Dashboard</a><span class="sep">/</span><span>Reader</span></div>' +
+      '<header class="reader-header">' +
+        '<span class="eyebrow">Reader</span>' +
+        '<h1>Globasa <em>Reader</em></h1>' +
+        '<p class="lead">Paste any Globasa passage and hover or tap words to look up definitions as you read.</p>' +
+      '</header>' +
+      '<section class="exercise-card reader-card">' +
+        '<div class="reader-toolbar">' +
+          '<div class="reader-mode-switch" role="group" aria-label="Reader mode">' +
+            '<button class="reader-mode-btn' + (mode === "edit" ? " is-active" : "") + '" type="button" data-action="reader-mode" data-mode="edit" aria-pressed="' + (mode === "edit" ? "true" : "false") + '">Edit</button>' +
+            '<button class="reader-mode-btn' + (mode === "read" ? " is-active" : "") + '" type="button" data-action="reader-mode" data-mode="read" aria-pressed="' + (mode === "read" ? "true" : "false") + '">Read</button>' +
+          '</div>' +
+          '<div class="reader-toolbar-meta">' +
+            '<span class="meta" id="reader-word-count">' + esc(countLabel) + '</span>' +
+            '<button class="ghost" id="reader-clear-btn" type="button" data-action="reader-clear"' + (text ? "" : " disabled") + '>Clear</button>' +
+          '</div>' +
+        '</div>' +
+        bodyHtml +
+      '</section>'
+    );
+  }
+
   function settings() {
     navFor("settings");
     var dynamicOn = window.GlobasaStorage.getDynamic();
@@ -1448,6 +1501,7 @@
     grammarChapterTitle: grammarChapterTitle,
     dictionary: dictionary,
     dictionaryResults: dictionaryResults,
+    reader: reader,
     reference: reference,
     settings: settings,
     reviewExpired: reviewExpired,

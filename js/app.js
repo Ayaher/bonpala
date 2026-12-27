@@ -7,11 +7,15 @@
   var Storage = window.GlobasaStorage;
   var Engine = window.GlobasaEngine;
   var Review = window.GlobasaReview;
+  var TextReader = window.GlobasaTextReader;
   var Firebase = window.FirebaseService;
+
+  var initialReaderDraft = TextReader ? TextReader.loadDraft() : "";
 
   var State = {
     session: null,
     dict: { query: "", classFilter: "all", categoryFilter: "all", limit: 80 },
+    reader: { text: initialReaderDraft, mode: initialReaderDraft.trim() ? "read" : "edit" },
     widget: { open: false, query: "" },
     menuOpen: false,
     authReady: false,
@@ -52,7 +56,10 @@
       entries: window.GLOBASA_WORDS.entries,
       formatGloss: Views.gloss,
       escapeHtml: Views.esc,
-      isEnabled: function () { return Storage.getWordLookup(); }
+      isEnabled: function () { return Storage.getWordLookup(); },
+      resolveDerived: TextReader ? function (key) {
+        return TextReader.decomposeWord(key, TextReader.defaultIndex());
+      } : null
     }) : null;
 
   var widgetKb = window.GlobasaWidgetKeyboard && widgetPanel && widgetSearch && widgetKeyboardHost && widgetKbToggle ?
@@ -384,6 +391,7 @@
     /* The tense lab is a chapter of the grammar section. */
     if (parts[0] === "tenses") return { view: "grammar", chapter: "tenses" };
     if (parts[0] === "dictionary") return { view: "dictionary" };
+    if (parts[0] === "reader") return { view: "reader" };
     if (parts[0] === "reference") return { view: "reference" };
     if (parts[0] === "settings") return { view: "settings" };
     return { view: "not-found" };
@@ -472,6 +480,9 @@
     } else if (route.view === "dictionary") {
       html = Views.dictionary(State);
       title = "Dictionary · Bonpala";
+    } else if (route.view === "reader") {
+      html = Views.reader(State);
+      title = "Reader · Bonpala";
     } else if (route.view === "reference") {
       html = Views.reference();
       title = "Quick reference · Bonpala";
@@ -641,6 +652,44 @@
     if (host) host.innerHTML = Views.dictionaryResults(State);
   }
 
+  function focusReaderInput() {
+    window.setTimeout(function () {
+      var input = document.getElementById("reader-input");
+      if (!input) return;
+      try { input.focus({ preventScroll: true }); } catch (error) { input.focus(); }
+    }, 10);
+  }
+
+  function updateReaderMeta() {
+    var text = State.reader.text;
+    var hasText = Boolean(text && text.trim());
+    var countEl = document.getElementById("reader-word-count");
+    if (countEl) {
+      var wordCount = TextReader ? TextReader.countWords(text) : 0;
+      countEl.textContent = wordCount ? wordCount + " word" + (wordCount === 1 ? "" : "s") : "No text yet";
+    }
+    var readBtn = document.getElementById("reader-read-btn");
+    if (readBtn) readBtn.disabled = !hasText;
+    var clearBtn = document.getElementById("reader-clear-btn");
+    if (clearBtn) clearBtn.disabled = !text;
+  }
+
+  function setReaderMode(mode) {
+    if (mode === "read") {
+      if (!State.reader.text || !State.reader.text.trim()) {
+        toast("Paste or type some Globasa text first.");
+        focusReaderInput();
+        return;
+      }
+      State.reader.mode = "read";
+      renderRoute();
+      return;
+    }
+    State.reader.mode = "edit";
+    renderRoute();
+    focusReaderInput();
+  }
+
   view.addEventListener("submit", function (event) {
     if (event.target && event.target.id === "answer-form") {
       event.preventDefault();
@@ -682,6 +731,16 @@
     } else if (action === "dict-more") {
       State.dict.limit += 80;
       updateDictionaryResults();
+    } else if (action === "reader-read") {
+      setReaderMode("read");
+    } else if (action === "reader-mode") {
+      setReaderMode(button.getAttribute("data-mode") === "read" ? "read" : "edit");
+    } else if (action === "reader-clear") {
+      State.reader.text = "";
+      State.reader.mode = "edit";
+      if (TextReader) TextReader.clearDraft();
+      renderRoute();
+      focusReaderInput();
     } else if (action === "reset-progress") {
       if (window.confirm("Reset every lesson score and completed exercise? This cannot be undone.")) {
         Storage.reset();
@@ -700,6 +759,18 @@
       State.dict.query = event.target.value;
       State.dict.limit = 80;
       updateDictionaryResults();
+    } else if (event.target && event.target.id === "reader-input") {
+      State.reader.text = event.target.value;
+      if (TextReader) TextReader.saveDraft(State.reader.text);
+      updateReaderMeta();
+    }
+  });
+
+  view.addEventListener("keydown", function (event) {
+    if (event.target && event.target.id === "reader-input" &&
+      event.key === "Enter" && (event.ctrlKey || event.metaKey) && !event.altKey) {
+      event.preventDefault();
+      setReaderMode("read");
     }
   });
 
