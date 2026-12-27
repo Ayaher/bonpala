@@ -625,7 +625,7 @@ Learners can inspect Globasa words directly inside exercise prompts, passages, a
 
 - Scope: `Views.exercise()` marks Globasa-only containers with `data-gl-lookup="all"` (passages except the English pronunciation note `bas-alphabet-6`, glossed fill-in sentences/prompts, and Challenge MCQ prompts) or `data-gl-lookup="inline"` (only `span.gl` spans from `{{…}}` markers). Question options (`.options`), `.fill-gloss`, and `.feedback` are never annotated.
 - Matching: `buildIndex()` indexes `GLOBASA_WORDS.entries` strictly by lowercased Globasa headword, supporting homonyms, multi-word expressions (greedy longest match without crossing punctuation), optional parenthetical prefixes such as `(fe) ban mara`, and hyphen-split compound fallback.
-- Interaction & single popup: desktop triggers on mouse hover (`pointerover` with a short 140 ms intent delay) and mobile triggers on tap (`click`). Only one popup instance and one highlighted `.gl-lookup.is-lookup-active` span exist at any time. The popup closes on its `×` button, clicking/tapping elsewhere, pressing `Escape`, opening the floating dictionary widget, or navigating away.
+- Interaction & single popup: desktop triggers on mouse hover (`pointerover` with a short 140 ms intent delay) and dismisses automatically when the mouse leaves the active word boundary (or the popup, if it overlapped the word); mobile triggers on tap (`click`). Only one popup instance and one highlighted `.gl-lookup.is-lookup-active` span exist at any time. The popup also closes on its `×` button, clicking/tapping elsewhere, pressing `Escape`, opening the floating dictionary widget, or navigating away.
 - Persistence: controlled by **Inline word lookup** (`#word-lookup-toggle`) on the Settings page, stored under `settings.wordLookup` (default `true`) in `localStorage` and synced to Firestore with the rest of `settings`.
 
 ### 6.3.2 Keyboard answering
@@ -1438,7 +1438,7 @@ node tools/test_word_lookup.mjs
 
 `test_widget_keyboard.mjs` checks touch-device gating, full `a–z` + utility key coverage, and caret-aware `applyKey` editing behavior for the mobile dictionary keyboard.
 
-`test_word_lookup.mjs` checks the `settings.wordLookup` default/migration, Globasa-only dictionary indexing (including multi-word expressions, parenthetical prefixes, and homonyms), and `tokenizeText()` boundary rules.
+`test_word_lookup.mjs` checks the `settings.wordLookup` default/migration, Globasa-only dictionary indexing (including multi-word expressions, parenthetical prefixes, and homonyms), `tokenizeText()` boundary rules, and `attach()` desktop hover/exit and touch tap lifecycles.
 
 `test_review.mjs` runs the scheduler against an in-memory storage stub: ladder movement, the four lesson states, mastery initialisation, queue composition and quotas, question ranking, and per-lesson outcomes. It is the gate for any change to `js/review.js`.
 

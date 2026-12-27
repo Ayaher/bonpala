@@ -347,10 +347,17 @@
     });
 
     view.addEventListener("pointerout", function (event) {
-      if (event.pointerType !== "mouse" || !pendingEl) return;
+      if (event.pointerType !== "mouse") return;
       var related = event.relatedTarget;
-      if (related && pendingEl.contains(related)) return;
-      clearHoverTimer();
+      if (pendingEl && !(related && pendingEl.contains(related))) {
+        clearHoverTimer();
+      }
+      if (activeEl) {
+        var leftEl = event.target && event.target.closest ? event.target.closest(".gl-lookup") : null;
+        if (leftEl === activeEl && !(related && (activeEl.contains(related) || popup.contains(related)))) {
+          close();
+        }
+      }
     });
 
     view.addEventListener("click", function (event) {
@@ -370,6 +377,13 @@
         event.preventDefault();
         close();
       }
+    });
+
+    popup.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse" || !activeEl) return;
+      var related = event.relatedTarget;
+      if (related && (popup.contains(related) || activeEl.contains(related))) return;
+      close();
     });
 
     document.addEventListener("click", function (event) {
