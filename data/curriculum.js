@@ -507,77 +507,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "bas-nouns-1",
           "type": "mcq",
-          "prompt": "What does the passage show about {{bwaw}}?",
+          "prompt": "Which reply from Omar fits Lena's question about his dogs?",
           "options": [
-            "The same form {{bwaw}} serves as both singular and plural; number comes from context or a numeral.",
-            "{{Bwaw}} must become bwaws in the plural.",
-            "{{Bwaw}} is always definite and cannot mean 'a dog'.",
-            "{{Dua}} changes {{bwaw}} into a verb.",
-            "The plural is marked by the article {{den}}."
+            "{{Si, ete sen dua bwaw, ji ete sen daymo hox.}}",
+            "{{Si, mi hare sol un bwaw in misu baytu nundin.}}",
+            "{{Un bwaw sen manbwaw, ji alo bwaw sen fembwaw.}}",
+            "{{Mi le kari plu kitabu in bazar nundin fe soba.}}",
+            "{{Ete sen in misu baytu, mas mi no hare jarden.}}"
           ],
-          "correct": 0,
-          "explanation": "Globasa nouns have no plural suffix; {{dua bwaw}} makes the plurality explicit.",
-          "passage": "Bwaw sen lil. Mi hare dua bwaw."
+          "correct": 2,
+          "explanation": "Lena sees {{dua bwaw}} and asks whether they are {{manbwaw}} or {{fembwaw}}. Only Omar's reply distinguishing {{un bwaw sen manbwaw}} and {{alo bwaw sen fembwaw}} matches two dogs and answers the gender question.",
+          "passage": "Lena: \"Omar, yusu dua bwaw sen daymo hox in jarden! Kam ete sen manbwaw or fembwaw?\" — Omar: \"___\""
         },
         {
           "id": "bas-nouns-2",
           "type": "mcq",
-          "prompt": "Which sentence expresses the generic statement 'Dogs are small'?",
+          "prompt": "Which statement is true about Sam, Tim, and the animals in the park?",
           "options": [
-            "{{Bwaw sen lil.}}",
-            "{{Bwaws sen lil.}}",
-            "{{Bwawes sen lil.}}",
-            "{{Den bwaw sen lil.}}",
-            "{{Bwaw sen lils.}}"
+            "{{Sam ji Tim hare tiga bwaw, ji piu lala in drevo.}}",
+            "{{Tim hare dua bwaw, mas Sam hare sol un bwaw.}}",
+            "{{Piu sen day, mas ete no lala in gao drevo.}}",
+            "{{Sam ji Tim hare nil bwaw in parke nundin.}}",
+            "{{Ete side in bazar, ji bwaw lala in drevo.}}"
           ],
           "correct": 0,
-          "explanation": "{{Bwaw}} is unmarked for number; the same sentence covers 'the dog' and 'the dogs'.",
-          "passage": null
+          "explanation": "The passage pairs {{Tim hare un bwaw}} with {{Sam hare dua bwaw}}, giving {{tiga bwaw}} together (with no plural suffix needed on {{bwaw}}). It also describes {{piu}} as small birds singing in tall trees ({{lala in gao drevo}}).",
+          "passage": "Sam ji Tim side in parke. Piu sen lil, ji ete lala in gao drevo. Tim hare un bwaw, mas Sam hare dua bwaw."
         },
         {
           "id": "bas-nouns-3",
           "type": "mcq",
-          "prompt": "Which sentence uses {{un}} correctly to emphasize singularity?",
+          "prompt": "What is true about Johan's sister and her family?",
           "options": [
-            "{{Mi hare un kitabu, no dua.}}",
-            "{{Mi hare un kitabu sen.}}",
-            "{{Un mi hare kitabu.}}",
-            "{{Mi hare kitabu un.}}",
-            "{{Mi un hare kitabu.}}"
+            "{{Femsodar de Johan sen medisyen, ji te hare dua mannini.}}",
+            "{{Te ergo in day eskol ji hare sol un femnini.}}",
+            "{{Johan sen alimyen, mas femsodar de Johan no ergo.}}",
+            "{{Ete no hare bete, mas Ana le visita Johan jaledin.}}",
+            "{{Alimyen ergo in lil eskol ji hare un mannini ji un femnini.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Un}} is the numeral 'one' and can emphasize a single item, but it is not an indefinite article.",
-          "passage": null
+          "correct": 4,
+          "explanation": "The prefix {{fem-}} marks female nouns ({{femsodar}}, {{femnini}}) and {{man-}} marks male nouns ({{mannini}}). Because Johan's sister is an {{alimyen}} with {{un femnini ji un mannini}}, she works at a small school and has one boy and one girl.",
+          "passage": "Johan hare un femsodar; te sen alimyen in lil eskol. Te hare dua bete: un femnini ji un mannini. Nundin fe axam, Ana visita etesu baytu."
         },
         {
           "id": "bas-nouns-4",
           "type": "mcq",
-          "prompt": "Which form means 'girl'?",
+          "prompt": "Which family member stays with Oliver to drink coffee?",
           "options": [
-            "{{femnini}}",
-            "{{mannini}}",
-            "{{nini fem}}",
-            "{{fem nini}}",
-            "ninfem"
+            "{{Femsodar de Oliver glu kafe ton Oliver.}}",
+            "{{Femgami de Oliver glu kafe ton Oliver.}}",
+            "{{Mangami de Oliver glu kafe ton Oliver.}}",
+            "{{Mansodar de Oliver glu kafe ton Oliver.}}",
+            "{{Femnini de Oliver glu kafe ton Oliver.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Femnini}} uses the gender prefix {{fem-}} with {{nini}}. {{Mannini}} means 'boy'.",
-          "passage": null
+          "correct": 1,
+          "explanation": "Oliver says {{misu femgami}} drinks coffee with him, while {{misu femsodar}} (sister) and {{misu femnini}} (girl/daughter) go to the market. {{Fem-}} marks female and {{gami}} means spouse, so {{femgami}} is wife (distinct from {{mangami}}, husband).",
+          "passage": "Beni visita Oliver in kafedom fe axam. Oliver loga: \"Misu femgami glu kafe ton mi, mas misu femsodar ji misu femnini idi cel bazar.\""
         },
         {
           "id": "bas-nouns-5",
           "type": "mcq",
-          "prompt": "Which form means 'wife'?",
+          "prompt": "What is the most natural next step for Bela at the shop?",
           "options": [
-            "{{femgami}}",
-            "{{mangami}}",
-            "{{gami fem}}",
-            "{{gami man}}",
-            "femgama"
+            "{{Bela maydo un lao kitabu ji idi cel somnokamer.}}",
+            "{{Bela idi ex dukan ji kari nil kalamu nundin.}}",
+            "{{Bela kari un pingo ji idi cel parke ton bwaw.}}",
+            "{{Bela kari plu neo kalamu ji plasi oto in bao.}}",
+            "{{Bela kari sol un kopa ji ruata cel baytu fe axam.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Femgami}} is 'wife'; {{mangami}} is 'husband'; {{gami}} alone is 'spouse'.",
-          "passage": null
+          "correct": 3,
+          "explanation": "Bela has only {{un kalamu}} (one pen) and wants {{plu kalamu}} (several pens) for class. Because Globasa adds no plural suffix to {{kalamu}}, buying {{plu neo kalamu}} and putting them ({{oto}}) in her bag is the logical continuation.",
+          "passage": "Bela idi cel dukan fe soba. Te hare sol un kalamu in bao, mas te vole plu kalamu cel darsu in eskol."
         },
         {
           "id": "bas-nouns-6",
@@ -699,17 +699,17 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "bas-pronouns-1",
           "type": "mcq",
-          "prompt": "What does {{se}} refer to in the passage?",
+          "prompt": "Who does Musa see when he looks in the mirror?",
           "options": [
-            "It refers back to the subject {{mi}}: the speaker loves himself or herself.",
-            "It refers to a different person.",
-            "It is a possessive adjective meaning 'my'.",
-            "It is a plural pronoun meaning 'they'.",
-            "It is a tense particle."
+            "{{In ayna, Musa oko Musa, mas Tom oko Musa pia.}}",
+            "{{In ayna, Musa oko Tom, mas Tom oko Musa pia.}}",
+            "{{In ayna, Musa oko Tom, mas Tom oko Tom pia.}}",
+            "{{In ayna, Musa oko nilte, mas Tom oko Musa pia.}}",
+            "{{In ayna, Musa oko moyte, mas Tom oko nilte.}}"
           ],
           "correct": 0,
-          "explanation": "{{Se}} is reflexive and points back to the subject.",
-          "passage": "Mi lubi mi? No, mi lubi se."
+          "explanation": "The reflexive pronoun {{se}} always refers back to the clause subject. In {{Musa oko se}}, the subject is {{Musa}}, so Musa sees himself while Tom also sees Musa ({{Tom oko Musa}}).",
+          "passage": "Musa ji Tom estay in kamer ner fe dwer. Tom oko Musa in day ayna. Mas Musa no oko Tom; Musa oko se in ayna."
         },
         {
           "id": "bas-pronouns-2",
@@ -831,17 +831,17 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "bas-pronouns-4",
           "type": "mcq",
-          "prompt": "What is the difference between {{misu}} and {{misu to}}?",
+          "prompt": "Which reply from Bela answers Ana's question about the red pen?",
           "options": [
-            "{{Misu}} is the possessive adjective 'my'; {{misu to}} is the possessive pronoun 'mine'.",
-            "{{Misu}} is plural; {{misu to}} is singular.",
-            "{{Misu}} is a verb; {{misu to}} is a noun.",
-            "There is no difference.",
-            "{{Misu}} means 'me'; {{misu to}} means 'my'."
+            "{{No, hinto sen misu to; mi le plasi to denloka.}}",
+            "{{Si, misu kalamu sen blue, mas mi no hare roso to.}}",
+            "{{No, misu kalamu sen roso, mas Oliver no hare bao.}}",
+            "{{Si, hinto sen tesu to; Oliver le kari to jaledin.}}",
+            "{{No, hinto sen tesu to; misu to sen in misu bao.}}"
           ],
-          "correct": 0,
-          "explanation": "Possessive pronouns add {{te}} or {{to}} to the possessive adjective.",
-          "passage": null
+          "correct": 4,
+          "explanation": "Ana asks whether the red pen is Bela's ({{yusu to}}), noting Oliver had a red pen yesterday. A consistent reply says {{No}} and assigns it to him with the possessive pronoun {{tesu to}} (his) while contrasting her own pen with {{misu to}} (mine) and the possessive adjective {{misu bao}} (my bag).",
+          "passage": "Ana: \"Bela, mi oko un roso kalamu bax kursi. Kam to sen yusu to? Oliver le idi cel darsu har roso kalamu jaledin.\" — Bela: \"___\""
         },
         {
           "id": "bas-pronouns-5",
@@ -1288,17 +1288,17 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "bas-numbers-5",
           "type": "mcq",
-          "prompt": "Whose birthday comes later in the year?",
+          "prompt": "What is the order of the three birthdays during one year?",
           "options": [
-            "The sibling's birthday comes later, in June.",
-            "The speaker's birthday comes later, in May.",
-            "Both birthdays are in May.",
-            "The sibling's birthday is in May and the speaker's is in June.",
-            "The passage does not mention any months."
+            "{{Tim sen unyum, Nini sen duayum, ji mansodar sen tigayum.}}",
+            "{{Nini sen unyum, mansodar sen duayum, ji Tim sen tigayum.}}",
+            "{{Mansodar sen unyum, Nini sen duayum, ji Tim sen tigayum.}}",
+            "{{Mansodar sen unyum, Tim sen duayum, ji Nini sen tigayum.}}",
+            "{{Tim sen unyum, mansodar sen duayum, ji Nini sen tigayum.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Mesi lima}} is May; {{mesi sisa}} is June. The sibling's birthday is later.",
-          "passage": "Misu xencudin sen fe mesi lima. Misu sodar hare xencudin fe mesi sisa."
+          "correct": 2,
+          "explanation": "Months use {{mesi}} plus a number: {{mesi lima}} is month 5 (May), {{mesi sabe}} is month 7 (July), and {{mesi nue}} is month 9 (September). So Tim's brother ({{mansodar}}) is {{unyum}}, Nini is {{duayum}}, and Tim is {{tigayum}}.",
+          "passage": "Nini: \"Misu xencudin sen fe mesi sabe.\" — Tim: \"Misu xencudin sen fe mesi nue, mas xencudin de misu mansodar sen fe mesi lima.\""
         },
         {
           "id": "bas-numbers-6",
@@ -1413,210 +1413,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "bas-prepositions-1",
           "type": "mcq",
-          "prompt": "Where are the cat and the bird?",
+          "prompt": "Which statement accurately describes where the objects and pet are in Oliver's home?",
           "options": [
-            "The cat is under the table, and the bird is on the tree.",
-            "The cat is on the table, and the bird is under the tree.",
-            "The cat is in the table, and the bird is in the tree.",
-            "The cat is beside the table, and the bird is above the tree.",
-            "The cat is on the tree, and the bird is under the table."
+            "{{Myaw somno per eskrimesa, ji kopa sen bax mesa.}}",
+            "{{Syahe bao sen ex sanduku, ji bol sen in baytu.}}",
+            "{{Blue kopa sen in sanduku, ji myaw sen ex baytu.}}",
+            "{{Myaw sen bax eskrimesa, ji bol no sen in baytu.}}",
+            "{{Bol sen per mesa, mas syahe bao sen ex jarden.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Bax}} = under; {{per}} = on a surface.",
-          "passage": "Myaw sen bax mesa, ji piu sen per drevo."
+          "correct": 3,
+          "explanation": "The passage places the cat under the desk ({{bax eskrimesa}}), the cup on the table ({{per mesa}}), the bag inside the box ({{in sanduku}}), and the ball outside the house ({{ex baytu}}). Being outside means {{bol no sen in baytu}}.",
+          "passage": "In kamer de Oliver, lil myaw somno bax eskrimesa, ji blue kopa sen per mesa. Syahe bao sen in sanduku, mas bol sen ex baytu in jarden."
         },
         {
           "id": "bas-prepositions-2",
           "type": "mcq",
-          "prompt": "Which sentence means 'The cat is under the table'?",
+          "prompt": "How are Lena and Musa doing their tasks at the table?",
           "options": [
-            "{{Myaw sen bax mesa.}}",
-            "{{Myaw sen per mesa.}}",
-            "{{Myaw sen in mesa.}}",
-            "{{Myaw sen ex mesa.}}",
-            "{{Myaw sen ton mesa.}}"
+            "{{Lena eskri to yon pensil, mas Musa kata roti yon kaxoke.}}",
+            "{{Musa side ton femsodar, ji Lena no eskri to yon pensil.}}",
+            "{{Lena eskri to ton femsodar, mas Musa kata roti yon kalamu.}}",
+            "{{Musa eskri to yon katatul, mas Lena kata roti yon forke.}}",
+            "{{Lena eskri to yon kalamu, mas Musa side ton mansodar.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Bax}} means under/below.",
-          "passage": null,
-          "dyn": {
-            "kind": "definition",
-            "prompt": "Which sentence means {term}?",
-            "pool": [
-              [
-                "'The cat is under the table'",
-                "Myaw sen bax mesa.",
-                "{{Bax}} means under/below."
-              ],
-              [
-                null,
-                "Myaw sen per mesa.",
-                null
-              ],
-              [
-                null,
-                "Myaw sen in mesa.",
-                null
-              ],
-              [
-                null,
-                "Myaw sen ex mesa.",
-                null
-              ],
-              [
-                null,
-                "Myaw sen ton mesa.",
-                null
-              ],
-              [
-                "'The cat is above the table'",
-                "Myaw sen supra mesa.",
-                "{{Supra}} means above."
-              ],
-              [
-                "'The cat is near the table'",
-                "Myaw sen ner fe mesa.",
-                "{{Ner fe}} means near."
-              ]
-            ]
-          }
+          "correct": 1,
+          "explanation": "{{Yon}} marks a tool or instrument ({{yon kalamu}}, {{yon katatul}}), while {{ton}} marks accompaniment ({{ton femsodar}}). The passage explicitly states {{te no eskri to yon pensil}} and that Musa sits with his sister ({{ton femsodar}}).",
+          "passage": "Lena eskri neo darsu per paper. Te no eskri to yon pensil; te eskri to yon kalamu. Ner fe Lena, Musa side ton femsodar ji kata roti yon katatul."
         },
         {
           "id": "bas-prepositions-3",
           "type": "mcq",
-          "prompt": "Which sentence means 'I write with a pen'?",
+          "prompt": "Which reply from Omar answers Sam's question about where he is going?",
           "options": [
-            "{{Mi eskri yon kalamu.}}",
-            "{{Mi eskri ton kalamu.}}",
-            "{{Mi eskri har kalamu.}}",
-            "{{Mi eskri cel kalamu.}}",
-            "{{Mi eskri per kalamu.}}"
+            "{{No, mi idi cel kitabudom koski mi vole na doxo kitabu.}}",
+            "{{Si, mi le ruata ex kafedom jaledin fe axam.}}",
+            "{{No, mi no sen in bazar, mas mi yam roti nundin.}}",
+            "{{Si, mi idi cel bazar koski mi vole na kari pingo.}}",
+            "{{No, mi somno in somnokamer fe noce ton misu myaw.}}"
           ],
           "correct": 0,
-          "explanation": "{{Yon}} marks the instrument or means: with a pen.",
-          "passage": null,
-          "dyn": {
-            "kind": "definition",
-            "prompt": "Which sentence means {term}?",
-            "pool": [
-              [
-                "'I write with a pen'",
-                "Mi eskri yon kalamu.",
-                "{{Yon}} marks the instrument or means: with a pen."
-              ],
-              [
-                null,
-                "Mi eskri ton kalamu.",
-                null
-              ],
-              [
-                null,
-                "Mi eskri har kalamu.",
-                null
-              ],
-              [
-                null,
-                "Mi eskri cel kalamu.",
-                null
-              ],
-              [
-                null,
-                "Mi eskri per kalamu.",
-                null
-              ],
-              [
-                "'I write to a friend'",
-                "Mi eskri cel doste.",
-                "{{cel}} = to, toward."
-              ],
-              [
-                "'I write about a friend'",
-                "Mi eskri tem doste.",
-                "{{tem}} = about."
-              ],
-              [
-                "'I write without a pen'",
-                "Mi eskri nen kalamu.",
-                "{{nen}} = without."
-              ]
-            ]
-          }
+          "explanation": "Sam asks where Omar is going ({{keloka}}) and guesses {{cel eskol}}. Saying {{No}} and giving a new destination with {{cel}} ({{mi idi cel kitabudom}}) correctly answers a destination question, unlike {{in}} (location) or {{ex}} (out of).",
+          "passage": "Sam: \"Omar, yu idi keloka nundin fe soba? Kam yu idi cel eskol?\" — Omar: \"___\""
         },
         {
           "id": "bas-prepositions-4",
           "type": "mcq",
-          "prompt": "Which sentence means 'She lives in the city'?",
+          "prompt": "What is true about where Ana and Beni live?",
           "options": [
-            "{{Te ogar in xaher.}}",
-            "{{Te ogar cel xaher.}}",
-            "{{Te ogar per xaher.}}",
-            "{{Te ogar yon xaher.}}",
-            "{{Te ogar ex xaher.}}"
+            "{{Beni ogar in day xaher, ji Ana ogar lil baytu in deha.}}",
+            "{{Ana ji Beni ogar sama baytu ner fe day bazar.}}",
+            "{{Ana ogar ner fe bazar, mas Beni ogar in deha.}}",
+            "{{Ana no ogar in xaher, mas Beni ogar ner fe bazar.}}",
+            "{{Beni ogar in sotipul deha, ner fe xaher de Ana.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Ogar}} is intransitive with {{in}} for a location: live in a city.",
-          "passage": null,
-          "dyn": {
-            "kind": "definition",
-            "prompt": "Which sentence means {term}?",
-            "pool": [
-              [
-                "'She lives in the city'",
-                "Te ogar in xaher.",
-                "{{Ogar}} is intransitive with {{in}} for a location: live in a city."
-              ],
-              [
-                null,
-                "Te ogar cel xaher.",
-                null
-              ],
-              [
-                null,
-                "Te ogar per xaher.",
-                null
-              ],
-              [
-                null,
-                "Te ogar yon xaher.",
-                null
-              ],
-              [
-                null,
-                "Te ogar ex xaher.",
-                null
-              ],
-              [
-                "'She lives near the city'",
-                "Te ogar ner fe xaher.",
-                "{{ner fe}} = near."
-              ],
-              [
-                "'She lives outside the city'",
-                "Te ogar ex xaher.",
-                "{{ex}} = out of."
-              ],
-              [
-                "'She lives above the city'",
-                "Te ogar supra xaher.",
-                "{{supra}} = above."
-              ]
-            ]
-          }
+          "correct": 2,
+          "explanation": "{{Ogar}} can be intransitive with {{in}} ({{Ana ogar in day xaher}}) or transitive ({{te ogar lil baytu}}). The passage places Ana close to the market ({{ner fe bazar}}) and Beni in a quiet village ({{in sotikal deha}}) far from the market.",
+          "passage": "Ana ogar in day xaher, ner fe bazar. Beni no ogar in xaher; te ogar lil baytu in sotikal deha, teli fe bazar."
         },
         {
           "id": "bas-prepositions-5",
           "type": "mcq",
-          "prompt": "Which sentence means 'We went out of the house'?",
+          "prompt": "What is the most helpful thing Tom can do before Johan leaves?",
           "options": [
-            "{{Imi le idi ex baytu.}}",
-            "{{Imi le idi in baytu.}}",
-            "{{Imi le idi cel baytu.}}",
-            "{{Imi le idi per baytu.}}",
-            "{{Imi le idi bax baytu.}}"
+            "{{Tom plasi xansia bax bistar ji idi cel somnokamer.}}",
+            "{{Tom klosi dwer ji resta in kokikamer har kopa.}}",
+            "{{Tom idi ex baytu ji no gibe xansia tas Johan.}}",
+            "{{Tom gibe kalamu tas Johan, mas Johan no hare paper.}}",
+            "{{Tom gibe xansia tas Johan leki te idi ex baytu.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Ex}} marks movement out of a place.",
-          "passage": null
+          "correct": 4,
+          "explanation": "Because heavy rain falls outside ({{ex baytu}}) and Johan has no umbrella ({{no hare xansia}}), the helpful action is giving him the umbrella ({{gibe xansia tas Johan}}) before he goes out ({{ex baytu}}).",
+          "passage": "Johan ji Tom side in baytu fe axam. Barix sen day ex baytu, mas Johan no hare xansia. Tom hare xansia in bao, ji Johan vole na idi cel bus."
         },
         {
           "id": "bas-prepositions-6",
@@ -1750,77 +1617,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "bas-comparatives-1",
           "type": "mcq",
-          "prompt": "What does the comparison mean in this sentence?",
+          "prompt": "Which statement is true about Ana and Beni's concert plans?",
           "options": [
-            "My sibling is bigger than me.",
-            "My sibling is smaller than me.",
-            "My sibling is as big as me.",
-            "I am bigger than my sibling.",
-            "My sibling is not big."
+            "{{Beni sen maxmo lao kom Ana, ji Beni hare min tiketo kom Ana.}}",
+            "{{Ana hare dennumer tiketo kom Beni, mas Ana sen minmo lao.}}",
+            "{{Beni sen minmo lao kom Ana, ji Ana hare min tiketo kom Beni.}}",
+            "{{Ana hare max tiketo kom Beni, mas Beni sen maxmo lao kom Ana.}}",
+            "{{Ana ji Beni hare samanumer tiketo, mas Ana sen maxmo lao.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Maxmo day kom mi}} = bigger than me.",
-          "passage": "Misu sodar sen maxmo day kom mi."
+          "correct": 2,
+          "explanation": "The passage says {{Ana sen maxmo lao kom Beni}} (Ana is older) and {{Beni hare max tiketo kom Ana}} (Beni has five tickets to Ana's three). Reversing both comparisons gives {{minmo lao}} for Beni and {{min tiketo}} for Ana, using {{maxmo/minmo}} before adjectives and {{max/min}} before nouns.",
+          "passage": "Ana ji Beni xa idi cel musikaxow fe xanidin. Ana hare tiga tiketo, ji Beni hare lima tiketo. Ana sen maxmo lao kom Beni, mas Beni hare max tiketo kom Ana."
         },
         {
           "id": "bas-comparatives-2",
           "type": "mcq",
-          "prompt": "Which sentence means 'I have more tickets than you'?",
+          "prompt": "What can we conclude from Musa and Lena's lunch?",
           "options": [
-            "{{Mi hare max tiketo kom yu.}}",
-            "{{Mi hare maxmo tiketo kom yu.}}",
-            "{{Mi hare tiketo max kom yu.}}",
-            "{{Mi hare min tiketo kom yu.}}",
-            "{{Mi hare denkwanti tiketo kom yu.}}"
+            "{{Musa le yam max risi kom Lena, mas ete le glu samakwanti sui.}}",
+            "{{Lena le yam max risi kom Musa, ji te le glu min sui kom Musa.}}",
+            "{{Musa le glu max sui kom Lena, fe folo Lena haji sen yamkal.}}",
+            "{{Musa ji Lena le yam samakwanti risi, mas Lena le glu max sui.}}",
+            "{{Lena le yam denkwanti risi kom Musa, fe folo te le sen yamkal.}}"
           ],
           "correct": 0,
-          "explanation": "{{Max}} precedes the noun for 'more tickets'; {{maxmo}} is for adjectives/adverbs.",
-          "passage": null
+          "explanation": "{{Lena le yam min risi kom Musa}} means Lena ate less rice, so Musa ate more rice ({{max risi kom Lena}}). {{Denkwanti sui kom Musa}} means Lena drank as much water as Musa, so both drank {{samakwanti sui}}.",
+          "passage": "Fe midiyam, Musa le yam risi ton pingo in restoran. Lena le yam min risi kom Musa, mas te le glu denkwanti sui kom Musa. Xafe yam, Lena le no sen yamkal, mas Musa haji sen yamkal."
         },
         {
           "id": "bas-comparatives-3",
           "type": "mcq",
-          "prompt": "Which sentence means 'She sings better than me'?",
+          "prompt": "Which reply from Bela accurately answers both of Omar's questions?",
           "options": [
-            "{{Te lala maxmo bon kom mi.}}",
-            "{{Te lala max bon kom mi.}}",
-            "{{Te lala denmo bon kom mi.}}",
-            "{{Te lala minmo bon kom mi.}}",
-            "{{Te lala bon max kom mi.}}"
+            "{{No, mi lala minmo bon kom yu, mas mi xa danse ton yu fe parti.}}",
+            "{{Si, mi lala maxmo bon kom yu, ji mi daymo suki na danse denloka.}}",
+            "{{No, mi lala denmo bon kom yu, ji mi no vole na danse fe parti.}}",
+            "{{No, mi lala minmo bon, mas mi suki na danse in parti ton yu.}}",
+            "{{Si, mi abil na lala maxmo bon, mas mi no vole na danse denloka.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Maxmo}} modifies the adverb {{bon}}: sings better.",
-          "passage": null
+          "correct": 4,
+          "explanation": "The passage establishes that Omar cannot sing well yet, Bela sings very well, and Bela dislikes dancing. Using {{maxmo bon}} confirms Bela's better singing ability, while {{no vole na danse denloka}} accurately answers Omar's invitation to dance at the party.",
+          "passage": "Omar xwexi na lala, mas te no abil na lala bon nun. Bela lala daymo bon, mas te no suki na danse. Omar: \"Bela, kam yu lala maxmo bon kom mi, ji kam yu vole na danse fe parti?\" — Bela: \"___\""
         },
         {
           "id": "bas-comparatives-4",
           "type": "mcq",
-          "prompt": "Which sentence means 'I have as many tickets as you'?",
+          "prompt": "Which statement accurately compares Sam's house and Tim's house?",
           "options": [
-            "{{Mi hare dennumer tiketo kom yu.}}",
-            "{{Mi hare denmo tiketo kom yu.}}",
-            "{{Mi hare denkwanti tiketo kom yu.}}",
-            "{{Mi hare denpul tiketo kom yu.}}",
-            "{{Mi hare max tiketo kom yu.}}"
+            "{{Baytu de Sam sen maxmo day kom baytu de Tim, ji Tim hare min kamer.}}",
+            "{{Tim hare max kamer kom Sam, mas dua baytu hare sama dayya.}}",
+            "{{Baytu de Tim sen minmo day kom baytu de Sam, ji Sam hare max kamer.}}",
+            "{{Sam ji Tim hare samanumer kamer, mas baytu de Sam sen minmo day.}}",
+            "{{Sam hare max kamer kom Tim, mas baytu de Tim sen maxmo day.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Dennumer}} + noun + {{kom}} expresses 'as many ... as'.",
-          "passage": null
+          "correct": 1,
+          "explanation": "{{Denmo day kom}} states that both houses are equally big ({{sama dayya}}), while {{Sam hare min kamer kom Tim}} reverses to {{Tim hare max kamer kom Sam}}.",
+          "passage": "Baytu de Sam sen denmo day kom baytu de Tim, mas Sam hare min kamer kom Tim. Tim ogar ton day famil in sesu baytu, fe folo te haja max kamer."
         },
         {
           "id": "bas-comparatives-5",
           "type": "mcq",
-          "prompt": "Which sentence means 'You eat as much rice as me'?",
+          "prompt": "What is the most natural next sentence about Johan's study progress?",
           "options": [
-            "{{Yu yam denkwanti risi kom mi.}}",
-            "{{Yu yam dennumer risi kom mi.}}",
-            "{{Yu yam denmo risi kom mi.}}",
-            "{{Yu yam max risi kom mi.}}",
-            "{{Yu yam min risi kom mi.}}"
+            "{{Fe folo, Johan xa doxo min kitabu ji te xa wanji moy neo lexi.}}",
+            "{{Johan le karar na no xwexi Globasa ton Nini fe jaxadin.}}",
+            "{{Nini no suki na abyasa Globasa, fe folo ete xa klosi kitabu.}}",
+            "{{Folki te xa duregi na doxo, te xa maxmo bon pala Globasa.}}",
+            "{{Johan hare min watu fe axam, fe folo te xa doxo nil kitabu.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Denkwanti}} + noun + {{kom}} expresses 'as much ... as'.",
-          "passage": null
+          "correct": 3,
+          "explanation": "{{Folki}} expresses proportional progress: the more books Johan reads, the more words he knows than yesterday ({{max kitabu ... max lexi kom jaledin}}). Continuing to read so he speaks better ({{maxmo bon}}) is the only logical continuation.",
+          "passage": "Johan abyasa Globasa moy din ton sesu doste Nini. Folki Johan doxo max kitabu, te jixi max lexi kom jaledin. Nundin fe soba, te le fini dua neo darsu."
         },
         {
           "id": "bas-comparatives-6",
@@ -1911,17 +1778,17 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "bas-word-formation-1",
           "type": "mcq",
-          "prompt": "What does {{bukane}} mean in {{bukane dwer}}?",
+          "prompt": "What did Oliver and Tom see happening to the library door?",
           "options": [
-            "It means the opening door, in the active process of opening.",
-            "It means the closed door, in an inactive state.",
-            "It means the door that was opened by someone.",
-            "It means a door that opens itself permanently.",
-            "It means a small door."
+            "{{Dwer le sen bukado moy watu, mas ete le no vole na inidi to.}}",
+            "{{Oliver le buka dwer cel Tom, ji ete le inidi kitabudom velosi.}}",
+            "{{Dwer le nun bukacu fe satu lima, mas to le xorsen klosido xafe to.}}",
+            "{{Dwer le sen klosido fe satu lima, fe folo nilte le buka to.}}",
+            "{{Tom le klosi dwer xafe satu lima, mas Oliver le resta in kamer.}}"
           ],
-          "correct": 0,
-          "explanation": "{{-ne}} marks an active state or process; {{-do}} marks an inactive state.",
-          "passage": null
+          "correct": 2,
+          "explanation": "The suffix {{-ne}} in {{bukane dwer}} marks an active process (the door was opening, {{le nun bukacu}}), while {{-do}} in {{klosido}} marks an inactive closed state. Because it became closed two minutes later, Oliver and Tom stayed outside.",
+          "passage": "Oliver le ata cel kitabudom ton Tom fe satu lima. Fe denwatu, ete le oko bukane dwer, mas dua minuto xafe to, dwer le sen klosido. Oliver ji Tom le resta ex kitabudom."
         },
         {
           "id": "bas-word-formation-2",
@@ -2084,17 +1951,17 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "bas-word-formation-5",
           "type": "mcq",
-          "prompt": "What can we infer about the door?",
+          "prompt": "What happened between Musa and Nini in the evening?",
           "options": [
-            "The door makes noise while opening but is silent when closed.",
-            "The door is silent while opening but noisy when closed.",
-            "Both the opening door and the closed door are silent.",
-            "The door is closed because it is opening.",
-            "The door is small and quiet."
+            "{{Nini le hahagi Musa yon humorpul hikaye, ji Musa le no xorsomno.}}",
+            "{{Musa le xorsomno in kursi, mas Nini le no haha koski to sen nenmuhim.}}",
+            "{{Nini le xorsomno in kursi, koski Musa le pala bur hikaye.}}",
+            "{{Musa le sen daymo pilodo, ji Nini le vole na hahagi Musa in baytu.}}",
+            "{{Nini le haha kos hikaye de Musa, fe folo Nini le no xorsomno.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Bukane}} uses {{-ne}} for an active process; {{klosido}} uses {{-do}} for an inactive state. {{Sotipul}} means loud; {{sotikal}} means silent.",
-          "passage": "Bukane dwer sen sotipul, mas klosido dwer sen sotikal."
+          "correct": 4,
+          "explanation": "The causative suffix {{-gi}} in {{hahagi}} means \"make someone laugh\": Musa told a funny story so Nini laughed ({{Nini le haha}}). The prefix {{xor-}} in {{xorsomno}} means \"fall asleep\", and {{le no xorsomno}} tells us Nini stayed awake.",
+          "passage": "Fe axam, Nini le sen daymo pilodo in kursi. Musa le vole na hahagi Nini, fe folo Musa le pala un lil humorpul hikaye. Nini le haha multi, ji te le no xorsomno."
         },
         {
           "id": "bas-word-formation-6",
@@ -2224,77 +2091,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "bas-infinitive-1",
           "type": "mcq",
-          "prompt": "Which sentence means 'I like to sing'?",
+          "prompt": "Which reply from Tim matches his likes and abilities?",
           "options": [
-            "{{Mi suki na lala.}}",
-            "{{Mi suki lala.}}",
-            "{{Mi suki na lalala.}}",
-            "{{Mi na suki lala.}}",
-            "{{Mi suki lala na.}}"
+            "{{Mi suki na danse, mas mi no abil na lala ton uyu fe xanidin.}}",
+            "{{Mi no abil na danse, fe folo mi vole na lala ton uyu.}}",
+            "{{Mi abil na danse daymo bon, fe folo mi no vole na lala ton uyu.}}",
+            "{{Mi no suki na lala, ji mi no vole na idi cel parti fe xanidin.}}",
+            "{{Mi musi na danse fe xanidin, koski mi no jixi na lala nun.}}"
           ],
-          "correct": 0,
-          "explanation": "The infinitive complement is marked by {{na}} + verb: {{na lala}}.",
-          "passage": null
+          "correct": 1,
+          "explanation": "Negation goes before the auxiliary: {{no abil na danse}} means \"cannot dance\". Paired with {{suki na lala}}, only Tim's reply declining to dance and choosing to sing ({{vole na lala}}) fits.",
+          "passage": "Tim suki na lala, mas te no abil na danse nun. Lena: \"Tim, kam yu vole na danse or na lala ton imi fe xanidin?\" — Tim: \"___\""
         },
         {
           "id": "bas-infinitive-2",
           "type": "mcq",
-          "prompt": "Which sentence means 'I must run' in standard form?",
+          "prompt": "What must Tom do this evening?",
           "options": [
-            "{{Mi musi na pawbu.}}",
-            "{{Mi musi pawbu na.}}",
-            "{{Mi na musi pawbu.}}",
-            "{{Mi pawbu musi na.}}",
-            "{{Mi musi na pawbu na.}}"
+            "{{Tom no musi na estudi Globasa, fe folo te xa oko filme.}}",
+            "{{Bela musi na estudi Globasa, mas Tom abil na idi cel filmedom.}}",
+            "{{Matre de Tom vole na oko filme ton Bela fe axam in baytu.}}",
+            "{{Tom musi na resta in baytu ji na xwexi Globasa fe axam.}}",
+            "{{Tom no vole na oko filme, koski te no suki na idi ton Bela.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Musi}} is an auxiliary; the infinitive complement takes {{na}} + the dictionary verb.",
-          "passage": null
+          "correct": 3,
+          "explanation": "The auxiliary {{musi}} takes an infinitive phrase with {{na}}: {{te musi na estudi Globasa}}. Although Tom wants to watch a movie ({{vole na oko filme}}), his mother says he must stay home and study.",
+          "passage": "Tom hare muhim eksame fe lunadin. Te vole na oko filme ton Bela nundin fe axam, mas matre de Tom loga ki te musi na estudi Globasa in baytu."
         },
         {
           "id": "bas-infinitive-3",
           "type": "mcq",
-          "prompt": "Which sentence means 'I cannot dance'?",
+          "prompt": "What is true about Ana and Omar at the beach?",
           "options": [
-            "{{Mi no abil na danse.}}",
-            "{{Mi abil no na danse.}}",
-            "{{Mi no na abil danse.}}",
-            "{{Mi abil na no danse.}}",
-            "{{Mi na no abil danse.}}"
+            "{{Ana no jixi na suyon nun, mas Omar vole na alim te fe xanidin.}}",
+            "{{Omar no abil na suyon, fe folo Ana xa alim te in sahel.}}",
+            "{{Ana no suki na idi cel sahel, mas te musi na suyon ton Omar.}}",
+            "{{Ana abil na suyon daymo bon, mas Omar no vole na idi cel sahel.}}",
+            "{{Omar no vole na alim Ana, koski Ana uje abil na suyon bon.}}"
           ],
           "correct": 0,
-          "explanation": "Negation {{no}} precedes the auxiliary {{abil}}; {{na danse}} follows.",
-          "passage": null
+          "explanation": "In the passage, {{Ana no abil na suyon}} puts {{no}} before the auxiliary {{abil}} to state that Ana cannot swim yet, while {{Omar vole na alim Ana}} shows that Omar wants to teach her.",
+          "passage": "Ana no abil na suyon, mas te suki na idi cel sahel ton Omar. Omar abil na suyon daymo bon, ji te vole na alim Ana fe moy xanidin."
         },
         {
           "id": "bas-infinitive-4",
           "type": "mcq",
-          "prompt": "Which sentence means 'She wants to learn Globasa'?",
+          "prompt": "What advice does Musa give to Johan?",
           "options": [
-            "{{Te vole na xwexi Globasa.}}",
-            "{{Te vole xwexi na Globasa.}}",
-            "{{Te na vole xwexi Globasa.}}",
-            "{{Te vole Globasa na xwexi.}}",
-            "{{Te vole na Globasa xwexi.}}"
+            "{{Johan musi na fini moy kitabu in kitabudom fe un nyan.}}",
+            "{{Johan no ingay na doxo hikaye, mas te musi na xwexi to moy axam.}}",
+            "{{Johan ingay na doxo kurto hikaye moy din cel na bon xwexi Globasa.}}",
+            "{{Musa ingay na doxo hikaye tas Johan, koski Johan no abil na doxo.}}",
+            "{{Johan no vole na xwexi Globasa, fe folo Musa no gibe nasiha.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Vole}} takes the infinitive complement {{na xwexi}} Globasa.",
-          "passage": null
+          "correct": 2,
+          "explanation": "{{Ingay}} plus {{na}} expresses advice (\"should\"): {{te ingay na doxo un kurto hikaye moy din}} advises Johan to read a short story every day to learn well, rather than requiring every book or claiming he cannot read.",
+          "passage": "Johan jale xoru na xwexi Globasa. Musa loga tas Johan ki te ingay na doxo un kurto hikaye moy din. Johan vole na bon pala Globasa xafe un nyan."
         },
         {
           "id": "bas-infinitive-5",
           "type": "mcq",
-          "prompt": "What does the speaker want?",
+          "prompt": "What is the most likely next step for Sam and Nini?",
           "options": [
-            "They want to learn to dance, but they cannot dance now.",
-            "They want to dance now, but they cannot learn.",
-            "They can dance but do not want to learn.",
-            "They want to teach dance but cannot.",
-            "They learned to dance and now want to stop."
+            "{{Nini xa peti Sam na alim te, koski Nini no abil na koki supa.}}",
+            "{{Sam xa karar na no koki to, koski te no suki na yam taze supa.}}",
+            "{{Sam ji Nini no hare watu fe zuhuradin, fe folo ete xa resta.}}",
+            "{{Sam xa alim Nini na koki supa in kokikamer fe zuhuradin.}}",
+            "{{Sam xa peti Nini na sahay te na koki supa fe zuhuradin.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Vole na xwexi na danse}} is the infinitive complement; {{no abil na danse}} negates present ability.",
-          "passage": "Mi vole na xwexi na danse, mas mi no abil na danse nun."
+          "correct": 4,
+          "explanation": "Because Sam wants to learn to cook ({{vole na xwexi na koki}}) but cannot cook well yet ({{no abil na bon koki to nun}}), asking the good cook Nini for help on Friday ({{peti Nini na sahay te na koki supa}}) is the only natural continuation.",
+          "passage": "Sam vole na xwexi na koki taze supa, mas te no abil na bon koki to nun. Nini sen bon kokiyen, ji te hare watu fe zuhuradin."
         },
         {
           "id": "bas-infinitive-6",
@@ -2388,77 +2255,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "bas-imperative-1",
           "type": "mcq",
-          "prompt": "Which sentence means 'Run!'?",
+          "prompt": "What is Beni telling Lena to do?",
           "options": [
-            "{{Am pawbu!}}",
-            "{{Pawbu am!}}",
-            "{{Na am pawbu!}}",
-            "{{Yu pawbu am!}}",
-            "{{Am na pawbu!}}"
+            "{{Beni vole ki Lena am resta in estodom ji intizar alo bus.}}",
+            "{{Beni loga ki ete am no inidi bus, koski to sen godomo dyer.}}",
+            "{{Beni swal kam Lena abil na awidi cel baytu fe axam.}}",
+            "{{Beni vole ki Lena am velosi pawbu cel bus nun.}}",
+            "{{Beni loga tas Lena ki te ingay na idi cel baytu velosi.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Am}} marks the command and {{pawbu}} is the intransitive verb run.",
-          "passage": null
+          "correct": 3,
+          "explanation": "The command {{Am pawbu!}} uses {{am}} before the verb to urge Lena to run quickly toward the bus right now ({{am velosi pawbu cel bus}}) before it departs, instead of staying behind at the stop.",
+          "passage": "Beni ji Lena oko bus in dolo, ji to jaxa awidi. Beni loga tas Lena: \"Am pawbu! Eger imi no pawbu, imi xa resta in estodom.\""
         },
         {
           "id": "bas-imperative-2",
           "type": "mcq",
-          "prompt": "Which sentence means 'Let's run!'?",
+          "prompt": "Which suggestion from Ana invites both of them to eat together?",
           "options": [
-            "{{Imi am pawbu!}}",
-            "{{Am imi pawbu!}}",
-            "{{Imi pawbu am!}}",
-            "{{Am pawbu imi!}}",
-            "{{Na imi pawbu!}}"
+            "{{Imi am idi cel restoran ner fe parke cel na yam midiyam!}}",
+            "{{Am idi cel restoran solo, koski mi no sen yamkal nundin.}}",
+            "{{Am no yam nundin, mas am intizar axam in yusu baytu.}}",
+            "{{Mi xa idi cel bazar sol cel na kari pingo tas misu famil.}}",
+            "{{Kam yu am gibe tas mi kufi roti ji fruta in kokikamer?}}"
           ],
           "correct": 0,
-          "explanation": "{{Imi am}} + verb gives a first-person plural command.",
-          "passage": null
+          "explanation": "{{Imi am}} expresses a joint exhortation (\"Let's ...\"), matching the question about what both Oliver and Ana should do. The other replies use a solo command ({{am}}), a negative command ({{am no}}), a solo plan ({{mi xa}}), or a polite request ({{kam yu am}}).",
+          "passage": "Oliver sen yamkal, ji Ana pia le no yam fe soba. Oliver: \"Ana, imi no hare kufi yam in baytu. Keto imi ingay na fale?\" — Ana: \"___\""
         },
         {
           "id": "bas-imperative-3",
           "type": "mcq",
-          "prompt": "Which sentence means 'Don't drink the juice!'?",
+          "prompt": "What does Omar tell Sam about the drinks?",
           "options": [
-            "{{Am no glu jusu!}}",
-            "{{No am glu jusu!}}",
-            "{{Am glu no jusu!}}",
-            "{{Glu am no jusu!}}",
-            "{{No glu am jusu!}}"
+            "{{Omar vole ki Sam am glu lama jusu ji am no glu taze sui.}}",
+            "{{Sam am no glu lama jusu, mas te ingay na glu taze sui.}}",
+            "{{Omar loga ki jusu sen daymo taze, fe folo Sam am glu to.}}",
+            "{{Sam loga tas Omar ki te am no glu sui in den botela.}}",
+            "{{Omar vole ki Sam am kari neo jusu in bazar fe soba.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Am}} + {{no}} + verb gives a negative command.",
-          "passage": null
+          "correct": 1,
+          "explanation": "{{Am no glu den jusu}} is a negative command forbidding Sam from drinking the old juice, while {{Am glu taze sui}} tells him to drink fresh water instead.",
+          "passage": "Omar oko lama jusu per mesa in kokikamer. Te loga tas Sam: \"Am no glu den jusu, koski to no sen taze! Am glu taze sui in botela.\""
         },
         {
           "id": "bas-imperative-4",
           "type": "mcq",
-          "prompt": "Which sentence is a polite request 'Could you help me?'",
+          "prompt": "What is Bela asking Musa to do?",
           "options": [
-            "{{Kam yu am sahay mi?}}",
-            "{{Kam yu sahay am mi?}}",
-            "{{Yu kam am sahay mi?}}",
-            "{{Am kam yu sahay mi?}}",
-            "{{Kam am yu sahay mi?}}"
+            "{{Bela loga ki Musa am no harka sanduku ner fe dwer.}}",
+            "{{Musa swal kam Bela abil na porta sanduku tas te.}}",
+            "{{Bela loga tas Musa ki te am awidi ex baytu velosi.}}",
+            "{{Bela swal kam dwer sen klosido, koski te no oko to.}}",
+            "{{Bela vole ki Musa am porta wazenpul sanduku ton te.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Kam}} + subject + {{am}} + verb forms a polite request.",
-          "passage": null
+          "correct": 4,
+          "explanation": "{{Kam yu am sahay mi ...?}} pairs {{kam}} with {{am}} to form a polite request (\"Could you help me ...?\"). Bela is asking Musa to help carry the heavy boxes together with her.",
+          "passage": "Bela hare dua day wazenpul sanduku, ji te no abil na porta oto sol. Te oko Musa ner fe dwer ji te swal: \"Kam yu am sahay mi cel na porta hin sanduku?\""
         },
         {
           "id": "bas-imperative-5",
           "type": "mcq",
-          "prompt": "What should you do?",
+          "prompt": "What will Johan most likely do next?",
           "options": [
-            "Close the window and do not open the door.",
-            "Open the window and close the door.",
-            "Close the door and do not open the window.",
-            "Open both the window and the door.",
-            "Do not close the window and do not open the door."
+            "{{Johan xa buka janela ji dwer, koski kamer sen termopul.}}",
+            "{{Johan xa klosi dwer, ji te xa no klosi janela.}}",
+            "{{Johan xa klosi janela, ji te xa no buka dwer nun.}}",
+            "{{Johan xa awidi ex baytu ji te xa no klosi janela.}}",
+            "{{Johan xa buka dwer velosi, koski barix jaxa fini.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Am klosi}} is a positive command; {{am no buka}} is a negative command.",
-          "passage": "Am klosi janela, ji am no buka dwer."
+          "correct": 2,
+          "explanation": "Tim gives two instructions: {{Am klosi janela}} (close the window) and {{am no buka dwer}} (do not open the door). Because Johan understands the cold wind and approaching rain, he will close the window and not open the door.",
+          "passage": "Bardipul vento ata in kamer, ji barix jaxa xoru. Tim loga tas Johan: \"Am klosi janela, ji am no buka dwer!\" Johan aham seba de Tim."
         },
         {
           "id": "bas-imperative-6",
@@ -2719,77 +2586,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "wc-noun-verb-1",
           "type": "mcq",
-          "prompt": "In the passage, what is the role of {{doxo}}?",
+          "prompt": "Which reply from Beni fits Ana's questions about his evening?",
           "options": [
-            "In the first sentence it is a verb taking an object; in the second it is a noun serving as subject.",
-            "It is an adjective in both sentences.",
-            "It is a preposition in the first sentence and a conjunction in the second.",
-            "It is a noun in the first sentence and an adverb in the second.",
-            "It is a numeral in both sentences."
+            "{{Mi le no doxo fe axam, koski mi le koki risi tas misu doste.}}",
+            "{{Mi xa doxo kurto kitabu fe jaxadin, mas nun mi sen godomo pilodo.}}",
+            "{{Si, mi le doxo kurto kitabu, ji doxo lefe somno sen daymo bon.}}",
+            "{{No, mi nefra doxo, fe folo mi le lala meli lala ton misu sodar.}}",
+            "{{Ana le doxo lungo suratu fe axam, mas mi le idi cel parke ton bwaw.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Doxo}} is a b word. In {{Mi le doxo lungo kitabu}} it is the verb; in {{Doxo sen bon}} it is the noun subject.",
-          "passage": "Mi le doxo lungo kitabu. Doxo sen bon."
+          "correct": 2,
+          "explanation": "Ana asks what Beni did after dinner and whether he likes reading ({{doxo}}) in the evening. Because Beni just finished a short book ({{le fini kurto kitabu}}), only his reply confirming he read a short book ({{le doxo kurto kitabu}}) and that reading before sleep is good ({{doxo lefe somno sen daymo bon}}) answers both questions.",
+          "passage": "Beni le fini kurto kitabu xafe axamyam. Ana swal te: \"Beni, keto yu le fale xafe axamyam? Kam yu suki doxo fe axam?\" — Beni: \"___\""
         },
         {
           "id": "wc-noun-verb-2",
           "type": "mcq",
-          "prompt": "Which sentence uses {{yam}} as a noun?",
+          "prompt": "What is true about the meal Musa cooked in the kitchen?",
           "options": [
-            "{{Mi le yam roti.}}",
-            "{{Yam sen bon.}}",
-            "{{Imi xa yam in restoran.}}",
-            "{{Te yam pingo.}}",
-            "{{Yu yam keto?}}"
+            "{{Musa le koki bon yam, mas te no vole na yam nun.}}",
+            "{{Yam de Musa le sen bardipul, mas te le yam to.}}",
+            "{{Musa le no koki supa, koski te le no sen yampeldo.}}",
+            "{{Musa sen daymo yampeldo, fe folo te nun yam risi.}}",
+            "{{Musa le koki supa, ji te le daymo velosi yam to.}}"
           ],
-          "correct": 1,
-          "explanation": "{{Yam sen bon}} means 'The food is good.' The other sentences use {{yam}} as the verb 'eat'.",
-          "passage": null
+          "correct": 0,
+          "explanation": "The passage uses {{yam}} both for the meal ({{hin yam sen termopul ji xetocubon}}) and for the action of eating ({{no vole na yam}}). So Musa cooked good food, but does not want to eat now.",
+          "passage": "Musa le koki supa ji risi in kokikamer. Hin yam sen termopul ji xetocubon, mas Musa sen daymo pilodo ji te no vole na yam nundin fe axam."
         },
         {
           "id": "wc-noun-verb-3",
           "type": "mcq",
-          "prompt": "Which sentence uses {{lala}} as a noun?",
+          "prompt": "Why did Sam calm down and fall asleep quickly?",
           "options": [
-            "{{Te lala meli.}}",
-            "{{Lala sen bon.}}",
-            "{{Mi lala in banyo.}}",
-            "{{Imi xa lala ton uyu.}}",
-            "{{Piu lala fe soba.}}"
+            "{{Sam le lala sotipul lala tas Lena, fe folo te le rahatu.}}",
+            "{{Lena le doxo lungo kitabu, mas Sam le no suki hin kitabu.}}",
+            "{{Lala de Lena le sen godomo sotipul, fe folo Sam le wawa.}}",
+            "{{Sam le somno velosi, koski te le yam termopul axamyam.}}",
+            "{{Lala de Lena le sen trankwilo ji sotilil, fe folo Sam le somno.}}"
           ],
-          "correct": 1,
-          "explanation": "{{Lala sen bon}} means 'The song is good.' The others use {{lala}} as the verb 'sing'.",
-          "passage": null
+          "correct": 4,
+          "explanation": "Lena sang a soft song ({{le lala sotilil lala}}), and that song ({{hin lala}}) was very calm ({{daymo trankwilo}}). Because of Lena's calm, soft song, Sam calmed down and fell asleep quickly.",
+          "passage": "Lefe somno, Lena le lala sotilil lala tas sesu juni mansodar Sam. Hin lala le sen daymo trankwilo, fe folo Sam le trankwilocu ji te le somno velosi."
         },
         {
           "id": "wc-noun-verb-4",
           "type": "mcq",
-          "prompt": "In {{Misu botela sen per mesa}}, what is {{botela}} doing?",
+          "prompt": "What did Oliver and Tom do with the bottles, and what is their plan for tomorrow?",
           "options": [
-            "It is a noun acting as the subject of the sentence.",
-            "It is a verb taking {{mesa}} as its object.",
-            "It is an adjective modifying {{mesa}}.",
-            "It is a preposition showing location.",
-            "It is a numeral counting the table."
+            "{{Ete le glu moy jusu jaledin, mas ete no hare safe botela.}}",
+            "{{Ete le woxa des botela, ji jaxadin ete xa botela jusu de pingo.}}",
+            "{{Ete le posxuli des botela, ji jaxadin ete xa kari neo botela.}}",
+            "{{Ete le maydo moy botela in bazar, mas ete le no woxa den botela.}}",
+            "{{Ete le botela jusu de pingo jaledin, mas ete xa resta in baytu.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Botela}} is the subject noun phrase; {{sen}} links it to the prepositional phrase {{per mesa}}.",
-          "passage": null
+          "correct": 1,
+          "explanation": "In the passage, {{botela}} names the containers they washed ({{des safe botela}}) and later names the action of bottling more apple juice tomorrow ({{xa botela max jusu de pingo}}).",
+          "passage": "Oliver le sahay Tom in dukan. Ete le woxa des safe botela ji le plasi taze jusu in den botela. Fe jaxadin, ete xa botela max jusu de pingo."
         },
         {
           "id": "wc-noun-verb-5",
           "type": "mcq",
-          "prompt": "Which gloss pair fits the b word {{doxo}}?",
+          "prompt": "What is the most natural next sentence about Bela's Saturday?",
           "options": [
-            "'reading' / 'read'",
-            "'reading' / 'reader'",
-            "'reading' / 'readable'",
-            "'reading' / 're-read'",
-            "'reading' / 'unreadable'"
+            "{{Bela xa resta in baytu, koski te nefra danse ji sotipul musika.}}",
+            "{{Danse xa okur fe lunadin, fe folo Bela xa no idi cel parke.}}",
+            "{{Bela xa idi cel bahari na suyon, koski te le wanji den danse.}}",
+            "{{Fe xanidin, Bela xa idi cel parke na danse ton sesu doste.}}",
+            "{{Doste de Bela le no invita te, fe folo Bela xa doxo solo.}}"
           ],
-          "correct": 0,
-          "explanation": "The same form {{doxo}} can be a noun ('reading') or a verb ('read'). Reader is {{doxoyen}}, readable is {{doxoible}}, and re-read is {{ridoxo}}.",
-          "passage": null
+          "correct": 3,
+          "explanation": "Bela enjoys dancing ({{suki na danse}}), practiced all week for the big dance event ({{day danse in parke}}), and was invited by her friend. Going to the park on Saturday to dance with her friend ({{na danse ton sesu doste}}) is the only logical continuation.",
+          "passage": "Bela daymo suki na danse ton doste. Fe xanidin, hay day danse in parke ner fe baytu de Bela. Doste de Bela le invita te, ji Bela le abyasa to dur moy safta."
         },
         {
           "id": "wc-noun-verb-6",
@@ -2909,77 +2776,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "wc-adjective-adverb-1",
           "type": "mcq",
-          "prompt": "In the passage, what does {{meli}} modify in each sentence?",
+          "prompt": "What is true about Nini and the shirt Johan gave her?",
           "options": [
-            "It modifies the noun {{kamisa}} in the first sentence and the verb {{danse}} in the second.",
-            "It modifies a verb in both sentences.",
-            "It is a noun in both sentences.",
-            "It is a preposition in the first sentence and a conjunction in the second.",
-            "It modifies an adjective in both sentences."
+            "{{Nini le kari meli kamisa tas Johan, mas te le lala bur.}}",
+            "{{Johan le gibe colo kamisa tas Nini, ji Johan le lala meli.}}",
+            "{{Nini le no labas kamisa de Johan, mas te le danse bon.}}",
+            "{{Kamisa de Nini le sen meli, mas tesu lala le sen daymo bur.}}",
+            "{{Kamisa le sen meli, ji Nini le lala fe meli maner tas moyte.}}"
           ],
-          "correct": 0,
-          "explanation": "Before a noun, {{meli}} is an adjective; after a verb with no object, it is an adverb.",
-          "passage": "Meli kamisa sen per lil kursi. Femyen danse meli."
+          "correct": 4,
+          "explanation": "The passage uses {{meli}} before a noun to describe the shirt ({{meli blue kamisa}}) and after the verb to describe how Nini sang ({{le lala meli}}). That matches both the shirt being pretty and Nini singing in a beautiful way ({{lala in meli maner}}).",
+          "passage": "Johan le kari meli blue kamisa ji te le gibe to tas Nini. Fe xencudin de Nini, Nini le labas den kamisa ji te le lala meli tas moy doste."
         },
         {
           "id": "wc-adjective-adverb-2",
           "type": "mcq",
-          "prompt": "Which sentence places the adjective correctly?",
+          "prompt": "Which statement accurately describes Tim and his bicycle today?",
           "options": [
-            "{{Mi le kari meli kamisa.}}",
-            "{{Mi le kari kamisa meli.}}",
-            "{{Meli mi le kari kamisa.}}",
-            "{{Mi meli le kari kamisa.}}",
-            "{{Mi le kari kamisa sen meli.}}"
+            "{{Duacalun de Tim sen velosi, mas te moywatu hanman yonidi to.}}",
+            "{{Omar le yonidi hanman duacalun de Tim tras dolo ner fe eskol.}}",
+            "{{Duacalun de Tim sen hanman, mas nundin Tim le harka velosi.}}",
+            "{{Tim le no sen dyer nundin, fe folo te le harka daymo hanman.}}",
+            "{{Tim hare neo mobil, mas te le karar na hanman idi cel eskol.}}"
           ],
-          "correct": 0,
-          "explanation": "Adjectives precede their nouns in Globasa, so {{meli kamisa}} is correct.",
-          "passage": null
+          "correct": 2,
+          "explanation": "{{Hanman}} sits before {{duacalun}} to describe a slow bicycle, while {{velosi}} modifies {{yonidi}} (before the verb with object {{to}}) and {{harka}} (after the verb without an object). Thus Tim's bike is slow, yet he moved quickly today.",
+          "passage": "Tim hare hanman duacalun, mas eger te sen dyer, te velosi yonidi to. Nundin, Omar le oko Tim ner fe eskol, ji Tim le harka velosi tras dolo."
         },
         {
           "id": "wc-adjective-adverb-3",
           "type": "mcq",
-          "prompt": "Which sentence uses {{daymo}} correctly?",
+          "prompt": "Why did Ana give Lena a scarf before walking to the market?",
           "options": [
-            "{{Hin baytu sen daymo day.}}",
-            "{{Hin daymo baytu sen day.}}",
-            "{{Hin baytu daymo sen day.}}",
-            "{{Hin baytu sen day daymo.}}",
-            "{{Daymo hin baytu sen day.}}"
+            "{{Klima sen daymo bardipul, ji kotu de Lena no sen kufimo mote.}}",
+            "{{Ex baytu klima sen godomo termopul, fe folo Lena nefra kotu.}}",
+            "{{Lena le gibe daymo mote gardankumax tas Ana koski Ana sen bardipul.}}",
+            "{{Bazar sen daymo ner fe baytu, mas Ana no vole na idi ton Lena.}}",
+            "{{Lena xa yonidi mobil cel bazar, fe folo te no musi labas kotu.}}"
           ],
           "correct": 0,
-          "explanation": "{{Daymo}} is an adverb of degree modifying the adjective {{day}}: {{daymo day}} = very big.",
-          "passage": null
+          "explanation": "{{Daymo}} intensifies both adjectives: the weather is very cold ({{daymo bardipul}}) and Ana gives a very thick scarf ({{daymo mote gardankumax}}). That is because Lena's coat is thin and not thick enough ({{no sen kufimo mote}}) for the cold walk.",
+          "passage": "Ex baytu, klima sen daymo bardipul ji ventopul, mas Lena hare sol dambo kotu. Te vole na idi teli cel bazar ton Ana, fe folo Ana gibe daymo mote gardankumax tas Lena."
         },
         {
           "id": "wc-adjective-adverb-4",
           "type": "mcq",
-          "prompt": "In {{Te pimpan koki in kokikamer}}, what does {{pimpan}} do?",
+          "prompt": "Which reply from Beni fits Sam's question about evening meals?",
           "options": [
-            "It is an adverb saying how often the cooking happens.",
-            "It is an adjective modifying {{te}}.",
-            "It is a noun meaning 'kitchen'.",
-            "It is a preposition showing location.",
-            "It is a tense particle marking the future."
+            "{{Mi nilwatu koki risi, koski mi no suki na koki yam in kokikamer.}}",
+            "{{Mi pimpan koki risi in restoran, mas mi no idi cel bazar.}}",
+            "{{Sam, yu pimpan koki supa in baytu, mas mi no suki supa.}}",
+            "{{No, mi nadir yam in restoran; mi pimpan koki risi in baytu.}}",
+            "{{Si, mi le kari neo kitabu in kitabudom, mas mi no yam denloka.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Pimpan}} means often and modifies the verb {{koki}}.",
-          "passage": null
+          "correct": 3,
+          "explanation": "Sam notes that Beni often cooks rice at home ({{pimpan koki risi in baytu}}) and asks whether he also goes to restaurants often. Replying that he rarely eats at a restaurant and often cooks at home ({{nadir yam in restoran; mi pimpan koki risi in baytu}}) is the only consistent answer.",
+          "passage": "Sam: \"Beni, yu le loga ki yu pimpan koki risi in baytu. Kam yu pimpan idi cel restoran pia?\" — Beni: \"___\""
         },
         {
           "id": "wc-adjective-adverb-5",
           "type": "mcq",
-          "prompt": "Which sentence correctly uses an adjective to modify a noun?",
+          "prompt": "Which statement best matches how Tom works at the library?",
           "options": [
-            "{{Te hare day oko.}}",
-            "{{Te hare oko day.}}",
-            "{{Te hare daymo oko.}}",
-            "{{Te hare oko daymo.}}",
-            "{{Te hare day oko daymo.}}"
+            "{{Kamer sen daymo sotipul, mas Tom velosi ji bur eskri darsu.}}",
+            "{{Kamer no hare multi bursoti, ji Tom bon fini sesu ogarkadya.}}",
+            "{{Tom ore sotipul musika dur xwexi, koski to sahay te.}}",
+            "{{Tom hanman eskri darsu in baytu, mas te no fini ogarkadya.}}",
+            "{{Kitabudom sen daymo sotikal, mas Tom no suki na xwexi to.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Day}} is an adjective and must precede {{oko}}: {{day oko}} = big eyes.",
-          "passage": null
+          "correct": 1,
+          "explanation": "{{Sotikal}} describes a room with little noise ({{no hare multi bursoti}}), which fits why Tom avoids loud music that bothers him ({{lawfen te}}). The adverbs {{hanman}}, {{juipul}}, and {{bon}} show that he writes carefully and finishes his homework well.",
+          "passage": "Tom xwexi Globasa in daymo sotikal kamer in kitabudom, koski bursoti de musika lawfen te. Denloka, Tom hanman ji juipul eskri darsu, ji te bon fini sesu lungo ogarkadya."
         },
         {
           "id": "wc-adjective-adverb-6",
@@ -3072,77 +2939,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "wc-transitive-1",
           "type": "mcq",
-          "prompt": "Which verb is transitive?",
+          "prompt": "Which statement about the book and bread Musa bought is true?",
           "options": [
-            "{{gibe}}",
-            "{{idi}}",
-            "{{side}}",
-            "{{ata}}",
-            "{{garaku}}"
+            "{{Bela le taslum neo kitabu, ji Musa le porta termopul roti.}}",
+            "{{Bela le gibe neo kitabu tas Musa, ji Musa le maydo roti.}}",
+            "{{Musa le gibe termopul roti tas Bela, ji te le porta kitabu.}}",
+            "{{Musa le maydo roti ji kitabu in bazar, mas te le no kari den xey.}}",
+            "{{Bela le kari termopul roti in bazar, ji te le gibe to tas Musa.}}"
           ],
           "correct": 0,
-          "explanation": "{{Gibe}} is class b.oj: it takes a direct object. The others are intransitive.",
-          "passage": null
+          "explanation": "{{Gibe}} marks what moves ({{kitabu}}) and {{tas}} marks the receiver ({{Bela}}). So Bela received the new book ({{taslum neo kitabu}}), while Musa carried the warm bread home.",
+          "passage": "Jaledin, Musa le kari termopul roti ji neo kitabu in bazar. Te le gibe kitabu tas Bela kom hadya, ji te le porta roti cel baytu."
         },
         {
           "id": "wc-transitive-2",
           "type": "mcq",
-          "prompt": "In {{Alimyen le gibe mesaje tas estudiyen}}, what is the direct object?",
+          "prompt": "Which reply from Oliver directly answers Ana's question?",
           "options": [
-            "{{mesaje}}",
-            "{{estudiyen}}",
-            "{{Alimyen}}",
-            "{{tas}}",
-            "no object"
+            "{{Mi le maydo multi ovo ji milko in bazar, mas mi no hare bao.}}",
+            "{{Mi le koki axamyam jaledin, fe folo yu no musi koki to nundin.}}",
+            "{{No, mi le no idi cel dukan, koski mi le xorwala misu bao.}}",
+            "{{Mi le kari ovo, milko, ji taze pingo in dukan cel soba.}}",
+            "{{Ana, keto yu le maydo in dukan fe xanidin ton yusu doste?}}"
           ],
-          "correct": 0,
-          "explanation": "{{Mesaje}} is what is given; {{tas}} marks the recipient {{estudiyen}}.",
-          "passage": null
+          "correct": 3,
+          "explanation": "Ana asks what Oliver bought ({{keto yu le kari}}), using {{kari}} with {{keto}} as its direct object. Only Oliver's answer listing what he purchased ({{le kari ovo, milko, ji taze pingo}}) replies directly.",
+          "passage": "Oliver ata cel baytu ton day bao. Ana swal te: \"Oliver, keto yu le kari in dukan cel sobayam fe jaxadin?\" — Oliver: \"___\""
         },
         {
           "id": "wc-transitive-3",
           "type": "mcq",
-          "prompt": "Which sentence uses {{bujo}} correctly?",
+          "prompt": "What happened to the red ball Johan threw in the yard?",
           "options": [
-            "{{Bwaw le bujo myaw.}}",
-            "{{Bwaw le bujo cel myaw.}}",
-            "{{Bwaw le bujo tas myaw.}}",
-            "{{Bwaw le bujo in myaw.}}",
-            "{{Bwaw le bujo kos myaw.}}"
+            "{{Tim le bujo roso bol, fe folo bwaw le no pawbu tras patyo.}}",
+            "{{Bwaw de Tim le bujo roso bol ji le gibe to tas Johan.}}",
+            "{{Johan le jeti bol per bagor, fe folo bwaw le xorwala to.}}",
+            "{{Bwaw le bujo bol, mas te le no preporta to tas Johan.}}",
+            "{{Johan le gibe yam tas bwaw de Tim, mas te le no jeti bol.}}"
           ],
-          "correct": 0,
-          "explanation": "A direct object needs no preposition: {{bujo myaw}} = caught the cat.",
-          "passage": null
+          "correct": 1,
+          "explanation": "{{Bujo}} names the catching action with direct object {{bol}}, and {{preporta}} shows the dog bringing {{to}} back to Johan ({{tas Johan}}). So Tim's dog caught the red ball and gave it back to Johan.",
+          "passage": "Johan le jeti roso bol tras patyo cel bwaw de Tim. Bwaw le pawbu daymo velosi; te le bujo bol leki bol le preata cel bagor, ji te le preporta to tas Johan."
         },
         {
           "id": "wc-transitive-4",
           "type": "mcq",
-          "prompt": "Which sentence shows an echo-object use?",
+          "prompt": "What is the most natural next sentence about Omar in the morning?",
           "options": [
-            "{{Mi le somno lungo somno.}}",
-            "{{Mi le somno lungo.}}",
-            "{{Mi le somno in lungo.}}",
-            "{{Mi le somno tas lungo.}}",
-            "{{Mi le somno kos lungo.}}"
+            "{{Fe soba, Omar le no somno bon, fe folo te haji sen pilodo.}}",
+            "{{Omar le ergo in patyo dur moy noce, ji te le no yam axamyam.}}",
+            "{{Nini le somno lungo somno, mas Omar le resta in patyo.}}",
+            "{{Omar le wanji na idi cel bistar, fe folo te sen hazuni.}}",
+            "{{Fe soba, Omar sen energipul ji jumbi na sahay Nini nundin.}}"
           ],
-          "correct": 0,
-          "explanation": "The object repeats the verb's own noun: {{somno}} ... {{somno}}. {{Lungo}} is an adjective modifying that object.",
-          "passage": null
+          "correct": 4,
+          "explanation": "The echo-object phrase {{somno lungo somno}} shows that Omar slept a long sleep until morning after a tiring day. Feeling energetic and ready to help Nini ({{energipul ji jumbi na sahay Nini}}) is the only natural continuation.",
+          "passage": "Jaledin, Omar le ergo dur moy din in patyo ji te le sencu daymo pilodo. Xafe termopul axamyam, te le idi jaldi cel bistar ji te le somno lungo somno finfe soba."
         },
         {
           "id": "wc-transitive-5",
           "type": "mcq",
-          "prompt": "What happened to the fish?",
+          "prompt": "What happened to the two fish Beni caught at the sea?",
           "options": [
-            "The speaker caught it and gave it to a sibling.",
-            "The speaker bought it and ate it.",
-            "The speaker saw it and left it in the sea.",
-            "The sibling caught it and gave it to the speaker.",
-            "The speaker gave it to a friend at the bank."
+            "{{Jara le bujo dua mahi, ji te le gibe un mahi tas Lena.}}",
+            "{{Lena le gibe moydua mahi tas jara, fe folo ete no yam mahi.}}",
+            "{{Jara le taslum maxmo lil mahi, ji Lena le hifazi alo mahi.}}",
+            "{{Beni le kari dua mahi in bazar, mas te le xorwala un mahi.}}",
+            "{{Beni le gibe maxmo day mahi tas jara, ji te le hifazi lil mahi.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Bujo}} means catch; {{gibe}} means give; {{tas}} marks the recipient; {{da}} refers back to the fish.",
-          "passage": "Mi le bujo lil mahi in bahari, ji mi le gibe da tas misu sodar."
+          "correct": 2,
+          "explanation": "{{Beni le bujo dua day mahi}} tells us Beni caught two fish, and {{gibe ... tas jara}} shows the neighbor received the smaller one. Because {{hifazi}} means keep or save, Lena kept the other, bigger fish for dinner.",
+          "passage": "Fe soba, Lena le idi cel bahari ton sesu mansodar Beni. Beni le bujo dua day mahi, mas Lena le gibe maxmo lil mahi tas jara ji ete le hifazi maxmo day mahi cel axamyam."
         },
         {
           "id": "wc-transitive-6",
@@ -3256,77 +3123,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "wc-intransitive-1",
           "type": "mcq",
-          "prompt": "Which verb is intransitive?",
+          "prompt": "Which reply from Beni fits Ana's question?",
           "options": [
-            "{{idi}}",
-            "{{gibe}}",
-            "{{kari}}",
-            "{{bujo}}",
-            "{{oko}}"
+            "{{No, mi le idi cel dukan ton misu doste, ji imi le resta denloka.}}",
+            "{{Si, mi le resta in ofisikamer dur hin soba cel na eskri mesaje.}}",
+            "{{Si, mi le preata in dukan, ji fe xafesoba mi le ruata cel ofisikamer.}}",
+            "{{No, mi le side in ofisikamer fe soba, koski dukan le sen klosido.}}",
+            "{{Si, mi le xorsomno in somnokamer, fe folo mi le no preata cel dukan.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Idi}} is class b.nenoj. The other verbs are transitive.",
-          "passage": null
+          "correct": 2,
+          "explanation": "Ana asks whether Beni went to the store ({{idi cel dukan}}) because she did not see him in the office. Only the reply confirming that he arrived at the store ({{preata in dukan}}) and returned to the office ({{ruata cel ofisikamer}}) matches both facts.",
+          "passage": "Ana: \"Beni, kam yu le idi cel dukan fe soba? Mi le no oko yu in ofisikamer.\" — Beni: \"___\""
         },
         {
           "id": "wc-intransitive-2",
           "type": "mcq",
-          "prompt": "Which sentence is correct?",
+          "prompt": "What is true about Oliver's phone?",
           "options": [
-            "{{Mi le idi cel eskol.}}",
-            "{{Mi le idi eskol.}}",
-            "{{Mi le idi tas eskol.}}",
-            "{{Mi le idi kos eskol.}}",
-            "{{Mi le idi yon eskol.}}"
+            "{{Ciberfon de Oliver loka bax sofa, no per mesa in yamkamer.}}",
+            "{{Ciberfon de Tom loka per mesa in yamkamer, ner fe lampu.}}",
+            "{{Oliver le ewreka ciberfon de Sam per sofa in somnokamer.}}",
+            "{{Ciberfon de Oliver loka supra mesa, teli fe kamer de Tom.}}",
+            "{{Sam le plasi ciberfon de Oliver in sanduku bax mesa.}}"
           ],
           "correct": 0,
-          "explanation": "{{Idi}} is intransitive; the destination is marked with {{cel}}.",
-          "passage": null
+          "explanation": "The intransitive verb {{loka}} takes prepositional locations rather than a direct object: it is not {{per mesa in yamkamer}}, and Sam found it {{bax sofa}}.",
+          "passage": "Ciberfon de Oliver no loka per mesa in yamkamer. Sam le ewreka to bax sofa in kamer de Tom, ner fe lil lampu."
         },
         {
           "id": "wc-intransitive-3",
           "type": "mcq",
-          "prompt": "In {{Nini side in kokikamer}}, what is {{in kokikamer}}?",
+          "prompt": "What happened to Musa's toy boat in the park?",
           "options": [
-            "a prepositional phrase",
-            "a direct object",
-            "the subject",
-            "an adjective phrase",
-            "a copula complement"
+            "{{Lena le garakugi lilnavi de Musa koski te le sen gadibu.}}",
+            "{{Musa le garakugi lilnavi de Lena durki hay day barix.}}",
+            "{{Lilnavi de Musa le resta per hosu, ji to le no garaku.}}",
+            "{{Lena le porta lilnavi de Musa ex hosu lefe barix.}}",
+            "{{Lilnavi le garaku in hosu, mas Lena le no kosa to.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Side}} is intransitive, so {{in kokikamer}} is a locative prepositional phrase, not an object.",
-          "passage": null
+          "correct": 4,
+          "explanation": "Intransitive {{garaku}} describes the boat sinking on its own, while causative {{garakugi}} means making something sink. Because {{Lena le no garakugi to}} and rain filled the boat with water, Lena did not cause the sinking.",
+          "passage": "In parke, lilnavi de Musa le garaku in hosu. Lena le no garakugi to; le hay day barix dur dua satu, fe folo sui le pulgi to."
         },
         {
           "id": "wc-intransitive-4",
           "type": "mcq",
-          "prompt": "Which sentence uses {{loka}} correctly?",
+          "prompt": "What is the most natural next event for Bela and Omar?",
           "options": [
-            "{{Misu botela loka per mesa.}}",
-            "{{Misu botela loka mesa.}}",
-            "{{Misu botela loka tas mesa.}}",
-            "{{Misu botela loka cel mesa.}}",
-            "{{Misu botela loka yon mesa.}}"
+            "{{Bela le ruidi cel baytu lefe satu sabe cel na somno.}}",
+            "{{Fe folo, Omar le intizar Bela in trendom finki te le preata.}}",
+            "{{Bela le preata in trendom lefe satu sabe ton Omar.}}",
+            "{{Omar le awidi ex trendom fe satu sisa, leki bus le esto.}}",
+            "{{Bela le resta in bus dur moy din, ji Omar le idi cel eskol.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Loka}} is intransitive here; {{per mesa}} is a location phrase, not a direct object.",
-          "passage": null
+          "correct": 1,
+          "explanation": "Bela left home ({{xoridi ex baytu}}) to meet with Omar ({{tonata ton Omar}}), but arrived an hour after the bus stopped. Waiting at the station until Bela arrived ({{finki te le preata}}) is the only natural continuation.",
+          "passage": "Bela le xoridi ex baytu fe satu sabe cel na tonata ton Omar in trendom. Mas bus le esto in dolo, fe folo Bela le preata xafe un satu."
         },
         {
           "id": "wc-intransitive-5",
           "type": "mcq",
-          "prompt": "Where did the child sit?",
+          "prompt": "Where was Nini when Johan found them?",
           "options": [
-            "The child sat on a chair under a big tree.",
-            "The child sat on a chair inside the house.",
-            "The child stood under a big tree.",
-            "The child went to a chair in the park and stood on it.",
-            "The child sat on a big tree in the park."
+            "{{Nini le estay ner fe dwer in kokikamer, ton Johan.}}",
+            "{{Nini le xorside per sofa in yamkamer dur moy axam.}}",
+            "{{Nini le somno per bistar in somnokamer de Johan.}}",
+            "{{Nini le xorsomno in somnokamer, bax day mesa.}}",
+            "{{Nini le awidi ex baytu cel na side in parke.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Idi cel}} means go to; {{side per}} means sit on; {{bax}} means under.",
-          "passage": "Nini le idi cel parke, ji te le side per kursi bax day drevo."
+          "correct": 3,
+          "explanation": "Each intransitive posture verb pairs with a prepositional location: Nini did not stand {{in kokikamer}} or sit {{per sofa}}, and Johan found them having fallen asleep {{bax day mesa in somnokamer}}.",
+          "passage": "Fe axam, Johan le xerca Nini in moy kamer de baytu. Nini le no estay in kokikamer ji le no xorside per sofa. Fe fini, Johan le ewreka Nini: te le xorsomno bax day mesa in somnokamer."
         },
         {
           "id": "wc-intransitive-6",
@@ -3451,77 +3318,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "wc-ambitransitive-1",
           "type": "mcq",
-          "prompt": "What does the passage demonstrate about {{interes}}?",
+          "prompt": "What is true about Tom's feelings toward the book and the movie?",
           "options": [
-            "It is ambitransitive: it takes an object in the first sentence and is used intransitively in the second.",
-            "It is intransitive in both sentences.",
-            "It is a noun in both sentences.",
-            "It is a copula in both sentences.",
-            "The second sentence is ungrammatical because {{interes}} needs an object."
+            "{{Tom le interes Ana tem bahari, fe folo ete le doxo kitabu.}}",
+            "{{Kitabu tem bahari le interes Ana, mas Tom le no oko filme.}}",
+            "{{Tom le sen interesdo tem filme, mas te le no suki kitabu.}}",
+            "{{Filme le no interes Tom, fe folo te le karar na doxo kitabu.}}",
+            "{{Tom le interes tem kitabu, mas filme tem bahari le pilo te.}}"
           ],
-          "correct": 0,
-          "explanation": "The same verb can be transitive ({{interes mi}}) or intransitive ({{mi interes tem}} ...).",
-          "passage": "Filme le interes mi. Mi interes tem filme."
+          "correct": 2,
+          "explanation": "{{interes}} works both ways: {{Tom le no interes tem to}} says Tom was not interested in the book, while {{Filme tem bahari le day interes Tom}} makes the movie the cause of his interest. So Tom was interested in the movie ({{sen interesdo tem filme}}) but not the book.",
+          "passage": "Ana le gibe neo kitabu tas Tom, mas Tom le no interes tem to. Filme tem bahari le day interes Tom, fe folo te le oko to fe axam."
         },
         {
           "id": "wc-ambitransitive-2",
           "type": "mcq",
-          "prompt": "Which sentence uses {{pilo}} transitively?",
+          "prompt": "What is true about Sam and Lena after the morning?",
           "options": [
-            "{{Tesu ergo le pilo te.}}",
-            "{{Te le pilo.}}",
-            "{{Te sen pilodo.}}",
-            "{{Te pilo tem ergo.}}",
-            "{{Te le pilo in ergo.}}"
+            "{{Sam le pilo Lena fe soba, fe folo Lena le no idi cel bazar.}}",
+            "{{Lena le amusa Sam in parke, mas neo filme le pilo Lena.}}",
+            "{{Sam le idi cel parke fe soba, koski ergo le no pilo te.}}",
+            "{{Neo filme le day pilo Lena, fe folo te le xorleta in baytu.}}",
+            "{{Sam le sen pilodo kos ergo, mas Lena le sen amusado kos filme.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Tesu ergo}} is the subject and {{te}} is the direct object: 'His work tired him.'",
-          "passage": null
+          "correct": 4,
+          "explanation": "In {{Ergo in bazar le day pilo Sam}}, the work is the cause tiring Sam ({{sen pilodo kos ergo}}). In {{Neo filme le day amusa Lena}}, the movie entertains Lena ({{sen amusado kos filme}}), and {{te le no xorpilo}} confirms she did not get tired.",
+          "passage": "Ergo in bazar le day pilo Sam fe soba, mas Lena le amusa fe axam. Neo filme le day amusa Lena, fe folo te le no xorpilo."
         },
         {
           "id": "wc-ambitransitive-3",
           "type": "mcq",
-          "prompt": "Which sentence means 'The door opened'?",
+          "prompt": "Which reply from Beni fits Musa's question about the window?",
           "options": [
-            "{{Dwer le bukacu.}}",
-            "{{Dwer le bukagi.}}",
-            "{{Dwer le buka dwer.}}",
-            "{{Dwer le sen buka.}}",
-            "{{Dwer le buka tas.}}"
+            "{{Si, mi le klosi janela fe soba, fe folo kamer nun sen termopul.}}",
+            "{{No, mi le no buka to; janela le bukacu kos velosi vento.}}",
+            "{{Si, mi le buka dwer in somnokamer, mas janela le klosicu.}}",
+            "{{No, vento le no ata in kamer, koski dwer le sen klosido.}}",
+            "{{Si, mi le buka janela, mas kamer le termocu xafe un minuto.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Bukacu}} is the intransitive form 'become open'. {{Bukagi}} would be causative.",
-          "passage": null
+          "correct": 1,
+          "explanation": "Musa asks whether Beni opened the window ({{buka janela}}). Answering with {{mi le no buka to}} and {{janela le bukacu kos velosi vento}} denies acting on it and explains that the window came open on its own because of strong wind.",
+          "passage": "Musa: \"Beni, kam yu le buka janela in yamkamer? Bardipul vento nun ata in kamer.\" — Beni: \"___\""
         },
         {
           "id": "wc-ambitransitive-4",
           "type": "mcq",
-          "prompt": "Which sentence uses {{buka}} transitively?",
+          "prompt": "Why did Oliver heat the soup before Bela ate?",
           "options": [
-            "{{Femyen le buka janela.}}",
-            "{{Janela le bukacu.}}",
-            "{{Femyen le bukacu janela.}}",
-            "{{Femyen le buka cel janela.}}",
-            "{{Femyen le buka tas janela.}}"
+            "{{Supa le sen godomo termopul, fe folo Oliver le bardi to.}}",
+            "{{Bela le bardi supa per mesa leki te le preata in baytu.}}",
+            "{{Supa le termocu dur un satu, fe folo Bela le no vole to.}}",
+            "{{Supa le sen bardipul, koski Bela le no preata jaldi.}}",
+            "{{Oliver le wanji na koki supa, fe folo pyale le sen kal.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Buka}} takes {{janela}} directly as its object: 'The woman opened the window.'",
-          "passage": null
+          "correct": 3,
+          "explanation": "Because Bela arrived an hour later, the soup cooled down on its own ({{bardicu}}), becoming cold ({{sen bardipul}}). That is why Oliver heated it ({{termo to}}) before the meal.",
+          "passage": "Oliver le koki supa fe axam, mas Bela le preata xafe un satu. Supa le bardicu per mesa, fe folo Oliver le termo to lefe yam."
         },
         {
           "id": "wc-ambitransitive-5",
           "type": "mcq",
-          "prompt": "Which pair is correctly matched?",
+          "prompt": "What is the most natural thing Omar says when entering the kitchen?",
           "options": [
-            "{{Fini}} is ambitransitive: it can mean 'finish something' or 'end'.",
-            "{{Fini}} is only intransitive and never takes an object.",
-            "{{Fini}} is only a noun and cannot be a verb.",
-            "{{Fini}} is a preposition meaning 'before'.",
-            "{{Fini}} is an auxiliary verb meaning 'must'."
+            "{{Johan, kam yu le kasiru to, or glasu le sokutu per dixan?}}",
+            "{{Johan, kam yu le kari neo mesa cel na plasi yusu glasu?}}",
+            "{{Johan, am buka janela, koski kokikamer sen godomo termopul.}}",
+            "{{Johan, kam yu le plasi yusu glasu in sanduku bax mesa?}}",
+            "{{Johan, mi le kasiru yusu glasu fe axam in somnokamer.}}"
           ],
           "correct": 0,
-          "explanation": "{{Fini}} is patientive ambitransitive: {{Alimyen fini darsu}} vs {{Darsu fini}}.",
-          "passage": null
+          "explanation": "Omar only heard the sound and did not see the glass fall and break ({{kasirucu}}). Asking whether Johan broke it ({{kasiru to}}) or whether it fell onto the floor ({{sokutu per dixan}}) directly fits what Omar just walked into.",
+          "passage": "Fe soba, glasu de Johan le sokutu of mesa, ji to le kasirucu per dixan. Omar le no oko to, mas te le ore soti, fe folo te le ata in kokikamer."
         },
         {
           "id": "wc-ambitransitive-6",
@@ -3615,108 +3482,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "wc-function-1",
           "type": "mcq",
-          "prompt": "In {{Moy nini doxo}}, what is {{moy}}?",
+          "prompt": "What is true about the learners in Ana's class?",
           "options": [
-            "a determiner",
-            "a pronoun",
-            "a preposition",
-            "a tense particle",
-            "a numeral"
+            "{{Ban xwexiyen le fini sama kitabu, mas Tim le doxo nil kitabu.}}",
+            "{{Moy xwexiyen le fini sama kitabu fe axam in kitabudom.}}",
+            "{{Nilte in darsu le fini kitabu, mas moyte le doxo sama kitabu.}}",
+            "{{Moy xwexiyen le doxo alo kitabu, ji Tim le fini moyto.}}",
+            "{{Tim le doxo sama kitabu in kitabudom ton moy xwexiyen.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Moy}} is a determiner and must be followed by a noun: {{moy nini}} = every child.",
-          "passage": null
+          "correct": 2,
+          "explanation": "The determiners {{moy}}, {{sama}}, {{nil}}, and {{alo}} match the pronouns {{moyte}} and {{nilte}}: every learner read the same book ({{moy xwexiyen le doxo sama kitabu}}), and no one finished it ({{nilte in darsu le fini kitabu}}).",
+          "passage": "In darsu de Ana, moy xwexiyen le doxo sama kitabu, mas nil xwexiyen le fini to. Fe axam, Tim le doxo alo kitabu in kitabudom."
         },
         {
           "id": "wc-function-2",
           "type": "mcq",
-          "prompt": "In {{Mi le idi cel eskol}}, what is {{cel}}?",
+          "prompt": "What happened during Lena and Sam's trip to the market?",
           "options": [
-            "{{Cel}} is a preposition marking the destination.",
-            "{{Cel}} is a direct object marker.",
-            "{{Cel}} is a conjunction meaning 'but'.",
-            "{{Cel}} is a tense particle marking the past.",
-            "{{Cel}} is a pronoun meaning 'we'."
+            "{{Lena le idi cel bazar nenton Sam, ji te le kari roti tas Sam.}}",
+            "{{Lena le ata har pesa, fe folo te le kari jubin tas Sam.}}",
+            "{{Sam le idi cel bazar nenton Lena, koski Lena le sen pilodo.}}",
+            "{{Lena le kari roti ji jubin tas Sam, mas Sam le no idi ton te.}}",
+            "{{Sam le kari yam tas Lena, koski Lena le no hare pesa in bazar.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Cel}} is a preposition: {{cel eskol}} = to school.",
-          "passage": null
+          "correct": 4,
+          "explanation": "{{ton Sam}} tells us Lena went with Sam, {{nenhar pesa}} tells us she arrived without money, and {{tas Lena}} marks Lena as the recipient of the food Sam bought. Thus Sam bought food for Lena because she had no money.",
+          "passage": "Lena le idi cel bazar ton Sam, mas Lena le ata nenhar pesa. Fe folo, Sam le kari roti ji jubin tas Lena."
         },
         {
           "id": "wc-function-3",
           "type": "mcq",
-          "prompt": "Which sentence uses a conjunction correctly?",
+          "prompt": "Which reply from Oliver matches what Musa offered?",
           "options": [
-            "{{Mi suki kafe ji cay.}}",
-            "{{Mi suki kafe ton cay.}}",
-            "{{Mi suki kafe cel cay.}}",
-            "{{Mi suki kafe tas cay.}}",
-            "{{Mi suki kafe per cay.}}"
+            "{{Mi vole kafe har milko, koski mi no suki kafe nenhar milko.}}",
+            "{{Am gibe cay tas mi, koski mi no suki kafe nenhar milko.}}",
+            "{{Mi no vole kafe, ji mi no vole cay; am gibe milko tas mi.}}",
+            "{{Eger yu hare kafe, am gibe milko ji jusu tas mi fe soba.}}",
+            "{{Mi vole kafe har jusu, koski mi no suki cay fe soba.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Ji}} joins the two nouns. {{Ton}} means 'together with' and would change the meaning.",
-          "passage": null
+          "correct": 1,
+          "explanation": "Musa offers both coffee and tea ({{iji kafe ji cay}}) but explicitly states he has no milk ({{mas mi no hare milko}}). Asking for tea because he dislikes coffee without milk ({{Am gibe cay tas mi, koski mi no suki kafe nenhar milko}}) is the only matching reply.",
+          "passage": "Musa: \"Oliver, kam yu vole kafe or cay? Mi hare iji kafe ji cay, mas mi no hare milko.\" — Oliver: \"___\""
         },
         {
           "id": "wc-function-4",
           "type": "mcq",
-          "prompt": "What does the passage tell us?",
+          "prompt": "Why could Tom not find his bag in the bedroom?",
           "options": [
-            "The speaker went to the bank with a sibling but did not find their father.",
-            "The speaker went to the bank with their father and found a sibling.",
-            "The speaker's sibling went to the bank to find the speaker.",
-            "The speaker found their father at the bank with a sibling.",
-            "The speaker did not go to the bank because their father was there."
+            "{{Tom le porta bao de Bela cel busdom lefe yam.}}",
+            "{{Bela le plasi bao de Tom bax mesa in yamkamer.}}",
+            "{{Tom le wanji sesu bao in busdom fe soba ton Bela.}}",
+            "{{Bela le porta bao de Tom cel busdom xafe yam.}}",
+            "{{Bela le porta sesu bao, mas Tom le hare bao de Bela.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Le}} marks past; {{cel}} marks destination; {{ton}} means together with; {{mas}} is but; no negates {{ewreka}}.",
-          "passage": "Mi le idi cel banko ton misu sodar, mas imi no le ewreka misu patre."
+          "correct": 3,
+          "explanation": "In Globasa, {{sesu}} refers back to the clause's own subject (so Tom searches for his own bag), whereas {{tesu}} refers to someone else (so Bela took Tom's bag to the bus station).",
+          "passage": "Bela le visita Tom fe axam. Xafe yam, Bela le porta tesu bao cel busdom, mas Tom le xerca sesu bao in somnokamer."
         },
         {
           "id": "wc-function-5",
           "type": "mcq",
-          "prompt": "Which word is a pronoun?",
+          "prompt": "What will Nini and Johan most likely do this evening?",
           "options": [
-            "{{ete}}",
-            "{{cel}}",
-            "{{moy}}",
-            "{{tiga}}",
-            "{{ji}}"
+            "{{Ete xa resta in baytu, koski xa hay barix fe axam.}}",
+            "{{Ete xa idi cel parke, koski nil megu sen in asman.}}",
+            "{{Nini le idi cel parke jaledin, mas Johan le somno.}}",
+            "{{Ete xa no resta in baytu, eger hay barix fe axam.}}",
+            "{{Johan xa xorsomno in parke, durki hay barix fe noce.}}"
           ],
           "correct": 0,
-          "explanation": "{{Ete}} is the animate plural pronoun 'they'. {{Cel}} is a preposition, {{moy}} a determiner, {{tiga}} a numeral, and {{ji}} a conjunction.",
-          "passage": null,
-          "dyn": {
-            "kind": "definition",
-            "prompt": "Which word is {term}?",
-            "pool": [
-              [
-                "a pronoun",
-                "ete",
-                "{{Ete}} is the animate plural pronoun 'they'. {{Cel}} is a preposition, {{moy}} a determiner, {{tiga}} a numeral, and {{ji}} a conjunction."
-              ],
-              [
-                "a preposition",
-                "cel",
-                "{{Cel}} means 'to, toward' and marks a destination."
-              ],
-              [
-                "a determiner",
-                "moy",
-                "{{Moy}} means 'every' and must be followed by a noun."
-              ],
-              [
-                "a numeral",
-                "tiga",
-                "{{Tiga}} is the number three."
-              ],
-              [
-                "a conjunction",
-                "ji",
-                "{{Ji}} joins words and phrases: 'and'."
-              ]
-            ]
-          }
+          "explanation": "The conditional {{eger}} sets the rule ({{xa no idi cel parke}} if it rains), and the heavy clouds and strong wind point to rain this evening. Staying indoors because it will rain ({{Ete xa resta in baytu, koski xa hay barix fe axam}}) follows logically.",
+          "passage": "Eger hay barix fe axam, Nini xa no idi cel parke ton Johan. Nun day megu sen in asman, ji vento sen daymo velosi."
         },
         {
           "id": "wc-function-6",
@@ -3979,77 +3815,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "syn-svo-1",
           "type": "mcq",
-          "prompt": "How do the two sentences differ in meaning?",
+          "prompt": "In the poem Musa read to Oliver, what actually happened in the garden?",
           "options": [
-            "The first says the father kisses the mother; the second says the mother kisses the father.",
-            "Both sentences mean the same thing because Globasa has free word order.",
-            "The first is passive and the second is active.",
-            "The second is ungrammatical because {{matre}} cannot be a subject.",
-            "The first has no direct object."
+            "{{Lil myaw le takibu day bwaw, fe folo bwaw le awpawbu ex jarden.}}",
+            "{{Day bwaw le takibu lil myaw, ji myaw le velosi idi of jarden.}}",
+            "{{Day bwaw ji lil myaw le takibu kargux in parke fe axam.}}",
+            "{{Lil myaw le ewreka day bwaw in jarden, mas bwaw le somno.}}",
+            "{{Day bwaw le intizar lil myaw ner fe dwer, koski myaw le somno.}}"
           ],
-          "correct": 0,
-          "explanation": "With the same verb and {{no el}}, changing the positions of {{patre}} and {{matre}} changes who kisses whom.",
-          "passage": "Patre mwa matre. Matre mwa patre."
+          "correct": 1,
+          "explanation": "The object marker {{el}} opens the clause with the direct object (O-S-V), so {{el lil myaw}} is the one being chased and {{day bwaw}} is the subject doing the chasing. Therefore the big dog chased the little cat, and the cat ran out of the garden.",
+          "passage": "Fe axam, Musa le doxo lama poema tas Oliver. In poema, el lil myaw day bwaw le takibu in jarden, mas myaw le velosi awpawbu."
         },
         {
           "id": "syn-svo-2",
           "type": "mcq",
-          "prompt": "Which sentence means 'The dog caught the cat' in canonical SVO order?",
+          "prompt": "Which statement matches what Ana saw in the park?",
           "options": [
-            "{{Bwaw le bujo myaw.}}",
-            "{{Bwaw le myaw bujo.}}",
-            "{{Bujo bwaw le myaw.}}",
-            "{{Myaw le bujo bwaw.}}",
-            "{{El myaw bwaw le bujo.}}"
+            "{{Lil myaw le bujo day bwaw ner fe drevo in parke fe soba.}}",
+            "{{Bwaw le yao lil myaw, ji bwaw le awpawbu cel baytu de Ana.}}",
+            "{{Beni le bujo bwaw in parke, fe folo Ana le oko lil myaw.}}",
+            "{{Bwaw le bujo myaw, mas myaw le yao te ji le idi cel ogar de Beni.}}",
+            "{{Myaw le no yao bwaw; te le sol intizar bwaw ner fe dwer.}}"
           ],
-          "correct": 0,
-          "explanation": "Subject {{bwaw}}, verb {{bujo}}, object {{myaw}}.",
-          "passage": null
+          "correct": 3,
+          "explanation": "Globasa uses strict Subject–Verb–Object order: {{Bwaw le bujo lil myaw}} means the dog caught the cat, and {{myaw le yao bwaw}} means the cat bit the dog before running to Beni's home.",
+          "passage": "Fe soba, Ana le oko bwaw in parke. Bwaw le bujo lil myaw ner fe drevo, mas myaw le yao bwaw ji le awpawbu cel baytu de Beni."
         },
         {
           "id": "syn-svo-3",
           "type": "mcq",
-          "prompt": "Which sentence correctly uses {{el}} for O-S-V order?",
+          "prompt": "Which reply from Nini accurately answers Lena's question about the notebook?",
           "options": [
-            "{{El matre patre mwa.}}",
-            "{{Matre el patre mwa.}}",
-            "{{El matre mwa patre.}}",
-            "{{Patre mwa el matre.}}",
-            "{{Matre mwa patre el.}}"
+            "{{Bela le gibe daftari tas alimyen, ji Tom le gibe kalamu tas te.}}",
+            "{{Alimyen le gibe neo daftari tas Bela lefe darsu in darsukamer.}}",
+            "{{Tom le gibe neo daftari tas Bela, ji Bela le gibe kalamu tas mi.}}",
+            "{{Alimyen le kari neo daftari in dukan, fe folo nilte le gibe to.}}",
+            "{{Bela le wanji daftari in baytu, fe folo te le gibe kalamu tas alimyen.}}"
           ],
           "correct": 0,
-          "explanation": "{{El}} marks {{matre}} as the object; {{patre}} remains the subject before the verb.",
-          "passage": null
+          "explanation": "Lena asks {{kete le gibe neo daftari tas alimyen}} (who gave the notebook to the teacher). Only {{Bela le gibe daftari tas alimyen}} keeps the right subject, direct object, and {{tas}}-marked recipient while matching Tom holding the pen.",
+          "passage": "Lena: \"Nini, kete le gibe neo daftari tas alimyen in darsukamer? Mi le oko Tom ton kalamu, mas mi le no oko daftari.\" — Nini: \"___\""
         },
         {
           "id": "syn-svo-4",
           "type": "mcq",
-          "prompt": "In {{Alimyen le gibe mesaje tas estudiyen}}, which part is the object?",
+          "prompt": "According to the song Sam wrote for Johan, who helped whom during the difficult class?",
           "options": [
-            "{{mesaje}} is the direct object and {{tas estudiyen}} is the recipient phrase.",
-            "{{estudiyen}} is the direct object and {{mesaje}} is the recipient.",
-            "{{Alimyen}} is the object.",
-            "{{tas}} is the object.",
-            "The sentence has no object."
+            "{{Sam le sahay Tim dur katina darsu, fe folo Tim le no wanji to.}}",
+            "{{Johan le sahay Sam ji Tim in eskol, mas Sam le wanji den sahay.}}",
+            "{{Sam le sahay Johan dur katina darsu, ji Tim le oko ete denloka.}}",
+            "{{Nilte le sahay Sam dur katina darsu, fe folo Sam le sencu hazuni.}}",
+            "{{Tim le sahay Sam in katina darsu, ji Sam le xukra Tim fe axam.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Mesaje}} is what is given; {{tas}} marks the recipient {{estudiyen}}.",
-          "passage": null
+          "correct": 4,
+          "explanation": "In {{Tim el Sam le sahay}}, the S-O-V marker {{el}} flags {{Sam}} as the direct object, so {{Tim}} is the subject who helped {{Sam}}.",
+          "passage": "Sam le eskri lala tas Johan. In lala, Tim el Sam le sahay dur katina darsu, ji Sam le no wanji den bon sahay."
         },
         {
           "id": "syn-svo-5",
           "type": "mcq",
-          "prompt": "Which sentence keeps the direct object immediately after the verb?",
+          "prompt": "What is the most natural next sentence about Bela and Omar?",
           "options": [
-            "{{Mi le kari roti in dukan.}}",
-            "{{Mi le kari in dukan roti.}}",
-            "{{Mi le in dukan kari roti.}}",
-            "{{Mi kari roti le in dukan.}}",
-            "{{Mi le roti kari in dukan.}}"
+            "{{Omar le koki supa tas Bela, fe folo Bela le doxo kitabu in dukan.}}",
+            "{{Omar le no ata cel baytu, fe folo Bela le gibe kitabu tas dukan.}}",
+            "{{Fe axam, Omar le xorata, le yam supa, ji le oko kitabu per mesa.}}",
+            "{{Bela le wanji kitabu in parke, fe folo te le xerca to dur dua satu.}}",
+            "{{Omar le doxo kitabu in kokikamer lefe soba, fe folo Bela le kari supa.}}"
           ],
-          "correct": 0,
-          "explanation": "The object {{roti}} follows {{kari}}; the locative phrase follows the object.",
-          "passage": null
+          "correct": 2,
+          "explanation": "In SVO order with trailing prepositional phrases, {{te le plasi kitabu per mesa}} puts the book on the table, and {{le koki tami supa tas Omar}} prepares soup for Omar. Omar arriving, eating the soup, and seeing the book on the table is the only consistent continuation.",
+          "passage": "Bela le doxo lungo kitabu in kokikamer fe soba. Xafe un satu, te le plasi kitabu per mesa ji le koki tami supa tas Omar."
         },
         {
           "id": "syn-svo-6",
@@ -4163,77 +3999,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "syn-adjective-1",
           "type": "mcq",
-          "prompt": "In the sentence, what does {{daymo}} modify?",
+          "prompt": "What is true about the letters on the table in the office?",
           "options": [
-            "It modifies lama and means 'very old'.",
-            "It modifies {{karta}} and means 'very card'.",
-            "It modifies {{mesa}} and means 'very table'.",
-            "It modifies {{misu}} and means 'very mine'.",
-            "It modifies {{care}} and means 'very four'."
+            "{{Oto sen care daymo neo suratu de Tom per day mesa in ofisi.}}",
+            "{{Oto sen tiga daymo neo suratu de Nini bax lil mesa in ofisi.}}",
+            "{{Oto sen tiga lil suratu de Nini per day mesa in kokikamer.}}",
+            "{{Nini le irsal tiga lama suratu tas Tom, mas oto okocu kotor.}}",
+            "{{Oto sen tiga lama suratu hu Tom le irsal da tas Nini of Doyci.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Daymo}} is an adverb of degree that modifies the adjective {{lama}}.",
-          "passage": "Hin misu care daymo lama karta sen per lil mesa."
+          "correct": 4,
+          "explanation": "In {{hin tiga daymo lama suratu de Nini}}, the determiner, quantifier, modifying adverb {{daymo}}, and adjective {{lama}} all precede the noun {{suratu}}. They are three very old letters that Tom sent to Nini from Germany.",
+          "passage": "Hin tiga daymo lama suratu de Nini sen per lil mesa in ofisi. Tom le irsal oto of Doyci, mas oto haji okocu daymo safe."
         },
         {
           "id": "syn-adjective-2",
           "type": "mcq",
-          "prompt": "Which noun phrase follows Globasa order?",
+          "prompt": "Which reply from Lena points Omar to the exact book he asked for?",
           "options": [
-            "{{hin misu tiga daymo lama botela}}",
-            "{{hin tiga misu lama daymo botela}}",
-            "{{tiga hin misu botela lama daymo}}",
-            "{{daymo hin misu tiga lama botela}}",
-            "{{botela hin misu tiga daymo lama}}"
+            "{{Kitabu eskrido fal Tom sen per kursi, ner fe dwer in kokikamer.}}",
+            "{{Kitabu eskrido fal Bela sen per mesa, ner fe janela in darsukamer.}}",
+            "{{Kitabu karido fal Bela sen per mesa, mas Johan le eskri to jaledin.}}",
+            "{{Kitabu eskrido fal Omar sen bax mesa, ner fe lil sanduku in ofisi.}}",
+            "{{Kitabu karido fal Lena sen per kursi in somnokamer, ner fe lampu.}}"
           ],
-          "correct": 0,
-          "explanation": "Determiner + possessive + quantifier + degree adverb + adjective + noun.",
-          "passage": null
+          "correct": 1,
+          "explanation": "The complex adjective phrase {{eskrido fal Bela}} follows its noun {{kitabu}} and specifies that Bela wrote it. Only the reply locating {{kitabu eskrido fal Bela}} answers Omar's question about that book.",
+          "passage": "Omar: \"Lena, mi vole na doxo kitabu eskrido fal Bela. Kam yu jixi ku to sen keloka?\" — Lena: \"___\""
         },
         {
           "id": "syn-adjective-3",
           "type": "mcq",
-          "prompt": "Which sentence correctly uses the adjective suffix {{-li}}?",
+          "prompt": "Which detail accurately describes what Musa and Ana chose?",
           "options": [
-            "{{Mi le glu Englili cay.}}",
-            "{{Mi le glu Engli cay.}}",
-            "{{Mi le glu Englisa cay.}}",
-            "{{Mi le glu Engliya cay.}}",
-            "{{Mi le glu Englil cay.}}"
+            "{{Musa le glu Cungwoli cay ji le yam Englili roti in restoran.}}",
+            "{{Ana le glu Franseli cay ton Musa in neo restoran ner fe banko.}}",
+            "{{Musa le yam Espanili roti ton jubin ji le glu Doycili cay.}}",
+            "{{Musa le yam roti of Franse ji le glu cay of Engli in restoran.}}",
+            "{{Ana le kari Franseli roti ji Englili kitabu in neo dukan.}}"
           ],
-          "correct": 0,
-          "explanation": "Englili is the adjective 'English' derived from Engli with {{-li}}; it precedes {{cay}}.",
-          "passage": null
+          "correct": 3,
+          "explanation": "The suffix {{-li}} forms adjectives preceding the noun: {{Englili cay}} means English tea (tea from England), {{Franseli roti}} means French bread (bread from France), and {{Cungwoli musika}} means Chinese music.",
+          "passage": "Fe soba, Musa le visita neo restoran ner fe banko. Te le glu Englili cay ji le yam Franseli roti ton jubin. Ana le kari Cungwoli musika in dukan ner fe restoran."
         },
         {
           "id": "syn-adjective-4",
           "type": "mcq",
-          "prompt": "Which sentence places the adjective before its noun?",
+          "prompt": "What did Beni and Sam actually buy at the shop?",
           "options": [
-            "{{Mi le oko meli piu.}}",
-            "{{Mi le oko piu meli.}}",
-            "{{Mi le meli oko piu.}}",
-            "{{Meli mi le oko piu.}}",
-            "{{Mi le oko piu sen meli.}}"
+            "{{Beni le kari dua neo jaketa ji un lama topi; Sam le kari un kamisa.}}",
+            "{{Beni le kari un daymo neo syahe jaketa ji dua lil lama blue topi.}}",
+            "{{Sam le kari dua daymo neo blue jaketa ji un lil lama syahe topi.}}",
+            "{{Beni le kari dua lama blue jaketa ji un daymo neo sefide topi.}}",
+            "{{Beni le kari un lil neo kamisa; Sam le kari dua day syahe jaketa.}}"
           ],
           "correct": 0,
-          "explanation": "{{Meli}} precedes the noun {{piu}}. The other orders split the object or misplace the adjective.",
-          "passage": null
+          "explanation": "Each adjective stack modifies the noun immediately after it: {{dua daymo neo blue jaketa}} are two very new blue jackets, {{un lil lama syahe topi}} is one small old black hat, and Sam bought one large white shirt.",
+          "passage": "Beni le kari dua daymo neo blue jaketa ji un lil lama syahe topi in dukan. Sam le kari sol un day sefide kamisa."
         },
         {
           "id": "syn-adjective-5",
           "type": "mcq",
-          "prompt": "Which sentence correctly handles a complex adjective phrase?",
+          "prompt": "What is the most natural next sentence for Johan and Oliver's meal?",
           "options": [
-            "{{Sayfa eskrido fal misu doste sen meli.}}",
-            "{{Eskrido fal misu doste sayfa sen meli.}}",
-            "{{Sayfa fal eskrido misu doste sen meli.}}",
-            "{{Meli sayfa eskrido fal misu doste sen.}}",
-            "{{Sayfa sen meli eskrido fal misu doste.}}"
+            "{{Johan le no vole na yam supa, koski Beni le koki to in restoran.}}",
+            "{{Oliver le wanji na koki supa, fe folo ete le idi cel restoran.}}",
+            "{{Oliver ji Johan le yam termopul supa ton taze roti fe axam.}}",
+            "{{Roti karido fal Oliver le sen kotor, fe folo ete le no yam to.}}",
+            "{{Johan le plasi supa kokido fal Oliver bax mesa, fe folo ete le somno.}}"
           ],
-          "correct": 0,
-          "explanation": "The complex adjective phrase {{eskrido fal misu doste}} follows the noun {{sayfa}}.",
-          "passage": null
+          "correct": 2,
+          "explanation": "Because the complex adjective phrases specify soup cooked by Oliver ({{supa kokido fal Oliver}}) smelling great and bread bought by Johan ({{roti karido fal Johan}}) sitting right beside it, sitting down to eat the warm soup with fresh bread is the natural continuation.",
+          "passage": "Johan le oko supa kokido fal Oliver in day pyale per mesa. Supa nasacu daymo bon, ji roti karido fal Johan sen ner fe pyale."
         },
         {
           "id": "syn-adjective-6",
@@ -4514,77 +4350,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "syn-copula-verbs-1",
           "type": "mcq",
-          "prompt": "Which sentence correctly says 'The soup tastes good'?",
+          "prompt": "How did Ana react to Oliver's soup?",
           "options": [
-            "{{Supa xetocu bon.}}",
-            "{{Supa sen xetocu bon.}}",
-            "{{Supa xetocu sen bon.}}",
-            "{{Supa bon xetocu.}}",
-            "{{Supa xetocu in bon.}}"
+            "{{Supa le nasacu bon, mas to le no xetocu bon koski to le sen godomo namakepul.}}",
+            "{{Supa le xetocu daymo tami, mas to le nasacu bur in kokikamer fe axam.}}",
+            "{{Ana le no xeto supa, koski to le pifucu godomo bardipul in pyale.}}",
+            "{{Supa le xetocu kufimo bon, fe folo Ana le yam moy pyale in kokikamer.}}",
+            "{{Supa le nasacu bur, fe folo Oliver le no gibe to tas Ana fe axam.}}"
           ],
           "correct": 0,
-          "explanation": "{{Xetocu}} is a copula verb: it links {{supa}} directly to the adjective {{bon}}.",
-          "passage": null
+          "explanation": "Perception copulas link the subject directly to an adjective complement: {{nasacu daymo bon}} (smells very good) contrasts with {{xetocu godomo namakepul}} (tastes too salty).",
+          "passage": "Oliver le koki supa tas Ana fe axam. Supa nasacu daymo bon in kokikamer, mas xafe un xeto, Ana le loga ki to xetocu godomo namakepul."
         },
         {
           "id": "syn-copula-verbs-2",
           "type": "mcq",
-          "prompt": "Which sentence correctly says 'She seems tired'?",
+          "prompt": "What is the most natural thing for Bela to do when Lena gets home?",
           "options": [
-            "{{Te kwasisen pilodo.}}",
-            "{{Te kwasisen pilo.}}",
-            "{{Te sen kwasisen pilodo.}}",
-            "{{Te pilodo kwasisen.}}",
-            "{{Te kwasisen sen pilodo.}}"
+            "{{Bela le vole na velosi pawbu ton Lena in parke nundin fe noce.}}",
+            "{{Bela le gibe multi neo ergo tas Lena, koski te kwasisen daymo hox.}}",
+            "{{Bela le loga ki Lena le no ergo nundin, fe folo te no haja somno.}}",
+            "{{Bela le idi ex baytu cel dukan, fe folo Lena le koki yam tas moyte.}}",
+            "{{Bela le koki termopul supa tas Lena, fe folo Lena le trankwilocu.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Kwasisen}} links {{te}} to the adjective {{pilodo}}.",
-          "passage": null
+          "correct": 4,
+          "explanation": "{{Kwasisen daymo pilodo}} (seemed very tired) and {{okocu hazuni}} (looked sad) describe Lena's state after ten hours at the hospital, so cooking her warm soup to help her relax is the only caring response.",
+          "passage": "Lena le ergo in hospital dur des satu nundin. Denwatu hu te le ruata cel baytu, te le kwasisen daymo pilodo ji le okocu hazuni."
         },
         {
           "id": "syn-copula-verbs-3",
           "type": "mcq",
-          "prompt": "What can we infer from the passage?",
+          "prompt": "Which reply from Tim agrees naturally with Beni's impressions?",
           "options": [
-            "The soup smells good, and the sibling seems happy.",
-            "The soup tastes bad, and the sibling seems tired.",
-            "The soup smells good, and the sibling became happy.",
-            "The soup is good, and the sibling looks like soup.",
-            "The soup seems happy, and the sibling smells good."
+            "{{Si, termokumax pifucu godomo sahte, ji musika orecu godomo bur.}}",
+            "{{No, kafe in fenjan xetocu namakepul, ji supa nasacu daymo bur.}}",
+            "{{Si, mi ganjoncu trankwilo hinloka, koski kamer sen termopul ji bon.}}",
+            "{{No, Beni, mi le no lamese topi, fe folo mi no jixi ku to pifucu kemaner.}}",
+            "{{Si, mi le kari termokumax in restoran, mas musika orecu godomo sotipul.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Nasacu}} is the copula 'smell'; {{kwasisen}} is the copula 'seem'. Both link a subject to a complement.",
-          "passage": "Supa nasacu bon, ji misu sodar kwasisen hox."
+          "correct": 2,
+          "explanation": "Beni praises how the blanket feels by touch ({{pifucu daymo narem}}) and how the music sounds ({{orecu daymo bon}}). Only Tim saying he feels calm there ({{ganjoncu trankwilo}}) agrees with both positive impressions.",
+          "passage": "Beni: \"Tim, hin neo termokumax pifucu daymo narem, ji musika in hin kamer orecu daymo bon!\" — Tim: \"___\""
         },
         {
           "id": "syn-copula-verbs-4",
           "type": "mcq",
-          "prompt": "Which sentence uses {{sencu}} correctly?",
+          "prompt": "What changed in Johan's life this month?",
           "options": [
-            "{{Din sencu bardi.}}",
-            "{{Din sencu bardi sen.}}",
-            "{{Din sen sencu bardi.}}",
-            "{{Din bardi sencu.}}",
-            "{{Din sencu in bardi.}}"
+            "{{Johan le xorsen kokiyen in restoran ner fe xaher, mas te sen hazuni.}}",
+            "{{Johan le sencu alimyen in day eskol, ji te hisicu hox fe neo ergo.}}",
+            "{{Musa le xorsen alimyen in day eskol, mas Johan haji ergo in dukan.}}",
+            "{{Johan le awidi of dukan, mas te le no xorsen alimyen in eskol.}}",
+            "{{Johan le xorsen medisyen in hospital, ji Musa le sencu alimyen.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Sencu}} is a copula meaning 'become'; it links {{din to bardi}}.",
-          "passage": null
+          "correct": 1,
+          "explanation": "{{Xorsen}} and {{sencu}} are synonymous copula verbs meaning become. Johan became a teacher at a big school and feels happy ({{ganjoncu}} / {{hisicu}} {{hox}}).",
+          "passage": "Dur lima nyan, Johan le ergo in lil dukan ner fe xaher. Mas fe hin mesi, te le xorsen alimyen in day eskol, ji Musa loga ki Johan ganjoncu daymo hox."
         },
         {
           "id": "syn-copula-verbs-5",
           "type": "mcq",
-          "prompt": "Which verb is NOT a copula verb?",
+          "prompt": "What happened to Nini's room after Sam closed the window and turned on the lamp?",
           "options": [
-            "{{doxo}}",
-            "{{sen}}",
-            "{{xorsen}}",
-            "{{kwasisen}}",
-            "{{okocu}}"
+            "{{Kamer le sencu maxmo bardipul ji luminkal, fe folo Nini le sencu hazuni.}}",
+            "{{Nini le sengi kamer maxmo kotor, koski te le buka day janela.}}",
+            "{{Kamer le kwasisen samamo bardipul, koski Sam le no klosi janela.}}",
+            "{{Kamer le xorsen maxmo termopul ji brilapul, fe folo Nini le trankwilocu.}}",
+            "{{Sam le sencu bimar, koski kamer de Nini le sen godomo termopul.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Doxo}} is a transitive lexical verb. The others are copulas.",
-          "passage": null
+          "correct": 3,
+          "explanation": "The causative verb {{sengi}} means cause to become: turning on the lamp and closing the window caused the room to become ({{xorsen}}) warmer and brighter.",
+          "passage": "Kamer de Nini le sen godomo bardipul fe soba. Fe folo, Sam le klosi janela ji le pregi lampu, hu da le sengi kamer maxmo termopul ji brilapul."
         },
         {
           "id": "syn-copula-verbs-6",
@@ -4676,77 +4512,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "syn-tense-1",
           "type": "mcq",
-          "prompt": "Which sentence places negation in the correct slot?",
+          "prompt": "Which statement about Tom's meals is true?",
           "options": [
-            "{{Mi le no kari ovo.}}",
-            "{{Mi no le kari ovo.}}",
-            "{{Mi le kari no ovo.}}",
-            "{{No mi le kari ovo.}}",
-            "{{Mi le kari ovo no.}}"
+            "{{Tom le yam pingo jaledin fe axam, mas te xa no kari fruta nundin.}}",
+            "{{Tom jale yam pingo in kokikamer, fe folo te no haja na idi cel bazar.}}",
+            "{{Tom le no kari fruta jaledin, mas te xa no yam pingo nundin fe soba.}}",
+            "{{Tom le no yam pingo jaledin, ji te xa kari fruta nundin fe soba.}}",
+            "{{Tom jaxa yam pingo in bazar, koski te le sen daymo yamkal jaledin.}}"
           ],
-          "correct": 0,
-          "explanation": "The tense particle {{le}} precedes the negating adverb no, which precedes the verb {{kari}}.",
-          "passage": null
+          "correct": 3,
+          "explanation": "Negation follows the tense marker: {{le no yam}} is past negative (did not eat) and {{xa kari}} is future (will buy), matching Tom skipping the apple yesterday and planning to buy fruit today.",
+          "passage": "Jaledin fe axam, Tom le no yam pingo in kokikamer, koski te le no sen yamkal. Mas nundin fe soba, te xa kari taze fruta in bazar."
         },
         {
           "id": "syn-tense-2",
           "type": "mcq",
-          "prompt": "Which sentence expresses present perfective 'I have bought the eggs'?",
+          "prompt": "Which reply from Omar tells Bela that the eggs are already bought?",
           "options": [
-            "{{Mi nun le kari ovo.}}",
-            "{{Mi le nun kari ovo.}}",
-            "{{Mi xa le kari ovo.}}",
-            "{{Mi le le kari ovo.}}",
-            "{{Mi nun xa kari ovo.}}"
+            "{{Si, mi nun le kari ovo, ji oto sen per mesa in kokikamer.}}",
+            "{{No, mi xa kari ovo xafe dua satu, denwatu hu dukan xa buka.}}",
+            "{{No, mi jaxa idi cel bazar, koski mi le no ewreka ovo jaledin.}}",
+            "{{No, mi le no kari ovo, koski bazar le sen klosido fe soba.}}",
+            "{{No, mi xa no kari ovo nundin, koski mi le wanji misu pesa.}}"
           ],
           "correct": 0,
-          "explanation": "Present perfective is {{nun le}} + verb: the purchase is complete and the result matters now.",
-          "passage": null
+          "explanation": "The compound tense {{nun le}} marks present perfective (have bought). Only {{Si, mi nun le kari ovo}} confirms that Omar has completed the purchase with present relevance.",
+          "passage": "Bela: \"Omar, kam yu nun le kari ovo in bazar? Mi haja oto cel na koki keke nundin.\" — Omar: \"___\""
         },
         {
           "id": "syn-tense-3",
           "type": "mcq",
-          "prompt": "Which sentence expresses future progressive 'I will be writing a message'?",
+          "prompt": "What was happening at the exact moment Ana arrived at Musa's house?",
           "options": [
-            "{{Mi xa nun eskri mesaje.}}",
-            "{{Mi nun xa eskri mesaje.}}",
-            "{{Mi xa le eskri mesaje.}}",
-            "{{Mi le xa eskri mesaje.}}",
-            "{{Mi xa eskri nun mesaje.}}"
+            "{{Musa le uje fini na koki supa, ji te le nun somno in somnokamer.}}",
+            "{{Musa jaxa xoru na koki supa, mas Ana le uje yam roti in kokikamer.}}",
+            "{{Ana le nun koki supa, denwatu hu Musa le xorata ton taze roti.}}",
+            "{{Musa xa nun koki supa jaxadin, koski Ana xa no ata nundin fe axam.}}",
+            "{{Musa le no uje fini supa; te le nun koki to, ji Ana le porta roti.}}"
           ],
-          "correct": 0,
-          "explanation": "Future progressive is {{xa nun}} + verb: the writing will be in progress.",
-          "passage": null
+          "correct": 4,
+          "explanation": "{{Le nun}} marks past progressive (was cooking), and {{le xa}} is past prospective (was going to be ready). So when Ana arrived carrying bread, Musa was still in the middle of cooking the soup.",
+          "passage": "Jaledin fe axam, Musa le nun koki supa in kokikamer, denwatu hu Ana le xorata cel baytu. Supa le xa sen jumbi, mas Ana le ata ton taze roti."
         },
         {
           "id": "syn-tense-4",
           "type": "mcq",
-          "prompt": "Which sentence means 'I just drank the juice'?",
+          "prompt": "What is true about Sam and Nini tomorrow at five o'clock?",
           "options": [
-            "{{Mi jale glu jusu.}}",
-            "{{Mi ja glu jusu.}}",
-            "{{Mi le ja glu jusu.}}",
-            "{{Mi xa ja glu jusu.}}",
-            "{{Mi jaxa glu jusu.}}"
+            "{{Sam xa le fini moy suratu, mas Nini xa nun ergo in ofisi.}}",
+            "{{Nini xa no haji ergo fe satu lima, mas Sam xa nun eskri suratu.}}",
+            "{{Nini ji Sam xa le fini moy ergo, fe folo ete xa idi cel bazar.}}",
+            "{{Sam le nun eskri suratu jaledin, ji Nini le fini ergo lefe satu lima.}}",
+            "{{Sam xa no eskri suratu jaxadin, mas Nini xa xoru sesu ergo fe satu lima.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Jale}} is the immediate-past marker and precedes the verb {{glu}}.",
-          "passage": null
+          "correct": 1,
+          "explanation": "{{Xa nun}} marks future progressive (will be writing) while {{xa le}} marks future perfective (will have finished). At five tomorrow, Nini will already be done working while Sam is still writing.",
+          "passage": "Jaxadin fe satu lima, Sam xa nun eskri lungo suratu tas doste. Mas Nini xa le fini sesu moy ergo, fe folo te xa abil na idi cel parke."
         },
         {
           "id": "syn-tense-5",
           "type": "mcq",
-          "prompt": "What was happening when the friend arrived?",
+          "prompt": "How do Johan's morning drinking habits now compare with two years ago?",
           "options": [
-            "The speaker was cooking soup.",
-            "The speaker had finished cooking.",
-            "The speaker would cook later.",
-            "The friend was cooking when the speaker arrived.",
-            "The speaker cooked every day after the friend arrived."
+            "{{Johan le duglu cay lefe dua nyan, mas nun te duglu kafe moy soba.}}",
+            "{{Johan le glu kafe sol un mara lefe dua nyan, mas nun te glu to pimpan.}}",
+            "{{Johan le pimpan glu kafe lefe dua nyan, mas nun te no glu to.}}",
+            "{{Johan jaxa xoru na glu kafe moy soba, koski te no suki cay.}}",
+            "{{Lena le duglu kafe ton Johan moy soba, mas nun Johan glu sol sui.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Le nun}} is past progressive: the cooking was in progress when the friend arrived.",
-          "passage": "Mi le nun koki supa, denwatu hu misu doste le ata."
+          "correct": 2,
+          "explanation": "The durative/habitual prefix {{du-}} in {{le duglu}} means used to drink habitually, contrasting with a single past event and with {{nun le no glu kafe dur tiga mesi}} (has not drunk coffee for three months).",
+          "passage": "Lefe dua nyan, Johan le duglu kafe moy soba in baytu. Mas fe hin nyan, te nun suki cay, ji te nun le no glu kafe dur tiga mesi."
         },
         {
           "id": "syn-tense-6",
@@ -4838,77 +4674,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "syn-negation-1",
           "type": "mcq",
-          "prompt": "What does the speaker imply?",
+          "prompt": "What does Sam tell Beni about himself?",
           "options": [
-            "They are not old, but they cannot run fast.",
-            "They are old and cannot run at all.",
-            "They are not old and can run very fast.",
-            "They are old but can run fast.",
-            "They are not old because they can run fast."
+            "{{Sam sen daymo lao, fe folo te no abil na pawbu velosi nundin.}}",
+            "{{Sam no sen lao, ji te abil na pawbu daymo velosi in neo sapatu.}}",
+            "{{Sam sen juni, mas nundin te hanman pawbu in lama sapatu.}}",
+            "{{Beni no sen lao, mas Sam abil na pawbu velosi in parke nundin.}}",
+            "{{Sam sen pilodo, mas te no hare lama sapatu ji te no vole na pawbu.}}"
           ],
-          "correct": 0,
-          "explanation": "{{No sen}} negates the adjective {{lao}}; {{no abil na}} negates the ability to run fast.",
-          "passage": "Mi no sen lao, mas mi no abil na pawbu velosi."
+          "correct": 2,
+          "explanation": "Each {{no}} negates only the word immediately following it: {{no sen lao}} denies being old (so Sam is young), while {{no abil na pawbu velosi}} denies being able to run fast.",
+          "passage": "Sam le loga tas Beni: \"Mi no sen lao, mas mi no abil na pawbu velosi. Misu sapatu sen lama, ji mi ganjoncu lilmo pilodo nundin.\""
         },
         {
           "id": "syn-negation-2",
           "type": "mcq",
-          "prompt": "Which sentence is a correct yes/no question?",
+          "prompt": "Which reply from Ana answers Oliver's question naturally?",
           "options": [
-            "{{Kam yu suki kafe?}}",
-            "{{Yu kam suki kafe?}}",
-            "{{Yu suki kam kafe?}}",
-            "{{Kam suki yu kafe?}}",
-            "{{Yu suki kafe kam?}}"
+            "{{Mi le idi cel bazar jaledin, mas mi le no oko yusu doste.}}",
+            "{{Fenjan sen per mesa in kokikamer, ner fe dwer ji janela.}}",
+            "{{Oliver xa koki roti fe axam, koski bazar sen klosido nundin.}}",
+            "{{Mi no jixi ku kete le glu kafe in restoran jaledin fe axam.}}",
+            "{{Mi max suki cay, xukra! Mi le no glu kafe dur dua mesi.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Kam}} opens the yes/no question.",
-          "passage": null
+          "correct": 4,
+          "explanation": "{{Kam}} introduces a yes/no or choice question asking whether Ana prefers coffee or tea in the morning. Only {{Mi max suki cay, xukra!}} actually chooses one of the two drinks.",
+          "passage": "Oliver: \"Ana, kam yu suki kafe or cay fe soba? Mi jaxa koki termopul glu!\" — Ana: \"___\""
         },
         {
           "id": "syn-negation-3",
           "type": "mcq",
-          "prompt": "Which question correctly uses the pronoun {{keto}}?",
+          "prompt": "Which reply from Tom directly answers Lena's question?",
           "options": [
-            "{{Yu suki keto?}}",
-            "{{Yu suki ke?}}",
-            "{{Yu keto suki?}}",
-            "{{Keto yu suki ke?}}",
-            "{{Yu suki ke to?}}"
+            "{{Mi le plasi to fe satu care jaledin, denwatu hu yu le somno.}}",
+            "{{Mi le plasi to in yusu blue bao, ner fe lil sanduku in kokikamer.}}",
+            "{{Yusu doste Bela le gibe to tas mi lefe soba in darsukamer.}}",
+            "{{Mi le plasi to koski janela le sen bukado, ji mi le sen yolyudo.}}",
+            "{{Mi le plasi to hanman, fe folo nilte le ore soti in baytu.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Keto}} is the pronoun 'what'; {{ke}} is a determiner and needs a following noun.",
-          "passage": null
+          "correct": 1,
+          "explanation": "The question word {{keloka}} (where) asks for a location in place of the missing prepositional phrase. Only {{in yusu blue bao, ner fe lil sanduku in kokikamer}} answers where the key was put.",
+          "passage": "Lena: \"Tom, yu le plasi misu yawxe keloka? Mi musi na awidi cel eskol nundin, mas mi no ewreka to per mesa!\" — Tom: \"___\""
         },
         {
           "id": "syn-negation-4",
           "type": "mcq",
-          "prompt": "Which sentence is a negative command?",
+          "prompt": "What does Musa want Nini to do right now?",
           "options": [
-            "{{Am no glu cay.}}",
-            "{{No am glu cay.}}",
-            "{{Am glu no cay.}}",
-            "{{Glu am no cay.}}",
-            "{{No glu am cay.}}"
+            "{{Nini ingay na intizar lima minuto, koski kafe sen godomo termopul nundin.}}",
+            "{{Nini ingay na velosi glu kafe nundin, koski to xa sencu bardipul.}}",
+            "{{Nini ingay na plasi kafe in blue fenjan, fe folo to xa sencu tami.}}",
+            "{{Musa xa glu kafe of roso fenjan nundin, koski te suki termopul glu.}}",
+            "{{Nini ingay na no glu kafe nilwatu, koski to sen godomo namakepul.}}"
           ],
           "correct": 0,
-          "explanation": "{{Am}} marks the command; no follows {{am}} and precedes the verb {{glu}}.",
-          "passage": null
+          "explanation": "{{Am no glu}} is a negative command telling Nini not to drink the coffee right now because it is too hot; since it will cool enough in five minutes, Nini should wait before drinking it.",
+          "passage": "Musa le loga tas Nini: \"Am no glu den kafe in roso fenjan! To sen godomo termopul, ji to xa xorsen kufimo bardipul xafe lima minuto.\""
         },
         {
           "id": "syn-negation-5",
           "type": "mcq",
-          "prompt": "Which sentence means 'The {{man}} doesn't dance too badly'?",
+          "prompt": "How did Bela evaluate Johan's dancing?",
           "options": [
-            "{{Manyen no godomo bur danse.}}",
-            "{{Manyen godomo no bur danse.}}",
-            "{{Manyen no danse godomo bur.}}",
-            "{{No manyen godomo bur danse.}}",
-            "{{Manyen godomo bur no danse.}}"
+            "{{Bela le fikir ki Johan danse godomo bur, fe folo nilte le oko te.}}",
+            "{{Bela le loga ki Johan no abil na danse nilwatu in parke fe axam.}}",
+            "{{Bela le loga ki Johan danse maxmo bur fe axam, koski te sen pilodo.}}",
+            "{{Bela le fikir ki danse de Johan no sen godomo bur; to sen kufimo bon.}}",
+            "{{Johan le loga ki Bela danse no godomo bur, mas Ana le no suki to.}}"
           ],
-          "correct": 0,
-          "explanation": "No precedes the adverb phrase {{godomo bur}}, which it negates.",
-          "passage": null
+          "correct": 3,
+          "explanation": "Placing {{no}} directly before {{godomo bur}} softens the claim into partial negation (not too badly), which aligns with Bela's surprise that Johan dances well enough ({{kufimo bon}}).",
+          "passage": "Bela le oko Johan in parke fe axam. Te le loga tas Ana: \"Johan no godomo bur danse! Mi le fikir ki te sen maxmo bur, mas te danse kufimo bon.\""
         },
         {
           "id": "syn-negation-6",
@@ -5170,77 +5006,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "tense-simple-1",
           "type": "mcq",
-          "prompt": "What will the speaker write?",
+          "prompt": "Which reply from Beni fits Ana's question about the message?",
           "options": [
-            "The speaker will write a message tomorrow.",
-            "The speaker will read a newspaper tomorrow.",
-            "The speaker wrote a message yesterday.",
-            "The speaker will write both a message and a newspaper today.",
-            "The speaker read a newspaper and wrote a message yesterday."
+            "{{Si, te le taslum to jaledin; mi le fini to fe soba, ji mi xa doxo gazeta jaxadin.}}",
+            "{{No, te xa no taslum to jaxadin; mi le fini to nundin, mas mi xa no irsal to.}}",
+            "{{No, te xa no taslum to nundin; mi le no eskri to jaledin, mas mi xa fini to jaxadin.}}",
+            "{{Si, te xa taslum to nundin; mi xa no eskri to jaxadin, koski mi le fini to jaledin.}}",
+            "{{No, te xa no taslum to nundin; mi le fini to jaledin, mas mi xa irsal to xafe dua din.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Le}} marks the past newspaper; {{xa}} marks the future message; {{jaxadin}} means tomorrow.",
-          "passage": "Mi le doxo gazeta jaledin. Mi xa eskri mesaje jaxadin."
+          "correct": 2,
+          "explanation": "The passage places the unfinished action in the past ({{le no fini}}) and the writing in the future ({{xa eskri to jaxadin}}). Therefore Ana's friend will not receive it today ({{xa no taslum to nundin}}), matching Beni's reply with negation after the tense marker ({{xa no}}, {{le no}}).",
+          "passage": "Beni le no fini mesaje jaledin, mas te xa eskri to jaxadin. Ana swal: \"Beni, kam misu doste xa taslum yusu mesaje nundin?\" — Beni jawabu: \"___\""
         },
         {
           "id": "tense-simple-2",
           "type": "mcq",
-          "prompt": "Which sentence expresses a future action?",
+          "prompt": "What can be inferred about Bela's preparation for Sam's visit?",
           "options": [
-            "{{Mi xa eskri mesaje.}}",
-            "{{Mi le eskri mesaje.}}",
-            "{{Mi eskri mesaje.}}",
-            "{{Mi nun le eskri mesaje.}}",
-            "{{Mi le nun eskri mesaje.}}"
+            "{{Bela le kari roti ji supa jaledin, ji Sam le uje preata cel baytu fe satu tiga.}}",
+            "{{Sam xa no visita Bela jaxadin, koski Bela le no koki yam nundin fe axam.}}",
+            "{{Bela xa koki supa nundin fe axam, mas te xa no kari roti fe soba jaxadin.}}",
+            "{{Bela le koki yam nundin fe axam, mas te xa kari supa xafe ki Sam preata.}}",
+            "{{Bela le no koki yam nundin; fe soba te xa kari supa ji roti lefe satu tiga.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Xa}} marks the future viewpoint and stands before the verb {{eskri}}.",
-          "passage": null
+          "correct": 4,
+          "explanation": "Bela did not cook tonight ({{le no koki yam}}) and will buy food tomorrow morning ({{xa kari roti ji supa fe soba}}). Since Sam arrives tomorrow at three ({{xa preata fe satu tiga}}), the buying happens before that arrival ({{lefe satu tiga}}).",
+          "passage": "Sam xa visita Bela in neo baytu jaxadin. Nundin fe axam, Bela le no koki yam, mas te xa kari roti ji supa fe soba cel etesu yam. Sam xa preata fe satu tiga."
         },
         {
           "id": "tense-simple-3",
           "type": "mcq",
-          "prompt": "Which sentence reports a finished past action?",
+          "prompt": "Which statement matches the timeline of Nini and Tim at the library?",
           "options": [
-            "{{Mi le kari ovo.}}",
-            "{{Mi xa kari ovo.}}",
-            "{{Mi kari ovo.}}",
-            "{{Mi nun le kari ovo.}}",
-            "{{Mi le nun kari ovo.}}"
+            "{{Jaledin Tim le idi cel kitabudom, mas Nini le no sen denloka; Tim xa visita to jaxadin.}}",
+            "{{Jaledin Nini le ergo in kitabudom, mas Tim le no visita to dur total axam.}}",
+            "{{Tim le oko Nini in kitabudom jaledin, fe folo te xa no ruata denloka jaxadin.}}",
+            "{{Nini no ergo in kitabudom moy din, mas te xa visita to ton Tim jaledin.}}",
+            "{{Tim xa visita kitabudom fe un mara nundin, mas te le ruata denloka jaxadin.}}"
           ],
           "correct": 0,
-          "explanation": "{{Le}} is the simple past marker. {{Nun le}} is present perfective, not a simple past.",
-          "passage": null
+          "explanation": "In the past ({{jaledin}}), Nini did not work at the library ({{le no ergo denloka}}) while Tim visited and did not see her ({{le no oko Nini}}). In the future ({{jaxadin}}), Tim will return ({{xa ruata}}), matching the true paraphrase.",
+          "passage": "Nini ergo in kitabudom moy din, mas jaledin te le no ergo denloka. Tim le visita kitabudom fe axam ji te le no oko Nini. Te xa ruata cel kitabudom jaxadin."
         },
         {
           "id": "tense-simple-4",
           "type": "mcq",
-          "prompt": "Which sentence puts the negative in the correct place?",
+          "prompt": "Why did Oliver drink coffee alone, and what happens next for Johan?",
           "options": [
-            "{{Mi le no glu cay.}}",
-            "{{Mi no le glu cay.}}",
-            "{{Mi le glu no cay.}}",
-            "{{No mi le glu cay.}}",
-            "{{Mi le glu cay no.}}"
+            "{{Oliver le no invita Johan cel kafedom, fe folo Johan le solo glu kafe fe axam.}}",
+            "{{Johan le idi cel kafedom fe axam, mas Oliver le resta in baytu koski te le sen pilodo.}}",
+            "{{Johan le sen pilodo, denseba te xa no idi ton Oliver cel kafedom fe xanidin.}}",
+            "{{Johan le resta in baytu koski te le sen pilodo, mas te xa idi fe xanidin.}}",
+            "{{Oliver le sen daymo pilodo, denseba Johan le solo glu kafe in baytu fe axam.}}"
           ],
-          "correct": 0,
-          "explanation": "The tense marker {{le}} precedes the negating adverb no, which precedes the verb.",
-          "passage": null
+          "correct": 3,
+          "explanation": "Negation follows the past marker in {{Johan le no idi}} (he stayed home because he was tired, {{le sen pilodo}}). The future plan uses {{xa}} before the verb ({{te xa idi ton Oliver fe xanidin}}), showing Johan will join Oliver on Saturday.",
+          "passage": "Oliver le invita Johan cel kafedom fe axam, mas Johan le no idi koski te le sen daymo pilodo. Fe folo, Oliver le solo glu kafe, mas Johan xa idi ton te fe xanidin."
         },
         {
           "id": "tense-simple-5",
           "type": "mcq",
-          "prompt": "What does the passage say about the friend?",
+          "prompt": "Which sentence most naturally continues Tom and Musa's story?",
           "options": [
-            "The friend came yesterday and will come again tomorrow.",
-            "The friend will come yesterday and came tomorrow.",
-            "The friend is coming now and will stay until tomorrow.",
-            "The friend did not come yesterday but may come tomorrow.",
-            "The friend came yesterday and will not come tomorrow."
+            "{{Fe axam, Musa le oko parke ji bazar ton Tom, fe folo te le no haja harita.}}",
+            "{{Fe axam, Tom ji Musa xa visita parke ji bazar, fe folo Musa xa jixi xaher.}}",
+            "{{Fe folo, Tom xa no onexa bazar tas Musa koski Musa le preata cel xaher jaledin.}}",
+            "{{Jaledin, Musa le onexa parke ji bazar tas Tom koski Tom no jixi hin xaher.}}",
+            "{{Nundin fe soba, Tom ji Musa nun xwexi Globasa in alo eskol teli fe hin xaher.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Le ata jaledin}} reports the past visit; {{xa ata jaxadin}} reports the future visit.",
-          "passage": "Misu doste le ata jaledin. Te xa ata jaxadin."
+          "correct": 1,
+          "explanation": "The passage sets present study ({{nun xwexi}}), past arrival ({{le preata}}), and Tom's future plan tonight ({{xa onexa ... nundin fe axam}}). Because Musa does not know many places yet, visiting the park and market tonight with {{xa}} is the natural continuation.",
+          "passage": "Tom ji Musa nun xwexi Globasa in sama eskol. Musa le preata cel hin xaher jaledin, ji Tom xa onexa parke ji bazar tas te nundin fe axam. Musa no jixi multi loka in hin xaher."
         },
         {
           "id": "tense-simple-6",
@@ -5332,77 +5168,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "tense-aspect-1",
           "type": "mcq",
-          "prompt": "What changed for the speaker?",
+          "prompt": "What changed in Lena and Omar's morning habits?",
           "options": [
-            "The speaker used to dance in the morning but does not dance now.",
-            "The speaker dances every morning now but did not in the past.",
-            "The speaker is about to start dancing in the morning.",
-            "The speaker has just finished dancing this morning.",
-            "The speaker will dance in the morning from now on."
+            "{{Omar le dudanse fe soba, mas nundin te no danse koski te sen daymo bimar.}}",
+            "{{Lena xa dudanse moy soba, mas Omar le no duyam pingo ton te fe soba.}}",
+            "{{Lena haji dudanse moy soba nundin, mas Omar le esto na yam pingo jaledin.}}",
+            "{{Lena le esto na dudanse fe soba, mas Omar haji duyam pingo moy soba.}}",
+            "{{Lena ji Omar le nilwatu danse fe soba, mas ete duyam roti in restoran.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Le dudanse}} describes a past habit; {{nun no danse}} says the habit has stopped.",
-          "passage": "Mi le dudanse fe soba, mas nun mi no danse."
+          "correct": 3,
+          "explanation": "{{Le dudanse}} expresses a past habit that Lena no longer keeps ({{nundin te no danse}}). By contrast, Omar still keeps his habit ({{haji duyam pingo nundin}}), using {{du-}} for habitual action.",
+          "passage": "Lena le dudanse fe soba dur sesu juni watu, mas nundin te no danse koski te sen ixgalupul. Omar le duyam pingo ton Lena moy soba, ji te haji duyam pingo nundin."
         },
         {
           "id": "tense-aspect-2",
           "type": "mcq",
-          "prompt": "Which sentence means 'I just wrote a message'?",
+          "prompt": "Which reply from Musa accurately answers Ana's question about the message?",
           "options": [
-            "{{Mi jale eskri mesaje.}}",
-            "{{Mi jaxa eskri mesaje.}}",
-            "{{Mi xa eskri mesaje.}}",
-            "{{Mi nun le eskri mesaje.}}",
-            "{{Mi le nun eskri mesaje.}}"
+            "{{No, mi jale eskri to, mas mi jaxa irsal to tas alimyen.}}",
+            "{{Si, mi jaxa eskri to, mas mi jale irsal to tas alimyen.}}",
+            "{{No, mi xa eskri to fe axam, mas mi le no fini mesaje.}}",
+            "{{Si, mi nun eskri to nundin, ji mi no jixi ku mi xa irsal to kewatu.}}",
+            "{{No, mi le no eskri mesaje, mas alimyen jale irsal mesaje tas mi.}}"
           ],
           "correct": 0,
-          "explanation": "{{Jale}} is the immediate-past marker and precedes the verb {{eskri}}.",
-          "passage": null
+          "explanation": "{{Jale}} marks the immediate past (just wrote), whereas {{jaxa}} marks the immediate future (about to send). Ana asks if Musa is about to write it, so Musa corrects her by placing {{jale}} with {{eskri}} and {{jaxa}} with {{irsal}}.",
+          "passage": "Musa jale eskri mesaje tas alimyen, mas te jaxa irsal to. Ana swal: \"Musa, kam yu jaxa eskri mesaje?\" — Musa jawabu: \"___\""
         },
         {
           "id": "tense-aspect-3",
           "type": "mcq",
-          "prompt": "Which sentence means 'I am about to clean the room'?",
+          "prompt": "What is most likely to happen right after this scene with Beni and Nini?",
           "options": [
-            "{{Mi jaxa safegi kamer.}}",
-            "{{Mi jale safegi kamer.}}",
-            "{{Mi xa le safegi kamer.}}",
-            "{{Mi le xa safegi kamer.}}",
-            "{{Mi le safegi kamer.}}"
+            "{{Beni le le fini na safegi kokikamer lefe ki Nini le ata fe soba.}}",
+            "{{Nini jaxa burgi mesa ji fenjan, fe folo Beni xa idi cel bazar.}}",
+            "{{Beni fori xoru na safegi mesa ji fenjan leki Nini preata cel baytu.}}",
+            "{{Beni nun karar na safegi kokikamer jaxadin, fe folo te nun somno in kamer.}}",
+            "{{Beni le duergo in kokikamer moy axam, mas nundin te no vole na ergo.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Jaxa}} marks the immediate future: the action is about to happen.",
-          "passage": null
+          "correct": 2,
+          "explanation": "{{Jaxa safegi}} signals an immediate future action that is about to happen, and {{Nini xa ata xafe un satu}} adds urgency. Therefore Beni immediately begins cleaning the table and cups before Nini arrives ({{leki Nini preata}}).",
+          "passage": "Beni jaxa safegi kokikamer koski Nini xa ata xafe un satu. Mesa sen disordenudo ji fenjan sen kotor, fe folo Beni musi na ergo velosi."
         },
         {
           "id": "tense-aspect-4",
           "type": "mcq",
-          "prompt": "Which sentence describes a past habit?",
+          "prompt": "Which statement correctly describes Oliver's old and new routines?",
           "options": [
-            "{{Mi le dudoxo gazeta.}}",
-            "{{Mi le doxo gazeta.}}",
-            "{{Mi jale doxo gazeta.}}",
-            "{{Mi xa dudoxo gazeta.}}",
-            "{{Mi nun doxo gazeta.}}"
+            "{{Dur leli nyan, Oliver le dudoxo kitabu moy axam, mas te le no ergo in bazar.}}",
+            "{{Fe neo nyan, Oliver xa no duergo in bazar, koski te xa dudoxo moy din.}}",
+            "{{Oliver jale fini sesu ergo in bazar, fe folo te no duergo fe xanidin.}}",
+            "{{Oliver le duergo in bazar fe lunadin ji xanidin, mas nundin te solo ergo.}}",
+            "{{Fe neo nyan, Oliver xa dudoxo moy axam, ji te xa duergo max din in bazar.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Le dudoxo}} combines past viewpoint with the habitual prefix {{du-}}.",
-          "passage": null
+          "correct": 4,
+          "explanation": "In the past year ({{dur leli nyan}}), Oliver used to work only on Saturdays ({{le duergo ... sol fe xanidin}}). In the new year, {{xa dudoxo}} and {{xa duergo ... fe lunadin ji xanidin}} show future habits: regular evening reading and working more days at the market.",
+          "passage": "Dur leli nyan, Oliver le duergo in bazar sol fe xanidin. Fe neo nyan, te xa dudoxo kitabu moy axam in baytu, ji te xa duergo in bazar fe lunadin ji xanidin."
         },
         {
           "id": "tense-aspect-5",
           "type": "mcq",
-          "prompt": "What was the speaker doing when the friend arrived?",
+          "prompt": "What is the status of the house and the soup right now for Bela and Johan?",
           "options": [
-            "The speaker was cleaning the room.",
-            "The speaker had cleaned the room.",
-            "The speaker was about to clean the room.",
-            "The speaker cleaned the room after the friend arrived.",
-            "The friend was cleaning the room when the speaker arrived."
+            "{{Bela nun safegi kamer nundin, ji Johan nun le plasi moy dyex per mesa.}}",
+            "{{Baytu sen safe koski Bela nun le fini ergo, ji Johan jaxa plasi dyex.}}",
+            "{{Bela le no safegi kamer, mas Johan nun koki supa in kotor kokikamer.}}",
+            "{{Johan jaxa xoru na koki supa, mas Bela le nun safegi kamer fe axam.}}",
+            "{{Bela le nun safegi kamer denwatu hu Johan le fini na plasi dyex per mesa.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Le nun}} marks past progressive: the cleaning was in progress when the friend came.",
-          "passage": "Mi le nun safegi kamer, denwatu hu misu doste le ata."
+          "correct": 1,
+          "explanation": "{{Nun le safegi}} is present perfective: Bela has finished cleaning, so the house is clean now. {{Le nun koki}} describes Johan's past ongoing cooking when Bela arrived, while {{jaxa plasi}} says he is now about to set the plates.",
+          "passage": "Bela nun le safegi moy kamer, fe folo baytu sen safe nundin. Johan le nun koki supa denwatu hu Bela le ata, mas nundin te jaxa plasi dyex per mesa."
         },
         {
           "id": "tense-aspect-6",
@@ -5493,77 +5329,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "tense-compound-1",
           "type": "mcq",
-          "prompt": "What had the speaker done before the friend arrived?",
+          "prompt": "What was Tom doing at the moment Lena arrived at the restaurant?",
           "options": [
-            "The speaker had finished work.",
-            "The speaker was buying bread.",
-            "The speaker had eaten the bread.",
-            "The speaker was about to finish work.",
-            "The speaker had not started work."
+            "{{Lefe ki Lena le preata, Tom le uje fini supa, ji te le haji glu cay.}}",
+            "{{Tom le nun yam sesu supa, ji te le no uje glu cay fe den watu.}}",
+            "{{Tom le le glu cay leki te le xoru na yam sesu supa in restoran.}}",
+            "{{Tom le xa fini sesu supa, mas Lena le awidi of restoran fe fori mara.}}",
+            "{{Lena le le fini sesu supa leki Tom le preata cel restoran ton doste.}}"
           ],
           "correct": 0,
-          "explanation": "{{Le le}} is past perfective: the work was already finished before the friend arrived.",
-          "passage": "Denwatu hu misu doste le ata, mi le le fini misu ergo. Mi le nun kari roti."
+          "explanation": "{{Le le fini}} is past perfective (had already finished the soup before Lena arrived), while {{le nun glu}} is past progressive (was drinking tea at that moment). Together they match already having finished soup and still drinking tea.",
+          "passage": "Denwatu hu Lena le preata in restoran, Tom le le fini sesu supa ji te le nun glu cay. Fe folo, Tom le abil na fori glu cay ton Lena."
         },
         {
           "id": "tense-compound-2",
           "type": "mcq",
-          "prompt": "Which sentence reports a completed action with present relevance?",
+          "prompt": "How does Musa's progress on the message compare with Sam's earlier action?",
           "options": [
-            "{{Mi nun le glu jusu.}}",
-            "{{Mi le nun glu jusu.}}",
-            "{{Mi xa le glu jusu.}}",
-            "{{Mi le xa glu jusu.}}",
-            "{{Mi nun xa glu jusu.}}"
+            "{{Musa ji Sam moydua nun le fini sesu mesaje lefe ki Musa le swal tas Sam.}}",
+            "{{Musa nun eskri mesaje nundin, mas Sam le le fini mesaje lefe satu dua.}}",
+            "{{Sam le le fini sesu mesaje leki Musa le swal tas Sam in ofisikamer.}}",
+            "{{Musa nun le fini mesaje, mas Sam le no haji fini sesu mesaje denwatu.}}",
+            "{{Nilte le xoru na eskri mesaje tas kwanliyen nundin in ofisikamer.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Nun le}} is present perfective: the drinking is complete and its result matters now.",
-          "passage": null
+          "correct": 3,
+          "explanation": "Marker order changes meaning: Musa's {{nun le eskri}} (present perfective) means he has finished writing, whereas Sam's {{le nun eskri}} (past progressive) means he was still writing when Musa asked him.",
+          "passage": "Musa loga: \"Mi nun le eskri mesaje tas kwanliyen.\" Mas Sam loga: \"Denwatu hu yu le swal tas mi, mi le nun eskri misu mesaje.\""
         },
         {
           "id": "tense-compound-3",
           "type": "mcq",
-          "prompt": "Which sentence means 'I was writing a message'?",
+          "prompt": "Which statement accurately describes Ana's timeline tomorrow afternoon?",
           "options": [
-            "{{Mi le nun eskri mesaje.}}",
-            "{{Mi nun le eskri mesaje.}}",
-            "{{Mi le le eskri mesaje.}}",
-            "{{Mi xa nun eskri mesaje.}}",
-            "{{Mi le xa eskri mesaje.}}"
+            "{{Fe satu tiga, Ana xa le fini kitabu, ji fe satu lima te xa xoru darsu.}}",
+            "{{Fe satu lima, Ana xa nun doxo moy darsu, ji Omar xa awidi cel baytu.}}",
+            "{{Fe satu tiga, Ana ji Omar xa nun glu kafe ton etesu doste in kafedom.}}",
+            "{{Ana le fini moy darsu jaledin, fe folo te xa no idi cel kitabudom jaxadin.}}",
+            "{{Fe satu tiga Ana xa haji doxo, ji fe satu lima te xa uje fini moy darsu.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Le nun}} is past progressive: the writing was in progress in the past.",
-          "passage": null
+          "correct": 4,
+          "explanation": "{{Xa nun doxo}} is future progressive (will still be reading at three), while {{xa le fini}} is future perfective (will have already finished the lessons by five). The matching paraphrase captures both ongoing progress and later completion.",
+          "passage": "Fe satu tiga jaxadin, Ana xa nun doxo kitabu in kitabudom. Fe satu lima, te xa le fini moy darsu, ji Omar xa ata na glu kafe ton te."
         },
         {
           "id": "tense-compound-4",
           "type": "mcq",
-          "prompt": "Which sentence means 'I will have finished the soup'?",
+          "prompt": "Which reply from Oliver fits Nini's question about six o'clock?",
           "options": [
-            "{{Mi xa le fini supa.}}",
-            "{{Mi xa nun fini supa.}}",
-            "{{Mi le xa fini supa.}}",
-            "{{Mi nun le fini supa.}}",
-            "{{Mi le le fini supa.}}"
+            "{{Si, mi xa nun koki to fe satu sisa, fe folo imi xa no yam fe den watu.}}",
+            "{{No, mi le le fini supa fe satu care, fe folo to sen bardipul nundin.}}",
+            "{{No, mi xa le fini to fe satu lima, fe folo imi xa abil na yam fe satu sisa.}}",
+            "{{Si, mi xa xoru na koki to fe satu sisa, mas mi xa fini to fe satu lima.}}",
+            "{{No, mi le xa koki supa fe satu lima, mas mi le no fini to in kokikamer.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Xa le}} is future perfective: the soup will be finished by a future point.",
-          "passage": null
+          "correct": 2,
+          "explanation": "Because cooking runs from four to five, Oliver will not still be cooking at six ({{xa nun koki}}). Instead, the future perfective {{xa le fini to fe satu lima}} accurately reports that the soup will already be finished by five, ready to eat at six.",
+          "passage": "Oliver xa xoru na koki supa fe satu care, ji te xa fini to fe satu lima. Nini swal: \"Kam yu xa nun koki supa fe satu sisa?\" — Oliver jawabu: \"___\""
         },
         {
           "id": "tense-compound-5",
           "type": "mcq",
-          "prompt": "What happened?",
+          "prompt": "What is the most natural next sentence about Beni's room-cleaning plan?",
           "options": [
-            "The speaker intended to finish work but did not.",
-            "The speaker finished work and then helped a friend.",
-            "The speaker was finishing work when the friend arrived.",
-            "The speaker will finish work after helping a friend.",
-            "The speaker had finished work before helping a friend."
+            "{{Beni le le safegi sesu kamer denwatu hu Bela le preata ton mobil.}}",
+            "{{Fe folo, Beni xa safegi sesu kamer jaxadin fe soba koski te le no fini to.}}",
+            "{{Bela le sahay Beni na safegi kamer dur dua satu lefe ki ete le yam.}}",
+            "{{Mobil de Beni le hare lil problema, fe folo te le idi cel bazar solo.}}",
+            "{{Beni le no vole na sahay Bela, fe folo te le safegi sesu kamer fe axam.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Le xa}} marks a past plan or intention; {{le no fini}} says the plan was not completed.",
-          "passage": "Mi le xa fini ergo, mas mi le no fini. Mi le nun sahay misu doste."
+          "correct": 1,
+          "explanation": "{{Le xa safegi}} is past prospective (was going to clean), which here remained unfulfilled because Beni spent two hours helping Bela ({{le no safegi kamer}}). Moving the room cleaning to tomorrow morning ({{xa safegi ... jaxadin fe soba}}) is the natural continuation.",
+          "passage": "Beni le xa safegi sesu kamer fe axam, mas Bela le ata ton lil problema in mobil. Beni le sahay Bela dur dua satu, fe folo te le no safegi kamer."
         },
         {
           "id": "tense-compound-6",
@@ -5827,77 +5663,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "rel-subject-1",
           "type": "mcq",
-          "prompt": "In the sentence, what does {{da}} refer to?",
+          "prompt": "Which reply from Omar correctly identifies the woman Ana asks about?",
           "options": [
-            "It refers to {{femixu}} and is the subject of {{lubi mi}}.",
-            "It refers to {{mi}} and is the object of {{lubi}}.",
-            "It is a determiner meaning 'this'.",
-            "It is the copula linking {{femixu}} to the clause.",
-            "It refers to the speaker and means 'I'."
+            "{{Femixu hu yu le salom da sen alimyen de Beni in day hospital.}}",
+            "{{Te sen misu jara hu yu le sahay da fe marihidin ner fe bazar.}}",
+            "{{Te sen alimyen hu da nun ergo in sama lil eskol ton Bela.}}",
+            "{{Femixu hu mi le oko da fe soba nun ogar teli fe xaher.}}",
+            "{{Te sen kokiyen hu da le no ata cel trendom fe lunadin.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Da}} resumes the antecedent {{femixu}}; it is the subject of the relative clause.",
-          "passage": "Te sen femixu hu da lubi mi."
+          "correct": 2,
+          "explanation": "Ana asks about {{femixu hu da le salom imi}} — the woman who greeted them (subject relative with {{da}}). The fitting reply identifies her with another subject relative, {{alimyen hu da nun ergo ... ton Bela}}. The distractors flip the role to object relatives ({{hu yu le salom da}}, {{hu yu le sahay da}}) or claim she did not come to the station ({{le no ata}}).",
+          "passage": "Ana: \"Omar, femixu hu da le salom imi ner fe trendom sen kete? Te le oko mi mas mi no kone te.\" — Omar: \"___\""
         },
         {
           "id": "rel-subject-2",
           "type": "mcq",
-          "prompt": "Which sentence correctly means 'He is the {{man}} who knows me'?",
+          "prompt": "Which statement matches what happened between Bela's dog and Johan's cat in the park?",
           "options": [
-            "{{Te sen manixu hu da kone mi.}}",
-            "{{Te sen manixu hu kone mi.}}",
-            "{{Te sen manixu hu mi kone da.}}",
-            "{{Te sen manixu hu dasu kone mi.}}",
-            "{{Te sen manixu hu da mi kone.}}"
+            "{{Bwaw de Bela le bujo myaw de Johan, ji myaw le oko bwaw.}}",
+            "{{Myaw de Johan le bujo bwaw de Bela, ji bwaw le idi per drevo.}}",
+            "{{Bwaw de Bela le idi per day drevo xafe ki myaw le pawbu cel jarden.}}",
+            "{{Myaw de Johan le bujo bwaw de Bela xafe ki bwaw le oko myaw.}}",
+            "{{Bwaw de Bela le no bujo myaw, koski myaw le pawbu cel baytu.}}"
           ],
           "correct": 0,
-          "explanation": "{{Da}} is the subject of {{kone mi}}, so it must appear after {{hu}}.",
-          "passage": null
+          "explanation": "Each subject relative uses {{hu da}}: {{bwaw de Bela hu da le bujo myaw de Johan}} means Bela's dog caught Johan's cat, and {{myaw hu da le oko bwaw}} means the cat saw the dog. The distractors reverse who caught whom or swap which animal climbed the tree.",
+          "passage": "Fe soba, bwaw de Bela hu da le bujo myaw de Johan le pawbu cel jarden. Mas myaw hu da le oko bwaw le idi per day drevo."
         },
         {
           "id": "rel-subject-3",
           "type": "mcq",
-          "prompt": "Which sentence means 'She is the woman who loves me'?",
+          "prompt": "Which statement accurately describes the two men Musa mentioned to Lena?",
           "options": [
-            "{{Te sen femixu hu da lubi mi.}}",
-            "{{Te sen femixu hu mi lubi da.}}",
-            "{{Te sen femixu hu dasu lubi mi.}}",
-            "{{Te sen femixu hu lubi mi da.}}",
-            "{{Te sen femixu hu da mi lubi.}}"
+            "{{Medisyen le preporta hadya tas Lena, ji Musa le xuli duacalun.}}",
+            "{{Mansodar de Musa le xuli duacalun, mas medisyen le preporta hadya.}}",
+            "{{Musa le gibe duacalun tas medisyen, ji Lena le xuli hadya.}}",
+            "{{Manixu hu da le preporta hadya tas Musa sen medisyen in hospital.}}",
+            "{{Medisyen le xuli duacalun de Musa, ji mansodar de Musa le gibe hadya tas Lena.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Da}} is the subject of {{lubi}}; {{mi}} is the object.",
-          "passage": null
+          "correct": 4,
+          "explanation": "Two separate subject relatives identify two men: {{manixu hu da le xuli duacalun de Musa}} is the doctor, and {{manixu hu da le preporta hadya tas Lena}} is Musa's brother. The distractors swap the doctor and the brother or change who received the gift.",
+          "passage": "Musa le loga tas Lena ki manixu hu da le xuli duacalun de Musa sen medisyen. Manixu hu da le preporta hadya tas Lena sen mansodar de Musa."
         },
         {
           "id": "rel-subject-4",
           "type": "mcq",
-          "prompt": "What is the function of {{hu}} in this sentence?",
+          "prompt": "Which next sentence logically follows what Oliver observed about the teacher?",
           "options": [
-            "It introduces the relative clause that modifies {{femixu}}.",
-            "It marks the direct object of {{sen}}.",
-            "It is a tense particle meaning 'past'.",
-            "It is a determiner meaning 'which' before a noun.",
-            "It negates the relative clause."
+            "{{Fe folo, Tim le gibe neo kitabu tas alimyen fe muxtaridin.}}",
+            "{{Nun, Tim abil na doxo neo kitabu in baytu fe axam.}}",
+            "{{Oliver le no kari kitabu, koski Tim le maydo kitabu in dukan.}}",
+            "{{Alimyen le no gibe kitabu tas Tim, mas te le kari to tas Oliver.}}",
+            "{{Tim le no taslum kitabu, koski alimyen le wanji kitabu in eskol.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Hu}} is the relative clause marker; it links the clause to the preceding noun.",
-          "passage": null
+          "correct": 1,
+          "explanation": "{{Alimyen hu da le gibe neo kitabu tas Tim}} states that the teacher gave the new book to Tim because Tim could not afford to buy it. Therefore Tim can now read the new book at home, rather than giving, selling, or losing it.",
+          "passage": "Oliver le xukra alimyen hu da le gibe neo kitabu tas Tim fe bududin. Tim le no hare kufi pesa cel na kari kitabu in dukan."
         },
         {
           "id": "rel-subject-5",
           "type": "mcq",
-          "prompt": "When is the resumptive pronoun {{da}} required in a relative clause?",
+          "prompt": "Why does Beni want to invite the neighbor?",
           "options": [
-            "It is required when the antecedent is the subject of the relative clause.",
-            "It is required only when the antecedent is inanimate.",
-            "It is required only in questions.",
-            "It is required only after the copula {{sen}}.",
-            "It is never required because {{hu}} alone is always enough."
+            "{{Beni le sahay jara na koki supa, mas jara le no xukra Beni.}}",
+            "{{Sam le koki supa tas jara, koski Beni le sen bimar fe xanidin.}}",
+            "{{Jara le no visita Beni, fe folo Beni le invita alo manixu.}}",
+            "{{Jara le sahay Beni ji le koki supa, fe folo Beni vole na xukra te.}}",
+            "{{Beni le vole na maydo supa tas jara, koski jara le no hare yam.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Da}} is obligatory when the relativized noun functions as subject inside the relative clause.",
-          "passage": null
+          "correct": 3,
+          "explanation": "Both {{hu da}} clauses make the neighbor the agent acting for Beni: {{jara hu da le sahay Beni}} and {{jara hu da le koki termopul supa tas Beni}}. Reversing the roles turns Beni or Sam into the helper and misses why Beni wants to thank the kind neighbor.",
+          "passage": "Beni le loga tas Sam ki te vole na invita jara hu da le sahay Beni fe xanidin. Jara hu da le koki termopul supa tas Beni sen daymo lutufpul."
         },
         {
           "id": "rel-subject-6",
@@ -5993,77 +5829,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "rel-object-1",
           "type": "mcq",
-          "prompt": "Which phrase correctly means 'the woman whom I love'?",
+          "prompt": "Which reply from Sam correctly answers Lena's question about the package?",
           "options": [
-            "{{femixu hu mi lubi da}}",
-            "{{femixu hu da mi lubi}}",
-            "{{femixu hu mi lubi}}",
-            "{{femixu hu mi lubi dasu}}",
-            "{{femixu hu lubi mi da}}"
+            "{{Paketi hu yu le kari da fe soba le no preata in ofisikamer.}}",
+            "{{Paketi hu mi le taslum da jaledin nun sen per mesa in kokikamer.}}",
+            "{{Paketi hu mi le irsal da tas yu nun sen bax kursi in baytu.}}",
+            "{{Kitabu hu mi le gibe da tas yu fe bududin sen in yusu bao.}}",
+            "{{Paketi hu yu le xuli da jaledin nun sen ner fe dwer de dukan.}}"
           ],
-          "correct": 0,
-          "explanation": "The object gap is filled by {{da}} after {{lubi}}: {{mi lubi da}}.",
-          "passage": null
+          "correct": 1,
+          "explanation": "Lena asks about {{paketi hu mi le irsal da tas yu}} — the package that she sent to Sam. Sam is the receiver, so {{Paketi hu mi le taslum da jaledin}} (the package that I received yesterday) keeps the sender and receiver roles intact. Saying {{paketi hu mi le irsal da tas yu}} flips who sent it.",
+          "passage": "Lena: \"Sam, paketi hu mi le irsal da tas yu fe lunadin sen keloka?\" — Sam: \"___\""
         },
         {
           "id": "rel-object-2",
           "type": "mcq",
-          "prompt": "In {{Te sen femixu hu mi lubi da}}, what is {{da}}?",
+          "prompt": "Which statement is true about the items Tom and Nini encountered?",
           "options": [
-            "the object of {{lubi}}",
-            "the subject of {{lubi}}",
-            "a possessive adjective",
-            "the copula",
-            "a determiner"
+            "{{Tom le oko lama foto in dukan, ji Nini le kari neo karta.}}",
+            "{{Karta hu Nini le kari da sen lama, mas foto de Tom sen neo.}}",
+            "{{Karta ji foto le sen daymo neo ji kimapul in sama dukan.}}",
+            "{{Tom le kari neo karta, ji Nini le oko lama foto in dukan.}}",
+            "{{Nini le maydo lama karta tas Tom, ji Tom le kari neo foto.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Da}} occupies the object position after {{lubi}} and refers back to {{femixu}}.",
-          "passage": null
+          "correct": 3,
+          "explanation": "Each object relative puts the actor before the verb and resumes the item with {{da}}: {{Karta hu Tom le kari da}} (the card that Tom bought) is new, while {{foto hu Nini le oko da}} (the photo that Nini saw) is old and cheap. Distractors swap Tom and Nini or mix up the adjectives.",
+          "passage": "Karta hu Tom le kari da sen daymo neo ji meli. Mas foto hu Nini le oko da in dukan le sen lama ji nenkimapul."
         },
         {
           "id": "rel-object-3",
           "type": "mcq",
-          "prompt": "Which sentence means 'The photo that I bought is new'?",
+          "prompt": "Which statement correctly explains Omar's relationship with the woman he mentioned?",
           "options": [
-            "{{Foto hu mi le kari da sen neo.}}",
-            "{{Foto hu mi le kari sen neo.}}",
-            "{{Foto hu da mi le kari sen neo.}}",
-            "{{Foto hu mi le kari dasu sen neo.}}",
-            "{{Foto hu mi le kari da neo sen.}}"
+            "{{Omar lubi femixu ner fe parke, ji alo femixu in alo xaher kone Bela.}}",
+            "{{Femixu ner fe parke lubi Omar, mas Bela no kone femixu in alo xaher.}}",
+            "{{Bela lubi femixu hu da ogar teli, ji Omar kone femixu ner fe parke.}}",
+            "{{Femixu in alo xaher lubi Omar, mas Omar no kone femixu ner fe parke.}}",
+            "{{Omar ji Bela ogar ton sama femixu in baytu ner fe parke.}}"
           ],
           "correct": 0,
-          "explanation": "{{Da}} resumes {{foto}} as the object of {{kari}}; {{sen neo}} is the main predicate.",
-          "passage": null
+          "explanation": "Notice the contrast between the object relative {{femixu hu Omar lubi da}} (whom Omar loves, living near the park) and the subject relative {{femixu hu da kone Bela}} (who knows Bela, living far from the park in another city). The distractors confuse who loves whom or merge the two women.",
+          "passage": "Omar le loga tas Bela ki femixu hu Omar lubi da ogar ner fe parke. Mas femixu hu da kone Bela ogar teli fe parke in alo xaher."
         },
         {
           "id": "rel-object-4",
           "type": "mcq",
-          "prompt": "Which thing is new?",
+          "prompt": "Why does Ana feel disappointed about the shirt Tim borrowed?",
           "options": [
-            "The card that the speaker bought is new.",
-            "The photo that the speaker saw is new.",
-            "Both things are new.",
-            "Neither thing is new.",
-            "The card that the speaker wrote is new."
+            "{{Tim le kari neo roso kamisa mas Ana le no suki tosu kolor.}}",
+            "{{Ana le karducudu safe kamisa of Tim, mas Tim le wanji to in baytu.}}",
+            "{{Kamisa hu Ana le woxa da le sen bur lefe ki Ana le kardugibe da.}}",
+            "{{Tim le gibe neo roso kamisa tas Ana, mas Ana le haja syahe kamisa.}}",
+            "{{Ana le kardugibe safe kamisa tas Tim, mas Tim le preporta bur kamisa.}}"
           ],
-          "correct": 0,
-          "explanation": "Both relative clauses use {{da}} for the object; the first ends with {{sen neo}}, the second with {{sen lama}}.",
-          "passage": "Karta hu mi le kari da sen neo, mas foto hu mi le oko da sen lama."
+          "correct": 4,
+          "explanation": "{{Kamisa hu Ana le kardugibe da tas Tim}} shows Ana lent a clean red shirt to Tim, whereas {{kamisa hu Tim le preporta da cel Ana}} shows Tim returned it in bad, dirty condition. Distractors reverse who lent the shirt or change its prior condition.",
+          "passage": "Kamisa hu Ana le kardugibe da tas Tim le sen daymo safe ji roso. Nun, kamisa hu Tim le preporta da cel Ana sen bur ji no safe."
         },
         {
           "id": "rel-object-5",
           "type": "mcq",
-          "prompt": "Which relative clause has the correct word order?",
+          "prompt": "What will Musa most likely do after reading Beni's message?",
           "options": [
-            "{{hu mi le kari da}}",
-            "{{hu da le kari mi}}",
-            "{{hu le mi kari da}}",
-            "{{hu mi le da kari}}",
-            "{{hu kari mi le da}}"
+            "{{Musa xa eskri neo poema tas Beni in blue bao fe dyernuru.}}",
+            "{{Beni xa doxo poema hu Musa le irsal da tas Beni in blue bao.}}",
+            "{{Musa xa buka blue bao xafe ergo cel na doxo poema de Beni.}}",
+            "{{Musa xa maydo blue bao in bazar lefe ki te fini sesu ergo.}}",
+            "{{Beni xa plasi poema hu Musa le eskri da bax mesa in ofisikamer.}}"
           ],
-          "correct": 0,
-          "explanation": "The clause follows SVO: subject {{mi}}, verb {{kari}}, object {{da}}.",
-          "passage": null
+          "correct": 2,
+          "explanation": "{{Poema hu mi le eskri da tas yu}} identifies Beni as the writer and Musa as the recipient. Because Beni tells Musa to read it after finishing work, opening the blue bag after work to read Beni's poem is the only logical next action.",
+          "passage": "Beni: \"Musa, poema hu mi le eskri da tas yu sen in blue bao per mesa. Am doxo to xafe ki yu fini yusu ergo.\""
         },
         {
           "id": "rel-object-6",
@@ -6157,77 +5993,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "rel-possessive-1",
           "type": "mcq",
-          "prompt": "What does {{dasu}} do in the sentence?",
+          "prompt": "Which statement correctly describes the family ties Johan mentioned to Ana?",
           "options": [
-            "It marks the possessor inside the relative clause and refers back to {{manixu}}.",
-            "It marks the direct object of {{kone}}.",
-            "It is a tense particle.",
-            "It negates the relative clause.",
-            "It introduces the main clause."
+            "{{Mansodar de Ana kone manixu, ji bete de manixu xwexi basa in eskol.}}",
+            "{{Manixu kone Johan, ji bete de Ana le invita mansodar de Johan tas yam.}}",
+            "{{Mansodar de Johan kone Ana, ji bete de manixu le invita Johan tas yam.}}",
+            "{{Mansodar de manixu kone Ana, ji mansodar de Johan le invita manixu.}}",
+            "{{Bete de Johan kone Ana, ji mansodar de manixu xwexi basa in eskol.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Dasu}} is the resumptive possessive: 'whose brother'.",
-          "passage": "Te sen manixu hu dasu sodar kone mi."
+          "correct": 3,
+          "explanation": "Each {{dasu}} attaches to the noun immediately before {{hu}}: {{manixu hu dasu mansodar kone Ana}} means the man's brother knows Ana, and {{mansodar de Johan, hu dasu bete xwexi ...}} means Johan's brother (whose child attends the small school) invited the man to dinner.",
+          "passage": "Johan le randevu manixu hu dasu mansodar kone Ana fe lunadin. Mansodar de Johan, hu dasu bete xwexi basa in lil eskol, le invita manixu tas yam."
         },
         {
           "id": "rel-possessive-2",
           "type": "mcq",
-          "prompt": "Which sentence correctly says 'He is the {{man}} whose brother knows me'?",
+          "prompt": "Which reply from Oliver matches the woman Nini wants to thank?",
           "options": [
-            "{{Te sen manixu hu dasu sodar kone mi.}}",
-            "{{Te sen manixu hu tesu sodar kone mi.}}",
-            "{{Te sen manixu hu sodar dasu kone mi.}}",
-            "{{Te sen manixu hu da sodar kone mi.}}",
-            "{{Te sen manixu hu dasu kone sodar mi.}}"
+            "{{Sati, femixu hu dasu manbete xwexi basa ton mi ogar ner fe kitabudom.}}",
+            "{{No, manbete hu dasu matre le ewreka yusu yawxe no ogar hinloka.}}",
+            "{{Sati, femixu hu da le ewreka yusu yawxe sen jara de misu patre.}}",
+            "{{Sati, manixu hu dasu fembete le wanji yusu yawxe ergo in dukan.}}",
+            "{{No, bete hu dasu matre le kari neo yawxe nun idi cel bazar.}}"
           ],
           "correct": 0,
-          "explanation": "{{Dasu}} precedes the possessed noun {{sodar}}; {{kone mi}} is the relative clause predicate.",
-          "passage": null
+          "explanation": "Nini wants to thank {{femixu hu dasu bete le ewreka misu yawxe}} — the mother (possessor), NOT the child who found the key. Oliver's matching reply identifies that woman with {{dasu manbete}} (her son). Distractors treat the finder as the woman herself or switch to a man whose daughter lost the key.",
+          "passage": "Nini: \"Oliver, kam yu kone femixu hu dasu bete le ewreka misu yawxe in parke? Mi vole na xukra te.\" — Oliver: \"___\""
         },
         {
           "id": "rel-possessive-3",
           "type": "mcq",
-          "prompt": "Which sentence means 'I know a {{man}} whose spouse sings beautifully'?",
+          "prompt": "Which statement is true about the people Bela and Tom saw?",
           "options": [
-            "{{Mi kone manixu hu dasu gami lala meli.}}",
-            "{{Mi kone manixu hu gami dasu lala meli.}}",
-            "{{Mi kone manixu hu tesu gami lala meli.}}",
-            "{{Mi kone manixu hu da gami lala meli.}}",
-            "{{Mi kone manixu hu dasu lala gami meli.}}"
+            "{{Manixu lala daymo meli fe xanidin, ji gami de Bela ergo in restoran.}}",
+            "{{Femixu ergo kom kokiyen in restoran, ji gami de manixu le visita Tom.}}",
+            "{{Gami de manixu lala meli, ji gami de femixu sen kokiyen in restoran.}}",
+            "{{Gami de manixu ergo in restoran, ji gami de femixu lala daymo meli.}}",
+            "{{Bela le ore femixu lala meli, ji Tom le randevu manixu in restoran.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Dasu gami}} = whose spouse; {{lala meli}} = sings beautifully.",
-          "passage": null
+          "correct": 2,
+          "explanation": "In {{manixu hu dasu gami lala daymo meli}}, {{dasu gami}} is the man's spouse who sings beautifully. In {{femixu hu dasu gami ergo kom kokiyen}}, {{dasu gami}} is the woman's spouse who works as a cook. Distractors swap the spouses' activities or drop the possessor link.",
+          "passage": "Bela le ore manixu hu dasu gami lala daymo meli fe xanidin. Mas Tom le visita femixu hu dasu gami ergo kom kokiyen in restoran."
         },
         {
           "id": "rel-possessive-4",
           "type": "mcq",
-          "prompt": "Why is {{tesu}} wrong in {{hu tesu sodar kone mi}}?",
+          "prompt": "Who owns the bicycle that Sam fixed yesterday?",
           "options": [
-            "Relative clauses require the resumptive possessive {{dasu}}, not the ordinary possessive {{tesu}}.",
-            "{{Tesu}} is only used for inanimate possession.",
-            "{{Tesu}} cannot precede a noun.",
-            "{{Tesu}} marks a direct object.",
-            "{{Tesu}} is a tense particle."
+            "{{Duacalun sen de femsodar de Sam, ji bwaw le bujo jara in parke.}}",
+            "{{Duacalun sen de bwaw, mas femsodar de jara le xuli to tas Sam.}}",
+            "{{Duacalun sen de femsodar de jara, ji Sam le bujo bimar bwaw.}}",
+            "{{Duacalun sen de Sam, mas jara le xuli duacalun jaledin.}}",
+            "{{Duacalun sen de jara, ji femsodar de jara le bujo bimar bwaw.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Dasu}} is the dedicated relative-clause possessive adjective.",
-          "passage": null
+          "correct": 4,
+          "explanation": "{{Duacalun de jara hu dasu femsodar le bujo bimar bwaw}} uses {{dasu}} to refer back to the neighbor ({{jara}}): the neighbor owns the bicycle, and the neighbor's sister caught the sick dog. Distractors shift ownership to Sam's sister, the neighbor's sister, or Sam himself.",
+          "passage": "Sam le xuli duacalun de jara hu dasu femsodar le bujo bimar bwaw. Femsodar de Sam le xukra jara koski te le sahay bwaw."
         },
         {
           "id": "rel-possessive-5",
           "type": "mcq",
-          "prompt": "Which phrase means 'the woman whose child is my friend'?",
+          "prompt": "What will Tim most likely ask after hearing Omar's message about the doctor?",
           "options": [
-            "{{femixu hu dasu bete sen misu doste}}",
-            "{{femixu hu bete dasu sen misu doste}}",
-            "{{femixu hu da bete sen misu doste}}",
-            "{{femixu hu tesu bete sen misu doste}}",
-            "{{femixu hu dasu sen bete misu doste}}"
+            "{{Tim xa swal Omar kam medisyen le doxo kitabu de Tim jaledin.}}",
+            "{{Tim xa swal Omar ku fe ke satu medisyen xa preata cel baytu.}}",
+            "{{Tim xa swal Omar ku keseba Omar le maydo kitabu de medisyen.}}",
+            "{{Tim xa loga tas Omar ki te no kone medisyen hu dasu baytu sen ner.}}",
+            "{{Tim xa irsal kitabu de Omar tas dukan lefe ki medisyen preata.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Dasu bete}} is 'whose child'; {{sen misu doste}} is the relative clause predicate.",
-          "passage": null
+          "correct": 1,
+          "explanation": "{{Medisyen hu yu le doxo dasu kitabu}} places {{dasu kitabu}} in its normal object position inside the relative clause (with no extra {{da}}): the doctor whose book Tim read is coming to their house this evening. Because Tim is happy about the visit, asking what time the doctor will arrive ({{ku fe ke satu}}) is the natural follow-up.",
+          "passage": "Omar: \"Tim, medisyen hu yu le doxo dasu kitabu jaledin xa ata cel imisu baytu fe axam.\" Tim le sen daymo hox fe hin mesaje."
         },
         {
           "id": "rel-possessive-6",
@@ -6317,108 +6153,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "rel-adjunct-1",
           "type": "mcq",
-          "prompt": "What does {{denloka}} refer back to?",
+          "prompt": "Which reply from Ana offers a useful alternative to Sam's closed study place?",
           "options": [
-            "It refers to {{kitabudom}} and marks the place of {{xwexi}}.",
-            "It refers to {{mi}} and marks the subject.",
-            "It refers to day and marks degree.",
-            "It is a determiner before {{kitabudom}}.",
-            "It is the main-clause predicate."
+            "{{Denloka hu yu xwexi basa, nil kafedom buka lefe satu des fe soba.}}",
+            "{{Kitabudom hu yu le maydo da jaledin sen teli fe imisu xaher.}}",
+            "{{Restoran hu denloka mi le yam xa sen klosido fe xanidin.}}",
+            "{{Kitabudom hu denloka mi ergo xa sen klosido fe muxtaridin fe soba.}}",
+            "{{Fe fato, imi abil na xwexi basa in kafedom hu denloka mi ergo fe muxtaridin.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Denloka}} is the resumptive place adverb: 'the library where I study'.",
-          "passage": "Kitabudom hu mi xwexi denloka sen day."
+          "correct": 4,
+          "explanation": "Sam's {{kitabudom hu denloka mi pimpan xwexi basa}} uses {{hu denloka}} to refer back to the library where he studies. Ana responds pragmatically by offering an alternative place where they can study on Thursday ({{kafedom hu denloka mi ergo}}). Other options talk about buying a library, the wrong building, or another closed library.",
+          "passage": "Sam: \"Ana, kitabudom hu denloka mi pimpan xwexi basa xa sen klosido fe muxtaridin.\" — Ana: \"___\""
         },
         {
           "id": "rel-adjunct-2",
           "type": "mcq",
-          "prompt": "Which sentence means 'The library where I study is big'?",
+          "prompt": "Which statement correctly distinguishes where Beni lives from where people dance?",
           "options": [
-            "{{Kitabudom hu mi xwexi denloka sen day.}}",
-            "{{Kitabudom hu mi xwexi sen day denloka.}}",
-            "{{Kitabudom hu denloka mi xwexi sen day.}}",
-            "{{Kitabudom hu mi xwexi da sen day.}}",
-            "{{Kitabudom hu mi xwexi denwatu sen day.}}"
+            "{{Beni ogar in parke ner fe nahir, ji ren danse in baytu de Beni.}}",
+            "{{Multi parke loka teli fe xaher, ji Beni danse in kitabudom.}}",
+            "{{Beni ogar in xaher har multi parke, ji ren danse in parke ner fe nahir.}}",
+            "{{Ren danse in moy xaher fe xanidin, mas Beni no ogar ner fe nahir.}}",
+            "{{Parke ner fe nahir sen loka hu denloka Beni le kostrui sesu baytu.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Denloka}} resumes the place; {{sen day}} is the main predicate. {{Hu denloka mi xwexi}} is also correct.",
-          "passage": null
+          "correct": 2,
+          "explanation": "{{Xaher hu denloka Beni ogar}} marks the city as the place where Beni lives, while {{parke hu ren danse in da}} uses the prepositional alternative {{hu ... in da}} to mark the park where people dance on Saturdays. Distractors put Beni living inside the park or invert the locations.",
+          "passage": "In xaher hu denloka Beni ogar, hay multi parke. Mas parke hu ren danse in da fe xanidin sen ner fe nahir."
         },
         {
           "id": "rel-adjunct-3",
           "type": "mcq",
-          "prompt": "Which sentence means 'The day when I will arrive is Monday'?",
+          "prompt": "Which next sentence fits Tom's plan for the day his brother arrives?",
           "options": [
-            "{{Din hu mi xa preata denwatu sen lunadin.}}",
-            "{{Din hu mi xa preata denloka sen lunadin.}}",
-            "{{Din hu mi xa preata denseba sen lunadin.}}",
-            "{{Din hu mi xa preata da sen lunadin.}}",
-            "{{Din hu mi xa preata denwatu lunadin sen.}}"
+            "{{Fe folo, Tom xa idi cel trendom fe lunadin cel na intizar mansodar.}}",
+            "{{Fe bududin, Tom xa koki bon yam lefe ki mansodar xa preata in baytu.}}",
+            "{{Mansodar de Tom le uje awidi ex baytu fe bududin fe soba.}}",
+            "{{Tom xa no visita trendom fe bududin, koski te le wanji din.}}",
+            "{{Mansodar de Tom xa preata fe soladin, fe folo Tom xa koki roti.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Denwatu}} marks the time relative; {{lunadin}} is Monday.",
-          "passage": null
+          "correct": 1,
+          "explanation": "{{Din hu denwatu mansodar de Tom xa preata sen bududin}} specifies Wednesday as the arrival day with resumptive {{denwatu}}. Buying fresh bread and chocolate cake in advance fits cooking a good meal on Wednesday before his brother arrives ({{lefe ki}}).",
+          "passage": "Din hu denwatu mansodar de Tom xa preata sen bududin. Tom jale kari taze roti ji cokolate keke cel den din."
         },
         {
           "id": "rel-adjunct-4",
           "type": "mcq",
-          "prompt": "Which sentence is the prepositional alternative to 'the library where I study'?",
+          "prompt": "Which statement correctly reflects Oliver's two sentences about places?",
           "options": [
-            "{{Kitabudom hu mi xwexi in da sen day.}}",
-            "{{Kitabudom hu mi xwexi da in sen day.}}",
-            "{{Kitabudom hu in mi xwexi da sen day.}}",
-            "{{Kitabudom hu mi xwexi denloka da sen day.}}",
-            "{{Kitabudom hu mi xwexi in denloka sen day.}}"
+            "{{Ren lala in dukan, ji Bela ogar in dinidom ner fe bazar.}}",
+            "{{Bela ogar in multi dinidom, ji ren lala solo in xosu dukan.}}",
+            "{{Hay multi dukan in dinidom, ji nilte lala denloka hu Bela ogar.}}",
+            "{{Ren lala in dinidom, ji Bela ogar in loka har xosu dukan.}}",
+            "{{Multi dinidom loka teli fe Bela, mas ren lala in baytu de Oliver.}}"
           ],
-          "correct": 0,
-          "explanation": "The prepositional phrase {{in da}} resumes the place; {{da}} is the object of {{in}}.",
-          "passage": null
+          "correct": 3,
+          "explanation": "{{Dinidom hu denloka ren lala}} is a relative clause (churches inside which people sing), whereas {{dukan denloka hu Bela ogar}} is a subordinate clause (few shops in the place where Bela lives). Distractors swap the antecedent so Bela seems to live in churches or people sing in shops.",
+          "passage": "Oliver le loga: \"Hay multi dinidom hu denloka ren lala. Mas hay xosu dukan denloka hu Bela ogar.\""
         },
         {
           "id": "rel-adjunct-5",
           "type": "mcq",
-          "prompt": "Which resumptive adverb expresses reason?",
+          "prompt": "What explains why Nini did not like Johan's work yesterday?",
           "options": [
-            "{{denseba}}",
-            "{{denloka}}",
-            "{{denwatu}}",
-            "{{denmaner}}",
-            "{{denpul}}"
+            "{{Johan le xuli mesa godomo velosi, ji Nini le no suki den maner.}}",
+            "{{Johan le xuli mesa godomo hanman, fe folo Nini le sen gadibu.}}",
+            "{{Nini le fale ergo de Johan godomo velosi, ji Johan no suki to.}}",
+            "{{Johan le no xuli mesa jaledin, koski te le sen daymo pilodo.}}",
+            "{{Nini le suki velosi ergo de Johan, mas te le no suki neo mesa.}}"
           ],
           "correct": 0,
-          "explanation": "{{Denseba}} means 'for that reason'; the others cover place, time, and manner.",
-          "passage": null,
-          "dyn": {
-            "kind": "definition",
-            "prompt": "Which resumptive adverb expresses {term}?",
-            "pool": [
-              [
-                "reason",
-                "denseba",
-                "{{Denseba}} means 'for that reason'; the others cover place, time, and manner."
-              ],
-              [
-                "place",
-                "denloka",
-                "{{Denloka}} means 'there / in that place'."
-              ],
-              [
-                "time",
-                "denwatu",
-                "{{Denwatu}} means 'then / at that time'."
-              ],
-              [
-                "manner",
-                "denmaner",
-                "{{Denmaner}} means 'in that way'."
-              ],
-              [
-                "kind or quality",
-                "denpul",
-                "{{Denpul}} means 'that kind of'."
-              ]
-            ]
-          }
+          "explanation": "{{Seba hu denseba ...}} gives the reason (Johan did it too quickly), and {{maner hu denmaner ...}} gives the manner (the way Johan fixed the table). Distractors flip the speed ({{hanman}}), reverse who did the work, or flip Nini's dislike into approval.",
+          "passage": "Seba hu denseba Nini le no suki ergo de Johan sen ki Johan le fale to godomo velosi. Nini no suki maner hu denmaner Johan xuli mesa."
         },
         {
           "id": "rel-adjunct-6",
@@ -6510,77 +6315,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "rel-feki-1",
           "type": "mcq",
-          "prompt": "What does the sentence mean?",
+          "prompt": "Which statement matches what Ana told Tom about the restaurant?",
           "options": [
-            "I don't like the restaurant where we met.",
-            "I don't like the restaurant that met us.",
-            "I don't like meeting in restaurants.",
-            "We don't like the restaurant that I chose.",
-            "I don't like the restaurant because we met."
+            "{{Ana no suki restoran de randevu, mas kokiyen le sen lutufpul.}}",
+            "{{Ana le suki restoran feki imi le yam, mas kokiyen le sen gadibu.}}",
+            "{{Tom le no randevu Ana fe xanidin, koski restoran le sen klosido.}}",
+            "{{Yam in restoran le sen termopul, fe folo Ana xa ruata denloka.}}",
+            "{{Kokiyen le no salom Ana, mas yam le sen daymo taze ji bon.}}"
           ],
           "correct": 0,
-          "explanation": "{{Feki}} replaces {{hu}} plus a resumptive adverb; {{denloka}} is understood as the place where we met.",
-          "passage": "Mi no suki restoran feki imi le randevu."
+          "explanation": "Both {{restoran feki mi le randevu yu}} (the restaurant where I met up with you) and {{maner feki kokiyen le salom imi}} (the way the cook greeted us) use {{feki}} without a resumptive adverb. Ana disliked the restaurant because the food was cold, yet found the cook's greeting kind.",
+          "passage": "Ana: \"Tom, mi no suki restoran feki mi le randevu yu fe xanidin. Yam le sen bardipul, mas maner feki kokiyen le salom imi le sen lutufpul.\""
         },
         {
           "id": "rel-feki-2",
           "type": "mcq",
-          "prompt": "Which sentence correctly uses {{feki}}?",
+          "prompt": "Which reply from Oliver gives Lena what she asked for?",
           "options": [
-            "{{Mi no suki restoran feki imi le randevu.}}",
-            "{{Mi no suki restoran hu imi le randevu.}}",
-            "{{Mi no suki restoran ki imi le randevu.}}",
-            "{{Mi no suki restoran feki da imi le randevu.}}",
-            "{{Mi no suki feki restoran imi le randevu.}}"
+            "{{Hinto sen kitabu hu yu le maydo da jaledin in dukan.}}",
+            "{{Mi le nota nilto fe soba, fe folo yu xa doxo misu poema.}}",
+            "{{Am intizar in kafedom; mi xa irsal hadya tas yusu mansodar.}}",
+            "{{Dento sen karta hu alimyen le gibe da tas Bela fe lunadin.}}",
+            "{{Hinto sen paper hu mi le eskri misu nota per da fe soba.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Feki}} is the compact non-specific relative marker; {{hu randevu}} would need a resumptive adverb.",
-          "passage": null
+          "correct": 4,
+          "explanation": "{{To hu yu le nota da}} uses non-specific {{to + hu ... da}} to mean 'what you wrote down'. Only handing over the paper on which Oliver wrote his morning notes fulfills Lena's request; the distractors offer unrelated items or say he wrote nothing.",
+          "passage": "Lena: \"Oliver, mi haja na doxo to hu yu le nota da fe soba. Am gibe tas mi to hu mi haja da nun.\""
         },
         {
           "id": "rel-feki-3",
           "type": "mcq",
-          "prompt": "What does {{Mi no suki to hu mi ergo denloka}} mean?",
+          "prompt": "What will Beni most likely do next after watching Johan cook?",
           "options": [
-            "I don't like where I work.",
-            "I don't like the work that I do there.",
-            "I don't like working in a library.",
-            "I don't like the place that likes me.",
-            "I don't work there and I don't like it."
+            "{{Beni xa no yam supa de Johan, koski te no suki maner de Johan.}}",
+            "{{Johan xa wanji supa in kokikamer fe folo te xa idi cel bazar.}}",
+            "{{Beni xa idi in kokikamer cel na oko ku kemaner Johan koki supa.}}",
+            "{{Beni xa maydo supa in dukan lefe ki Johan xwexi neo maner.}}",
+            "{{Johan xa xwexi maner feki Beni koki supa in kokikamer.}}"
           ],
-          "correct": 0,
-          "explanation": "To is a non-specific antecedent; {{hu mi ergo denloka}} means 'where I work'.",
-          "passage": null
+          "correct": 2,
+          "explanation": "{{Maner feki Johan koki supa}} means 'the way Johan cooks soup', and {{to hu Johan fale da}} means 'what Johan does'. Because Beni wants to learn Johan's method, going into the kitchen to watch how Johan cooks ({{ku kemaner}}) is the logical next step — not reversing teacher and learner.",
+          "passage": "Beni daymo suki maner feki Johan koki supa fe soladin. Beni le loga ki te vole na xwexi to hu Johan fale da in kokikamer."
         },
         {
           "id": "rel-feki-4",
           "type": "mcq",
-          "prompt": "What does {{Seba feki yu no xwexi sen koski yu no abyasa}} mean?",
+          "prompt": "Why did Tim miss the Globasa lesson according to Musa?",
           "options": [
-            "The reason you don't learn is that you don't practice.",
-            "You don't learn because the reason practices.",
-            "You practice because you don't learn.",
-            "The reason to learn is practice.",
-            "You don't learn the reason and you don't practice."
+            "{{Tim le abyasa basa moy din, fe folo te le no haja na ata cel darsu.}}",
+            "{{Tim le no abyasa basa, mas xwexiyen hu da le abyasa basa le bon jawabu.}}",
+            "{{Musa le no abyasa basa jaledin, fe folo alimyen le no invita Musa.}}",
+            "{{Darsu le sen klosido jaledin, fe folo nil xwexiyen le bon jawabu.}}",
+            "{{Tim le bon jawabu moy swal in darsu, mas Musa le no ata denloka.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Seba}} is the reason; {{feki}} introduces its modifying clause; {{koski}} introduces the predicate reason.",
-          "passage": null
+          "correct": 1,
+          "explanation": "{{Seba feki Tim le no ata}} states the reason with {{feki}} (Tim did not practice yesterday). By contrast, {{te hu da le abyasa basa moy din}} uses non-specific {{te + hu da}} for 'the one who practiced every day' — who answered every question well. Distractors blur Tim with that diligent learner.",
+          "passage": "Musa: \"Seba feki Tim le no ata cel darsu sen ki te le no abyasa basa jaledin. Mas te hu da le abyasa basa moy din le bon jawabu moy swal.\""
         },
         {
           "id": "rel-feki-5",
           "type": "mcq",
-          "prompt": "Which sentence means 'Give me what I want'?",
+          "prompt": "Who will receive Bela's gift according to what Nini explained?",
           "options": [
-            "{{Am gibe tas mi to hu mi vole da.}}",
-            "{{Am gibe tas mi to hu mi vole.}}",
-            "{{Am gibe tas mi hu mi vole da.}}",
-            "{{Am gibe tas mi ki mi vole da.}}",
-            "{{Am gibe tas mi feki mi vole da.}}"
+            "{{Bela xa gibe neo kitabu tas Nini, koski Nini le xuli duacalun.}}",
+            "{{Sam xa gibe neo kitabu tas Bela, koski Bela le sahay Nini.}}",
+            "{{Nini xa gibe neo kitabu tas te hu da le kari duacalun fe marihidin.}}",
+            "{{Bela xa gibe neo kitabu tas Sam, koski Sam le sahay Nini.}}",
+            "{{Bela xa gibe duacalun tas Sam, mas te xa no gibe neo kitabu.}}"
           ],
-          "correct": 0,
-          "explanation": "To is the non-specific object; {{da}} resumes it inside the relative clause.",
-          "passage": null
+          "correct": 3,
+          "explanation": "{{Te hu da le sahay Nini}} uses non-specific animate {{te + hu da}} for 'the person who helped Nini'. Nini identifies that person as Sam (who fixed her bicycle on Tuesday). Therefore Bela will give the new book to Sam — not to Nini, and not Sam to Bela.",
+          "passage": "Bela: \"Mi vole na gibe neo kitabu tas te hu da le sahay Nini fe marihidin.\" — Nini: \"Dente sen Sam; te le xuli misu duacalun fe marihidin.\""
         },
         {
           "id": "rel-feki-6",
@@ -6836,17 +6641,17 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "cor-ke-1",
           "type": "mcq",
-          "prompt": "What does {{keloka}} ask for in the passage?",
+          "prompt": "Which reply from Beni fits Ana's question about his family?",
           "options": [
-            "It asks for a place, and the answer is {{in xaher}}.",
-            "It asks for a time, and the answer is {{in xaher}}.",
-            "It asks for a person, and the answer is {{mi}}.",
-            "It asks for a reason, and the answer is {{ogar}}.",
-            "It asks for a quantity, and the answer is {{xaher}}."
+            "{{Ete xa ruata of xaher fe axam, koski etesu bus le preata dyer.}}",
+            "{{Ete ogar ton misu femsodar, hu da ergo in day hospital.}}",
+            "{{Ete le idi cel neo baytu koski lama baytu le sen godomo lil.}}",
+            "{{Ete ogar in lil xaher ner fe nahir, teli fe day bazar.}}",
+            "{{Ete le idi cel den xaher yon duacalun, no yon mobil.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Keloka}} is the place interrogative; {{in xaher}} supplies the location.",
-          "passage": "Yu ogar keloka? Mi ogar in xaher."
+          "correct": 3,
+          "explanation": "{{Keloka}} asks 'where'. Only {{Ete ogar in lil xaher ner fe nahir, teli fe day bazar}} supplies a location. The other replies answer when ({{fe axam}}), with whom, why ({{koski}}), or how ({{yon duacalun}}).",
+          "passage": "Ana: \"Beni, yusu famil ogar keloka hinwatu? Mi vole na visita ete dur jaxali mesi.\" — Beni: \"___\""
         },
         {
           "id": "cor-ke-2",
@@ -6902,47 +6707,47 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "cor-ke-3",
           "type": "mcq",
-          "prompt": "Which question means 'How much water do you want?'",
+          "prompt": "Which answer from Omar fits Lena's question about water?",
           "options": [
-            "{{Yu vole kekwanti sui?}}",
-            "{{Yu vole kenumer sui?}}",
-            "{{Yu vole kepul sui?}}",
-            "{{Yu vole kemaner sui?}}",
-            "{{Yu vole kesu sui?}}"
+            "{{Am gibe tas mi bankwanti sui; mi no sen daymo suikal.}}",
+            "{{Am gibe tas mi kopa de sui xafe satu dua fe dyernuru.}}",
+            "{{Am gibe tas mi tiga neo botela, koski mi le wanji misu to.}}",
+            "{{Am gibe tas mi bardi sui, no termopul sui.}}",
+            "{{Am gibe tas mi sui koski mi le velosi pawbu in parke.}}"
           ],
           "correct": 0,
-          "explanation": "{{Kekwanti}} asks about an amount or quantity.",
-          "passage": null
+          "explanation": "{{Kekwanti}} asks 'how much' (quantity/amount). {{Bankwanti sui}} ('some amount of water') directly answers the quantity question, unlike the time, count, kind, or reason replies.",
+          "passage": "Lena: \"Omar, yu vole kekwanti sui in yusu kopa? Mi jaxa gibe to tas yu.\" — Omar: \"___\""
         },
         {
           "id": "cor-ke-4",
           "type": "mcq",
-          "prompt": "Which pair correctly distinguishes degree from manner?",
+          "prompt": "Which reply from Sam answers both of Tim's questions about singing?",
           "options": [
-            "{{kemo}} asks 'to what degree'; {{kemaner}} asks 'by what manner'.",
-            "{{kemo}} asks 'by what manner'; {{kemaner}} asks 'to what degree'.",
-            "Both ask only about time.",
-            "{{Kemo}} is a pronoun; {{kemaner}} is a determiner.",
-            "{{Kemaner}} means 'whose'; {{kemo}} means 'where'."
+            "{{Mi le xwexi na lala in eskol, ji mi le abyasa to fe axam.}}",
+            "{{Mi le xwexi na lala koski mi lubi musika, ji mi le abyasa to moy din.}}",
+            "{{Mi le abyasa to lima satu moy safta ton misu alimyen in ofisi.}}",
+            "{{Mi le xwexi na lala ton misu femsodar, ji ete le gibe tas mi kitabu.}}",
+            "{{Mi lala kufimo bon hinwatu, ji mi le abyasa to ton koro moy din.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Kemo}} is degree ('how beautiful?'); {{kemaner}} is manner ('how did you do it?').",
-          "passage": null
+          "correct": 4,
+          "explanation": "{{Kemo}} asks about degree ('how well') and {{kemaner}} asks about manner ('in what way'). Sam's reply gives both degree ({{kufimo bon}}) and method ({{ton koro}}), whereas the distractors answer place, time, reason, count, or companion.",
+          "passage": "Tim: \"Sam, yu le xwexi na lala kemo bon, ji yu le abyasa kemaner?\" — Sam: \"___\""
         },
         {
           "id": "cor-ke-5",
           "type": "mcq",
-          "prompt": "Which question means 'Whose bottle is this?'",
+          "prompt": "Which reply from Bela answers Musa's question about the bottle?",
           "options": [
-            "{{Kesu botela sen hinto?}}",
-            "{{Kesu sen botela hinto?}}",
-            "{{Kesu hinto sen botela?}}",
-            "{{Kesu botela hinto sen?}}",
-            "{{Kesu sen hinto botela?}}"
+            "{{To le sen per mesa fe soba, mas nilte le oko to in dyernuru.}}",
+            "{{To sen botela de Oliver; te le wanji to hinloka jaledin.}}",
+            "{{To sen kancali blue botela, no roso botela.}}",
+            "{{Hay dua botela in kokikamer, mas oto sen kal.}}",
+            "{{Oliver le preporta botela koski te le sen suikal.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Kesu}} is a possessive adjective before {{botela}}; {{hinto}} is the pronoun 'this thing'.",
-          "passage": null
+          "correct": 1,
+          "explanation": "{{Kesu}} asks 'whose' (possession). Only {{To sen botela de Oliver}} identifies the owner; the other replies give time, appearance, count, or reason.",
+          "passage": "Musa: \"Bela, hin botela per mesa sen kesu? Mi le ewreka to in kitabudom fe soba.\" — Bela: \"___\""
         },
         {
           "id": "cor-ke-6",
@@ -7032,62 +6837,62 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "cor-hin-den-1",
           "type": "mcq",
-          "prompt": "What does {{den}} refer to in the passage?",
+          "prompt": "What is true about the two cards Johan noticed?",
           "options": [
-            "It points to {{karta}} as a card that is farther away or previously mentioned.",
-            "It refers to the speaker.",
-            "It is a question word meaning 'which'.",
-            "It means 'no card'.",
-            "It refers to a place."
+            "{{Karta ner fe janela sen neo, mas karta ner fe Johan sen kotor.}}",
+            "{{Moy dua karta per mesa sen lama ji kotor fe soba.}}",
+            "{{Johan oko safe karta ner fe te, mas lama karta loka ner fe janela.}}",
+            "{{Karta ner fe Johan sen lama, mas karta ner fe janela sen safe.}}",
+            "{{Nil karta sen kotor, koski Johan le safegi moy dua karta.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Den}} is the demonstrative determiner 'that'; it modifies {{karta}}.",
-          "passage": "Hin karta sen neo, ji den karta sen lama."
+          "correct": 2,
+          "explanation": "{{Hin karta}} refers to the closer card near Johan ({{neo ji safe}}), and {{den karta}} refers to the farther card near the window ({{lama ji kotor}}).",
+          "passage": "Johan le oko dua karta per mesa. Hin karta ner fe te sen neo ji safe, mas den karta ner fe janela sen lama ji kotor."
         },
         {
           "id": "cor-hin-den-2",
           "type": "mcq",
-          "prompt": "Which sentence correctly says 'This is a basket'?",
+          "prompt": "Which reply from Tom fits Ana's question about what he is holding?",
           "options": [
-            "{{Hinto sen basketo.}}",
-            "{{Hin sen basketo.}}",
-            "{{Hin basketo sen hinto.}}",
-            "{{Basketo sen hin.}}",
-            "{{Hinto basketo sen.}}"
+            "{{Hinto sen basketo de taze pingo cel imisu famil.}}",
+            "{{Hinte sen misu neo doste, hu da ergo in bazar.}}",
+            "{{Dente le ata fe soba, mas te le jale awidi cel baytu.}}",
+            "{{Hinloka hay day drevo, mas to no hare pingo hinwatu.}}",
+            "{{Hinwatu mi no hare pesa na kari neo topi in bazar.}}"
           ],
           "correct": 0,
-          "explanation": "{{Hin}} is a determiner and cannot stand alone; {{hinto}} is the pronoun.",
-          "passage": null
+          "explanation": "Ana asks about an object far from her using {{dento}} ('that thing'). Holding it close, Tom answers with the inanimate near pronoun {{hinto}} ('this thing') followed by {{sen basketo}}. {{Hinte}}/{{dente}} refer to animate beings, not a basket.",
+          "passage": "Ana: \"Tom, dento in yusu hanta sen keto? Mi no abil na bon oko to of hinloka.\" — Tom: \"___\""
         },
         {
           "id": "cor-hin-den-3",
           "type": "mcq",
-          "prompt": "Which sentence means 'These baskets are new'?",
+          "prompt": "What is the most natural next sentence about Bela's baskets?",
           "options": [
-            "{{Hin basketo sen neo.}}",
-            "{{Hin basketos sen neo.}}",
-            "{{Hinto basketo sen neo.}}",
-            "{{Hin basketo sen neos.}}",
-            "{{Hinete basketo sen neo.}}"
+            "{{Den lama oto loka ner fe dwer, ji Bela le plasi hin neo oto in jarden.}}",
+            "{{Nil basketo sen ner fe dwer, koski Bela le maydo moyoto jaledin.}}",
+            "{{Hin neo oto sen kotor, mas den lama oto in jarden sen safe ji meli.}}",
+            "{{Fe axam, Bela xa yongu hin neo oto cel roti ji pingo in kokikamer.}}",
+            "{{Bela le kari nil basketo nundin, mas te le ewreka dua denoto.}}"
           ],
-          "correct": 0,
-          "explanation": "Globasa does not mark plural nouns; {{hin basketo}} can mean 'these baskets'.",
-          "passage": null
+          "correct": 3,
+          "explanation": "{{Hinoto}} points to the near plural inanimate items (the three new baskets by the door), while {{denoto}} points to the distant old baskets moved to the garden. Using the new {{hinoto}} for bread and apples is the only logical continuation.",
+          "passage": "Bela le kari tiga neo basketo in bazar. Te le plasi hinoto ner fe dwer, ji te le porta den lama oto cel jarden."
         },
         {
           "id": "cor-hin-den-4",
           "type": "mcq",
-          "prompt": "Which sentence means 'That is my friend' when the friend is animate?",
+          "prompt": "What is true about what Sam pointed out to Omar in the park?",
           "options": [
-            "{{Dente sen misu doste.}}",
-            "{{Dento sen misu doste.}}",
-            "{{Den sen misu doste.}}",
-            "{{Dente misu doste sen.}}",
-            "{{Denete doste sen misu.}}"
+            "{{Bao de Musa estay ner fe drevo, mas Musa side bax kursi.}}",
+            "{{Musa sen doste de Omar, ji dento bax kursi sen bao de Sam.}}",
+            "{{Dente ner fe drevo sen bwaw de Musa, mas dento sen tesu topi.}}",
+            "{{Nil person estay ner fe drevo, ji kursi in parke sen kal.}}",
+            "{{Musa sen person ner fe drevo, ji tesu bao loka bax kursi.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Dente}} is the animate demonstrative pronoun; {{dento}} is for inanimate things.",
-          "passage": null
+          "correct": 4,
+          "explanation": "{{Dente}} refers to an animate being (Sam's friend Musa standing near the tree), whereas {{dento}} refers to an inanimate object (Musa's bag under the chair). Remember pronoun possessors take {{-su}} ({{tesu bao}}).",
+          "passage": "Sam ji Omar sampo in parke. Sam ixara drevo ji loga: \"Dente ner fe drevo sen misu doste Musa, ji dento bax kursi sen tesu bao.\""
         },
         {
           "id": "cor-hin-den-5",
@@ -7223,77 +7028,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "cor-ban-moy-nil-1",
           "type": "mcq",
-          "prompt": "What does the passage mean?",
+          "prompt": "What happened outside Lena's house in the morning?",
           "options": [
-            "Somebody came, but nobody gave help.",
-            "Everybody came, but somebody gave help.",
-            "Nobody came, but somebody gave help.",
-            "Somebody came and gave help.",
-            "Some people gave help, but nobody came."
+            "{{Nilte le ata cel patyo, mas Lena le safegi moyto velosi.}}",
+            "{{Un person le ata na oko sanduku, mas nil person le sahay Lena.}}",
+            "{{Moyte in dolo le ata na sahay Lena ton wazenpul sanduku.}}",
+            "{{Bante le porta sanduku cel kokikamer, mas Lena le no oko te.}}",
+            "{{Oliver le sokutugi sanduku, mas te le velosi gibe sahay tas Lena.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Bante}} = somebody; {{nilte}} = nobody; {{mas}} = but.",
-          "passage": "Bante le ata, mas nilte le gibe sahay."
+          "correct": 1,
+          "explanation": "{{Bante}} means 'somebody' (a person came to look), while {{nilte}} means 'nobody' (zero people gave help). Therefore one person appeared, but no one helped Lena.",
+          "passage": "Fe soba, wazenpul sanduku le sokutu of mesa in patyo de Lena. Bante le ata na oko to, mas nilte le gibe sahay tas Lena."
         },
         {
           "id": "cor-ban-moy-nil-2",
           "type": "mcq",
-          "prompt": "Which sentence means 'Everyone runs'?",
+          "prompt": "What is the most natural next sentence about the park when the rain started?",
           "options": [
-            "{{Moyte pawbu.}}",
-            "{{Moy pawbu.}}",
-            "{{Moyto pawbu.}}",
-            "{{Moyete pawbu te.}}",
-            "{{Moy nini pawbu.}}"
+            "{{Fe folo, moyte le resta in patyo na oko solapul asman.}}",
+            "{{Nilte le awidi ex parke, koski barix le sen daymo sotilil.}}",
+            "{{Fe folo, tesu jaketa le sencu gile, ji te le idi cel kafedom.}}",
+            "{{Musa le gibe sesu xansia tas moyte in parke dur barix.}}",
+            "{{Barix le fini fe soba, fe folo parke le haji sen pul.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Moyte}} is the animate universal pronoun; {{pawbu}} is intransitive.",
-          "passage": null
+          "correct": 2,
+          "explanation": "{{Moyte}} means 'everyone' fled for shelter, while Musa had no umbrella ({{no hare xansia}}). His jacket getting wet and his heading into a café follows naturally from that situation.",
+          "passage": "Fe dyernuru, barix le xoru in parke. Moyte le velosi pawbu bax sakfu or cel baytu, mas Musa le no hare xansia."
         },
         {
           "id": "cor-ban-moy-nil-3",
           "type": "mcq",
-          "prompt": "Which sentence means 'Nothing is easy'?",
+          "prompt": "Why could Ana not leave in her car in the morning?",
           "options": [
-            "{{Nilto sen asan.}}",
-            "{{Nil sen asan.}}",
-            "{{Nilte sen asan.}}",
-            "{{Nilloka sen asan.}}",
-            "{{Nilto asan sen.}}"
+            "{{Te le ewreka yawxe per mesa, mas mobil le no hare pesa.}}",
+            "{{Bante le cudu mobil de Ana jaledin fe axam of dolo.}}",
+            "{{Ana le no vole na idi cel ofisi koski te le sen bimar.}}",
+            "{{Te le no ewreka he un xey in baytu, fe folo yawxe haji sen poshayne.}}",
+            "{{Yawxe le sen in bao de Johan, mas Johan le idi cel hospital.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Nilto}} is the inanimate negative pronoun; {{nil}} alone is a determiner.",
-          "passage": null
+          "correct": 3,
+          "explanation": "{{Moyloka}} means 'everywhere' and {{nilto}} means 'nothing'. After searching everywhere in the house, Ana found nothing, so her keys remained missing.",
+          "passage": "Ana le xerca sesu yawxe moyloka in baytu fe soba. Te le xerca to per mesa, bax kursi, ji in bao, mas te le ewreka nilto."
         },
         {
           "id": "cor-ban-moy-nil-4",
           "type": "mcq",
-          "prompt": "Which sentence means 'Some children play in the park'?",
+          "prompt": "Which reply from Sam corrects Bela's assumption about the children?",
           "options": [
-            "{{Ban nini yuxi in parke.}}",
-            "{{Bante nini yuxi in parke.}}",
-            "{{Banto nini yuxi in parke.}}",
-            "{{Ban yuxi nini in parke.}}",
-            "{{Ban nini yuxi parke in.}}"
+            "{{No, sol ban nini yuxi esportu denloka; banete doxo in kitabudom.}}",
+            "{{Si, nil nini yuxi esportu in parke, koski moyte sen in eskol.}}",
+            "{{Si, moyte yuxi esportu in parke, ji nilte doxo in kitabudom.}}",
+            "{{Si, moy nini le awidi ex parke jaledin fe axam.}}",
+            "{{No, ban nini no abil na yuxi esportu koski parke sen klosido.}}"
           ],
           "correct": 0,
-          "explanation": "{{Ban}} is a determiner modifying {{nini}}; {{yuxi}} is the verb.",
-          "passage": null
+          "explanation": "Bela hears laughter and asks if {{moy nini}} ('every child') is playing. Sam's correction uses {{ban nini}} ('some children') contrasted with {{banete}} ('some others') reading in the library.",
+          "passage": "Bela: \"Kam moy nini yuxi esportu in parke nundin? Mi ore hox soti.\" — Sam: \"___\""
         },
         {
           "id": "cor-ban-moy-nil-5",
           "type": "mcq",
-          "prompt": "What is the difference between {{moy nini}} and {{moyun nini}}?",
+          "prompt": "How did Tom distribute the new books to his students?",
           "options": [
-            "{{Moy nini}} means 'all the children'; {{moyun nini}} means 'each child'.",
-            "There is no difference.",
-            "{{Moy nini}} means 'some children'; {{moyun nini}} means 'no children'.",
-            "{{Moy nini}} is a pronoun; {{moyun nini}} is a preposition.",
-            "{{Moy nini}} is past tense; {{moyun nini}} is future tense."
+            "{{Nil xwexiyen le taslum kitabu of Tom dur darsu.}}",
+            "{{Sol un xwexiyen le taslum kitabu, ji banete le no hare to.}}",
+            "{{Moy xwexiyen le yongu sol un lama kitabu in darsu.}}",
+            "{{Tom le kari dua kitabu, mas te le maydo moyoto.}}",
+            "{{Moyun xwexiyen le taslum sesu neo kitabu of Tom.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Moyun}} singles out each member; {{moy}} refers to the whole group.",
-          "passage": null
+          "correct": 4,
+          "explanation": "{{Moyun}} ('each one') emphasizes individual recipients, distinct from {{moy}} ('all' collectively). Tom gave one book to each student individually rather than one shared copy for the whole class.",
+          "passage": "Alimyen Tom le gibe un neo kitabu tas moyun xwexiyen in darsu. Te le no gibe un kitabu tas moy xwexiyen fe samawatu."
         },
         {
           "id": "cor-ban-moy-nil-6",
@@ -7383,32 +7188,32 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "cor-alo-sama-1",
           "type": "mcq",
-          "prompt": "What is the difference between the two sentences in the passage?",
+          "prompt": "What is true about the shirt Omar bought today?",
           "options": [
-            "The first says another card was bought; the second says it was not the same card.",
-            "Both say the same card was bought twice.",
-            "The first says no card was bought; the second says one was.",
-            "The second says another person bought the card.",
-            "The first is future and the second is past."
+            "{{Kamisa hu Omar le kari da nundin sen sama kamisa de jaledin.}}",
+            "{{Omar le maydo sesu blue kamisa, ji te le no kari he ban kamisa.}}",
+            "{{Kamisa de nundin sen alopul kom blue kamisa de jaledin.}}",
+            "{{Jaledin Omar le kari dua roso kamisa in sama bazar.}}",
+            "{{Omar le no kari alo kamisa koski bazar le sen klosido.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Alo}} means another; {{sama}} means the same.",
-          "passage": "Mi le kari alo karta. Mi no le kari sama karta."
+          "correct": 2,
+          "explanation": "{{Alo}} means 'other / a different' and {{sama}} means 'the same'. Saying {{alo kamisa; ... no sama kamisa}} contrasts today's different shirt with yesterday's blue shirt.",
+          "passage": "Jaledin, Omar le kari blue kamisa in bazar. Nundin, te le kari alo kamisa; te le no kari sama kamisa."
         },
         {
           "id": "cor-alo-sama-2",
           "type": "mcq",
-          "prompt": "Which sentence means 'Someone else gave me the same photo'?",
+          "prompt": "Which reply from Beni fits Ana's question about the photo?",
           "options": [
-            "{{Alote le gibe tas mi sama foto.}}",
-            "{{Alote le gibe tas mi alo foto.}}",
-            "{{Samate le gibe tas mi alo foto.}}",
-            "{{Alo le gibe tas mi samate foto.}}",
-            "{{Alote le gibe sama tas mi foto.}}"
+            "{{Yu le gibe tas mi sama foto in kokikamer fe soba, no irsal to.}}",
+            "{{Alote le gibe tas mi sama foto ner fe bazar fe soba.}}",
+            "{{Mi le irsal alo foto tas Oliver of misu ofisi.}}",
+            "{{Den foto le sokutu in sui, fe folo to sen kotor.}}",
+            "{{Mi le kari samapul foto tas yu in neo kitabudom.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Alote}} = somebody else; {{sama foto}} = the same photo.",
-          "passage": null
+          "correct": 1,
+          "explanation": "{{Alote}} means 'somebody else' and {{sama foto}} means 'the same photo'. Ana rules herself out and asks {{kete}} ('who') gave Beni the photo; only Beni's answer naming {{alote}} directly fits.",
+          "passage": "Ana: \"Beni, mi le no irsal den meli foto tas yu fe soba. Kete le gibe to tas yu?\" — Beni: \"___\""
         },
         {
           "id": "cor-alo-sama-3",
@@ -7635,17 +7440,17 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "cor-table-1",
           "type": "mcq",
-          "prompt": "Which series correctly gives 'everything, everyone, everywhere, always'?",
+          "prompt": "Which statement accurately summarizes the festival Oliver visited?",
           "options": [
-            "{{moyto, moyte, moyloka, moywatu}}",
-            "{{moyto, moyte, moywatu, moyloka}}",
-            "{{moyte, moyto, moyloka, moywatu}}",
-            "{{moyto, moyloka, moyte, moywatu}}",
-            "{{moypul, moyte, moyloka, moywatu}}"
+            "{{Banloka hay flura, mas musika le soti sol fe dyernuru.}}",
+            "{{Moyte le sen hazuni, koski nilto le sen safe in xaher.}}",
+            "{{Nilte le ata cel festival, ji musika le nilwatu soti.}}",
+            "{{Moy xey le sen safe, moy person le sen hox, ji musika le no fini.}}",
+            "{{Sol ban person le sen hox, mas le hay flura in moy bage.}}"
           ],
-          "correct": 0,
-          "explanation": "The {{moy-}} stem takes {{-to}}, {{-te, -loka}}, and {{-watu}}.",
-          "passage": null
+          "correct": 3,
+          "explanation": "The passage uses four {{moy-}} correlatives: {{moyto}} (everything), {{moyte}} (everyone), {{moyloka}} (everywhere), and {{moywatu}} (always). Only the summary with all items clean, everyone happy, and continuous music matches every claim.",
+          "passage": "Dur festival in xaher, moyto le sen safe ji moyte le sen hox. Le hay meli flura moyloka, ji musika le soti moywatu."
         },
         {
           "id": "cor-table-2",
@@ -7803,32 +7608,32 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "cor-table-5",
           "type": "mcq",
-          "prompt": "What does the passage say about places?",
+          "prompt": "What did Musa observe about apples and flowers during his walk?",
           "options": [
-            "The speaker found an apple somewhere and saw flowers everywhere.",
-            "The speaker found an apple everywhere and saw flowers somewhere.",
-            "The speaker found nothing anywhere and saw no flowers.",
-            "The speaker found an apple nowhere and saw flowers elsewhere.",
-            "The speaker found the same apple in every place and saw one flower."
+            "{{Roso pingo le loka sol in ban bage, mas flura le loka in moy bage.}}",
+            "{{Moyloka le hay roso pingo, mas flura le loka sol in ban bage.}}",
+            "{{Musa le ewreka nil pingo in parke, mas te le oko multi drevo.}}",
+            "{{Flura le loka nilloka in parke, koski barix le sen godomo bardi.}}",
+            "{{Banloka Musa le oko flura, mas te le no ewreka pingo.}}"
           ],
           "correct": 0,
-          "explanation": "{{Banloka}} means somewhere; {{moyloka}} means everywhere.",
-          "passage": "Banloka mi le ewreka pingo, ji moyloka mi le oko flura."
+          "explanation": "{{Banloka}} means 'somewhere / in some places', whereas {{moyloka}} means 'everywhere'. Musa spotted red apples only in some parts of the park, but saw flowers throughout the park.",
+          "passage": "Musa le sampo in parke fe soba. Banloka te le ewreka roso pingo, mas moyloka te le oko meli flura."
         },
         {
           "id": "cor-table-6",
           "type": "mcq",
-          "prompt": "Which series correctly gives 'nothing, nobody, nowhere, never'?",
+          "prompt": "What is true about the old house Johan visited?",
           "options": [
-            "{{nilto, nilte, nilloka, nilwatu}}",
-            "{{nilto, nilte, nilwatu, nilloka}}",
-            "{{nilte, nilto, nilloka, nilwatu}}",
-            "{{nilto, nilloka, nilte, nilwatu}}",
-            "{{nilpul, nilte, nilloka, nilwatu}}"
+            "{{Bante ogar in lama baytu, mas Johan xa ruata jaxali safta.}}",
+            "{{Multi xey le loka per mesa, mas nilte le buka dwer.}}",
+            "{{Johan xa moywatu visita den baytu, koski to sen daymo meli.}}",
+            "{{Te le ewreka yawxe banloka, mas te le oko nil person.}}",
+            "{{Nil person ogar denloka, nil xey loka in baytu, ji te xa no ruata.}}"
           ],
-          "correct": 0,
-          "explanation": "The {{nil-}} stem takes {{-to}}, {{-te, -loka}}, and {{-watu}}.",
-          "passage": null
+          "correct": 4,
+          "explanation": "The passage stacks four {{nil-}} correlatives: {{nilte}} (nobody), {{nilto}} (nothing), {{nilloka}} (nowhere), and {{nilwatu}} (never). Every negative holds simultaneously: no resident, nothing inside, and no future return.",
+          "passage": "Johan le visita lama baytu in teli jabal. Nilte ogar denloka, te le ewreka nilto, nilloka hay yam, ji te xa nilwatu ruata cel den baytu."
         },
         {
           "id": "cor-table-7",
@@ -7908,77 +7713,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "cor-usage-1",
           "type": "mcq",
-          "prompt": "Why does the passage use {{den mesaje}} instead of {{dento}}?",
+          "prompt": "What does Nini want to know from Tom?",
           "options": [
-            "{{Den}} is a determiner and must be followed by a noun; {{dento}} would stand alone as a pronoun.",
-            "{{Dento}} is only for animate beings.",
-            "{{Den mesaje}} is a question form.",
-            "{{Dento}} is past tense and {{den mesaje}} is present.",
-            "There is no difference; the two are always interchangeable."
+            "{{Nini swal kam Tom le uje doxo neo mesaje de nundin.}}",
+            "{{Nini swal kam Tom le uje doxo lama mesaje de jaledin.}}",
+            "{{Nini swal ku kete le irsal neo mesaje tas Tom fe soba.}}",
+            "{{Nini loga ki Tom no haja na doxo moy dua mesaje.}}",
+            "{{Nini swal ku keloka Tom le plasi sesu lama mesaje.}}"
           ],
-          "correct": 0,
-          "explanation": "Determiners require a noun. {{Dento}} is the pronoun used when no noun follows.",
-          "passage": "Hin mesaje sen neo, den mesaje sen lama."
+          "correct": 1,
+          "explanation": "{{Den mesaje}} uses the determiner {{den}} before the noun {{mesaje}}. Nini then replaces that phrase with the standalone pronoun {{dento}} ('that one'), asking whether Tom has already read the older message.",
+          "passage": "Tom: \"Hin mesaje sen neo, mas den mesaje sen lama.\" — Nini: \"Aham! Kam yu le uje doxo dento?\""
         },
         {
           "id": "cor-usage-2",
           "type": "mcq",
-          "prompt": "Which sentence correctly uses a determiner?",
+          "prompt": "Which reply from Omar gives Ana useful advice about the jackets?",
           "options": [
-            "{{Moy nini pawbu.}}",
-            "{{Moy pawbu.}}",
-            "{{Moyto nini pawbu.}}",
-            "{{Moy nini pawbu to.}}",
-            "{{Moy pawbu nini.}}"
+            "{{Misu jaketa sen syahe, ji mi le kari to in alo xaher.}}",
+            "{{Nilte in bazar suki jaketa, koski din sen daytermopul.}}",
+            "{{Den blue jaketa okocu lil, mas hinto xa bon nasibu yu.}}",
+            "{{Roso jaketa sen kimapul, fe folo am no kari he jaketa.}}",
+            "{{Imi xa idi cel restoran fe axam, no cel bazar.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Moy}} is a determiner and must be followed by a noun; {{pawbu}} is the verb.",
-          "passage": null
+          "correct": 2,
+          "explanation": "Omar contrasts the determiner phrase {{den blue jaketa}} ('that blue jacket') with the standalone near pronoun {{hinto}} ('this one', the red jacket Ana likes) to give practical fitting advice.",
+          "passage": "Ana: \"Mi suki hin roso jaketa, mas mi no jixi kam den blue jaketa sen kufimo day.\" — Omar: \"___\""
         },
         {
           "id": "cor-usage-3",
           "type": "mcq",
-          "prompt": "Which phrase means 'like me'?",
+          "prompt": "What is true about Tim's cooking compared with Bela's?",
           "options": [
-            "{{denpul kom mi}}",
-            "{{denpul mi}}",
-            "{{denmo mi}}",
-            "{{kom denpul mi}}",
-            "{{denpul in mi}}"
+            "{{Tim koki yam alopul kom Bela, fe folo nilte suki tesu yam.}}",
+            "{{Tim nilwatu koki yam, koski Bela moywatu koki yam tas famil.}}",
+            "{{Bela koki yam sol fe soba, mas Tim koki yam sol fe axam.}}",
+            "{{Tim koki yam denmaner kom Bela, ji total famil suki etesu yam.}}",
+            "{{Yam de Tim sen daymo kotor, mas yam de Bela sen safe.}}"
           ],
-          "correct": 0,
-          "explanation": "Comparative correlatives use {{kom}}: {{denpul kom mi}}.",
-          "passage": null
+          "correct": 3,
+          "explanation": "{{Denpul kom Bela}} means 'in the same kind of way as Bela', synonymous with {{sim kom Bela}}. Both siblings cook well and their whole family enjoys their food.",
+          "passage": "Bela koki taze yam moy axam. Tesu sodar Tim koki yam denpul kom Bela, ji moyte in famil suki etesu yam."
         },
         {
           "id": "cor-usage-4",
           "type": "mcq",
-          "prompt": "Which sentence means 'This house is as big as mine'?",
+          "prompt": "How do Lena's house and garden compare with Oliver's?",
           "options": [
-            "{{Hin baytu sen denmo day kom misu to.}}",
-            "{{Hin baytu sen denpul day kom misu to.}}",
-            "{{Hin baytu sen denmo day misu to.}}",
-            "{{Hin baytu sen kom denmo day misu to.}}",
-            "{{Hin baytu sen denkwanti day kom misu to.}}"
+            "{{Baytu de Lena ji baytu de Oliver sen samamo day, mas jarden de Lena sen minmo day.}}",
+            "{{Baytu de Lena sen maxmo day kom baytu de Oliver, ji jarden pia sen maxmo day.}}",
+            "{{Baytu de Lena sen minmo day kom baytu de Oliver, mas jarden sen samamo day.}}",
+            "{{Jarden de Lena sen maxmo day kom jarden de Oliver, mas baytu sen minmo day.}}",
+            "{{Baytu de Oliver sen maxmo lil kom baytu de Lena, ji moy dua jarden sen kal.}}"
           ],
           "correct": 0,
-          "explanation": "Degree comparison uses {{denmo}} + adjective + {{kom}}.",
-          "passage": null
+          "explanation": "{{Denmo day kom yusu to}} means 'as big as yours' (equal size, {{samamo day}}). {{Maxmo lil kom yusu to}} means Lena's garden is smaller ({{minmo day}}) than Oliver's.",
+          "passage": "Lena: \"Oliver, misu neo baytu sen denmo day kom yusu to, mas misu jarden sen maxmo lil kom yusu to.\""
         },
         {
           "id": "cor-usage-5",
           "type": "mcq",
-          "prompt": "Which sentence is an exclamation meaning 'What a day!'?",
+          "prompt": "Which reply from Sam matches Musa's exclamation about the weather?",
           "options": [
-            "{{Daydenpul din!}}",
-            "{{Daydenmo din!}}",
-            "{{Denpul day din!}}",
-            "{{Din daydenpul!}}",
-            "{{Daydenkwanti din!}}"
+            "{{Sati, din sen godomo bardipul, ji barix jaxa xoru velosi!}}",
+            "{{No, mi sen daymo pilodo, fe folo am klosi janela!}}",
+            "{{Asman sen kotor ji syahe; mi no vole na sampo nundin.}}",
+            "{{Am preporta xansia, koski nilte abil na idi ex baytu!}}",
+            "{{Sati! Din sen daydenmo termopul ji meli nundin!}}"
           ],
-          "correct": 0,
-          "explanation": "{{Daydenpul}} precedes a noun in exclamations: {{Daydenpul din}}!",
-          "passage": null
+          "correct": 4,
+          "explanation": "{{Daydenpul din!}} is an exclamation meaning 'What a day!'. Sam agrees naturally with {{daydenmo}} ('so / how'): {{daydenmo termopul ji meli}} ('so warm and beautiful').",
+          "passage": "Xafe lungo safta de barix, Sola brila in blue asman. Musa oko asman ji daypala: \"Daydenpul din!\" — Sam: \"___\""
         },
         {
           "id": "cor-usage-6",
@@ -8230,74 +8035,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "vocab-actions-1",
           "type": "mcq",
-          "prompt": "What will the friend do tomorrow?",
-          "passage": "Mi eskri mesaje tas misu doste. Te xa jawabu mesaje jaxadin.",
+          "prompt": "What will Lena do after reading Omar's message?",
           "options": [
-            "The friend will answer the message.",
-            "The friend will write a message.",
-            "The friend will read a book.",
-            "The friend will buy a card.",
-            "The friend will visit the speaker."
+            "{{Lena le irsal jawabu tas Omar fe soba lefe ki Omar le eskri mesaje.}}",
+            "{{Omar xa jawabu tas Lena fe satu lima xafe ki te fini sesu ergo.}}",
+            "{{Lena xa irsal jawabu tas Omar xafe ki te xa fini sesu ergo.}}",
+            "{{Lena le no doxo mesaje de Omar koski te le wanji to in ofisikamer.}}",
+            "{{Omar ji Lena le diskusi etesu total plani fe midinuru in kafedom.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Xa}} marks the future, {{jawabu}} means answer, and {{mesaje}} is the object."
+          "correct": 2,
+          "explanation": "Omar sent the message ({{eskri mesaje tas Lena}}); Lena read it at lunch ({{doxo mesaje fe midiyam}}) and postponed replying because she was working. She will send her reply ({{jawabu}}) after finishing work at five.",
+          "passage": "Fe soba, Omar le eskri mesaje tas Lena tem etesu plani cel axam. Lena le doxo mesaje fe midinuru, mas te le no jawabu to fori koski te le nun ergo. Te xa jawabu to xafe ki te xa fini ergo fe satu lima."
         },
         {
           "id": "vocab-actions-2",
           "type": "mcq",
-          "prompt": "Which sentence means 'I am cooking eggs'?",
+          "prompt": "Which reply from Musa fits Bela's question in the kitchen?",
           "options": [
-            "{{Mi koki ovo.}}",
-            "{{Mi glu jusu.}}",
-            "{{Mi kari ovo.}}",
-            "{{Mi oko filme.}}",
-            "{{Mi eskri mesaje.}}"
+            "{{Si, ovo nun bekoki tas imi, ji taze salada sen per mesa.}}",
+            "{{No, mi le kari taze roti in bazar jaledin, mas dukan sen klosido.}}",
+            "{{Si, mi nun glu jusu, mas nilte le koki ovo in kokikamer nundin.}}",
+            "{{No, mi nun ore musika in somnokamer, mas mi le no oko ovo.}}",
+            "{{Si, ovo sen in kaxa ner fe dwer, mas mi no vole na koki to.}}"
           ],
           "correct": 0,
-          "explanation": "{{Koki}} is the verb 'cook' and {{ovo}} is its direct object."
+          "explanation": "Bela asks whether Musa is cooking eggs right now ({{nun koki ovo}}). Only the confirming reply about cooking eggs and preparing fresh salad matches both {{si}} and the ongoing action.",
+          "passage": "Bela: \"Musa, mi le oko ovo in kokikamer fe soba. Kam yu nun koki ovo cel imisu midiyam?\" — Musa: \"___\""
         },
         {
           "id": "vocab-actions-3",
           "type": "mcq",
-          "prompt": "Which sentence means 'We discuss the plan in the room'?",
+          "prompt": "What happened during the meeting in the office?",
           "options": [
-            "{{Imi diskusi plani in kamer.}}",
-            "{{Imi koki plani in kamer.}}",
-            "{{Imi glu plani in kamer.}}",
-            "{{Imi oko plani in kamer.}}",
-            "{{Imi kari plani in kamer.}}"
+            "{{Oliver ji Sam le no pala tem plani koski kwanliyen le sen bimar.}}",
+            "{{Kwanliyen le no suki neo plani, fe folo ete le fini to fori.}}",
+            "{{Sam le gibe karta tas Oliver, mas ete le no diskusi he ban plani.}}",
+            "{{Ete le pala tem neo plani ji le karar na xoru to jaxadin.}}",
+            "{{Ete le idi cel restoran fe satu dua cel na yam midiyam ton famil.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Diskusi}} takes {{plani}} as its direct object; {{in kamer}} is the location."
+          "correct": 3,
+          "explanation": "{{Diskusi neo plani}} means discussing the new plan together, and {{le karar na xoru plani jaxadin}} means they decided to start it tomorrow. Distractors negate the discussion or outcome.",
+          "passage": "Fe satu dua, Oliver ji Sam le diskusi neo plani in ofisikamer. Ete le eskri dua nota per karta, ji kwanliyen le ore etesu idey ton day interes. Fe satu tiga, ete le karar na xoru plani jaxadin."
         },
         {
           "id": "vocab-actions-4",
           "type": "mcq",
-          "prompt": "Which sentence means 'She listens to music'?",
+          "prompt": "What is true about Nini's evening routine?",
           "options": [
-            "{{Te ore musika.}}",
-            "{{Te oko filme.}}",
-            "{{Te pala tem musika.}}",
-            "{{Te eskri mesaje.}}",
-            "{{Te koki supa.}}"
+            "{{Nini koki supa fe noce ji te ore musika in kokikamer moy soba.}}",
+            "{{Fe noce, Nini ore musika lefe somno cel na ganjon rahatu.}}",
+            "{{Nini nilwatu ore musika fe noce koski to sen godomo sotipul.}}",
+            "{{Fe soba, Nini glu cay in parke ji te doxo kitabu dur dua satu.}}",
+            "{{Nini no suki supa or musika, fe folo te idi cel restoran moy din.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Ore}} means hear or listen; {{musika}} is the object."
+          "correct": 1,
+          "explanation": "{{Ore sotilil musika}} means listening to quiet music, which Nini does at night ({{fe noce}}) before sleeping in order to relax.",
+          "passage": "Moy axam, Nini koki termopul supa in kokikamer ji te glu cay xafe midiyam. Fe noce, te ore sotilil musika in kamer lefe ki te somno, koski to sahay te na rahatu."
         },
         {
           "id": "vocab-actions-5",
           "type": "mcq",
-          "prompt": "What are the siblings doing?",
-          "passage": "Misu sodar koki supa, ji mi glu jusu.",
+          "prompt": "What are Johan and his sister doing together at home?",
           "options": [
-            "One is cooking soup and the other is drinking juice.",
-            "One is buying soup and the other is cooking juice.",
-            "Both are drinking soup in the kitchen.",
-            "One is writing a message and the other is reading a book.",
-            "Both are eating bread at the table."
+            "{{Johan nun glu jusu in parke, mas Ana nun koki supa in kokikamer.}}",
+            "{{Ete moydua nun ergo in ofisikamer cel na fini projeto jaxadin.}}",
+            "{{Johan ji Ana le kari roti in dukan, mas ete le no ata cel baytu.}}",
+            "{{Johan nun ore musika in somnokamer, mas Ana nun doxo neo kitabu.}}",
+            "{{Johan nun koki yam, ji Ana nun glu jusu ji ore musika in baytu.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Koki supa}} is 'cook soup'; {{glu jusu}} is 'drink juice'; {{ji}} joins the two clauses."
+          "correct": 4,
+          "explanation": "The passage distinguishes Johan's action ({{koki supa ji taze roti}}) from Ana's actions ({{glu jusu}} and {{ore musika}}). Distractors swap the siblings or move them out of the house.",
+          "passage": "Johan ji tesu femsodar, Ana, sen in baytu nundin fe axam. Johan nun koki supa ji taze roti, ji Ana nun glu jusu durki te ore musika ner fe mesa."
         },
         {
           "id": "vocab-actions-6",
@@ -8426,75 +8234,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "vocab-objects-1",
           "type": "mcq",
-          "prompt": "What is the speaker looking for?",
-          "passage": "Mi xerca misu tiketo in basketo, mas mi no ewreka to.",
+          "prompt": "What did Tim lose at the train station?",
           "options": [
-            "The speaker is looking for a ticket in the basket.",
-            "The speaker is looking for a basket in the ticket.",
-            "The speaker found a ticket in the basket.",
-            "The speaker is buying a ticket for a basket.",
-            "The speaker is looking for a map in the box."
+            "{{Tim le sonxi sesu tiketo, mas kwanliyen le ewreka to bax kursi.}}",
+            "{{Tim le ewreka sesu tiketo in basketo, mas te le sonxi sesu bao.}}",
+            "{{Kwanliyen le sonxi harita de xaher, mas Tim le gibe to tas te.}}",
+            "{{Tim le no vole na xerca tiketo, fe folo te le idi cel baytu.}}",
+            "{{Tim le kari neo tiketo in dukan koski nilte le ewreka lama to.}}"
           ],
           "correct": 0,
-          "explanation": "{{Xerca}} means look for and {{tiketo}} is the object; {{basketo}} is the location."
+          "explanation": "{{Xerca}} means to look for, and {{ewreka}} means to find. Tim looked for his ticket ({{tiketo}}) without finding it, and the manager eventually found it under the chair.",
+          "passage": "Tim le xerca sesu tiketo in basketo ji in bao, mas te le no ewreka to. Fe folo, Tim le swal tas kwanliyen in trendom, ji kwanliyen le ewreka tiketo bax kursi ner fe dwer."
         },
         {
           "id": "vocab-objects-2",
           "type": "mcq",
-          "prompt": "Which sentence means 'The map is on the table'?",
+          "prompt": "Which reply from Bela helps Sam find the map?",
           "options": [
-            "{{Harita sen per mesa.}}",
-            "{{Harita sen in mesa.}}",
-            "{{Harita sen bax mesa.}}",
-            "{{Harita sen supra mesa.}}",
-            "{{Harita sen ton mesa.}}"
+            "{{Harita sen in sama kaxa, fe folo am xerca to in kaxa mara dua.}}",
+            "{{Si, harita sen per mesa in kokikamer, ner fe botela de jusu.}}",
+            "{{No, mi le kari taze roti in bazar, mas mi no hare yusu tiketo.}}",
+            "{{Misu jaketa sen per kursi, mas mi le no oko yusu foto nundin.}}",
+            "{{No, bazar sen klosido fe axam, fe folo imi xa idi denloka jaxadin.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Per}} means on or upon; {{bax}} is under, in is inside, and {{supra}} is above."
+          "correct": 1,
+          "explanation": "Sam already ruled out {{in kaxa}}. Bela gives the new location using {{per mesa}} (on the table) next to the bottle of juice.",
+          "passage": "Sam: \"Bela, mi le xerca harita de xaher in kaxa, mas to no sen denloka. Kam yu jixi ku to sen keloka?\" — Bela: \"___\""
         },
         {
           "id": "vocab-objects-3",
           "type": "mcq",
-          "prompt": "Which sentence means 'I bought a bottle of juice'?",
+          "prompt": "What happened with the bottle of juice Omar bought?",
           "options": [
-            "{{Mi le kari botela jusu.}}",
-            "{{Mi le glu botela jusu.}}",
-            "{{Mi le koki supa.}}",
-            "{{Mi le oko botela jusu.}}",
-            "{{Mi le xerca botela jusu.}}"
+            "{{Omar le glu total jusu in dukan lefe ki te le idi cel baytu.}}",
+            "{{Omar le kari botela de jusu, mas te le no plasi to in basketo.}}",
+            "{{Omar le gibe botela de jusu tas kwanliyen in dukan ner fe parke.}}",
+            "{{Botela de jusu le no sen in basketo denwatu hu Omar le preata.}}",
+            "{{Omar le ewreka dua botela de jusu bax mesa in kokikamer fe soba.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Kari}} means buy; {{botela jusu}} is a bottle of juice."
+          "correct": 3,
+          "explanation": "Omar bought a large bottle of juice ({{botela de jusu}}) and put it in the basket, but when he arrived home it was no longer there ({{le no sen denloka}}).",
+          "passage": "Fe soba, Omar le kari day botela de jusu in dukan ner fe parke. Te le plasi botela in basketo, mas denwatu hu te le preata in baytu, te le ewreka ki botela le no sen denloka."
         },
         {
           "id": "vocab-objects-4",
           "type": "mcq",
-          "prompt": "What is in the box?",
-          "passage": "Misu karta ji dua foto sen in kaxa.",
+          "prompt": "What did Lena find when she opened the small box?",
           "options": [
-            "A card and two photos are in the box.",
-            "Two cards and a photo are in the box.",
-            "A card and two boxes are in the photo.",
-            "Only a card is in the box.",
-            "The box is on the card and the photos."
+            "{{Lena le ewreka sol dua foto de famil in kaxa, mas nil karta.}}",
+            "{{Lena le oko neo karta in kaxa, mas Nini le porta foto ex baytu.}}",
+            "{{Kaxa le sen daymo kotor ji nil foto le sen in to fe axam.}}",
+            "{{Lena le plasi botela de jusu in kaxa, mas te le no buka to.}}",
+            "{{Dua foto ji neo karta moyoto le resta in kaxa xafe satu sabe.}}"
           ],
           "correct": 0,
-          "explanation": "{{Karta ji dua foto}} is the subject; {{in kaxa}} is the location."
+          "explanation": "Although Nini put both {{neo karta}} and {{dua foto}} into the box ({{kaxa}}), when Lena opened it she saw only the family photos and no new card.",
+          "passage": "Nini le plasi neo karta ji dua foto in lil kaxa per mesa. Xafe ki Lena le buka kaxa fe axam, te le oko foto de famil, mas te le no oko neo karta."
         },
         {
           "id": "vocab-objects-5",
           "type": "mcq",
-          "prompt": "What did the mother buy?",
-          "passage": "Misu matre le kari neo dyex ji botela jusu. Imi xa yam fe noce.",
+          "prompt": "What is true about the items Musa's mother bought for dinner?",
           "options": [
-            "A new plate and a bottle of juice.",
-            "A new bottle and a plate of juice.",
-            "A new table and a plate.",
-            "A bottle of soup and a new card.",
-            "A new photo and a bottle of juice."
+            "{{Matre de Musa le kari lama basketo ji harita de xaher in dukan.}}",
+            "{{Famil xa yam supa fe soba, mas ete le no kari he ban jusu.}}",
+            "{{Matre de Musa le no idi cel bazar koski to le sen klosido.}}",
+            "{{Te le kari jusu ji neo dyex, ji famil xa yongu dyex fe noce.}}",
+            "{{Musa le kari neo dyex in restoran, mas te le wanji jusu.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Neo dyex}} is a new plate; {{botela jusu}} is a bottle of juice."
+          "correct": 3,
+          "explanation": "Musa's mother bought a new plate/dish ({{neo dyex}}) for soup and a bottle of juice ({{botela de jusu}}); the family will use the new dish for soup at night.",
+          "passage": "Matre de Musa le idi cel bazar fe xafesoba. Te le kari neo dyex cel supa ji botela de jusu. Fe noce, famil xa yam termopul supa in neo dyex."
         },
         {
           "id": "vocab-objects-6",
@@ -8635,74 +8445,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "vocab-routines-1",
           "type": "mcq",
-          "prompt": "What will the speaker do tomorrow?",
-          "passage": "Mi xoru misu ergo fe soba, ji mi fini to fe noce. Jaxadin mi xa visita misu famil.",
+          "prompt": "What is Tom's schedule between today and tomorrow?",
           "options": [
-            "The speaker will visit family.",
-            "The speaker will start work in the morning.",
-            "The speaker will finish work in the evening.",
-            "The speaker will meet a friend at a cafe.",
-            "The speaker will send a message to a friend."
+            "{{Tom xa fini ergo fe satu sabe jaxadin ji te xa visita dukan.}}",
+            "{{Tom ergo nundin of soba cel axam, ji te xa visita matre jaxadin.}}",
+            "{{Tom le visita matre jaledin, fe folo te no ergo dur hin safta.}}",
+            "{{Tom xa xoru neo ergo fe axam nundin ji te xa no rahatu.}}",
+            "{{Matre de Tom xa ata cel baytu de Tom nundin fe satu lima.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Jaxadin mi xa visita misu famil}} is the future action; the earlier sentences describe today's routine."
+          "correct": 1,
+          "explanation": "{{Xoru ergo fe satu sabe}} and {{fini to fe satu lima}} cover today's workday; tomorrow morning Tom plans to visit ({{plani na visita}}) his mother in another city.",
+          "passage": "Nundin, Tom xoru ergo fe satu sabe ji te fini to fe satu lima. Fe axam, te xa rahatu in baytu. Jaxadin fe soba, te plani na visita matre in alo xaher."
         },
         {
           "id": "vocab-routines-2",
           "type": "mcq",
-          "prompt": "Which sentence means 'We will meet at the cafe'?",
+          "prompt": "Where and when will Ana and Johan meet?",
           "options": [
-            "{{Imi xa randevu in kafe.}}",
-            "{{Imi xa visita in kafe.}}",
-            "{{Imi xa invita in kafe.}}",
-            "{{Imi xa intizar in kafe.}}",
-            "{{Imi xa koki in kafe.}}"
+            "{{Ete xa randevu in kitabudom fe soba, lefe ki darsu de Johan xoru.}}",
+            "{{Johan le no abil na randevu Ana koski te hare darsu fe axam.}}",
+            "{{Ana xa intizar Johan in baytu fe satu care, no in kafedom.}}",
+            "{{Ana le no irsal he ban mesaje, fe folo Johan le idi cel parke.}}",
+            "{{Ete xa randevu in kafedom fe satu care xafe darsu de Johan.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Randevu}} means meet; {{xa}} marks the future and {{in kafe}} is the location."
+          "correct": 4,
+          "explanation": "{{Randevu}} means 'to meet up'. Johan agrees to meet Ana at the café near the library ({{kafedom ner fe kitabudom}}) at four o'clock after his lesson ends.",
+          "passage": "Ana le irsal mesaje tas Johan: \"Kam imi xa randevu in kafedom ner fe kitabudom fe satu care?\" Johan le jawabu: \"Si, mi xa preata denloka xafe ki mi xa fini darsu.\""
         },
         {
           "id": "vocab-routines-3",
           "type": "mcq",
-          "prompt": "Which sentence means 'She invites us to her house'?",
+          "prompt": "Which reply from Omar fits Bela's invitation?",
           "options": [
-            "{{Te invita imi cel sesu baytu.}}",
-            "{{Te visita imi cel sesu baytu.}}",
-            "{{Te randevu imi cel sesu baytu.}}",
-            "{{Te intizar imi cel sesu baytu.}}",
-            "{{Te gida imi cel sesu baytu.}}"
+            "{{Xukra! Imi xa ata cel yusu baytu fe satu sisa ton botela de jusu.}}",
+            "{{No, mi le no invita yu cel restoran jaledin, mas supa le sen bon.}}",
+            "{{Xukra, mas Lena le no jixi ku yusu baytu loka keloka in dukan.}}",
+            "{{Si, mi xa xoru misu ergo fe soba, fe folo mi xa no visita yu.}}",
+            "{{Bela, am plasi tiketo per mesa, koski bus xa ata fe satu lima.}}"
           ],
           "correct": 0,
-          "explanation": "{{Invita}} takes {{imi}} as object and {{cel sesu baytu}} as the destination."
+          "explanation": "Bela invites Omar and Lena ({{invita yu ji Lena}}) to her house this evening for soup and cake. Omar accepts warmly with {{xukra}} and gives their arrival time with a bottle of juice.",
+          "passage": "Bela: \"Omar, mi invita yu ji Lena cel misu baytu fe axam. Imi xa koki taze supa ji yam keke!\" — Omar: \"___\""
         },
         {
           "id": "vocab-routines-4",
           "type": "mcq",
-          "prompt": "Which sentence means 'I need a new bottle'?",
+          "prompt": "Why is Lena going to the shop this evening?",
           "options": [
-            "{{Mi haja neo botela.}}",
-            "{{Mi vole neo botela.}}",
-            "{{Mi kari neo botela.}}",
-            "{{Mi hifazi neo botela.}}",
-            "{{Mi xerca neo botela.}}"
+            "{{Lena idi cel dukan cel na maydo neo supa ji taze roti tas jara.}}",
+            "{{Famil de Lena le kari dua neo botela in bazar fe soba jaledin.}}",
+            "{{Lena haja neo botela koski botela de te le kasiru in baytu.}}",
+            "{{Lena no vole na idi cel dukan koski te le no fini sesu ergo.}}",
+            "{{Lama botela de Lena resta safe in kokikamer, fe folo te no haja neo to.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Haja}} means need; {{vole}} means want, {{kari}} means buy, and {{xerca}} means look for."
+          "correct": 2,
+          "explanation": "{{Haja na ... kari neo botela}} states what Lena needs to do because her old bottle broke ({{le kasiru}}) in the kitchen.",
+          "passage": "Lena le koki supa tas famil jaledin, mas tesu lama botela le kasiru in kokikamer. Fe folo, nundin fe axam te haja na idi cel dukan cel na kari neo botela."
         },
         {
           "id": "vocab-routines-5",
           "type": "mcq",
-          "prompt": "What are they doing?",
-          "passage": "Imi intizar bus in dolo. Bus xa ata hanman.",
+          "prompt": "What is the most natural next sentence about Sam and Musa waiting for the bus?",
           "options": [
-            "They are waiting for a bus on the street.",
-            "They are buying a bus on the street.",
-            "They are driving a car in the city.",
-            "They are waiting for a train at the station.",
-            "They are walking to the bus."
+            "{{Fe folo, ete karar na side in parke cel na ore musika dur dua satu.}}",
+            "{{Fe folo, ete karar na idi cel ner kafedom cel na glu termopul cay.}}",
+            "{{Ete le kari neo jaketa in parke, fe folo ete no ganjon bardi.}}",
+            "{{Bus le preata lefe duades minuto, fe folo ete nun sen in baytu.}}",
+            "{{Sola brila termopul in blue asman, fe folo ete le buka janela.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Intizar bus}} means wait for a bus; in {{dolo}} is the location."
+          "correct": 1,
+          "explanation": "Waiting twenty minutes ({{intizar bus}}) under a dark sky in cold wind without jackets makes going into a nearby café for hot tea ({{glu termopul cay}}) the only logical continuation.",
+          "passage": "Sam ji Musa intizar bus ner fe parke dur duades minuto. Asman sen syahe ji bardi vento xoru. Ete no hare jaketa."
         },
         {
           "id": "vocab-routines-6",
@@ -9003,61 +8816,62 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "nuance-ing-1",
           "type": "mcq",
-          "prompt": "Why do both sentences in the passage use {{dudanse}} and {{dulala}}?",
-          "passage": "Dudanse ji dulala in barix sen amusane. Mi suki dudanse ji dulala in barix.",
+          "prompt": "What is true about Ana and Omar's reading activities?",
           "options": [
-            "Both words act as nouns here, so the gerund prefix {{du-}} is added to each root.",
-            "Both words are verbs in this sentence, so they carry the past particle {{le}}.",
-            "Both words are adjectives describing {{barix}}.",
-            "Both words are count nouns naming single dances and songs.",
-            "Both words form one compound with {{barix}} and must keep the prefix."
+            "{{Ana no suki na doxo kitabu in kitabudom, mas Omar day suki to.}}",
+            "{{Doxo de Omar le sen daymo lungo ji to le xoru fe satu sabe.}}",
+            "{{Ana lubi na doxo in kitabudom, ji Omar le gibe kurto interesne doxo.}}",
+            "{{Ana le no idi cel kitabudom jaledin koski Omar le sen bimar.}}",
+            "{{Omar le no pala hikaye dur doxo, fe folo Ana le ruidi cel baytu jaldi.}}"
           ],
-          "correct": 0,
-          "explanation": "A gerund used as a noun takes {{du-}}: {{dudanse}} (dancing), {{dulala}} (singing). The prepositional phrase {{in barix}} can stay inside the noun phrase."
+          "correct": 2,
+          "explanation": "{{dudoxo}} names the general act of reading, while the bare root {{doxo}} names a single countable reading event. Ana loves reading in the library, and Omar gave a short, interesting reading ({{kurto interesne doxo}}) yesterday.",
+          "passage": "Ana day suki dudoxo in kitabudom. Fe jaledin, te le idi cel doxo de Omar fe satu lima. Doxo le sen kurto, mas to le sen daymo interesne."
         },
         {
           "id": "nuance-ing-2",
           "type": "mcq",
-          "prompt": "Why does the passage use {{na}} instead of {{du-}}?",
-          "passage": "Na lala meli lala sen amusane. Mi suki na lala meli lala.",
+          "prompt": "When did Bela's injury happen compared with when Musa ate the pizza?",
           "options": [
-            "Because the -ing word keeps its direct object {{meli lala}}, so only the verb form works.",
-            "Because the sentence is negative, and {{du-}} cannot follow a negative.",
-            "Because {{lala}} is an intransitive verb that never takes an object.",
-            "Because {{amusane}} requires an infinitive before it.",
-            "Because {{du-}} may only be prefixed to nouns, not to verbs."
+            "{{Bela le sungay janu dur na danse, ji Musa le yam pitza lefe na side.}}",
+            "{{Musa le yam total pitza dur na danse, ji Bela le side per sofa.}}",
+            "{{Bela le sungay janu xafe na fini danse, ji Musa le haji yam pitza.}}",
+            "{{Bela le no danse in parti, mas Musa le sungay janu fe na yam.}}",
+            "{{Musa le sen yamkal per sofa koski te le no yam pitza jaledin.}}"
           ],
           "correct": 0,
-          "explanation": "With a direct object the phrase is a verb phrase, so the infinitive is required: {{Mi suki na lala meli lala}}."
+          "explanation": "{{fe na danse}} marks an action happening at the same time as the injury ({{dur na danse}}), whereas {{fe na le yam}} marks an action completed earlier, so Musa ate the whole pizza before sitting on the sofa ({{lefe na side}}).",
+          "passage": "Bela le sungay sesu janu fe na danse in parti. Musa le side per sofa, yampul fe na le yam total pitza. Fe axam, moyte le idi cel baytu."
         },
         {
           "id": "nuance-ing-3",
           "type": "mcq",
-          "prompt": "Which compound names a bag for sleeping?",
+          "prompt": "What is true about the items Lena packed and the cat nearby?",
           "options": [
-            "{{somnobao}}",
-            "baosomno",
-            "{{somnoya}}",
-            "banyobao",
-            "{{dusomno}}"
+            "{{Lena le plasi somnone myaw in bao ton jujwegomi cel na kampi.}}",
+            "{{Tom le jujwe gomi of somnobao koski myaw le somno per mesa.}}",
+            "{{Myaw le jage ner fe kursi, ji bao le sen kal in kokikamer.}}",
+            "{{Lena le no jumbi cel jabal, mas te le kari neo termokumax.}}",
+            "{{Bao hare gomi cel na jujwe ji bao cel na somno, ji myaw somno.}}"
           ],
-          "correct": 0,
-          "explanation": "The head noun is {{bao}}, so the qualifier comes first: {{somnobao}}. The suffix {{-li}} gives the equivalent phrase {{somnoli bao}}."
+          "correct": 4,
+          "explanation": "Compounds {{jujwegomi}} and {{somnobao}} name purpose ('gum for chewing' and 'bag for sleeping'), while {{-ne}} in {{somnone myaw}} describes an active state: a cat that is currently sleeping ({{myaw nun somno}}) near their chair.",
+          "passage": "Tom ji Lena jumbi cel na kampi in jabal. Lena le plasi jujwegomi ji somnobao in bao. Ner fe etesu kursi, somnone myaw le loka per termokumax."
         },
         {
           "id": "nuance-ing-4",
           "type": "mcq",
-          "prompt": "What do {{somnone}} and {{somnobao}} each describe in the passage?",
-          "passage": "Somnone meliyen side in kamer. Somnobao side per bistar.",
+          "prompt": "Which reply from Nini naturally answers Sam's question about her evening hobby?",
           "options": [
-            "{{Somnone}} describes a person who is sleeping; {{somnobao}} is a compound naming a bag meant for sleeping.",
-            "Both describe a person who is asleep at this moment.",
-            "{{Somnone}} names an object and {{somnobao}} names a person.",
-            "Both are gerunds built with the prefix {{du-}}.",
-            "{{Somnone}} is a verb form and {{somnobao}} is a past participle."
+            "{{Mi le no idi cel parke jaledin koski barix le sen daymo bala.}}",
+            "{{Mi suki na lala meli lala ton misu femsodar in imisu baytu.}}",
+            "{{Misu femsodar le kari neo kamisa in bazar lefe satu tiga.}}",
+            "{{Kitabudom sen klosido fe axam, mas mi le ewreka yusu bao.}}",
+            "{{Mi no jixi ku Sam xa ata cel kafedom ton misu patre.}}"
           ],
-          "correct": 0,
-          "explanation": "The {{-ne}} adjective describes what the person is doing now; the compound names the purpose of the object."
+          "correct": 1,
+          "explanation": "Sam uses {{dudanse}} for dancing in general with no object. Nini answers with {{na lala meli lala}}, using the infinitive {{na}} because 'beautiful songs' ({{meli lala}}) is a direct object.",
+          "passage": "Sam: \"Nini, yu suki na fale keto fe axam? Mi daymo suki dudanse in parke.\" — Nini: \"___\""
         },
         {
           "id": "nuance-ing-5",
@@ -9166,60 +8980,62 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "nuance-number-1",
           "type": "mcq",
-          "prompt": "Why does the second sentence use {{prince}} without {{plu}}?",
-          "passage": "Plu prince le pala in kastilo. Prince no le ogar in kastilo. Fe fato, plu prince le ata of teli loka.",
+          "prompt": "What is true about the passengers Johan saw at the market?",
           "options": [
-            "Because it refers back to the princes already introduced, so the number need not be repeated.",
-            "Because the second sentence speaks of only one prince.",
-            "Because {{plu}} may only appear in the first sentence of a text.",
-            "Because {{ogar}} is intransitive and blocks any plural marking.",
-            "Because prince became a proper noun in the second sentence."
+            "{{Moy musafer le kari yam fe soba, mas nilte le ruidi cel hotel.}}",
+            "{{Un musafer le kari yam cel moyte, ji nil musafer le glu cay.}}",
+            "{{Sol un musafer le ruidi cel hotel, mas alote le side in bazar.}}",
+            "{{Nilte le kari yam; un musafer le kari cay, ji banete le ruidi.}}",
+            "{{Moy musafer le kari cay in hotel, ji nilte le visita bazar.}}"
           ],
-          "correct": 0,
-          "explanation": "Once a plural count noun is established, the bare root refers back to the same set. {{plu}} returns at the end only to say 'some of the princes'."
+          "correct": 3,
+          "explanation": "After introducing {{plu musafer}}, bare {{musafer}} refers to all of them (none bought food). Then {{un musafer}} singles out just one who bought tea, and repeating {{plu musafer}} narrows the group to some of them who returned to the hotel.",
+          "passage": "Fe soba, Johan le oko plu musafer in bazar. Musafer le no kari yam. Xafe dento, un musafer le kari cay, mas plu musafer le ruidi cel hotel."
         },
         {
           "id": "nuance-number-2",
           "type": "mcq",
-          "prompt": "Why does only the second sentence take {{plu}}?",
-          "passage": "Mi suki historili novela. Mi le kari plu historili novela.",
+          "prompt": "What is true about Beni and Oliver's interest in historical novels?",
           "options": [
-            "Because the first sentence speaks of novels as a general collective and the second of specific copies bought.",
-            "Because the first sentence is negative and negative sentences never take {{plu}}.",
-            "Because {{kari}} is a verb of motion and needs a plural object.",
-            "Because {{novela}} only becomes a count noun in the past tense.",
-            "Because {{plu}} must follow every past-tense verb."
+            "{{Beni suki moy historili novela, ji Oliver le kari bannumer novela.}}",
+            "{{Beni le kari moy historili novela jaledin, mas Oliver nefra oto.}}",
+            "{{Oliver xa gibe moy novela tas Beni koski te no suki na doxo.}}",
+            "{{Beni suki sol un historili novela, ji Oliver le kari nilto.}}",
+            "{{Oliver le no idi cel bazar jaledin, mas Beni le kari plu kitabu.}}"
           ],
           "correct": 0,
-          "explanation": "A general collective keeps the bare root even where English uses the plural. {{plu}} appears when the sentence is about specific multiple items."
+          "explanation": "Bare {{historili novela}} names the whole genre in general, whereas {{plu historili novela}} marks several specific books Oliver bought ({{bannumer novela}}). {{un novela}} singles out one of them as a gift for Beni.",
+          "passage": "Beni daymo suki historili novela, mas te no kari kitabu pimpan. Jaledin, Oliver le kari plu historili novela in bazar. Te xa gibe un novela tas Beni."
         },
         {
           "id": "nuance-number-3",
           "type": "mcq",
-          "prompt": "Which sentence says 'Some people can do this well, some cannot'?",
+          "prompt": "Which reply from Tim matches Ana's question about his mornings?",
           "options": [
-            "{{Ban insan abil na bon fale hinto, banete no abil.}}",
-            "{{Moy insan no abil na bon fale hinto, banete abil.}}",
-            "{{Un insan abil na bon fale hinto, un banete no abil.}}",
-            "{{Plu insan abil na bon fale hinto, plu banete no abil.}}",
-            "{{Nilte abil na bon fale hinto, moy insan no abil.}}"
+            "{{Ban insan abil na bon koki, mas banete no abil na koki roti.}}",
+            "{{Jaledin fe axam, mi le kari taze fruta in lil dukan ner fe parke.}}",
+            "{{Mi xa idi cel hospital jaxadin koski misu mansodar sen bimar.}}",
+            "{{Nilte in misu famil suki kafe, fe folo imi moywatu glu cay.}}",
+            "{{Ban din mi jagecu dyer, mas un din mi le jagecu fe satu care!}}"
           ],
-          "correct": 0,
-          "explanation": "{{ban}} is number-neutral ('some'), and {{banete}} is the animate pronoun 'some of them'. {{un}} would mean 'a certain one'."
+          "correct": 4,
+          "explanation": "With present tense, {{ban din}} expresses a recurring habit ('some days'), while {{un din}} paired with past {{le}} highlights one specific day ('one day I woke up at four!').",
+          "passage": "Ana: \"Tim, yu pimpan jagecu dyer fe soba, kam si?\" — Tim: \"___\""
         },
         {
           "id": "nuance-number-4",
           "type": "mcq",
-          "prompt": "Which rendering of 'One day, I told him the truth' follows the author's guideline?",
+          "prompt": "Which sentence most naturally continues what Bela did with the books?",
           "options": [
-            "{{Un din, mi le loga tas te satiya.}}",
-            "{{Plu din, mi le loga tas te satiya.}}",
-            "{{Moy din, mi le loga tas te satiya.}}",
-            "{{Ban plu din, mi le loga tas te satiya.}}",
-            "{{Nil din, mi le loga tas te satiya.}}"
+            "{{Bela le oko nil kitabu koski oto le sen godomo kotor.}}",
+            "{{Musa le porta moy kitabu cel kitabudom lefe Bela le oko oto.}}",
+            "{{Te le plasi alo kitabu per mesa cel na doxo oto xafe dento.}}",
+            "{{Bela le sonxi moy kitabu in bazar lefe te le ruata cel baytu.}}",
+            "{{Nilte le preporta kitabu cel kamer de Bela fe he sama din.}}"
           ],
-          "correct": 0,
-          "explanation": "{{un}} marks 'one, a certain one' without adding a word, so {{un din}} is the recommended way to say 'one day'."
+          "correct": 2,
+          "explanation": "Because Bela began reading only one of the books ({{un kitabu}}), the most natural continuation is placing the other books ({{alo kitabu}}) on the table to read afterward.",
+          "passage": "Musa le preporta plu kitabu cel kamer de Bela. Kitabu le sen lao, mas oto le sen interesne. Bela le xoru na doxo un kitabu fori."
         },
         {
           "id": "nuance-number-5",
@@ -9328,60 +9144,62 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "nuance-state-1",
           "type": "mcq",
-          "prompt": "What does the passage contrast?",
-          "passage": "Dwer le sen klosido fe satu 7. Dwer le beklosi fe satu 7.",
+          "prompt": "What happened at the shop around six and seven o'clock?",
           "options": [
-            "A resulting state in the first sentence and a passive event in the second.",
-            "Two passive events with different agents.",
-            "A habit in the first sentence and a future action in the second.",
-            "An intransitive verb in the first sentence and a noun in the second.",
-            "Two equally good translations of the same stative sentence."
+            "{{Omar le klosi dwer fe satu sabe, denwatu hu Lena le sen in dukan.}}",
+            "{{Omar le klosi dwer fe satu sisa, ji to le sen klosido fe satu sabe.}}",
+            "{{Dwer le sen bukado fe satu sabe, fe folo Lena le visita dukan.}}",
+            "{{Lena le klosi dwer fe satu sisa koski Omar le no preata.}}",
+            "{{Dwer le beklosi kwanliyen fe satu sabe xafe ki Lena le ruata.}}"
           ],
-          "correct": 0,
-          "explanation": "{{sen klosido}} reports the state of the door; {{beklosi}} reports the event with an implied agent."
+          "correct": 1,
+          "explanation": "{{le beklosi Omar fe satu sisa}} describes the passive closing event at six o'clock (in Globasa, the agent of a {{be-}} passive takes no preposition), whereas {{le sen klosido}} describes the resulting closed state when Lena arrived at seven o'clock.",
+          "passage": "Fe satu sabe, Lena le preata cel dukan, ji dwer le sen klosido. Kwanliyen le loga tas te ki dwer le beklosi Omar fe satu sisa. Fe folo, Lena le intizar Omar ex dukan."
         },
         {
           "id": "nuance-state-2",
           "type": "mcq",
-          "prompt": "Why does the first sentence use {{pilodo}} and the second {{pilopul}}?",
-          "passage": "Mi sen pilodo xafe lungo ergo. Mi sen pilopul hinwatu.",
+          "prompt": "What is the difference between Sam's tiredness and Nini's?",
           "options": [
-            "The tiredness has a stated cause in the first sentence and none in the second.",
-            "The first sentence is passive and the second is active.",
-            "{{pilodo}} is a verb and {{pilopul}} is a noun.",
-            "The first sentence is past and the second is present.",
-            "{{pilodo}} may only follow a copula and never another verb."
+            "{{Nini sen pilopul koski te le ergo daymo lungo in hospital.}}",
+            "{{Sam le no ergo nundin, mas te no jixi seba de sesu pilo.}}",
+            "{{Iji Sam ji Nini le ergo in hospital, fe folo ete sen pilodo.}}",
+            "{{Sam hare mingu seba cel sesu pilo, mas Nini no jixi ku keseba.}}",
+            "{{Nini le ergo maxmo lungo kom Sam, fe folo te sen maxmo pilodo.}}"
           ],
-          "correct": 0,
-          "explanation": "{{-do}} marks a state brought about by something identifiable; {{-pul}} marks a state with no particular cause."
+          "correct": 3,
+          "explanation": "{{pilodo}} signals a state with an identifiable cause (Sam's long shift at the hospital), while {{pilopul}} describes feeling tired with no stated or known reason ({{no jixi ku keseba}}).",
+          "passage": "Sam loga: \"Mi sen pilodo xafe lungo ergo in hospital.\" Nini jawabu: \"Mi sen pilopul hinwatu, mas mi no jixi ku keseba. Mi le no ergo nundin.\""
         },
         {
           "id": "nuance-state-3",
           "type": "mcq",
-          "prompt": "Which sentence says 'The car used by my wife is new'?",
+          "prompt": "What is true about the two cars mentioned?",
           "options": [
-            "{{Mobil beyongune fal misu gami sen neo.}}",
-            "{{Mobil yongudo fal misu gami sen neo.}}",
-            "{{Mobil le yongu fal misu gami sen neo.}}",
-            "{{Mobil sen yongu fal misu gami neo.}}",
-            "{{Mobil yongune sen neo fal misu gami.}}"
+            "{{Kwanliyen nun yongu neo mobil, ji Johan le kari yongudo mobil.}}",
+            "{{Mobil de Johan sen lao, ji to loka ner fe dwer de dukan.}}",
+            "{{Mobil in dukan le uje beyongu, mas mobil de Johan sen neo.}}",
+            "{{Oliver le kari neo mobil de Johan of kwanliyen fe nundin.}}",
+            "{{Nil mobil in dukan sen yongudo, mas Johan yongu lao mobil.}}"
           ],
-          "correct": 0,
-          "explanation": "be-X-ne means 'which is being X-ed', and {{fal}} marks the agent."
+          "correct": 2,
+          "explanation": "{{yongudo mobil}} means a car that has already been used ({{le uje beyongu}}), whereas {{mobil beyongune fal Johan}} describes the car currently being used by Johan, which is new.",
+          "passage": "Oliver le visita dukan cel na kari mobil. Kwanliyen le onexa yongudo mobil ner fe dwer. Mas mobil beyongune fal Johan sen neo ji to loka in parke."
         },
         {
           "id": "nuance-state-4",
           "type": "mcq",
-          "prompt": "Which sentence says 'The door was open at 7 o'clock'?",
+          "prompt": "What is the most natural next sentence about Beni's tea?",
           "options": [
-            "{{Dwer le sen bukado fe satu 7.}}",
-            "{{Dwer le bebuka fe satu 7.}}",
-            "{{Dwer le buka fe satu 7.}}",
-            "{{Dwer le sen bebuka fe satu 7.}}",
-            "{{Dwer le bukacu fe satu 7.}}"
+            "{{Fe folo, Beni le bardi cay in kokikamer koski to le sen godomo termopul.}}",
+            "{{Beni le no klosi janela koski cay le haji sen godomo termopul.}}",
+            "{{Tom le glu bardipul cay jaldi koski te le suki termopul glu.}}",
+            "{{Vento le no ata in kamer koski janela le sen klosido.}}",
+            "{{Fe folo, Beni le klosi janela ji te le termo cay in kokikamer.}}"
           ],
-          "correct": 0,
-          "explanation": "{{bukado}} is the state ('open'); {{bebuka}} is the passive event ('was opened')."
+          "correct": 4,
+          "explanation": "{{termopul}} and {{bardipul}} describe states, while {{xorbardi}} marks the change into a cold state. Since the tea became cold, closing the window and warming it up ({{termo cay}}) is the logical next step.",
+          "passage": "Beni le plasi termopul cay per mesa ner fe bukado janela. Vento of exya le sen daymo bardipul. Xafe kurto watu, cay in fenjan le xorbardi."
         },
         {
           "id": "nuance-state-5",
@@ -9491,60 +9309,62 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "nuance-derivation-1",
           "type": "mcq",
-          "prompt": "What does {{-gi}} add in the second sentence?",
-          "passage": "Janela le kasiru fal mi. Te le kasirugi janela.",
+          "prompt": "How did Tom and Ana break the box and the glass?",
           "options": [
-            "It marks the action as caused, so the subject deliberately brings the breaking about.",
-            "It marks the action as passive, with no agent at all.",
-            "It turns the verb into a noun meaning 'breakage'.",
-            "It marks the action as habitual rather than single.",
-            "It turns the verb into a verb of feeling."
+            "{{Tom le vole na kasiru sanduku, mas Ana le kasirugi glasu fe xigo.}}",
+            "{{Ana le vole na kasiru glasu, mas Tom le harka mesa fe xigo.}}",
+            "{{Iji Tom ji Ana le kasiru glasu fe xigo dur na harka mesa.}}",
+            "{{Glasu le no kasiru fe xigo, mas sanduku le sen xulido fal Ana.}}",
+            "{{Ana le kasiru lao sanduku de Tom cel na ewreka glasu de sui.}}"
           ],
           "correct": 0,
-          "explanation": "With non-agentive verbs, the root is already transitive, so {{-gi}} adds the causative reading: to cause to break."
+          "explanation": "Tom broke the old box directly to take out a book ({{kasiru}}), whereas Ana accidentally bumped the table and caused the glass to break ({{kasirugi glasu fe xigo}}).",
+          "passage": "Tom le kasiru lao sanduku cel na exsandukugi kitabu. Fe sama din, Ana le harka mesa fe xigo, ji te le kasirugi glasu de sui."
         },
         {
           "id": "nuance-derivation-2",
           "type": "mcq",
-          "prompt": "Why do both verbs carry a preposition and {{-gi or -cu}}?",
-          "passage": "Mi le inlabascu. Mi le inbotelagi sui.",
+          "prompt": "What happened to Musa before and after he went to work?",
           "options": [
-            "Because placement verbs keep the preposition and add {{-gi or -cu}} for 'put into' and 'get into'.",
-            "Because {{in-}} is a mood particle that requires {{-gi}} on the verb.",
-            "Because {{labas}} and {{botela}} are noun-only roots.",
-            "Because both verbs are echo-object verbs.",
-            "Because both sentences are in the past tense."
+            "{{Kwanliyen le inergogi Musa, ji Musa le glu moy jusu in baytu.}}",
+            "{{Musa le exergogi kwanliyen, ji Lena le inlabasgi Musa fe soba.}}",
+            "{{Musa le inbotelagi cay cel se, ji kwanliyen le gibe neo ergo.}}",
+            "{{Musa le pergi labas, plasi jusu in botela, ji xorwala sesu ergo.}}",
+            "{{Lena le plasi jusu in sanduku, ji Musa le no idi cel ergo.}}"
           ],
-          "correct": 0,
-          "explanation": "{{in-}} alone would be read as 'inner', as in {{exdexayen}}, so the placement meaning needs the affixes: {{inbotelagi, inlabascu}}."
+          "correct": 3,
+          "explanation": "{{inlabascu}} means to get dressed ({{pergi labas}}), {{inbotelagi}} means to put into bottles ({{plasi jusu in botela}}), and {{exergogi}} means to fire from a job (so Musa lost his job, {{xorwala sesu ergo}}).",
+          "passage": "Fe soba, Musa le inlabascu jaldi ji te le inbotelagi taze jusu cel Lena. Xafe dento, te le idi cel ergo, mas kwanliyen le exergogi te."
         },
         {
           "id": "nuance-derivation-3",
           "type": "mcq",
-          "prompt": "Which form means 'to cause somebody to laugh'?",
+          "prompt": "Which reply from Omar fits Bela's question about the park entertainer?",
           "options": [
-            "{{Na hahagi bante.}}",
-            "{{Na haha bante.}}",
-            "{{Na hahacu bante.}}",
-            "{{Na behaha bante.}}",
-            "{{Na hahayen bante.}}"
+            "{{No, mi le no jage fe satu sisa koski mi le sen daymo pilodo.}}",
+            "{{Si! Te le loga humorpul hikaye, ji amusayen le dayhaha!}}",
+            "{{Mi le kari taze roti in bazar, mas dukan le no sen bukado.}}",
+            "{{Bela, yusu somnobao loka per kursi ner fe dwer de somnokamer.}}",
+            "{{Kwanliyen le klosi kitabudom fe satu lima koski barix le xoru.}}"
           ],
-          "correct": 0,
-          "explanation": "For echo-object verbs {{-gi}} is obligatory when a causer is added: {{na hahagi bante}}."
+          "correct": 1,
+          "explanation": "{{amusagiyen}} is the entertainer who causes fun, and {{hahagi}} means making people laugh. Omar replies that the entertainer told funny stories and the amused spectators ({{amusayen}}) laughed out loud ({{dayhaha}}).",
+          "passage": "Bela: \"Omar, kam yu le oko neo amusagiyen in parke jaledin? Te le day hahagi moyte!\" — Omar: \"___\""
         },
         {
           "id": "nuance-derivation-4",
           "type": "mcq",
-          "prompt": "Which derived verb is intransitive, unlike its root?",
+          "prompt": "What did Nini, Sam, and the bird each do?",
           "options": [
-            "{{fronkadam}}, because a prefix of direction changes the verb's transitivity.",
-            "{{innafasu}}, because {{in-}} marks a container.",
-            "{{daypawbu}}, because {{day-}} is a degree prefix.",
-            "{{lilhaha}}, because {{lil-}} makes the action small.",
-            "ayse-eskeyti, because the first element is a noun."
+            "{{Nini le somno lungo, Sam le hanman anda, ji piu le finfley per xube.}}",
+            "{{Sam le lilsomno in parke, ji Nini le daypawbu cel drevo.}}",
+            "{{Piu le awpawbu bax drevo, ji Sam le lilsomno koski te le sen dyer.}}",
+            "{{Nini le xorfley of xube, ji Sam le intizar Nini in baytu.}}",
+            "{{Nini le kurto somno, Sam le velosi pawbu, ji piu le xoru na fley.}}"
           ],
-          "correct": 0,
-          "explanation": "A qualifying root keeps the echo-object pattern, but directional prefixes such as {{fron-, xor-}}, and {{fin-}} make the verb intransitive."
+          "correct": 4,
+          "explanation": "Echo-object verbs {{lilsomno}} ('take a nap') and {{daypawbu}} ('sprint') describe kinds of sleeping and running ({{kurto somno}}, {{velosi pawbu}}), while directional {{xorfley}} means taking off into flight ({{xoru na fley}}).",
+          "passage": "Nini le lilsomno bax drevo dur kurto watu. Sam le daypawbu cel parke koski te le sen dyer. Fe sama watu, lil piu le xorfley of xube."
         },
         {
           "id": "nuance-derivation-5",
@@ -9652,60 +9472,62 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "nuance-that-1",
           "type": "mcq",
-          "prompt": "Why does the first sentence use {{ki}} and the second {{hu}}?",
-          "passage": "Mi jixi ki yu nilwatu bimarcu. Te sen nini hu da nilwatu bimarcu.",
+          "prompt": "What is true about Johan and Beni?",
           "options": [
-            "The first clause is the object of {{jixi}}, so it is a complement; the second describes {{nini}}, so it is relative.",
-            "The first clause is relative and the second is a complement.",
-            "{{ki}} is used for animate subjects and {{hu}} for inanimate ones.",
-            "{{ki}} marks a question and {{hu}} marks a statement.",
-            "{{hu}} is the past-tense form of {{ki}}."
+            "{{Beni jixi ki Johan nilwatu bimarcu ji Johan daypawbu moy soba.}}",
+            "{{Johan sen estudiyen hu da daypawbu in parke, mas Beni sen bimar.}}",
+            "{{Johan aham ki Beni nilwatu sencu bimar, ji Beni velosi pawbu moy soba.}}",
+            "{{Alimyen no suki Beni koski te pimpan bimarcu in darsukamer.}}",
+            "{{Iji Johan ji Beni nilwatu pawbu in parke dur soba de moy din.}}"
           ],
-          "correct": 0,
-          "explanation": "{{ki}} follows verbs such as {{jixi}} and takes a whole clause; {{hu}} attaches to a noun and needs the resumptive {{da}}."
+          "correct": 2,
+          "explanation": "{{ki}} introduces the fact Johan knows (that Beni never gets sick, {{nilwatu sencu bimar}}), while relative {{hu}} with resumptive {{da}} identifies Beni as the student who sprints every morning.",
+          "passage": "Johan jixi ki Beni nilwatu bimarcu. Beni sen estudiyen hu da daypawbu moy soba in parke. Etesu alimyen daymo suki Beni."
         },
         {
           "id": "nuance-that-2",
           "type": "mcq",
-          "prompt": "What does each conjunction point at in the passage?",
-          "passage": "Fe folo ki mi le sen bimar, mi le no idi cel ergo. Mi le sen daydenmo bimar ki (, fe folo,) mi le no idi cel ergo.",
+          "prompt": "What caused Lena and Tim to miss school and reading?",
           "options": [
-            "{{fe folo ki}} points at the cause, the illness; {{ki}} (, {{fe folo}},) points at the effect, missing work.",
-            "Both point at the effect, and the comma is only cosmetic.",
-            "{{fe folo ki}} points at the effect and {{ki}} points at the cause.",
-            "Both are relative pronouns describing {{bimar}}.",
-            "Both mark a question about work."
+            "{{Lena le no idi cel eskol kos bimarya, ji Tim le no doxo kos pilo.}}",
+            "{{Lena le bimarcu koski te le no idi cel eskol fe sama din.}}",
+            "{{Tim le sencu pilodo koski te le no abil na doxo neo kitabu.}}",
+            "{{Lena le no abil na doxo in baytu, ji Tim le sen bimar.}}",
+            "{{Lena ji Tim le idi cel eskol, mas etesu alimyen le sen bimar.}}"
           ],
           "correct": 0,
-          "explanation": "{{fe folo ki}} mirrors {{fe folo fe}} and takes the cause, while {{ki}} (, {{fe folo}},) introduces the result of the degree clause."
+          "explanation": "{{fe folo ki}} introduces the cause (Lena's illness made her miss school), whereas {{daydenmo ... ki, fe folo,}} introduces the result (Tim's fatigue left him unable to read).",
+          "passage": "Fe folo ki Lena le sen daymo bimar, te le no idi cel eskol. Fe sama din, Tim le sen daydenmo pilodo ki, fe folo, te le no abil na doxo."
         },
         {
           "id": "nuance-that-3",
           "type": "mcq",
-          "prompt": "Which sentence marks the appositive clause correctly?",
+          "prompt": "What news did Ana hear, and how did Oliver feel about walking home?",
           "options": [
-            "{{Mi no suki idey feki mi finikal ergo.}}",
-            "{{Mi no suki feki idey mi finikal ergo.}}",
-            "{{Mi no suki idey fe folo mi finikal ergo.}}",
-            "{{Mi no suki idey hu mi finikal ergo da.}}",
-            "{{Mi no suki idey ki hu mi finikal ergo.}}"
+            "{{Kitabudom xa buka jaldi nundin, ji Oliver suki na anda in barix.}}",
+            "{{Oliver le ore haberi feki bus xa no ata cel parke nundin.}}",
+            "{{Ana no suki idey feki ete xa yongu bus cel baytu in barix.}}",
+            "{{Kitabudom xa klosi jaldi, ji Oliver nefra na anda in barix.}}",
+            "{{Ete le karar na restagi baytu koski barix le uje fini in parke.}}"
           ],
-          "correct": 0,
-          "explanation": "{{feki}} introduces the clause that spells out what the idea is; ({{fe}}){{ki}} would also be acceptable here."
+          "correct": 3,
+          "explanation": "Appositive {{feki}} spells out the content of both nouns: {{haberi feki}} states that the library will close early, and {{idey feki}} states the plan Oliver dislikes (walking home in the rain).",
+          "passage": "Ana le ore haberi feki kitabudom xa klosi jaldi nundin. Oliver no suki idey feki ete xa anda cel baytu in barix. Fe folo, ete le idi cel bus."
         },
         {
           "id": "nuance-that-4",
           "type": "mcq",
-          "prompt": "Which sentence says 'That you never get sick is incredible'?",
+          "prompt": "Which sentence most naturally follows what the teacher said about Musa?",
           "options": [
-            "{{Ki yu nilwatu bimarcu sen imanunenible.}}",
-            "{{Hu yu nilwatu bimarcu sen imanunenible.}}",
-            "{{Feki yu nilwatu bimarcu sen imanunenible.}}",
-            "{{Ki yu nilwatu bimarcu le imanunenible sen.}}",
-            "{{Yu nilwatu bimarcu ki sen imanunenible.}}"
+            "{{Fe folo, Musa jixi nilto fe Globasa, ji Bela sen gadibu.}}",
+            "{{Fe folo, Bela aham ku Musa moywatu memori moy neo lexi keseba.}}",
+            "{{Bela no imanu ki Musa xwexi Globasa, fe folo te le klosi kitabudom.}}",
+            "{{Musa le karar na no xwexi Globasa dur hin nyan.}}",
+            "{{Alimyen le loga ki Bela nilwatu ata cel darsukamer.}}"
           ],
-          "correct": 0,
-          "explanation": "A complement clause can stand as the subject with {{ki}}, without the extraposition to {{sen imanunenible ki}} ..."
+          "correct": 1,
+          "explanation": "The fronted subject clause {{Ki Musa nilwatu wanji darsu}} tells what amazed Bela. Hearing that Musa studies every evening lets Bela understand why ({{aham ku ... keseba}}) he always remembers every new word.",
+          "passage": "Ki Musa nilwatu wanji darsu sen imanunenible tas Bela. Etesu alimyen loga ki Musa xwexi Globasa moy axam in baytu."
         },
         {
           "id": "nuance-that-5",
@@ -9817,60 +9639,62 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "nuance-where-1",
           "type": "mcq",
-          "prompt": "Which clause describes the churches?",
-          "passage": "Hay multi dinidom hu denloka ren lala ji danse. Hay multi dinidom denloka hu mi ogar.",
+          "prompt": "What is true about the churches in Omar's and Lena's towns?",
           "options": [
-            "The first one, because {{hu denloka}} is a relative clause attached to {{dinidom}}.",
-            "The second one, because {{denloka hu}} is a relative clause attached to {{dinidom}}.",
-            "Both of them, since the two orders mean the same thing.",
-            "Neither, because both are subordinate clauses.",
-            "The second one, because it names a place."
+            "{{Nil dinidom loka in xaher de Lena, mas multi dinidom loka in xaher de Omar.}}",
+            "{{Insan lala in dinidom in xaher de Lena, mas no in xaher de Omar.}}",
+            "{{Insan lala in dinidom in xaher de Omar, mas no in xaher de Lena.}}",
+            "{{Lena ogar fe inya de dinidom in xaher de Omar, mas Omar ogar in baytu.}}",
+            "{{Nilte lala or danse in dinidom in moydua xaher de Omar ji Lena.}}"
           ],
-          "correct": 0,
-          "explanation": "{{hu denloka}} (= {{hu in da}}) modifies {{dinidom}}, so the singing and dancing happen in the churches."
+          "correct": 2,
+          "explanation": "{{dinidom hu denloka}} modifies the churches themselves, saying people sing and dance inside them in Omar's town. {{Denloka hu Lena ogar}} describes the town where Lena lives, where there are many churches but nobody sings inside them.",
+          "passage": "In xaher de Omar, hay multi dinidom hu denloka insan lala ji danse moy soladin. Mas Lena ogar in alo xaher; denloka hu Lena ogar, hay multi dinidom mas nilte lala in den dinidom."
         },
         {
           "id": "nuance-where-2",
           "type": "mcq",
-          "prompt": "What does the contrast in the passage show?",
-          "passage": "Denloka hu mi ogar, hay multi dinidom. Hay multi dinidom hu denloka mi ogar.",
+          "prompt": "Which reply from Sam shows he understood Bela's correction about Oliver?",
           "options": [
-            "The subordinate clause can move to the front, but with {{hu denloka}} the sentence claims I live in churches.",
-            "Both sentences mean that I live in a town with many churches.",
-            "Both sentences are ungrammatical, because the order is fixed.",
-            "The relative clause can move to the front, but the subordinate cannot.",
-            "Moving the clause to the front turns the sentence into a question."
+            "{{Aham, Oliver somno in kafedom moy noce koski te no hare baytu.}}",
+            "{{Aham, kafedom de Oliver loka in alo xaher, teli fe misu baytu.}}",
+            "{{Aham, Oliver no suki kafedom, fe folo nil kafedom sen in tesu xaher.}}",
+            "{{Aham, hay sol un kafedom in xaher de Oliver, ner fe tesu baytu.}}",
+            "{{Aham, xaher de Oliver hare multi kafedom, mas te ogar in baytu.}}"
           ],
-          "correct": 0,
-          "explanation": "Only subordinate clauses can be fronted, and {{hu denloka}} binds to the noun before it, so the meaning changes completely."
+          "correct": 4,
+          "explanation": "{{denloka hu Oliver ogar}} means 'in the place where Oliver lives', not 'in which Oliver lives' ({{hu denloka}}). So there are many cafés in Oliver's town, and he lives in a house rather than inside a café.",
+          "passage": "Sam: \"Bela, kam yu le loga ki Oliver ogar in kafedom?\" — Bela: \"No! Mi le loga: 'Hay multi kafedom denloka hu Oliver ogar.' Mi le no loga 'hu denloka'!\" — Sam: \"___\""
         },
         {
           "id": "nuance-where-3",
           "type": "mcq",
-          "prompt": "Which sentence says 'In the place where I live, there are many churches'?",
+          "prompt": "Why does Ana enjoy visiting Musa?",
           "options": [
-            "{{Denloka hu mi ogar, hay multi dinidom.}}",
-            "{{Hu denloka mi ogar, hay multi dinidom.}}",
-            "{{Hay multi dinidom hu denloka mi ogar.}}",
-            "{{Hay multi dinidom denloka hu ogar mi.}}",
-            "{{Mi ogar denloka hu hay multi dinidom.}}"
+            "{{Xaher de Musa hare kitabudom ji parke, ji piu lala in parke.}}",
+            "{{Musa ogar in day kitabudom ner fe parke, ji Ana ergo denloka.}}",
+            "{{Piu lala in kitabudom de Ana, fe folo Musa idi cel tesu baytu.}}",
+            "{{Parke in xaher de Ana hare multi kitabudom, mas nil piu lala denloka.}}",
+            "{{Xaher de Musa no hare parke, fe folo Ana somno in kitabudom.}}"
           ],
           "correct": 0,
-          "explanation": "The subordinate clause {{denloka hu mi ogar}} can move to the front and leaves the churches undescribed."
+          "explanation": "The fronted subordinate clause {{Denloka hu Musa ogar}} describes Musa's town (which has a great park and many libraries), while the relative clause {{parke hu denloka piu lala}} specifies the park in which birds sing in the morning.",
+          "passage": "Denloka hu Musa ogar, hay daymo bon parke ji multi kitabudom. Fe folo, Ana pimpan visita Musa in tesu xaher. Ana pia suki parke hu denloka piu lala fe soba."
         },
         {
           "id": "nuance-where-4",
           "type": "mcq",
-          "prompt": "Which sentence says 'There are many churches in which people sing and dance'?",
+          "prompt": "What is the most logical next decision for Tom?",
           "options": [
-            "{{Hay multi dinidom hu denloka ren lala ji danse.}}",
-            "{{Hay multi dinidom denloka hu ren lala ji danse.}}",
-            "{{Denloka hu ren lala ji danse hay multi dinidom.}}",
-            "{{Hay multi dinidom hu ren lala ji danse denloka.}}",
-            "{{Ren lala ji danse hu denloka hay multi dinidom.}}"
+            "{{Tom xa koki axamyam in bahari koski hotel no hare kokikamer.}}",
+            "{{Tom xa xerca alo hotel koski insan in kamer soti dur moy noce.}}",
+            "{{Tom xa karar na ogar in parke koski hotel no sen ner fe bahari.}}",
+            "{{Tom xa jixi ki hotel sen sotikal, mas te xa porta jaketa kos vento.}}",
+            "{{Tom xa idi cel bahari fe noce koski nil vento ata cel den loka.}}"
           ],
-          "correct": 0,
-          "explanation": "{{hu denloka}}, like {{hu in da}}, makes the clause relative to {{dinidom}}."
+          "correct": 3,
+          "explanation": "{{hotel hu denloka insan no soti}} asks for a hotel inside which guests are quiet; {{denloka hu hotel loka}} describes the surrounding area where there is bad wind. So the hotel meets Tom's quietness need, and he should bring a jacket because of the wind.",
+          "passage": "Tom le xerca hotel hu denloka insan no soti fe noce. Beni le loga ki hotel ner fe bahari sen daymo sotikal, mas denloka hu hotel loka, hay bur vento."
         },
         {
           "id": "nuance-where-5",
@@ -9979,60 +9803,62 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "nuance-ji-1",
           "type": "mcq",
-          "prompt": "Why is {{te}} added in the second clause?",
-          "passage": "Mama lala meli lala ji te danse.",
+          "prompt": "What did Lena and Bela actually do in the evening?",
           "options": [
-            "Because a noun phrase precedes {{ji}}, so the pronoun marks {{danse}} as a new verb phrase.",
-            "Because {{te}} is the direct object of {{danse}}.",
-            "Because {{ji}} always requires a pronoun immediately after it.",
-            "Because {{danse}} is a noun here and needs a possessive.",
-            "Because the sentence would otherwise be in the future tense."
+            "{{Lena le pentu imaje de danse; Bela le koki kitabu in supa.}}",
+            "{{Lena le fale pentu ji danse; Bela le koki supa ji doxo kitabu.}}",
+            "{{Lena le doxo kitabu in kamer; Bela le pentu imaje ji danse.}}",
+            "{{Lena le danse ner fe janela; Bela le no koki he supa fe axam.}}",
+            "{{Lena le pentu ji koki supa; Bela le doxo imaje ji danse.}}"
           ],
-          "correct": 0,
-          "explanation": "{{meli lala}} is a noun phrase, so the reader expects another noun after {{ji}}; {{te}} signals that a verb phrase follows."
+          "correct": 1,
+          "explanation": "After the noun phrases {{day imaje}} and {{tami supa}}, {{te le}} and repeated {{le}} clearly mark {{danse}} and {{doxo}} as new verb phrases. So Lena both painted and danced, while Bela both cooked soup and read a book.",
+          "passage": "Fe axam, Lena le pentu day imaje ji te le danse in kamer. Bela le koki tami supa ji le doxo neo kitabu ner fe janela."
         },
         {
           "id": "nuance-ji-2",
           "type": "mcq",
-          "prompt": "What does the repeated {{le}} show in the passage?",
-          "passage": "Mama le lala meli lala ji le danse.",
+          "prompt": "Which reply from Johan matches what Tim said about yesterday?",
           "options": [
-            "That the second clause is a verb phrase, so the reader does not expect another noun phrase.",
-            "That the second action happened before the first.",
-            "That the subject of the second clause is different.",
-            "That {{le}} replaces the pronoun {{te}} in every coordinated clause.",
-            "That the sentence has become passive."
+            "{{Aham, yu le kari yam in bazar, mas yu le no idi cel kitabudom.}}",
+            "{{Aham, yu le idi cel bazar ji yu le doxo kitabu in kitabudom.}}",
+            "{{Aham, yu le visita kitabudom unyum, mas bazar le sen klosido.}}",
+            "{{Aham, yu le no kari supa, mas yu le kari roti in kitabudom.}}",
+            "{{Aham, yu le visita moydua loka, mas yu le wanji na kari roti.}}"
           ],
           "correct": 0,
-          "explanation": "The particle alone is enough to identify the verb phrase, so the pronoun may be dropped."
+          "explanation": "Tim uses {{ji mi le}} to shift from the destination {{cel bazar}} to buying food ({{kari supa ji roti}}), and {{mas mi le no}} to deny visiting the library.",
+          "passage": "Johan: \"Tim, kam yu le idi cel bazar ji cel kitabudom jaledin?\" — Tim: \"No. Mi le idi cel bazar, ji mi le kari supa ji roti; mas mi le no visita kitabudom.\" — Johan: \"___\""
         },
         {
           "id": "nuance-ji-3",
           "type": "mcq",
-          "prompt": "Which version follows the author's style recommendation?",
+          "prompt": "Who carried the box, and where did people buy the fruit?",
           "options": [
-            "{{Mama lala meli lala ji te danse.}}",
-            "{{Mama lala meli lala ji danse.}}",
-            "{{Mama lala ji meli lala danse.}}",
-            "{{Mama lala meli lala, danse ji.}}",
-            "{{Mama ji lala meli lala danse.}}"
+            "{{Musa le porta sanduku, ji insan le kari fruta sol in bazar.}}",
+            "{{Omar le plasi fruta in sanduku, mas nilte le kari to in kafedom.}}",
+            "{{Musa le kari fruta in kafedom, ji Omar le plasi sanduku in baytu.}}",
+            "{{Kokiyen le porta sanduku cel kafedom, ji Musa le kari to in bazar.}}",
+            "{{Omar le porta sanduku, ji insan le kari fruta in bazar ji in kafedom.}}"
           ],
-          "correct": 0,
-          "explanation": "A bare verb after a noun phrase is the ambiguous case, so the pronoun or the particle is added."
+          "correct": 4,
+          "explanation": "The comma plus new subject {{ji Omar le porta}} clearly separates Musa's packing from Omar's carrying, and repeating the preposition in {{In bazar ji in kafedom}} shows people bought fruit in both places.",
+          "passage": "Fe soba, Musa le plasi taze fruta in sanduku, ji Omar le porta dento cel bazar. In bazar ji in kafedom, insan le kari multi fruta of ete."
         },
         {
           "id": "nuance-ji-4",
           "type": "mcq",
-          "prompt": "When is no marker needed after {{ji}}?",
+          "prompt": "Where should Sam go next after reading Ana's message?",
           "options": [
-            "When both sides are already verb phrases, as in {{Te lala ji danse}}.",
-            "Never, because {{ji}} always takes a pronoun.",
-            "Only in the past tense.",
-            "Only when the second verb is a copula.",
-            "Only when {{ji}} joins two nouns."
+            "{{Sam musi na duregi na xerca Ana in kitabudom dur dua satu.}}",
+            "{{Sam musi na ruata cel parke koski Ana nun intizar te denloka.}}",
+            "{{Sam musi na idi cel kafedom ner fe pole cel na oko Ana.}}",
+            "{{Sam musi na intizar Ana in baytu koski Ana xa ata fe axam.}}",
+            "{{Sam musi na idi cel bazar koski Ana vole na kari kafe denloka.}}"
           ],
-          "correct": 0,
-          "explanation": "The recommendation only applies when the phrase type changes across {{ji}}."
+          "correct": 2,
+          "explanation": "{{ji te le loga ki te nun side ...}} clearly links Ana's message to her current location: the café near the bridge ({{kafedom ner fe pole}}), so Sam should go there to see her.",
+          "passage": "Sam le xerca Ana in parke ji in kitabudom, mas Sam le no ewreka te. Xafe dua satu, Ana le irsal mesaje tas Sam, ji te le loga ki te nun side in kafedom ner fe pole."
         },
         {
           "id": "nuance-ji-5",
@@ -10141,60 +9967,62 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "nuance-space-1",
           "type": "mcq",
-          "prompt": "What does the passage demonstrate about position words?",
-          "passage": "Kapi sen supra alo mon de jismu. Peda sen infra alo mon de jismu.",
+          "prompt": "Which description matches the positions around the river and Bela's house?",
           "options": [
-            "A position word follows the noun it relates to and comes before the reference point.",
-            "A position word must always open the sentence.",
-            "{{supra}} and {{infra}} are verbs that take a direct object.",
-            "The sentences are passive because of {{supra}} and {{infra}}.",
-            "{{alo mon de jismu}} is the subject of both sentences."
+            "{{Dukan de Tom sen ner fe baytu de Bela, fe sama comen de nahir.}}",
+            "{{Day kijawi drevo loka tras nahir, teli fe dukan de Tom.}}",
+            "{{Koncun loka per sakfu de baytu, no fe inya de kijawi drevo.}}",
+            "{{Dukan sen fe alo comen de nahir, ji drevo sen fe fronta de baytu.}}",
+            "{{Baytu de Bela sen daymo teli fe nahir, ji no hay drevo denloka.}}"
           ],
-          "correct": 0,
-          "explanation": "The order is subject + {{sen}} + position + reference point, with {{alo mon de jismu}} as the phrase being anchored."
+          "correct": 3,
+          "explanation": "{{tras nahir}} means on the other side of the river from Bela's house, and {{fe fronta de baytu}} places the large green tree in front of the house, with an insect inside it ({{fe inya de to}}).",
+          "passage": "Baytu de Bela sen ner fe nahir, mas dukan de Tom loka tras nahir. Fe fronta de baytu, hay day kijawi drevo, ji koncun loka fe inya de to."
         },
         {
           "id": "nuance-space-2",
           "type": "mcq",
-          "prompt": "Where were the other people in the passage?",
-          "passage": "Ban insan le sen fe fronta de baytu; aloete le sen fe inya.",
+          "prompt": "Which response from Lena accurately confirms the positions in Musa's photo?",
           "options": [
-            "Inside the house, because {{fe inya}} means 'inside'.",
-            "In front of the house, because {{inya}} repeats {{fronta}}.",
-            "Across the road, because {{aloete}} implies distance.",
-            "On both sides of the house, because of {{fe}}.",
-            "Nowhere, because the sentence is negative."
+            "{{Aham, moydua Johan ji Beni le estay fe yusu kanan comen.}}",
+            "{{Aham, Johan le sen fe kanan comen, ji Beni le sen fe suo comen.}}",
+            "{{Aham, Beni le estay fe yusu kanan comen, ner fe dwer de kamer.}}",
+            "{{Aham, Beni le estay fe yusu kanan comen, mas Johan no sen in foto.}}",
+            "{{Aham, nilte le estay fe yusu suo comen in den foto de saftafini.}}"
           ],
-          "correct": 0,
-          "explanation": "{{fe inya de}} X means inside X, contrasting with {{fe fronta de}} X (in front of X)."
+          "correct": 1,
+          "explanation": "{{kanan comen}} is the right-hand side and {{suo comen}} is the left-hand side. Musa corrects Lena: Johan was on his right, and Beni was on his left.",
+          "passage": "Lena: \"Musa, fe foto de saftafini, Beni le estay fe yusu kanan comen?\" — Musa: \"No! Beni le estay fe misu suo comen; Johan le sen fe misu kanan comen.\" — Lena: \"___\""
         },
         {
           "id": "nuance-space-3",
           "type": "mcq",
-          "prompt": "Which sentence says 'It is far above the ground'?",
+          "prompt": "Where should Oliver look to find the blue picture?",
           "options": [
-            "{{To sen teli supra geo.}}",
-            "{{To sen teli fe geo.}}",
-            "{{To sen supra teli geo.}}",
-            "{{To sen fe supra geo teli.}}",
-            "{{To sen geo supra teli.}}"
+            "{{Oliver musi na xerca imaje per divar supra mesa in somnokamer.}}",
+            "{{Oliver musi na oko to bax mesa in kokikamer, teli fe dwer.}}",
+            "{{Oliver musi na xerca imaje per dixan infra janela in somnokamer.}}",
+            "{{Oliver musi na idi aloloka koski imaje no sen in somnokamer.}}",
+            "{{Oliver musi na buka sanduku ner fe dwer cel na ewreka imaje.}}"
           ],
-          "correct": 0,
-          "explanation": "{{teli}} measures the distance and {{supra}} gives the position relative to {{geo}}."
+          "correct": 4,
+          "explanation": "Ana rules out above the table ({{supra mesa}}) and below the window ({{infra janela}}), and directs Oliver to the inside of the box near the door ({{fe inya de sanduku ner fe dwer}}).",
+          "passage": "Oliver le xerca blue imaje in somnokamer. Ana le loga: \"To no sen supra mesa, ji to no sen infra janela; am oko to fe inya de sanduku ner fe dwer.\""
         },
         {
           "id": "nuance-space-4",
           "type": "mcq",
-          "prompt": "Which sentence says 'Mary was standing on my right-hand side'?",
+          "prompt": "What is the most natural next thing for Sam to do?",
           "options": [
-            "{{Mary le estay fe misu kanan comen.}}",
-            "{{Mary le estay fe misu suo comen.}}",
-            "{{Mary le estay fe kanan misu comen.}}",
-            "{{Mary le estay kanan comen fe misu.}}",
-            "{{Mary le kanan estay fe misu comen.}}"
+            "{{Sam xa idi cel inya de museum cel na oko Omar ner fe roso pentu.}}",
+            "{{Sam xa intizar Omar fe fronta de museum koski te nun estay denloka.}}",
+            "{{Sam xa idi aloloka tras nahir koski museum sen klosido nundin.}}",
+            "{{Sam xa xerca Omar bax bus fe moydua comen de day dolo.}}",
+            "{{Sam xa ruata cel baytu koski nil roso pentu sen in museum.}}"
           ],
           "correct": 0,
-          "explanation": "The side is expressed as {{fe}} plus a possessive plus {{comen}}: {{fe misu kanan comen}}."
+          "explanation": "Sam looked in front of the museum ({{fe fronta de museum}}), where people were standing and buses lined both sides ({{moydua comen}}), while Omar was inside ({{fe inya de museum}}) near the red painting. Going inside is the natural next step.",
+          "passage": "Ban insan le estay fe fronta de museum, ji moydua comen de dolo le hare multi bus. Sam le no ewreka Omar denloka, koski Omar le sen fe inya de museum, ner fe roso pentu."
         },
         {
           "id": "nuance-space-5",
@@ -10301,60 +10129,62 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "nuance-time-1",
           "type": "mcq",
-          "prompt": "Which time relation does each sentence in the passage mark?",
-          "passage": "To le okur lefe dento. To le okur xafe dento.",
+          "prompt": "What is true about the order of Tim's and Bela's arrivals?",
           "options": [
-            "An event before a reference point and an event after it.",
-            "Two events that happened at the same moment.",
-            "A completed action and an unfinished one.",
-            "A habitual action and a single action.",
-            "A passive sentence and a stative one."
+            "{{Tim le xorata lefe Bela, fe folo Tim le koki supa tas Bela.}}",
+            "{{Tim ji Bela le xorata samawatu, mas nilte le koki supa.}}",
+            "{{Bela le xorata unyum, ji te le uje koki supa leki Tim le xorata.}}",
+            "{{Bela le xorata xafe Tim, denwatu hu Tim le somno in kamer.}}",
+            "{{Tim xa xorata jaxadin, ji Bela le awidi leki supa le sen jumbi.}}"
           ],
-          "correct": 0,
-          "explanation": "{{lefe}} means before and {{xafe}} after the point named by {{dento}}."
+          "correct": 2,
+          "explanation": "{{lefe dento}} places Bela's arrival before Tim's arrival yesterday, and {{denwatu hu Tim le buka dwer}} shows that by the time Tim arrived, Bela had already cooked soup ({{le uje koki}}).",
+          "passage": "Tim le xorata cel xaher jaledin, mas Bela le xorata lefe dento. Denwatu hu Tim le buka dwer de baytu, Bela le uje koki tami supa in kokikamer."
         },
         {
           "id": "nuance-time-2",
           "type": "mcq",
-          "prompt": "What does each {{denwatu}} form do in the passage?",
-          "passage": "Denwatu hu yu oko estare fe noce, yu ganjon keto? Denwatu, mi le ganjon nilto.",
+          "prompt": "Which reply from Johan accurately reflects what Lena felt and did?",
           "options": [
-            "{{denwatu hu}} opens a when-clause, while {{denwatu}} alone means 'at that time'.",
-            "Both forms open a when-clause and mean exactly the same thing.",
-            "{{denwatu}} alone opens a when-clause and {{denwatu hu}} means 'why'.",
-            "Both are question words meaning 'where'.",
-            "{{denwatu hu}} introduces a relative clause describing {{estare}}."
+            "{{Yu le ganjon nilto denwatu, fe folo yu le no somno fe noce.}}",
+            "{{Yu le oko estare fe soba, xaki yu le fini yusu sobayam.}}",
+            "{{Yu le ganjon fobi dur lungo watu, fe folo yu le wawa.}}",
+            "{{Yu no haji suki estare, fe folo yu xa no oko to jaxadin.}}",
+            "{{Dento sen bon! Yu le hox oko estare leki yu le somno.}}"
           ],
-          "correct": 0,
-          "explanation": "{{hu}} turns {{denwatu}} into a clause opener; on its own it is an adverb of time."
+          "correct": 4,
+          "explanation": "{{denwatu hu}} sets the time when Lena watched the stars, and standalone {{Denwatu}} refers back to that moment when she felt very happy before falling asleep after a short time ({{xafe kurto watu}}).",
+          "passage": "Johan: \"Lena, yu le ganjon keto denwatu hu yu le oko estare fe noce?\" — Lena: \"Denwatu, mi le ganjon daymo hox, mas mi le somno xafe kurto watu.\" — Johan: \"___\""
         },
         {
           "id": "nuance-time-3",
           "type": "mcq",
-          "prompt": "Which sentence says 'I did it when everyone was asleep'?",
+          "prompt": "When did Ana write the reply to Musa?",
           "options": [
-            "{{Mi le fale to denwatu hu moyte somno.}}",
-            "{{Mi le fale to denwatu moyte somno hu.}}",
-            "{{Mi le fale to hu denwatu moyte somno.}}",
-            "{{Mi le fale to fe denwatu moyte hu somno.}}",
-            "{{Mi le fale to denwatu hu somno moyte le.}}"
+            "{{Te le eskri to lefe fikir tem problema, fe soba ton Musa.}}",
+            "{{Te le eskri to xafe lungo fikir, dur somno de moy insan.}}",
+            "{{Te le eskri to telileli, denwatu hu te le sen lil nini.}}",
+            "{{Te le eskri to samawatu, denwatu hu moyte le yam axamyam.}}",
+            "{{Te xa eskri to jaxadin, koski te le no hare watu nundin.}}"
           ],
-          "correct": 0,
-          "explanation": "The when-clause is {{denwatu hu}} plus a full predicate: {{moyte somno}}."
+          "correct": 1,
+          "explanation": "{{dur lungo watu}} measures how long Ana thought about her problem, and {{denwatu hu moyte in baytu le somno}} places her writing after that long period, while everyone else in the house was asleep.",
+          "passage": "Ana le fikir tem sesu problema dur lungo watu. Fe fini, denwatu hu moyte in baytu le somno, te le eskri jawabu tas sesu doste Musa."
         },
         {
           "id": "nuance-time-4",
           "type": "mcq",
-          "prompt": "Which sentence says 'She doesn't live here anymore'?",
+          "prompt": "What is true about where Tom lives now compared with long ago?",
           "options": [
-            "{{Te no haji ogar hinloka.}}",
-            "{{Te no haji ogar denloka.}}",
-            "{{Te no xali ogar hinloka.}}",
-            "{{Te no le haji ogar hinloka.}}",
-            "{{Te no ogar haji hinloka.}}"
+            "{{Tom haji ogar ton sesu matre in lil baytu ner fe hosu.}}",
+            "{{Tom xa awidi cel day xaher xafe un nyan, fe folo te sen hinloka.}}",
+            "{{Beni le ogar in day xaher telileli, mas Tom le no visita to.}}",
+            "{{Tom ogar in day xaher nunli, mas te le ogar ner fe hosu telileli.}}",
+            "{{Tom le awidi of hosu jaledin, fe folo te no kone day xaher.}}"
           ],
-          "correct": 0,
-          "explanation": "{{haji}} with a negative means 'no longer'; {{xali}} means 'later', which reverses the meaning."
+          "correct": 3,
+          "explanation": "{{Telileli}} means long ago, {{no haji}} means no longer, and {{fe jaleli nyan}} means last year. So Tom used to live near the lake, but now lives in a big city.",
+          "passage": "Telileli, Tom le ogar ton sesu matre in lil baytu ner fe hosu. Fe nunya, te no haji ogar denloka; Beni le jixi ki Tom le awidi fe jaleli nyan cel day xaher."
         },
         {
           "id": "nuance-time-5",
@@ -10462,60 +10292,62 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "nuance-manner-1",
           "type": "mcq",
-          "prompt": "What does the repeated {{daymo}} do in the passage?",
-          "passage": "To sen daymo bon. Estare sen daymo daymo teli.",
+          "prompt": "What did Bela explain about the yellow fruit Omar saw?",
           "options": [
-            "It intensifies twice over, giving 'very very' rather than a new grammatical relation.",
-            "It turns the adjective into a noun.",
-            "It marks the superlative, as in 'the farthest of all'.",
-            "It changes {{teli}} into a verb.",
-            "It compares the stars with another set of stars."
+            "{{Fruta okocu sim kom limon, mas to sen tami, no sati limon.}}",
+            "{{Fruta sen sati limon, mas to sen godomo fasidu cel na yam to.}}",
+            "{{Omar le oko jalo limon hu da sen daymo acidipul ji daymo lil.}}",
+            "{{Bela le kari dua limon koski Omar suki acidipul fruta in salada.}}",
+            "{{Fruta no okocu sim kom limon, mas to sen acidipul kom limon.}}"
           ],
           "correct": 0,
-          "explanation": "{{daymo}} is an intensifier and can simply be repeated; it does not create a superlative."
+          "explanation": "{{okocu sim kom limon}} compares appearance only; Bela clarifies that the fruit is sweet rather than sour like a lemon, and is not actually a lemon.",
+          "passage": "In bazar, Omar le oko jalo fruta hu da okocu sim kom limon. Mas Bela le loga: \"Hinto no sen limon! To sen tami fruta, no acidipul kom limon.\""
         },
         {
           "id": "nuance-manner-2",
           "type": "mcq",
-          "prompt": "What does the passage say?",
-          "passage": "Hinto sen sim kom limon mas to no sen limon.",
+          "prompt": "What did Lena want Tim to understand from the photo?",
           "options": [
-            "It looks like a lemon but it is a different thing.",
-            "It is a lemon and also something else.",
-            "It is not like a lemon at all.",
-            "It is a lemon that does not taste good.",
-            "It might become a lemon later."
+            "{{Estare loka ner fe geo, sim kom megu supra jabal.}}",
+            "{{Estare sen lil xey in baytu de Lena, no in noce.}}",
+            "{{Estare loka daymo teli fe geo, no ner kom megu or piu.}}",
+            "{{Tim abil na idi cel estare yon bus xafe kurto watu.}}",
+            "{{Lena no suki na oko estare fe noce koski to sen bur.}}"
           ],
-          "correct": 0,
-          "explanation": "{{sim kom}} compares appearance only, and {{mas}} introduces the contrast: it is not actually a lemon."
+          "correct": 2,
+          "explanation": "Repeating {{daymo}} in {{daymo daymo teli}} strongly emphasizes extreme distance from the earth, far beyond nearby things like clouds or birds.",
+          "passage": "Estare in noce sen daymo daymo teli fe hin geo. Tim le no aham to unyum, fe folo Lena le onexa foto ji te le loga: \"Am oko! Dento sen daymo daymo teli!\""
         },
         {
           "id": "nuance-manner-3",
           "type": "mcq",
-          "prompt": "Which sentence says 'He danced like this'?",
+          "prompt": "Which reply from Sam fits Oliver's offer?",
           "options": [
-            "{{Te le danse hinmaner.}}",
-            "{{Te le danse hinpul.}}",
-            "{{Te le danse denpul kom.}}",
-            "{{Te le danse hinloka.}}",
-            "{{Te le danse fe hinmaner to.}}"
+            "{{No xukra, mi uje jixi moyto tem yuxi ji mi no haji vole to.}}",
+            "{{Aham, yu no abil na yuxi to hinmaner, fe folo am no onexa to.}}",
+            "{{Am fini yuxi nunli! Mi no vole na oko to he un max mara.}}",
+            "{{Mi le wanji yuxi in bazar, fe folo mi no abil na jixi max.}}",
+            "{{Xukra! Mi daymo multi vole na xwexi to hinmaner, ji mi xa jui to.}}"
           ],
-          "correct": 0,
-          "explanation": "{{hinmaner}} is the adverb 'like this, in this manner' and needs no preposition."
+          "correct": 4,
+          "explanation": "Sam wants to learn more ({{na jixi max}}), and Oliver offers to demonstrate the way to play ({{hinmaner}}) so Sam can try one more time ({{un max mara}}). Sam's grateful agreement matches that offer.",
+          "passage": "Sam: \"Oliver, mi no jixi multi tem hin neo yuxi; mi vole na jixi max.\" — Oliver: \"Bon! Am oko mi! Mi xa yuxi to hinmaner, ji xafe dento yu xa yuxi to un max mara.\" — Sam: \"___\""
         },
         {
           "id": "nuance-manner-4",
           "type": "mcq",
-          "prompt": "Which sentence says 'I want one more'?",
+          "prompt": "What is true about whether Johan will get more tea?",
           "options": [
-            "{{Mi vole un max to.}}",
-            "{{Mi vole max un to.}}",
-            "{{Mi vole un to max.}}",
-            "{{Mi max vole un to.}}",
-            "{{Mi vole haji un to.}}"
+            "{{Musa jixi ki nil cay sen in kokikamer, fe folo Johan xa glu sui.}}",
+            "{{Musa no jixi ku kam hay max cay; te musi na oko to unyum.}}",
+            "{{Johan no haji vole cay, fe folo Musa xa no idi cel kokikamer.}}",
+            "{{Musa le uje gibe tiga max fenjan de cay tas Johan nundin.}}",
+            "{{Johan le loga ki cay sen godomo amaro, fe folo te no vole max.}}"
           ],
-          "correct": 0,
-          "explanation": "{{max}} follows the quantifier phrase: {{un max to}} means one additional thing."
+          "correct": 1,
+          "explanation": "{{Ible}} means 'maybe/perhaps', showing Musa is not yet sure whether there is more tea ({{max cay}}) until checking the kitchen beforehand.",
+          "passage": "Johan le glu un fenjan de tami cay, mas te le vole un max fenjan. Te le swal Musa: \"Kam hay max cay?\" — Musa le jawabu: \"Ible, mas mi musi na oko to in kokikamer unyum.\""
         },
         {
           "id": "nuance-manner-5",
