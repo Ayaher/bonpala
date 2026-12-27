@@ -340,6 +340,146 @@ check("re-clicking wordA opens popup again", h.lookup.isOpen(), true);
 h.document.dispatch("click", { target: h.outside });
 check("clicking outside closes popup", h.lookup.isOpen(), false);
 
+/* 7. Complete-text reading container traversal with nested <p> elements */
+function makeAnnotationNode(type, value = "") {
+  const attrs = Object.create(null);
+  const node = {
+    nodeType: type,
+    nodeValue: type === 3 ? value : null,
+    childNodes: [],
+    parentNode: null,
+    className: "",
+    textContent: type === 3 ? value : "",
+    getAttribute: (k) => (k in attrs ? attrs[k] : null),
+    setAttribute: (k, v) => { attrs[k] = String(v); },
+    appendChild: (child) => {
+      if (child.nodeType === 11) {
+        for (const grand of child.childNodes.slice()) node.appendChild(grand);
+        return child;
+      }
+      child.parentNode = node;
+      node.childNodes.push(child);
+      return child;
+    },
+    replaceChild: (replacement, oldChild) => {
+      const idx = node.childNodes.indexOf(oldChild);
+      if (idx === -1) return oldChild;
+      if (replacement.nodeType === 11) {
+        const items = replacement.childNodes.slice();
+        items.forEach((c) => { c.parentNode = node; });
+        node.childNodes.splice(idx, 1, ...items);
+      } else {
+        replacement.parentNode = node;
+        node.childNodes.splice(idx, 1, replacement);
+      }
+      oldChild.parentNode = null;
+      return oldChild;
+    },
+    matches: () => false,
+    closest: () => null,
+    querySelectorAll: (sel) => {
+      if (sel === "[data-gl-lookup]") {
+        const out = [];
+        const walk = (n) => {
+          if (n.nodeType === 1 && n.getAttribute("data-gl-lookup") !== null) out.push(n);
+          for (const c of n.childNodes) walk(c);
+        };
+        walk(node);
+        return out;
+      }
+      return [];
+    }
+  };
+  return node;
+}
+
+function makeReadingDom() {
+  const rootEl = makeAnnotationNode(1);
+  const readingDiv = makeAnnotationNode(1);
+  readingDiv.className = "reading-text";
+  readingDiv.setAttribute("data-gl-lookup", "all");
+  const p1 = makeAnnotationNode(1);
+  p1.appendChild(makeAnnotationNode(3, "Mi le idi fe hataya ki te sen."));
+  const p2 = makeAnnotationNode(1);
+  p2.appendChild(makeAnnotationNode(3, "Doste! Te hare kitabu."));
+  readingDiv.appendChild(p1);
+  readingDiv.appendChild(p2);
+  rootEl.appendChild(readingDiv);
+  const docStub = {
+    createDocumentFragment: () => makeAnnotationNode(11),
+    createElement: (tag) => {
+      const el = makeAnnotationNode(1);
+      el.tagName = tag.toUpperCase();
+      return el;
+    },
+    createTextNode: (text) => makeAnnotationNode(3, text),
+    contains: () => true,
+    addEventListener: () => {}
+  };
+  const collectLookups = (n, out = []) => {
+    if (n.nodeType === 1 && n.className === "gl-lookup") {
+      out.push({ key: n.getAttribute("data-lookup"), text: n.textContent });
+    }
+    for (const c of n.childNodes) collectLookups(c, out);
+    return out;
+  };
+  return { rootEl, docStub, collectLookups };
+}
+
+function makeReadingAttachHarness(enabledFlag) {
+  const dom = makeReadingDom();
+  const viewEl = Object.assign(dom.rootEl, {
+    classList: {
+      classes: new Set(),
+      add(c) { this.classes.add(c); },
+      remove(c) { this.classes.delete(c); },
+      contains(c) { return this.classes.has(c); },
+      toggle(c, force) {
+        if (force) this.classes.add(c);
+        else this.classes.delete(c);
+        return Boolean(force);
+      }
+    },
+    addEventListener: () => {}
+  });
+  const popupEl = makeElement("div", { className: "word-lookup-popup" });
+  popupEl.hidden = true;
+  const sb = {
+    document: dom.docStub,
+    window: {
+      innerWidth: 1200,
+      innerHeight: 800,
+      addEventListener: () => {},
+      setTimeout: (fn) => { fn(); return 1; },
+      clearTimeout: () => {}
+    },
+    console
+  };
+  vm.createContext(sb);
+  vm.runInContext(fs.readFileSync(path.join(root, "data/words.js"), "utf8"), sb);
+  vm.runInContext(fs.readFileSync(path.join(root, "js/word-lookup.js"), "utf8"), sb);
+  const inst = sb.window.GlobasaWordLookup.attach({
+    view: viewEl,
+    popup: popupEl,
+    entries: sb.window.GLOBASA_WORDS.entries,
+    isEnabled: () => enabledFlag
+  });
+  inst.refresh();
+  return { viewEl, lookups: dom.collectLookups(viewEl) };
+}
+
+const enabledReading = makeReadingAttachHarness(true);
+check(
+  "reading-text <p> traversal wraps words and multi-word expressions when enabled",
+  enabledReading.lookups.map((x) => x.key),
+  ["mi", "le", "idi", "fe hataya ki", "te", "sen", "doste", "te", "hare", "kitabu"]
+);
+check("view gets has-word-lookup when enabled on reading view", enabledReading.viewEl.classList.contains("has-word-lookup"), true);
+
+const disabledReading = makeReadingAttachHarness(false);
+check("reading-text <p> is NOT annotated when word lookup is disabled", disabledReading.lookups.length, 0);
+check("view omits has-word-lookup when disabled on reading view", disabledReading.viewEl.classList.contains("has-word-lookup"), false);
+
 if (failed) {
   console.error(`\n${failed} word lookup test(s) failed.`);
   process.exit(1);

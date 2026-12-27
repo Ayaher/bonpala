@@ -152,7 +152,7 @@
 
   /* The widget only exists in lesson context; leaving it closes the panel. */
   function syncWidgetVisibility(route) {
-    var inLesson = route.view === "lesson" || route.view === "exercise";
+    var inLesson = route.view === "lesson" || route.view === "reading" || route.view === "exercise";
     if (widgetToggle) widgetToggle.hidden = !inLesson;
     if (!inLesson && State.widget.open) setWidgetOpen(false);
   }
@@ -372,6 +372,7 @@
     if (!parts.length) return { view: "dashboard" };
     if (parts[0] === "area" && parts[1]) return { view: "area", id: decodeURIComponent(parts[1]) };
     if (parts[0] === "lesson" && parts[1]) return { view: "lesson", id: decodeURIComponent(parts[1]) };
+    if (parts[0] === "reading" && parts[1]) return { view: "reading", id: decodeURIComponent(parts[1]) };
     if (parts[0] === "exercise" && parts[1]) {
       var index = parseInt(parts[2], 10);
       return { view: "exercise", id: decodeURIComponent(parts[1]), index: isNaN(index) ? 0 : index };
@@ -416,6 +417,14 @@
       var concept = C.byId[route.id];
       if (concept) title = concept.title + " · Bonpala";
       html = Views.lesson(route.id);
+    } else if (route.view === "reading") {
+      var readConcept = C.byId[route.id];
+      if (readConcept && Views.hasReadingText(readConcept)) {
+        title = "Read · " + readConcept.title;
+        html = Views.reading(route.id);
+      } else {
+        html = Views.notFound("That reading passage does not exist.");
+      }
     } else if (route.view === "exercise") {
       var exConcept = conceptFor(route.id);
       if (!exConcept && route.id === Review.REVIEW_ID) {
@@ -491,7 +500,7 @@
   }
 
   /* A run opens at the first exercise of its own order, not at a caller-supplied index. */
-  function startLesson(conceptId) {
+  function startQuestions(conceptId) {
     if (!State.user) return;
     var concept = C.byId[conceptId];
     if (!concept) return;
@@ -502,6 +511,18 @@
     if (session.index < 0) session.index = 0;
     State.session = session;
     window.location.hash = "#/exercise/" + encodeURIComponent(conceptId) + "/" + session.index;
+  }
+
+  function startLesson(conceptId) {
+    if (!State.user) return;
+    var concept = C.byId[conceptId];
+    if (!concept) return;
+    if (Views.hasReadingText(concept)) {
+      State.session = null;
+      window.location.hash = "#/reading/" + encodeURIComponent(conceptId);
+      return;
+    }
+    startQuestions(conceptId);
   }
 
   /* Build a mixed run from every started lesson and let the normal pipeline ask it. */
@@ -650,6 +671,8 @@
 
     if (action === "start-lesson") {
       startLesson(button.getAttribute("data-concept"));
+    } else if (action === "start-questions") {
+      startQuestions(button.getAttribute("data-concept"));
     } else if (action === "start-review") {
       startReview();
     } else if (action === "next-exercise") {
@@ -806,6 +829,20 @@
       } else if (event.key === "Escape") {
         event.preventDefault();
         window.location.hash = "#/";
+      }
+      return;
+    }
+
+    /* Reading page: Enter advances to questions, Esc returns to the lesson overview. */
+    if (route.view === "reading") {
+      if (typing || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key === "Enter" && !event.shiftKey && !event.repeat) {
+        if (active && (active.tagName === "BUTTON" || active.tagName === "A")) return;
+        event.preventDefault();
+        startQuestions(route.id);
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        window.location.hash = "#/lesson/" + encodeURIComponent(route.id);
       }
       return;
     }

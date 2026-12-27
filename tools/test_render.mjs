@@ -141,9 +141,34 @@ if (!masteredResults.includes('aria-keyshortcuts="n"')) {
 }
 
 let screens = 0;
+let readingScreens = 0;
 for (const concept of curriculum.concepts) {
   const item = curriculum.byId[concept.id];
   check(`lesson/${concept.id}`, views.lesson(concept.id));
+
+  if (concept.area === "reading") {
+    if (!views.hasReadingText(item)) failures.push(`hasReadingText: ${concept.id} returned false`);
+    const readHtml = views.reading(concept.id);
+    screens += 1;
+    readingScreens += 1;
+    check(`reading/${concept.id}`, readHtml);
+    if (!readHtml.includes('class="reading-text" data-gl-lookup="all"')) {
+      failures.push(`reading/${concept.id}: missing lookup-enabled .reading-text container`);
+    }
+    if (!readHtml.includes('data-action="start-questions"') || !readHtml.includes(">Next<")) {
+      failures.push(`reading/${concept.id}: missing Next button`);
+    }
+    if (!readHtml.includes(`href="#/lesson/${concept.id}"`)) {
+      failures.push(`reading/${concept.id}: missing back-to-lesson link`);
+    }
+    const enTitleInLookup = /data-gl-lookup="[^"]*"[^>]*>[^<]*reading-title-en/.test(readHtml) ||
+      /data-gl-lookup="[^"]*">[^<]*<span class="reading-title-en">/.test(readHtml);
+    if (enTitleInLookup) {
+      failures.push(`reading/${concept.id}: .reading-title-en must not be inside data-gl-lookup`);
+    }
+  } else if (views.hasReadingText(item)) {
+    failures.push(`hasReadingText: non-reading concept ${concept.id} returned true`);
+  }
 
   concept.exercises.forEach((exercise, index) => {
     screens += 1;
@@ -161,10 +186,26 @@ for (const concept of curriculum.concepts) {
   });
 }
 
+if (!views.reading(firstConcept.id).includes("Page not found")) {
+  failures.push("reading: non-reading concept did not return Page not found");
+}
+const sampleReading = curriculum.concepts.find((concept) => concept.area === "reading");
+sandbox.window.GlobasaStorage.setWordLookup(true);
+const readingHintOn = views.reading(sampleReading.id);
+sandbox.window.GlobasaStorage.setWordLookup(false);
+const readingHintOff = views.reading(sampleReading.id);
+sandbox.window.GlobasaStorage.setWordLookup(true);
+if (!readingHintOn.includes("Hover or tap any Globasa word for its definition.")) {
+  failures.push("reading: word-lookup hint missing when enabled");
+}
+if (readingHintOff.includes("Hover or tap any Globasa word for its definition.")) {
+  failures.push("reading: word-lookup hint shown when disabled");
+}
+
 if (failures.length) {
   console.error(`Render tests failed (${failures.length}):`);
   failures.slice(0, 25).forEach((line) => console.error("  " + line));
   process.exit(1);
 }
 
-console.log(`Render tests passed (${screens * 2 + 5 + curriculum.areas.length + grammarChapterIds.length} screens, ${curriculum.concepts.length} lessons, ${curriculum.areas.length} areas, ${grammarChapterIds.length} grammar chapters).`);
+console.log(`Render tests passed (${screens * 2 - readingScreens + 5 + curriculum.areas.length + grammarChapterIds.length} screens, ${curriculum.concepts.length} lessons, ${readingScreens} reading views, ${curriculum.areas.length} areas, ${grammarChapterIds.length} grammar chapters).`);

@@ -668,6 +668,20 @@ h1 .gl, h2 .gl, h3 .gl, h4 .gl { font-family: var(--sans); font-size: 0.93em; le
   line-height: 1.6;
 }
 .passage-label { display: block; margin-bottom: 6px; color: var(--muted); font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.reading-card h1 { margin: 8px 0 10px; }
+.reading-title-en { color: var(--muted); font-weight: 400; }
+.reading-hint { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+.reading-text {
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.72;
+}
+.reading-text p { margin: 0; max-width: 66ch; }
+.reading-text p + p { margin-top: 1em; }
 .prompt { font-size: 17px; color: var(--ink); margin-bottom: 18px; }
 .instruction { color: var(--muted); font-size: 13px; margin: -10px 0 18px; }
 
@@ -1716,6 +1730,7 @@ code .gl { font-family: inherit; font-size: inherit; font-style: inherit; }
   .grammar-chapter-nav a { max-width: 100%; }
   .dictionary-toolbar { grid-template-columns: 1fr; }
   .exercise-card, .lesson-header, .area-hero, .results-card { padding: 18px; }
+  .reading-text { padding: 16px; font-size: 17px; line-height: 1.68; }
   .fill-line { font-size: 17px; line-height: 2.6; }
   .blank-input { width: 130px; }
   .dict-table .hide-mobile { display: none; }

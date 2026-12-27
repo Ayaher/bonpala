@@ -345,6 +345,19 @@ for (const concept of readingConcepts) {
   const storyGlSet = new Set(storyGl);
   const storyEnSet = new Set(storyEn);
   const storyGlText = storyGl.join(" ");
+  if (!Array.isArray(concept.story) || concept.story.length !== storyGl.length) {
+    fail(`${concept.id}: story must be an array of ${storyGl.length} sentences (found ${Array.isArray(concept.story) ? concept.story.length : typeof concept.story})`);
+  } else {
+    concept.story.forEach((line, index) => {
+      if (typeof line !== "string") {
+        fail(`${concept.id}: story[${index}] must be a string`);
+      } else if (line.includes("{{") || line.includes("}}")) {
+        fail(`${concept.id}: story[${index}] must not contain {{...}} markers`);
+      } else if (storyLoose(line) !== storyGl[index]) {
+        fail(`${concept.id}: story[${index}] does not match story ${num} verbatim`);
+      }
+    });
+  }
   const passageMcqs = concept.exercises.filter((exercise) => exercise.type === "mcq" && exercise.passage && exercise.passage.trim().length > 20);
   const recallMcqs = concept.exercises.filter((exercise) => exercise.type === "mcq" && !(exercise.passage && exercise.passage.trim().length > 20));
   const glEn = concept.exercises.filter((exercise) => exercise.type === "translate" && exercise.direction === "gl-en");

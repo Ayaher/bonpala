@@ -450,6 +450,70 @@
     );
   }
 
+  function hasReadingText(item) {
+    return Boolean(item && item.area === "reading" && Array.isArray(item.story) && item.story.length > 0);
+  }
+
+  function storyParagraphs(sentences) {
+    var paragraphs = [];
+    var current = [];
+    var words = 0;
+    for (var i = 0; i < sentences.length; i += 1) {
+      var sentence = sentences[i];
+      var count = sentence.trim().split(/\s+/).length;
+      var startsQuote = sentence.charAt(0) === '"';
+      var remaining = sentences.length - i;
+      if (current.length && remaining > 1 && (words >= 52 || (startsQuote && words >= 24))) {
+        paragraphs.push(current.join(" "));
+        current = [];
+        words = 0;
+      }
+      current.push(sentence);
+      words += count;
+    }
+    if (current.length) paragraphs.push(current.join(" "));
+    return paragraphs;
+  }
+
+  function reading(conceptId) {
+    navFor("dashboard");
+    var item = concept(conceptId);
+    if (!hasReadingText(item)) return notFound("That reading passage does not exist.");
+    var paragraphs = storyParagraphs(item.story);
+    var wordCount = item.story.join(" ").trim().split(/\s+/).length;
+    var titleParts = item.title.split(" — ");
+    var headingHtml = titleParts.length === 2
+      ? '<h1><span data-gl-lookup="all">' + esc(titleParts[0]) + '</span><span class="reading-title-en"> — ' + esc(titleParts[1]) + '</span></h1>'
+      : '<h1>' + esc(item.title) + '</h1>';
+    var lookupOn = window.GlobasaStorage.getWordLookup();
+    var hint = lookupOn
+      ? "Read the complete text before starting the questions. Hover or tap any Globasa word for its definition."
+      : "Read the complete text before starting the questions.";
+    var body = paragraphs.map(function (paragraph) {
+      return "<p>" + esc(paragraph) + "</p>";
+    }).join("");
+
+    return (
+      '<div class="exercise-wrap">' +
+        '<div class="exercise-top">' +
+          '<div class="crumbs" style="margin:0"><a href="#/">Dashboard</a><span class="sep">/</span><a href="#/lesson/' + esc(item.id) + '">' + esc(item.title) + '</a></div>' +
+          '<span class="meta">Complete text · ' + wordCount + ' words · ' + item.exercises.length + ' questions next</span>' +
+        '</div>' +
+        '<article class="exercise-card reading-card">' +
+          '<span class="eyebrow">Read the complete text</span>' +
+          headingHtml +
+          '<p class="reading-hint">' + esc(hint) + '</p>' +
+          '<div class="reading-text" data-gl-lookup="all">' + body + '</div>' +
+          '<div class="actions">' +
+            '<button class="primary" type="button" data-action="start-questions" data-concept="' + esc(item.id) + '" aria-keyshortcuts="Enter">Next</button>' +
+            '<a class="ghost" href="#/lesson/' + esc(item.id) + '" aria-keyshortcuts="Escape">Back to lesson</a>' +
+            '<span class="key-hint">Enter for questions · Esc to go back</span>' +
+          '</div>' +
+        '</article>' +
+      '</div>'
+    );
+  }
+
   function feedbackHtml(exercise, feedback, response) {
     if (!feedback) return "";
     var title = feedback.correct ? "Correct" : "Not quite";
@@ -1376,6 +1440,8 @@
     nextConcept: nextConcept,
     isChallenge: isChallenge,
     lesson: lesson,
+    hasReadingText: hasReadingText,
+    reading: reading,
     exercise: exercise,
     results: results,
     grammar: grammar,
