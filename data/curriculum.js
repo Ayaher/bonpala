@@ -4347,77 +4347,77 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "syn-copula-1",
           "type": "mcq",
-          "prompt": "Which sentence is standard Globasa?",
+          "prompt": "Which reply from Omar fits Lena's question?",
           "options": [
-            "{{Uma sen perfetomo syahe.}}",
-            "{{Uma perfetomo syahe.}}",
-            "{{Uma sen perfetomo sen syahe.}}",
-            "{{Uma syahe sen perfetomo.}}",
-            "{{Uma perfetomo sen syahe.}}"
+            "{{Yusu yawxe sen per mesa, fe folo am xerca to denloka.}}",
+            "{{Yusu bao sen in kokikamer, mas mi no hare yusu tiketo.}}",
+            "{{Yusu yawxe sen bax kursi in kokikamer, ner fe dwer.}}",
+            "{{Misu jaketa sen in somnokamer, ner fe day janela.}}",
+            "{{Yusu yawxe sen in yusu bao, koski yu le plasi to denloka.}}"
           ],
-          "correct": 0,
-          "explanation": "The adjective phrase {{perfetomo syahe}} is linked to the subject by {{sen}}.",
-          "passage": null
+          "correct": 2,
+          "explanation": "Lena asks {{misu yawxe sen keloka}} and rules out both {{in bao}} and {{per mesa}}. Only {{Yusu yawxe sen bax kursi in kokikamer, ner fe dwer}} answers her question using {{sen}} with a new prepositional location.",
+          "passage": "Lena: \"Omar, misu yawxe sen keloka? Mi le xerca to in bao ji per mesa, mas to no sen denloka.\" — Omar: \"___\""
         },
         {
           "id": "syn-copula-2",
           "type": "mcq",
-          "prompt": "Which complement type requires {{sen}} in standard Globasa?",
+          "prompt": "What is true about the new café Musa visited?",
           "options": [
-            "All of these require {{sen}}: a noun phrase, an adjective phrase, a prepositional phrase, or a clause.",
-            "Only noun phrases require {{sen}}.",
-            "Only adjective phrases require {{sen}}.",
-            "Only prepositional phrases require {{sen}}.",
-            "None of these require {{sen}} because it is always optional."
+            "{{Kafe le sen godomo bardipul, mas kamer in kafedom le sen daymo sotikal.}}",
+            "{{Roti le no sen taze, fe folo Musa le no vole na visita kafedom.}}",
+            "{{Kafedom le sen teli fe parke, mas kafe ji roti le sen godomo bardipul.}}",
+            "{{Yam ji kafe in kafedom le sen bon, mas kamer le no sen kufimo sotikal.}}",
+            "{{Kamer le sen daymo safe ji sotikal, fe folo Musa xa ruata denloka fe axam.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Sen}} functions as a predicate marker for every non-verbal complement type.",
-          "passage": null
+          "correct": 3,
+          "explanation": "In the passage, {{sen}} links three adjective phrases: {{kufimo termopul}} (warm enough), {{daymo taze}} (very fresh), and {{godomo sotipul}} (too loud). That matches the food and coffee being good while the room was not quiet enough ({{le no sen kufimo sotikal}}).",
+          "passage": "Fe soba, Musa le visita neo kafedom ner fe parke. Kafe le sen kufimo termopul ji roti le sen daymo taze, mas kamer le sen godomo sotipul. Fe folo, Musa le karar na glu cay in baytu fe axam."
         },
         {
           "id": "syn-copula-3",
           "type": "mcq",
-          "prompt": "Which sentence is missing the mandatory copula?",
+          "prompt": "Which statement about Johan and Bela's family is true?",
           "options": [
-            "{{Misu sodar daymo hox.}}",
-            "{{Misu sodar sen daymo hox.}}",
-            "{{Misu sodar sen in parke.}}",
-            "{{Misu sodar sen misu doste.}}",
-            "{{Misu sodar sen ki te xa ata.}}"
+            "{{Johan sen medisyen in day hospital, ji Bela sen alimyen in lil eskol.}}",
+            "{{Bela ergo in hospital, ji matre de Johan sen kokiyen in restoran.}}",
+            "{{Matre de Bela sen medisyen in hospital, mas Johan sen kokiyen in bazar.}}",
+            "{{Bela ji matre de Bela sen alimyen in sama lil eskol ner fe bazar.}}",
+            "{{Johan sen kokiyen in restoran, ji femsodar de Johan no ergo in hospital.}}"
           ],
-          "correct": 0,
-          "explanation": "{{Misu sodar daymo hox}} lacks {{sen}} before the adjective phrase.",
-          "passage": "Misu sodar daymo hox. Te sen in parke."
+          "correct": 1,
+          "explanation": "Each role uses {{sen}} before a noun phrase: {{Johan sen alimyen}}, {{Bela sen medisyen}}, and {{te sen kokiyen}} (referring to {{etesu matre}}). Therefore Bela works in a hospital and Johan's mother is a cook in a restaurant.",
+          "passage": "Johan sen alimyen in lil eskol, ji femsodar de Johan, Bela, sen medisyen in day hospital. Etesu matre no sen medisyen; te sen kokiyen in restoran ner fe bazar."
         },
         {
           "id": "syn-copula-4",
           "type": "mcq",
-          "prompt": "Which sentence correctly links a subject to a prepositional phrase?",
+          "prompt": "What is the main obstacle facing Sam and Tim?",
           "options": [
-            "{{Myaw sen in sanduku.}}",
-            "{{Myaw in sanduku.}}",
-            "{{Myaw sen sanduku in.}}",
-            "{{Myaw in sen sanduku.}}",
-            "{{Myaw sanduku sen in.}}"
+            "{{Kitabudom sen klosido fe axam, fe folo nilte abil na doxo denloka.}}",
+            "{{Sam ji Tim no vole na idi cel kitabudom koski ete sen pilodo.}}",
+            "{{Ete hare mobil, mas ete le wanji harita de xaher in baytu.}}",
+            "{{Bus cel xaher ata moy satu fe axam, mas ete no hare kufi pesa.}}",
+            "{{Ete no hare mobil, ji nil bus ata cel xaher xafe satu lima.}}"
           ],
-          "correct": 0,
-          "explanation": "The prepositional phrase {{in sanduku}} is the complement of {{sen}}.",
-          "passage": null
+          "correct": 4,
+          "explanation": "{{Etesu problema sen ki ...}} uses {{sen}} to link the subject {{etesu problema}} to the {{ki}}-clause explaining that no bus comes after five o'clock, alongside having no car.",
+          "passage": "Sam ji Tim vole na visita kitabudom nundin fe axam. Mas etesu problema sen ki bus cel xaher no ata xafe satu lima, ji ete no hare mobil."
         },
         {
           "id": "syn-copula-5",
           "type": "mcq",
-          "prompt": "Which sentence correctly links a subject to a clause?",
+          "prompt": "What is the most natural next sentence about Ana's goal?",
           "options": [
-            "{{Yusu problema sen ki yu godo fikir.}}",
-            "{{Yusu problema ki yu godo fikir.}}",
-            "{{Yusu problema sen godo fikir ki yu.}}",
-            "{{Yusu problema godo fikir sen ki yu.}}",
-            "{{Yusu problema ki sen yu godo fikir.}}"
+            "{{Fe axam, Ana xa duregi na abyasa to cel na sen jumbi xafe tiga mesi.}}",
+            "{{Fe folo, Ana le karar na no haji xwexi Globasa dur hin nyan.}}",
+            "{{Ana no vole na pala Globasa ton doste, koski to sen godomo katina.}}",
+            "{{Ana le fini moy darsu jaledin, fe folo te no haja na abyasa to.}}",
+            "{{Doste de Ana no suki Globasa, fe folo Ana xa wanji neo darsu.}}"
           ],
           "correct": 0,
-          "explanation": "{{Sen}} introduces the clause complement {{ki yu godo fikir}}.",
-          "passage": null
+          "explanation": "{{Cele de Ana sen na bon pala Globasa ...}} uses {{sen}} before the infinitive phrase {{na bon pala ...}}. Because Ana is working toward that goal in three months, continuing to practice in the evening ({{xa duregi na abyasa to}}) is the only natural continuation.",
+          "passage": "Ana xwexi Globasa moy din. Cele de Ana sen na bon pala Globasa ton doste in alo xaher xafe tiga mesi. Nundin fe soba, Ana le fini dua neo darsu."
         },
         {
           "id": "syn-copula-6",
@@ -4447,7 +4447,7 @@ window.GLOBASA_CURRICULUM = {
             "My child is very happy because he found a new friend.",
             "My child is very happy because they found a new friend."
           ],
-          "explanation": "{{Sen}} links {{bete to daymo hox}}; {{koski}} introduces the reason clause."
+          "explanation": "{{Sen}} links {{bete}} to {{daymo hox}}; {{koski}} introduces the reason clause."
         },
         {
           "id": "syn-copula-9",
