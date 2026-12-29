@@ -1168,6 +1168,10 @@
     return WC && typeof WC.describe === "function" ? WC.describe(code, W).name : code;
   }
 
+  function categoryNameFor(cat) {
+    return WC && typeof WC.categoryLabel === "function" ? WC.categoryLabel(cat) : cat;
+  }
+
   function colTipHeader(label, body) {
     return (
       '<th>' +
@@ -1195,7 +1199,7 @@
     });
     var shown = filtered.slice(0, state.dict.limit);
     var rows = shown.map(function (entry) {
-      return '<tr><td><span class="dict-word">' + esc(entry[0]) + '</span></td><td><button class="dict-class dict-class-trigger" type="button" data-word-class="' + esc(entry[1]) + '">' + esc(classNameFor(entry[1])) + '</button></td><td><span class="dict-gloss">' + gloss(entry[2]) + '</span></td><td class="hide-mobile"><span class="dict-cat">' + esc(entry[3]) + '</span></td></tr>';
+      return '<tr><td><span class="dict-word">' + esc(entry[0]) + '</span></td><td><button class="dict-class dict-class-trigger" type="button" data-word-class="' + esc(entry[1]) + '">' + esc(classNameFor(entry[1])) + '</button></td><td><span class="dict-gloss">' + gloss(entry[2]) + '</span></td><td class="hide-mobile"><span class="dict-cat">' + esc(categoryNameFor(entry[3])) + '</span></td></tr>';
     }).join("");
     var more = filtered.length > state.dict.limit ?
       '<button class="secondary" type="button" data-action="dict-more">Show more</button>' :

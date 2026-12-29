@@ -95,6 +95,9 @@ if (!dictionaryHtml.includes('<option value="proper word">Proper word</option>')
 if (!dictionaryHtml.includes('data-word-class="prep phrase">Prepositional phrase</button>')) {
   failures.push("dictionary: table class column should display full class names");
 }
+if (!dictionaryHtml.includes('<span class="dict-cat">Phrase</span>') || dictionaryHtml.includes('<span class="dict-cat">phrase</span>')) {
+  failures.push("dictionary: table category column should display normalized category labels");
+}
 if (!dictionaryClassesHtml.includes('data-tip-title="Class"') || !dictionaryClassesHtml.includes('data-tip-title="Full name"') || !dictionaryClassesHtml.includes('data-tip-title="Meaning"')) {
   failures.push("dictionary-classes: missing column header tooltips");
 }
