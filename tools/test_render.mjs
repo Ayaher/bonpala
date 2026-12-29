@@ -34,6 +34,7 @@ const FILES = [
   "js/storage.js",
   "js/themes.js",
   "js/fonts.js",
+  "js/backgrounds.js",
   "js/exercise-engine.js",
   "js/review.js",
   "js/word-lookup.js",
@@ -221,6 +222,22 @@ if (!fontGridLockedHtml.includes("font-custom-field is-locked") ||
   !fontGridLockedHtml.includes('data-action="clear-custom-font"') ||
   fontGridLockedHtml.includes("font-custom-apply")) {
   failures.push("font-grid/custom: locked local font state is missing expected badge, readonly input, or clear control");
+}
+const backgrounds = sandbox.window.GlobasaBackgrounds;
+if (!settingsHtml.includes('id="settings-bg-host"') ||
+  !settingsHtml.includes('data-action="select-bg"') ||
+  !settingsHtml.includes("heropatterns.com")) {
+  failures.push("settings: background host, preset button, or Hero Patterns credit is missing");
+}
+for (const bg of backgrounds.BACKGROUNDS) {
+  if (!settingsHtml.includes(`data-bg-id="${bg.id}"`)) {
+    failures.push(`settings: missing background preset "${bg.id}"`);
+  }
+}
+const bgPickerHtml = views.themePicker("auto", themes.get("light"), { tab: "background", background: "hexagons" });
+check("theme-picker/background", bgPickerHtml);
+if (!/<button class="bg-preset is-active"[^>]*data-bg-id="hexagons"/.test(bgPickerHtml)) {
+  failures.push("theme-picker/background: hexagons preset should be marked is-active");
 }
 
 for (const area of curriculum.areas) {

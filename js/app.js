@@ -9,6 +9,7 @@
   var Review = window.GlobasaReview;
   var Themes = window.GlobasaThemes;
   var Fonts = window.GlobasaFonts;
+  var Backgrounds = window.GlobasaBackgrounds;
   var TextReader = window.GlobasaTextReader;
   var Firebase = window.FirebaseService;
 
@@ -231,14 +232,22 @@
     return { setting: setting, customFont: customFont, resolved: resolved };
   }
 
+  function currentBackgroundInfo() {
+    var setting = Storage.getBackground();
+    var resolved = Backgrounds.resolve(setting);
+    return { setting: setting, resolved: resolved };
+  }
+
   function renderThemePicker() {
     if (!themePickerEl || !State.themePickerOpen) return;
     var themeInfo = currentThemeInfo();
     var fontInfo = currentFontInfo();
+    var bgInfo = currentBackgroundInfo();
     themePickerEl.innerHTML = Views.themePicker(themeInfo.setting, themeInfo.resolved, {
       tab: State.themePickerTab,
       font: fontInfo.setting,
-      customFont: fontInfo.customFont
+      customFont: fontInfo.customFont,
+      background: bgInfo.setting
     });
   }
 
@@ -259,6 +268,16 @@
     var settingsHost = document.getElementById("settings-font-host");
     if (settingsHost) {
       settingsHost.innerHTML = Views.fontGrid(info.setting, info.customFont);
+    }
+  }
+
+  function syncBackgroundUI(info) {
+    if (themePickerEl && State.themePickerOpen && State.themePickerTab === "background") {
+      renderThemePicker();
+    }
+    var settingsHost = document.getElementById("settings-bg-host");
+    if (settingsHost) {
+      settingsHost.innerHTML = Views.backgroundGrid(info.setting);
     }
   }
 
@@ -284,6 +303,13 @@
     syncFontUI(info);
   }
 
+  function applyBackground() {
+    if (!Backgrounds) return;
+    var info = currentBackgroundInfo();
+    document.documentElement.setAttribute("data-bg", info.resolved.id);
+    syncBackgroundUI(info);
+  }
+
   function selectTheme(themeId, focusContainer) {
     if (!Themes.isValid(themeId)) return;
     Storage.setTheme(themeId);
@@ -304,6 +330,19 @@
     applyFont();
     if (focusContainer) {
       var selector = '[data-action="select-font"][data-font-id="' + fontId + '"]';
+      var nextBtn = focusContainer.querySelector(selector);
+      if (nextBtn) {
+        try { nextBtn.focus({ preventScroll: true }); } catch (error) { nextBtn.focus(); }
+      }
+    }
+  }
+
+  function selectBackground(bgId, focusContainer) {
+    if (!Backgrounds || !Backgrounds.isValid(bgId)) return;
+    Storage.setBackground(bgId);
+    applyBackground();
+    if (focusContainer) {
+      var selector = '[data-action="select-bg"][data-bg-id="' + bgId + '"]';
       var nextBtn = focusContainer.querySelector(selector);
       if (nextBtn) {
         try { nextBtn.focus({ preventScroll: true }); } catch (error) { nextBtn.focus(); }
@@ -383,6 +422,7 @@
       renderThemePicker();
       var target = themePickerEl.querySelector('[data-action="select-theme"].is-active') ||
         themePickerEl.querySelector('[data-action="select-font"].is-active') ||
+        themePickerEl.querySelector('[data-action="select-bg"].is-active') ||
         themePickerEl.querySelector("#theme-picker-close");
       if (target) {
         try { target.focus({ preventScroll: true }); } catch (error) { target.focus(); }
@@ -493,11 +533,13 @@
       State.cloudReady = true;
       applyTheme();
       applyFont();
+      applyBackground();
       renderRoute();
     }).catch(function (error) {
       State.cloudReady = true;
       applyTheme();
       applyFont();
+      applyBackground();
       showSyncError(error && error.message ? error.message : "Could not load cloud progress.");
       renderRoute();
     });
@@ -926,12 +968,15 @@
       selectFont(button.getAttribute("data-font-id"), document.getElementById("settings-font-host"));
     } else if (action === "clear-custom-font") {
       clearCustomFont(document.getElementById("settings-font-host"));
+    } else if (action === "select-bg") {
+      selectBackground(button.getAttribute("data-bg-id"), document.getElementById("settings-bg-host"));
     } else if (action === "reset-progress") {
       if (window.confirm("Reset every lesson score and completed exercise? This cannot be undone.")) {
         Storage.reset();
         State.session = null;
         applyTheme();
         applyFont();
+        applyBackground();
         renderRoute();
         toast("Progress reset.");
       }
@@ -1158,7 +1203,8 @@
       }
       var tabBtn = event.target.closest('[data-action="picker-tab"]');
       if (tabBtn) {
-        var nextTab = tabBtn.getAttribute("data-tab") === "font" ? "font" : "theme";
+        var rawTab = tabBtn.getAttribute("data-tab");
+        var nextTab = rawTab === "font" ? "font" : rawTab === "background" ? "background" : "theme";
         State.themePickerTab = nextTab;
         renderThemePicker();
         var focusedTab = themePickerEl.querySelector('[data-action="picker-tab"][data-tab="' + nextTab + '"]');
@@ -1175,6 +1221,11 @@
       var fontBtn = event.target.closest('[data-action="select-font"]');
       if (fontBtn) {
         selectFont(fontBtn.getAttribute("data-font-id"), themePickerEl);
+        return;
+      }
+      var bgBtn = event.target.closest('[data-action="select-bg"]');
+      if (bgBtn) {
+        selectBackground(bgBtn.getAttribute("data-bg-id"), themePickerEl);
         return;
       }
       if (event.target.closest('[data-action="clear-custom-font"]')) {
@@ -1272,6 +1323,7 @@
 
   applyTheme();
   applyFont();
+  applyBackground();
   updateChrome();
   renderLoading("Loading…");
   if (syncErrorClose) {

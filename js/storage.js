@@ -30,7 +30,7 @@
       version: VERSION,
       concepts: {},
       lastConcept: null,
-      settings: { theme: "auto", font: "default", customFont: "", wordLookup: true }
+      settings: { theme: "auto", font: "default", customFont: "", background: "empty", wordLookup: true }
     };
   }
 
@@ -200,6 +200,19 @@
   function setCustomFont(name) {
     var state = read();
     state.settings.customFont = sanitizeFontName(name);
+    write(state);
+  }
+
+  function getBackground() {
+    return read().settings.background || "empty";
+  }
+
+  function setBackground(bg) {
+    var state = read();
+    var valid = window.GlobasaBackgrounds && window.GlobasaBackgrounds.isValid ?
+      window.GlobasaBackgrounds.isValid(bg) :
+      (typeof bg === "string" && bg.length > 0);
+    state.settings.background = valid ? bg : "empty";
     write(state);
   }
 
@@ -383,6 +396,8 @@
     setFont: setFont,
     getCustomFont: getCustomFont,
     setCustomFont: setCustomFont,
+    getBackground: getBackground,
+    setBackground: setBackground,
     getDynamic: getDynamic,
     setDynamic: setDynamic,
     getWordLookup: getWordLookup,

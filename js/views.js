@@ -1412,9 +1412,11 @@
 
   function themePicker(activeSetting, resolvedTheme, options) {
     var opts = options || {};
-    var tab = opts.tab === "font" ? "font" : "theme";
+    var tab = opts.tab === "font" ? "font" : opts.tab === "background" ? "background" : "theme";
     var bodyHtml = tab === "font" ?
       fontGrid(opts.font || "default", opts.customFont || "") :
+      tab === "background" ?
+      backgroundGrid(opts.background || "empty") :
       themeGrid(activeSetting, resolvedTheme);
 
     return (
@@ -1427,8 +1429,38 @@
           ' data-action="picker-tab" data-tab="theme" aria-selected="' + (tab === "theme" ? "true" : "false") + '">Themes</button>' +
         '<button class="theme-picker-tab' + (tab === "font" ? " is-active" : "") + '" type="button" role="tab"' +
           ' data-action="picker-tab" data-tab="font" aria-selected="' + (tab === "font" ? "true" : "false") + '">Font</button>' +
+        '<button class="theme-picker-tab' + (tab === "background" ? " is-active" : "") + '" type="button" role="tab"' +
+          ' data-action="picker-tab" data-tab="background" aria-selected="' + (tab === "background" ? "true" : "false") + '">Background</button>' +
       '</div>' +
       bodyHtml
+    );
+  }
+
+  function backgroundPresetHtml(bg, isSelected) {
+    return (
+      '<button class="bg-preset' + (isSelected ? " is-active" : "") + '" type="button"' +
+        ' data-action="select-bg" data-bg-id="' + esc(bg.id) + '"' +
+        ' aria-pressed="' + (isSelected ? "true" : "false") + '">' +
+        '<span class="bg-preset-preview" data-bg="' + esc(bg.id) + '" aria-hidden="true"></span>' +
+        '<span class="bg-preset-name">' + esc(bg.name) + '</span>' +
+      '</button>'
+    );
+  }
+
+  function backgroundGrid(activeBgId) {
+    var Backgrounds = window.GlobasaBackgrounds;
+    if (!Backgrounds) return "";
+    var active = Backgrounds.resolve(activeBgId);
+    var buttons = Backgrounds.BACKGROUNDS.map(function (bg) {
+      return backgroundPresetHtml(bg, active.id === bg.id);
+    }).join("");
+
+    return (
+      '<div class="theme-controls-top">' +
+        '<span class="theme-active-summary">Active: ' + esc(active.name) + '</span>' +
+      '</div>' +
+      '<div class="bg-grid">' + buttons + '</div>' +
+      '<p class="bg-credit">Patterns by <a href="https://heropatterns.com/" target="_blank" rel="noopener noreferrer">Hero Patterns</a> (CC BY 4.0).</p>'
     );
   }
 
@@ -1501,6 +1533,7 @@
     var resolvedTheme = window.GlobasaThemes ? window.GlobasaThemes.resolve(activeThemeSetting, prefersDark) : null;
     var activeFont = window.GlobasaStorage.getFont ? window.GlobasaStorage.getFont() : "default";
     var customFont = window.GlobasaStorage.getCustomFont ? window.GlobasaStorage.getCustomFont() : "";
+    var activeBg = window.GlobasaStorage.getBackground ? window.GlobasaStorage.getBackground() : "empty";
     return (
       '<header class="lesson-header settings-header">' +
         '<h1>Settings</h1>' +
@@ -1533,6 +1566,11 @@
             '<h3>Font family</h3>' +
             '<p>Choose a typeface preset or apply a font installed on your device.</p>' +
             '<div id="settings-font-host">' + fontGrid(activeFont, customFont) + '</div>' +
+          '</div>' +
+          '<div class="settings-subsection">' +
+            '<h3>Background</h3>' +
+            '<p>Add a subtle pattern behind cards, tinted to match your active theme.</p>' +
+            '<div id="settings-bg-host">' + backgroundGrid(activeBg) + '</div>' +
           '</div>' +
         '</section>' +
         '<section class="panel">' +
@@ -1619,6 +1657,7 @@
     reference: reference,
     themeGrid: themeGrid,
     fontGrid: fontGrid,
+    backgroundGrid: backgroundGrid,
     themePicker: themePicker,
     settings: settings,
     reviewExpired: reviewExpired,
