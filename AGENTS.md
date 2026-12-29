@@ -26,6 +26,7 @@ Load order in `index.html` matters — each layer assumes earlier globals exist:
 | `js/diff.js` | `window.GlobasaDiff` | Word/character diff and closest-answer selection |
 | `js/storage.js` | `window.GlobasaStorage` | `localStorage` (`globasa.progress.v1`) + debounced Firestore sync |
 | `js/themes.js` | `window.GlobasaThemes` | Multi-theme registry (12 presets: 6 light, 6 dark), validation, and resolution |
+| `js/fonts.js` | `window.GlobasaFonts` | Offline font presets (8 system stacks + local custom font), sanitization, and resolution |
 | `js/exercise-engine.js` | `window.GlobasaEngine` | Per-type evaluation, dynamic slot variants, session scoring |
 | `js/review.js` | `window.GlobasaReview` | Spaced-repetition scheduler (`1, 3, 7, 16, 35, 75` day ladder) |
 | `js/word-lookup.js` | `window.GlobasaWordLookup` | Inline Globasa word lookup popup (and forced/derived lookup) |
@@ -53,7 +54,7 @@ All styling lives in `css/styles.css` (design tokens at `:root` for default `lig
 Elements outside `#view` in `index.html` survive route changes:
 
 - **Navigation & mobile drawer (`#topbar`):** Desktop (`> 700px`) shows a sticky horizontal topbar with nav + theme picker toggle. Mobile (`<= 700px`) turns the same `#topbar` into a **left-side** slide-over drawer toggled by `#menu-toggle` (with `#menu-backdrop` and centered SVG `#menu-close`). Hide `#menu-close` on desktop via `.icon-button.menu-close` (after `.icon-button`). Keep `#main-nav` `hidden` in HTML until auth resolves. `#/` is labeled **Home** (`data-nav="home"`). Root sections (**Home**, **Grammar**, **Dictionary**, **Reader**, **Settings**) omit breadcrumbs; sub-sections show `Home / Area / Lesson` or `Grammar / Chapter`.
-- **Multi-theme picker (`#theme-picker` & `#settings-appearance`):** 12 presets (6 light: `light`/Parchment, `paper`, `rose-dawn`, `solarized-light`, `matcha`, `gruvbox-light`; 6 dark: `dark`/Forest, `nord`, `gruvbox`, `catppuccin`, `midnight`, `bouquet`) plus `auto` (system preference), registered in `js/themes.js` (`window.GlobasaThemes`). Clicking `#theme-toggle` opens the persistent `#theme-picker` popover (placed outside `#topbar` so mobile drawer `transform` does not clip `position: fixed`). Both `#theme-picker` and **Settings → Appearance** render through `Views.themeGrid()`. `applyTheme()` sets both `data-theme="<id>"` (palette) and `data-color-scheme="light"|"dark"` (polarity-level CSS overrides and native `color-scheme`) on `<html>`, plus `#theme-color-meta`. Never write structural `[data-theme="dark"] .some-class` rules — use `[data-color-scheme="dark"]`.
+- **Multi-theme & font picker (`#theme-picker` & `#settings-appearance`):** 12 theme presets (6 light: `light`/Parchment, `paper`, `rose-dawn`, `solarized-light`, `matcha`, `gruvbox-light`; 6 dark: `dark`/Forest, `nord`, `gruvbox`, `catppuccin`, `midnight`, `bouquet`) plus `auto` (system preference), registered in `js/themes.js` (`window.GlobasaThemes`), and 8 offline system font presets (`default`/Editorial, `sans`, `humanist`, `rounded`, `geometric`, `book`, `mono`, `typewriter`) plus sanitized custom local font input, registered in `js/fonts.js` (`window.GlobasaFonts`). Clicking `#theme-toggle` opens the persistent `#theme-picker` popover (`Themes` / `Font` tabs, placed outside `#topbar` so mobile drawer `transform` does not clip `position: fixed`). Both `#theme-picker` and **Settings → Appearance** render through `Views.themeGrid()` and `Views.fontGrid()`. `applyTheme()` sets `data-theme="<id>"` and `data-color-scheme="light"|"dark"` on `<html>` plus `#theme-color-meta`; `applyFont()` sets `data-font="<id>"` (and sanitized inline `--sans`/`--serif` only for `"custom"`). Never write structural `[data-theme="dark"] .some-class` rules — use `[data-color-scheme="dark"]`.
 - **Quick reference (`#/reference`):** Accessible only from **Grammar** (`#/grammar` hero button and chapter sidebar), not the topbar. Sets `navFor("grammar")`.
 - **Startup loading state:** `<main id="view">` starts with `.app-loading` spinner markup; `js/app.js` keeps it visible across `State.authReady` and `State.cloudReady` so signed-in users never see a blank dashboard before Firestore hydrates.
 - **Cloud sync errors:** There is no spinning sync indicator in the header. Sync runs silently and displays the dismissible `#sync-error-popup` only on `status === "error"` (auto-hidden on `status === "synced"`, close button, `Escape`, or sign-out).
@@ -67,7 +68,7 @@ Elements outside `#view` in `index.html` survive route changes:
 
 ## Persistence, Scoring & Normalization
 
-- **Storage (`js/storage.js`):** Key `globasa.progress.v1` in `localStorage`, synced to Firestore `users/{uid}` with a `1500 ms` debounce. Settings live in `state.settings` (`theme`: `"auto"` or any registered theme ID in `window.GlobasaThemes`, default `"auto"`, `dynamic`: boolean default `false`, `wordLookup`: boolean default `true`). Never rename concept/exercise IDs or storage keys without updating `migrate()`.
+- **Storage (`js/storage.js`):** Key `globasa.progress.v1` in `localStorage`, synced to Firestore `users/{uid}` with a `1500 ms` debounce. Settings live in `state.settings` (`theme`: `"auto"` or any registered theme ID in `window.GlobasaThemes`, default `"auto"`, `font`: `"default"`, registered font ID, or `"custom"`, `customFont`: sanitized local font name string default `""`, `dynamic`: boolean default `false`, `wordLookup`: boolean default `true`). Never rename concept/exercise IDs or storage keys without updating `migrate()`.
 - **Sessions:** Runs live in memory only (`State.session`). Always read/evaluate rendered items through `Engine.instance(session, exercise)` so dynamic variants match what the user saw. Finalize a run via `allAnswered()` (never by comparing array index).
 - **Normalization (`js/normalize.js`):** Fill-in blanks use strict matching (NFC, lowercase, strip `\p{P}`, collapse spaces, trim). Translations additionally tolerate articles (except contrastive `a … the …`), contractions, UK/US spelling, and singular English nouns for plural references. Keep `js/normalize.js`, `tools/validate_curriculum.mjs`, and `tools/test_normalize.mjs` aligned.
 
@@ -96,6 +97,7 @@ node tools/test_widget_keyboard.mjs
 node tools/test_word_lookup.mjs
 node tools/test_text_reader.mjs
 node tools/test_themes.mjs
+node tools/test_fonts.mjs
 ```
 
 Also smoke-test both light/dark themes and desktop (`> 700px`) / mobile (`<= 700px`) layouts when changing CSS or interactive chrome.

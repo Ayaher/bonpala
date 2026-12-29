@@ -1424,13 +1424,64 @@
     );
   }
 
-  function themePicker(activeSetting, resolvedTheme) {
+  function themePicker(activeSetting, resolvedTheme, options) {
+    var opts = options || {};
+    var tab = opts.tab === "font" ? "font" : "theme";
+    var bodyHtml = tab === "font" ?
+      fontGrid(opts.font || "default", opts.customFont || "") :
+      themeGrid(activeSetting, resolvedTheme);
+
     return (
       '<div class="theme-picker-head">' +
-        '<h2 id="theme-picker-title">Theme</h2>' +
-        '<button class="theme-picker-close" id="theme-picker-close" type="button" aria-label="Close theme picker">×</button>' +
+        '<h2 id="theme-picker-title">Appearance</h2>' +
+        '<button class="theme-picker-close" id="theme-picker-close" type="button" aria-label="Close appearance picker">×</button>' +
       '</div>' +
-      themeGrid(activeSetting, resolvedTheme)
+      '<div class="theme-picker-tabs" role="tablist" aria-label="Appearance options">' +
+        '<button class="theme-picker-tab' + (tab === "theme" ? " is-active" : "") + '" type="button" role="tab"' +
+          ' data-action="picker-tab" data-tab="theme" aria-selected="' + (tab === "theme" ? "true" : "false") + '">Themes</button>' +
+        '<button class="theme-picker-tab' + (tab === "font" ? " is-active" : "") + '" type="button" role="tab"' +
+          ' data-action="picker-tab" data-tab="font" aria-selected="' + (tab === "font" ? "true" : "false") + '">Font</button>' +
+      '</div>' +
+      bodyHtml
+    );
+  }
+
+  function fontPresetHtml(font, isSelected) {
+    return (
+      '<button class="font-preset' + (isSelected ? " is-active" : "") + '" type="button"' +
+        ' data-action="select-font" data-font-id="' + esc(font.id) + '"' +
+        ' aria-pressed="' + (isSelected ? "true" : "false") + '"' +
+        ' style="font-family:' + esc(font.previewStack) + '">' +
+        '<span class="font-preset-name">' + esc(font.name) + '</span>' +
+      '</button>'
+    );
+  }
+
+  function fontGrid(activeFontId, customFontName) {
+    var Fonts = window.GlobasaFonts;
+    if (!Fonts) return "";
+    var active = Fonts.resolve(activeFontId, customFontName);
+    var isCustom = active.id === "custom";
+    var summary = isCustom ? "Local: " + active.name : "Active: " + active.name;
+    var presetButtons = Fonts.FONTS.map(function (font) {
+      return fontPresetHtml(font, !isCustom && active.id === font.id);
+    }).join("");
+    var inputValue = Fonts.sanitizeCustomName(customFontName);
+
+    return (
+      '<div class="theme-controls-top">' +
+        '<span class="theme-active-summary">' + esc(summary) + '</span>' +
+      '</div>' +
+      '<div class="font-grid">' + presetButtons + '</div>' +
+      '<form class="font-custom-form" data-form="custom-font">' +
+        '<input class="font-custom-input" type="text" name="customFont"' +
+          ' value="' + esc(inputValue) + '"' +
+          ' placeholder="Local font (e.g. Roboto Mono, OpenDyslexic)…"' +
+          ' autocomplete="off" spellcheck="false" maxlength="64"' +
+          ' aria-label="Custom local font name">' +
+        '<button class="secondary font-custom-apply' + (isCustom ? " is-active" : "") + '" type="submit">Use local</button>' +
+      '</form>' +
+      '<p class="font-custom-note">Uses any font already installed on this device (stays 100% offline).</p>'
     );
   }
 
@@ -1441,6 +1492,8 @@
     var activeThemeSetting = window.GlobasaStorage.getTheme();
     var prefersDark = Boolean(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
     var resolvedTheme = window.GlobasaThemes ? window.GlobasaThemes.resolve(activeThemeSetting, prefersDark) : null;
+    var activeFont = window.GlobasaStorage.getFont ? window.GlobasaStorage.getFont() : "default";
+    var customFont = window.GlobasaStorage.getCustomFont ? window.GlobasaStorage.getCustomFont() : "";
     return (
       '<header class="lesson-header settings-header">' +
         '<h1>Settings</h1>' +
@@ -1469,6 +1522,11 @@
           '<h2>Appearance</h2>' +
           '<p>Choose a colour theme for the whole app, or follow your device setting.</p>' +
           '<div id="settings-theme-host">' + themeGrid(activeThemeSetting, resolvedTheme) + '</div>' +
+          '<div class="settings-subsection">' +
+            '<h3>Font family</h3>' +
+            '<p>Choose a typeface preset or apply a font installed on your device.</p>' +
+            '<div id="settings-font-host">' + fontGrid(activeFont, customFont) + '</div>' +
+          '</div>' +
         '</section>' +
         '<section class="panel">' +
           '<h2>Progress</h2>' +
@@ -1553,6 +1611,7 @@
     reader: reader,
     reference: reference,
     themeGrid: themeGrid,
+    fontGrid: fontGrid,
     themePicker: themePicker,
     settings: settings,
     reviewExpired: reviewExpired,

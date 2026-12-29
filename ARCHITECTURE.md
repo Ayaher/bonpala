@@ -67,6 +67,7 @@ node tools/test_widget_keyboard.mjs  # mobile dictionary keyboard helper tests
 node tools/test_word_lookup.mjs      # inline Globasa word lookup tests
 node tools/test_text_reader.mjs      # Reader tokenizer, affix fallback & HTML tests
 node tools/test_themes.mjs           # multi-theme registry, CSS parity & WCAG contrast tests
+node tools/test_fonts.mjs            # offline font presets, sanitization & CSS parity tests
 ```
 
 ---
@@ -88,6 +89,7 @@ index.html
   ├── js/diff.js                     word/character diff for wrong translations
   ├── js/storage.js                  local cache + Firestore sync layer
   ├── js/themes.js                   multi-theme registry (12 presets: 6 light, 6 dark)
+  ├── js/fonts.js                    offline font presets (8 system stacks + local custom font)
   ├── js/exercise-engine.js          answer evaluation + in-memory lesson sessions
   ├── js/review.js                   spaced-repetition scheduler
   ├── js/word-lookup.js              inline Globasa word lookup popup (and forced/derived lookup)
@@ -114,6 +116,7 @@ js/normalize.js
 js/diff.js
 js/storage.js
 js/themes.js
+js/fonts.js
 js/exercise-engine.js
 js/review.js
 js/word-lookup.js
@@ -136,6 +139,7 @@ js/app.js
 | `window.GlobasaDiff` | `js/diff.js` | Word/character diff and closest-answer selection |
 | `window.GlobasaStorage` | `js/storage.js` | Progress cache + cloud sync API |
 | `window.GlobasaThemes` | `js/themes.js` | Multi-theme registry, validation, and resolution |
+| `window.GlobasaFonts` | `js/fonts.js` | Offline font preset registry, custom name sanitization, and resolution |
 | `window.GlobasaEngine` | `js/exercise-engine.js` | Per-type evaluation and session scoring |
 | `window.GlobasaReview` | `js/review.js` | Spaced-review states, queue building, ladder updates |
 | `window.GlobasaViews` | `js/views.js` | Screen rendering functions |
@@ -166,6 +170,7 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [js/firebase-config.js](./js/firebase-config.js) | Firebase placeholders and service wrapper | Yes |
 | [js/storage.js](./js/storage.js) | Progress schema, local cache, and cloud sync | Yes, with migration care |
 | [js/themes.js](./js/themes.js) | Multi-theme registry (12 presets: 6 light, 6 dark), validation, and resolution | Yes, with `tools/test_themes.mjs` updated |
+| [js/fonts.js](./js/fonts.js) | Offline font preset registry (8 system stacks + local custom font), sanitization, and resolution | Yes, with `tools/test_fonts.mjs` updated |
 | [js/exercise-engine.js](./js/exercise-engine.js) | Evaluation and scoring | Yes |
 | [js/review.js](./js/review.js) | Spaced-review scheduling | Yes, with `tools/test_review.mjs` updated |
 | [js/views.js](./js/views.js) | HTML for every screen | Yes |
@@ -187,6 +192,7 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [tools/test_widget_keyboard.mjs](./tools/test_widget_keyboard.mjs) | Mobile dictionary keyboard helper tests | Yes |
 | [tools/test_word_lookup.mjs](./tools/test_word_lookup.mjs) | Inline word lookup indexing, tokenization, and default-setting tests | Yes |
 | [tools/test_themes.mjs](./tools/test_themes.mjs) | Multi-theme registry, CSS token parity, preview sync, WCAG contrast, and polarity hygiene tests | Yes |
+| [tools/test_fonts.mjs](./tools/test_fonts.mjs) | Offline font preset registry, custom font sanitization, CSS parity, and zero-external-font tests | Yes |
 
 Source material under `resources/` (git-ignored; see `resources/index.md`):
 
@@ -921,6 +927,8 @@ API:
 | `setLastConcept(id)` | Set continue-card target |
 | `setReview(id, review)` | Write the spaced-review schedule for a lesson |
 | `getTheme()` / `setTheme(theme)` | `"auto"` or any registered preset ID in `window.GlobasaThemes` (e.g. `"light"`, `"paper"`, `"rose-dawn"`, `"solarized-light"`, `"matcha"`, `"gruvbox-light"`, `"dark"`, `"nord"`, `"gruvbox"`, `"catppuccin"`, `"midnight"`, `"bouquet"`) |
+| `getFont()` / `setFont(font)` | `"default"`, any registered preset ID in `window.GlobasaFonts`, or `"custom"` |
+| `getCustomFont()` / `setCustomFont(name)` | Sanitized local font family name (max 64 chars) |
 | `getDynamic()` / `setDynamic(on)` | Toggle dynamic question variants (default `false`) |
 | `getWordLookup()` / `setWordLookup(on)` | Toggle inline Globasa word lookup (default `true`) |
 | `reset()` | Clear all progress and reset settings to defaults |
@@ -1441,6 +1449,16 @@ Separating palette from polarity means adding a new light or dark theme automati
 - **Never hardcode theme-specific `rgba()` tints** in global chrome or backgrounds (for example, `body::before` derives its ambient glow from `color-mix(in srgb, var(--accent) ..., transparent)` and `var(--gold)`).
 - **Keep `@media print` resetting `:root, [data-theme]`** (not just `[data-theme="dark"]`) and hiding `.theme-picker`.
 
+### 16.3 Font presets & local fonts
+
+Bonpala stays 100% offline with zero external fonts. Users can switch between 8 curated cross-platform system font presets (`default`/Editorial, `sans`, `humanist`, `rounded`, `geometric`, `book`, `mono`, `typewriter`) or apply any font installed locally on their device.
+
+- **Single source of truth:** [js/fonts.js](./js/fonts.js) (`window.GlobasaFonts`) defines `FONTS`, `DEFAULT_FONT`, `get()`, `isValid()`, `sanitizeCustomName()`, and `resolve()`.
+- **Shared UI:** `Views.fontGrid(activeFontId, customFontName)` renders the preset pill grid and custom local font form inside both the **Font** tab of `#theme-picker` and **Settings → Appearance** (`#settings-font-host`).
+- **How fonts apply:** `applyFont()` in [js/app.js](./js/app.js) sets `data-font="<id>"` on `<html>`, which activates the matching `[data-font="<id>"]` block in [css/styles.css](./css/styles.css) (`:root` is `default`). For `"custom"`, `sanitizeCustomName()` strips quotes, braces, semicolons, angle brackets, backslashes, and control characters before setting inline `--sans`/`--serif` properties on `document.documentElement.style`; switching back to any preset removes those inline overrides.
+- **Persistence & cloud sync:** `state.settings.font` (default `"default"`) and `state.settings.customFont` (default `""`) live in `globasa.progress.v1` and sync via Firestore with no schema bump. `handleAuthState()` calls `applyFont()` alongside `applyTheme()` after cloud hydration.
+- **Adding a font preset:** (1) add a `[data-font="<id>"]` block in `css/styles.css` overriding `--sans` and `--serif` (and `--mono` for monospace presets), (2) add a matching entry in `FONTS` in `js/fonts.js`, and (3) update the count assertion in `tools/test_fonts.mjs` and run `node tools/test_fonts.mjs` (which also guards against `fonts.googleapis.com`, `fonts.gstatic.com`, and remote `@font-face` URLs).
+
 When changing layout, verify:
 
 - 390px wide mobile (no horizontal body overflow; exercise options remain readable).
@@ -1482,6 +1500,7 @@ node tools/test_widget_keyboard.mjs
 node tools/test_word_lookup.mjs
 node tools/test_text_reader.mjs
 node tools/test_themes.mjs
+node tools/test_fonts.mjs
 ```
 
 `validate_curriculum.mjs` is the gate for content changes. It loads the data with Node's `vm`, checks every curriculum invariant, validates the grammar summary sections/tables/study links, validates the tense cards/tables/practice links, and exits non-zero on failure. Do not merge content changes that skip it.
@@ -1499,6 +1518,8 @@ node tools/test_themes.mjs
 `test_word_lookup.mjs` checks the `settings.wordLookup` default/migration, Globasa-only dictionary indexing (including multi-word expressions, parenthetical prefixes, and homonyms), `tokenizeText()` boundary rules, and `attach()` desktop hover/exit and touch tap lifecycles.
 
 `test_themes.mjs` checks the `window.GlobasaThemes` registry (12 presets: 6 light, 6 dark), `Storage.setTheme()` validation, CSS token completeness in `:root` and every `[data-theme="<id>"]` block, `metaColor`/`preview` parity with `css/styles.css`, automated WCAG contrast ratios across all 12 themes, and polarity-selector hygiene (no structural `[data-theme="dark"]` overrides, `@media print` resets `:root, [data-theme]` and hides `.theme-picker`).
+
+`test_fonts.mjs` checks the `window.GlobasaFonts` registry (8 offline presets), `sanitizeCustomName()` hardening, `Storage` round-trip/validation and legacy defaults, CSS `--sans`/`--serif`/`--mono` parity across `:root` and every `[data-font="<id>"]` block, and ensures zero external font URLs appear in `index.html` or `css/styles.css`.
 
 `test_review.mjs` runs the scheduler against an in-memory storage stub: ladder movement, the four lesson states, mastery initialisation, queue composition and quotas, question ranking, and per-lesson outcomes. It is the gate for any change to `js/review.js`.
 

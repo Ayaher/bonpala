@@ -31,6 +31,7 @@
   --radius-sm: 10px;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 [data-color-scheme="dark"] {
@@ -310,6 +311,45 @@
   --rose: #f2a8bc;
   --shadow: 0 10px 30px rgba(8, 25, 21, 0.34);
   --shadow-lg: 0 24px 60px rgba(8, 25, 21, 0.5);
+}
+
+/* Offline font presets (`js/fonts.js` / `window.GlobasaFonts`).
+ * Base `:root` defines the "default" (Editorial) pairing. */
+[data-font="sans"] {
+  --sans: "Inter", "Helvetica Neue", Helvetica, "Liberation Sans", Arial, sans-serif;
+  --serif: "Inter", "Helvetica Neue", Helvetica, "Liberation Sans", Arial, sans-serif;
+}
+
+[data-font="humanist"] {
+  --sans: "Atkinson Hyperlegible", "Segoe UI", Ubuntu, Cantarell, "Noto Sans", Verdana, "DejaVu Sans", sans-serif;
+  --serif: "Atkinson Hyperlegible", "Segoe UI", Ubuntu, Cantarell, "Noto Sans", Verdana, "DejaVu Sans", sans-serif;
+}
+
+[data-font="rounded"] {
+  --sans: ui-rounded, "SF Pro Rounded", Nunito, Comfortaa, Quicksand, "Hiragino Maru Gothic ProN", "Trebuchet MS", sans-serif;
+  --serif: ui-rounded, "SF Pro Rounded", Nunito, Comfortaa, Quicksand, "Hiragino Maru Gothic ProN", "Trebuchet MS", sans-serif;
+}
+
+[data-font="geometric"] {
+  --sans: "Avenir Next", Avenir, "Century Gothic", Futura, "URW Gothic", "Trebuchet MS", sans-serif;
+  --serif: "Avenir Next", Avenir, "Century Gothic", Futura, "URW Gothic", "Trebuchet MS", sans-serif;
+}
+
+[data-font="book"] {
+  --sans: Georgia, Charter, "Bitstream Charter", Cambria, "Noto Serif", "Liberation Serif", serif;
+  --serif: Georgia, Charter, "Bitstream Charter", Cambria, "Noto Serif", "Liberation Serif", serif;
+}
+
+[data-font="mono"] {
+  --sans: "JetBrains Mono", "Fira Code", "Cascadia Mono", "Roboto Mono", "Ubuntu Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --serif: "JetBrains Mono", "Fira Code", "Cascadia Mono", "Roboto Mono", "Ubuntu Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --mono: "JetBrains Mono", "Fira Code", "Cascadia Mono", "Roboto Mono", "Ubuntu Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+[data-font="typewriter"] {
+  --sans: "Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace;
+  --serif: "Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace;
+  --mono: "Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace;
 }
 
 * { box-sizing: border-box; }
@@ -1178,7 +1218,7 @@ textarea:focus, .text-input:focus, .select:focus, .search-input:focus { outline:
 .class-list { display: grid; gap: 6px; }
 .class-row { display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px; }
 .class-row:last-child { border-bottom: 0; }
-.class-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent-strong); font-size: 12px; font-weight: 700; }
+.class-code { font-family: var(--mono); color: var(--accent-strong); font-size: 12px; font-weight: 700; }
 .class-row span:last-child { color: var(--muted); }
 
 .empty { padding: 46px 20px; text-align: center; color: var(--muted); }
@@ -2122,6 +2162,145 @@ code .gl { font-family: inherit; font-size: inherit; font-style: inherit; }
   border-top: 1px solid var(--line);
 }
 
+.theme-picker-tabs {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  width: 100%;
+  padding: 3px;
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-elevated);
+}
+.theme-picker-tab {
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+}
+.theme-picker-tab:hover {
+  color: var(--ink);
+}
+.theme-picker-tab.is-active {
+  background: var(--card);
+  color: var(--accent-strong);
+  box-shadow: 0 1px 3px rgba(30, 40, 37, 0.1);
+}
+[data-color-scheme="dark"] .theme-picker-tab.is-active {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+.theme-picker-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.settings-subsection {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.settings-subsection h3 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+.settings-subsection > p {
+  color: var(--muted);
+  font-size: 14px;
+}
+#settings-font-host {
+  margin-top: 14px;
+}
+
+.font-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.theme-picker .font-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.font-preset {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+.font-preset:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+.font-preset:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.font-preset.is-active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent, var(--bg-elevated));
+}
+.font-preset-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.font-custom-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.font-custom-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+}
+.font-custom-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.font-custom-apply {
+  min-height: 36px;
+  padding: 7px 13px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.font-custom-apply.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+.font-custom-note {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
 @media print {
   :root, [data-theme] {
     --bg: #fff;
@@ -2311,8 +2490,12 @@ code .gl { font-family: inherit; font-size: inherit; font-style: inherit; }
 }
 
 @media (max-width: 380px) {
-  .theme-picker .theme-grid {
+  .theme-picker .theme-grid,
+  .theme-picker .font-grid {
     grid-template-columns: 1fr;
+  }
+  .font-custom-form {
+    flex-direction: column;
   }
 }
 

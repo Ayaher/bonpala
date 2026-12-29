@@ -30,7 +30,7 @@
       version: VERSION,
       concepts: {},
       lastConcept: null,
-      settings: { theme: "auto", wordLookup: true }
+      settings: { theme: "auto", font: "default", customFont: "", wordLookup: true }
     };
   }
 
@@ -165,6 +165,41 @@
       window.GlobasaThemes.isValid(theme) :
       (typeof theme === "string" && theme.length > 0);
     state.settings.theme = valid ? theme : "auto";
+    write(state);
+  }
+
+  function sanitizeFontName(value) {
+    if (window.GlobasaFonts && window.GlobasaFonts.sanitizeCustomName) {
+      return window.GlobasaFonts.sanitizeCustomName(value);
+    }
+    return String(value == null ? "" : value)
+      .replace(/["'`;{}\\\\<>\r\n\t]/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 64);
+  }
+
+  function getFont() {
+    return read().settings.font || "default";
+  }
+
+  function setFont(font) {
+    var state = read();
+    var valid = window.GlobasaFonts && window.GlobasaFonts.isValid ?
+      window.GlobasaFonts.isValid(font) :
+      (typeof font === "string" && font.length > 0);
+    state.settings.font = valid ? font : "default";
+    write(state);
+  }
+
+  function getCustomFont() {
+    var value = read().settings.customFont;
+    return typeof value === "string" ? value : "";
+  }
+
+  function setCustomFont(name) {
+    var state = read();
+    state.settings.customFont = sanitizeFontName(name);
     write(state);
   }
 
@@ -344,6 +379,10 @@
     setReview: setReview,
     getTheme: getTheme,
     setTheme: setTheme,
+    getFont: getFont,
+    setFont: setFont,
+    getCustomFont: getCustomFont,
+    setCustomFont: setCustomFont,
     getDynamic: getDynamic,
     setDynamic: setDynamic,
     getWordLookup: getWordLookup,

@@ -33,6 +33,7 @@ const FILES = [
   "js/diff.js",
   "js/storage.js",
   "js/themes.js",
+  "js/fonts.js",
   "js/exercise-engine.js",
   "js/review.js",
   "js/word-lookup.js",
@@ -179,6 +180,22 @@ const themePickerHtml = views.themePicker("auto", themes.get("light"));
 check("theme-picker", themePickerHtml);
 if (!themePickerHtml.includes('id="theme-picker-title"') || !themePickerHtml.includes('id="theme-picker-close"')) {
   failures.push("theme-picker: header or close control is missing");
+}
+const fonts = sandbox.window.GlobasaFonts;
+if (!settingsHtml.includes('id="settings-font-host"') ||
+  !settingsHtml.includes('data-action="select-font"') ||
+  !settingsHtml.includes('data-form="custom-font"')) {
+  failures.push("settings: font family host, preset button, or custom font form is missing");
+}
+for (const font of fonts.FONTS) {
+  if (!settingsHtml.includes(`data-font-id="${font.id}"`)) {
+    failures.push(`settings: missing font preset "${font.id}"`);
+  }
+}
+const fontPickerHtml = views.themePicker("auto", themes.get("light"), { tab: "font", font: "mono", customFont: "" });
+check("theme-picker/font", fontPickerHtml);
+if (!fontPickerHtml.includes('data-action="select-font"') || !fontPickerHtml.includes('data-form="custom-font"')) {
+  failures.push("theme-picker/font: preset buttons or custom font form missing");
 }
 
 for (const area of curriculum.areas) {

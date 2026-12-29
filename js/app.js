@@ -8,6 +8,7 @@
   var Engine = window.GlobasaEngine;
   var Review = window.GlobasaReview;
   var Themes = window.GlobasaThemes;
+  var Fonts = window.GlobasaFonts;
   var TextReader = window.GlobasaTextReader;
   var Firebase = window.FirebaseService;
 
@@ -20,6 +21,7 @@
     widget: { open: false, query: "" },
     menuOpen: false,
     themePickerOpen: false,
+    themePickerTab: "theme",
     authReady: false,
     cloudReady: false,
     user: null,
@@ -222,13 +224,41 @@
     return { setting: setting, resolved: resolved };
   }
 
+  function currentFontInfo() {
+    var setting = Storage.getFont();
+    var customFont = Storage.getCustomFont();
+    var resolved = Fonts.resolve(setting, customFont);
+    return { setting: setting, customFont: customFont, resolved: resolved };
+  }
+
+  function renderThemePicker() {
+    if (!themePickerEl || !State.themePickerOpen) return;
+    var themeInfo = currentThemeInfo();
+    var fontInfo = currentFontInfo();
+    themePickerEl.innerHTML = Views.themePicker(themeInfo.setting, themeInfo.resolved, {
+      tab: State.themePickerTab,
+      font: fontInfo.setting,
+      customFont: fontInfo.customFont
+    });
+  }
+
   function syncThemePickerUI(info) {
-    if (themePickerEl && State.themePickerOpen) {
-      themePickerEl.innerHTML = Views.themePicker(info.setting, info.resolved);
+    if (themePickerEl && State.themePickerOpen && State.themePickerTab === "theme") {
+      renderThemePicker();
     }
     var settingsHost = document.getElementById("settings-theme-host");
     if (settingsHost) {
       settingsHost.innerHTML = Views.themeGrid(info.setting, info.resolved);
+    }
+  }
+
+  function syncFontUI(info) {
+    if (themePickerEl && State.themePickerOpen && State.themePickerTab === "font") {
+      renderThemePicker();
+    }
+    var settingsHost = document.getElementById("settings-font-host");
+    if (settingsHost) {
+      settingsHost.innerHTML = Views.fontGrid(info.setting, info.customFont);
     }
   }
 
@@ -238,6 +268,20 @@
     document.documentElement.setAttribute("data-color-scheme", info.resolved.scheme);
     if (themeColorMeta) themeColorMeta.setAttribute("content", info.resolved.metaColor);
     syncThemePickerUI(info);
+  }
+
+  function applyFont() {
+    if (!Fonts) return;
+    var info = currentFontInfo();
+    document.documentElement.setAttribute("data-font", info.resolved.id);
+    if (info.resolved.id === "custom" && info.resolved.customName) {
+      document.documentElement.style.setProperty("--sans", info.resolved.sans);
+      document.documentElement.style.setProperty("--serif", info.resolved.serif);
+    } else {
+      document.documentElement.style.removeProperty("--sans");
+      document.documentElement.style.removeProperty("--serif");
+    }
+    syncFontUI(info);
   }
 
   function selectTheme(themeId, focusContainer) {
@@ -253,6 +297,41 @@
     }
   }
 
+  function selectFont(fontId, focusContainer) {
+    if (!Fonts || !Fonts.isValid(fontId) || fontId === "custom") return;
+    Storage.setFont(fontId);
+    applyFont();
+    if (focusContainer) {
+      var selector = '[data-action="select-font"][data-font-id="' + fontId + '"]';
+      var nextBtn = focusContainer.querySelector(selector);
+      if (nextBtn) {
+        try { nextBtn.focus({ preventScroll: true }); } catch (error) { nextBtn.focus(); }
+      }
+    }
+  }
+
+  function applyCustomFont(rawName, focusContainer) {
+    if (!Fonts) return;
+    var clean = Fonts.sanitizeCustomName(rawName);
+    if (!clean) {
+      Storage.setCustomFont("");
+      Storage.setFont(Fonts.DEFAULT_FONT);
+      applyFont();
+      toast("Restored default font.");
+    } else {
+      Storage.setCustomFont(clean);
+      Storage.setFont("custom");
+      applyFont();
+      toast('Using local font "' + clean + '".');
+    }
+    if (focusContainer) {
+      var input = focusContainer.querySelector(".font-custom-input");
+      if (input) {
+        try { input.focus({ preventScroll: true }); } catch (error) { input.focus(); }
+      }
+    }
+  }
+
   function setThemePickerOpen(open, restoreFocus) {
     if (!themePickerEl) return;
     State.themePickerOpen = Boolean(open);
@@ -262,9 +341,9 @@
       if (State.menuOpen) setMenuOpen(false);
       if (wordLookup) wordLookup.close();
       if (State.widget.open) setWidgetOpen(false);
-      var info = currentThemeInfo();
-      themePickerEl.innerHTML = Views.themePicker(info.setting, info.resolved);
+      renderThemePicker();
       var target = themePickerEl.querySelector('[data-action="select-theme"].is-active') ||
+        themePickerEl.querySelector('[data-action="select-font"].is-active') ||
         themePickerEl.querySelector("#theme-picker-close");
       if (target) {
         try { target.focus({ preventScroll: true }); } catch (error) { target.focus(); }
@@ -374,10 +453,12 @@
     Storage.initCloudSync(State.user.uid).then(function () {
       State.cloudReady = true;
       applyTheme();
+      applyFont();
       renderRoute();
     }).catch(function (error) {
       State.cloudReady = true;
       applyTheme();
+      applyFont();
       showSyncError(error && error.message ? error.message : "Could not load cloud progress.");
       renderRoute();
     });
@@ -752,6 +833,10 @@
     } else if (event.target && event.target.id === "login-form") {
       event.preventDefault();
       submitLogin(event.target);
+    } else if (event.target && event.target.getAttribute("data-form") === "custom-font") {
+      event.preventDefault();
+      var input = event.target.querySelector(".font-custom-input");
+      applyCustomFont(input ? input.value : "", document.getElementById("settings-font-host"));
     }
   });
 
@@ -798,11 +883,14 @@
       focusReaderInput();
     } else if (action === "select-theme") {
       selectTheme(button.getAttribute("data-theme-id"), document.getElementById("settings-theme-host"));
+    } else if (action === "select-font") {
+      selectFont(button.getAttribute("data-font-id"), document.getElementById("settings-font-host"));
     } else if (action === "reset-progress") {
       if (window.confirm("Reset every lesson score and completed exercise? This cannot be undone.")) {
         Storage.reset();
         State.session = null;
         applyTheme();
+        applyFont();
         renderRoute();
         toast("Progress reset.");
       }
@@ -1020,21 +1108,46 @@
 
   if (themePickerEl) {
     themePickerEl.addEventListener("click", function (event) {
+      event.stopPropagation();
       if (event.target.closest("#theme-picker-close")) {
         setThemePickerOpen(false, true);
+        return;
+      }
+      var tabBtn = event.target.closest('[data-action="picker-tab"]');
+      if (tabBtn) {
+        var nextTab = tabBtn.getAttribute("data-tab") === "font" ? "font" : "theme";
+        State.themePickerTab = nextTab;
+        renderThemePicker();
+        var focusedTab = themePickerEl.querySelector('[data-action="picker-tab"][data-tab="' + nextTab + '"]');
+        if (focusedTab) {
+          try { focusedTab.focus({ preventScroll: true }); } catch (error) { focusedTab.focus(); }
+        }
         return;
       }
       var swatch = event.target.closest('[data-action="select-theme"]');
       if (swatch) {
         selectTheme(swatch.getAttribute("data-theme-id"), themePickerEl);
+        return;
+      }
+      var fontBtn = event.target.closest('[data-action="select-font"]');
+      if (fontBtn) {
+        selectFont(fontBtn.getAttribute("data-font-id"), themePickerEl);
+      }
+    });
+    themePickerEl.addEventListener("submit", function (event) {
+      if (event.target && event.target.getAttribute("data-form") === "custom-font") {
+        event.preventDefault();
+        var input = event.target.querySelector(".font-custom-input");
+        applyCustomFont(input ? input.value : "", themePickerEl);
       }
     });
   }
 
   document.addEventListener("click", function (event) {
     if (!State.themePickerOpen || !themePickerEl) return;
-    if (themePickerEl.contains(event.target)) return;
-    if (themeButton && themeButton.contains(event.target)) return;
+    var path = typeof event.composedPath === "function" ? event.composedPath() : null;
+    if (themePickerEl.contains(event.target) || (path && path.indexOf(themePickerEl) !== -1)) return;
+    if (themeButton && (themeButton.contains(event.target) || (path && path.indexOf(themeButton) !== -1))) return;
     setThemePickerOpen(false);
   });
 
@@ -1106,6 +1219,7 @@
   });
 
   applyTheme();
+  applyFont();
   updateChrome();
   renderLoading("Loading…");
   if (syncErrorClose) {
