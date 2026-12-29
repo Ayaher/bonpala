@@ -27,7 +27,7 @@ Load order in `index.html` matters — each layer assumes earlier globals exist:
 | `js/storage.js` | `window.GlobasaStorage` | `localStorage` (`globasa.progress.v1`) + debounced Firestore sync |
 | `js/themes.js` | `window.GlobasaThemes` | Multi-theme registry (12 presets: 6 light, 6 dark), validation, and resolution |
 | `js/fonts.js` | `window.GlobasaFonts` | Offline font presets (14 system stacks + local custom font), sanitization, and resolution |
-| `js/backgrounds.js` | `window.GlobasaBackgrounds` | Offline SVG background patterns (`empty`, `squares`, `hexagons` from Hero Patterns, CC BY 4.0) |
+| `js/backgrounds.js` | `window.GlobasaBackgrounds` | Offline SVG background patterns (9 presets from Hero Patterns, CC BY 4.0: `empty`, `squares`, `hexagons`, `hideout`, `anchors-away`, `brick-wall`, `overlapping-circles`, `plus`, `leaf`) |
 | `js/exercise-engine.js` | `window.GlobasaEngine` | Per-type evaluation, dynamic slot variants, session scoring |
 | `js/review.js` | `window.GlobasaReview` | Spaced-repetition scheduler (`1, 3, 7, 16, 35, 75` day ladder) |
 | `js/word-lookup.js` | `window.GlobasaWordLookup` | Inline Globasa word lookup popup (and forced/derived lookup) |

@@ -175,7 +175,7 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [js/storage.js](./js/storage.js) | Progress schema, local cache, and cloud sync | Yes, with migration care |
 | [js/themes.js](./js/themes.js) | Multi-theme registry (12 presets: 6 light, 6 dark), validation, and resolution | Yes, with `tools/test_themes.mjs` updated |
 | [js/fonts.js](./js/fonts.js) | Offline font preset registry (14 system stacks + local custom font), sanitization, and resolution | Yes, with `tools/test_fonts.mjs` updated |
-| [js/backgrounds.js](./js/backgrounds.js) | Offline SVG background pattern registry (`empty`, `squares`, `hexagons`), validation, and resolution | Yes, with `tools/test_backgrounds.mjs` updated |
+| [js/backgrounds.js](./js/backgrounds.js) | Offline SVG background pattern registry (`empty`, `squares`, `hexagons`, `hideout`, `anchors-away`, `brick-wall`, `overlapping-circles`, `plus`, `leaf`), validation, and resolution | Yes, with `tools/test_backgrounds.mjs` updated |
 | [js/exercise-engine.js](./js/exercise-engine.js) | Evaluation and scoring | Yes |
 | [js/review.js](./js/review.js) | Spaced-review scheduling | Yes, with `tools/test_review.mjs` updated |
 | [js/views.js](./js/views.js) | HTML for every screen | Yes |
@@ -935,7 +935,7 @@ API:
 | `getTheme()` / `setTheme(theme)` | `"auto"` or any registered preset ID in `window.GlobasaThemes` (e.g. `"light"`, `"paper"`, `"rose-dawn"`, `"solarized-light"`, `"matcha"`, `"gruvbox-light"`, `"dark"`, `"nord"`, `"gruvbox"`, `"catppuccin"`, `"midnight"`, `"bouquet"`) |
 | `getFont()` / `setFont(font)` | `"default"`, any registered preset ID in `window.GlobasaFonts`, or `"custom"` |
 | `getCustomFont()` / `setCustomFont(name)` | Sanitized local font family name (max 64 chars) |
-| `getBackground()` / `setBackground(bg)` | `"empty"` or any registered background ID in `window.GlobasaBackgrounds` (`"squares"`, `"hexagons"`) |
+| `getBackground()` / `setBackground(bg)` | `"empty"` or any registered background ID in `window.GlobasaBackgrounds` (`"squares"`, `"hexagons"`, `"hideout"`, `"anchors-away"`, `"brick-wall"`, `"overlapping-circles"`, `"plus"`, `"leaf"`) |
 | `getDynamic()` / `setDynamic(on)` | Toggle dynamic question variants (default `false`) |
 | `getWordLookup()` / `setWordLookup(on)` | Toggle inline Globasa word lookup (default `true`) |
 | `reset()` | Clear all progress and reset settings to defaults |
@@ -1468,7 +1468,7 @@ Bonpala stays 100% offline with zero external fonts. Users can switch between 14
 
 ### 16.4 Background patterns
 
-Users can place a subtle repeating SVG pattern behind cards via the **Background** tab in `#theme-picker` or **Settings → Appearance** (`#settings-bg-host`). Options are `empty` (default), `squares`, and `hexagons` (verbatim Hero Patterns SVGs by Steve Schoger, CC BY 4.0, attributed in `Views.backgroundGrid()`).
+Users can place a subtle repeating SVG pattern behind cards via the **Background** tab in `#theme-picker` or **Settings → Appearance** (`#settings-bg-host`). Options are `empty` (default), `squares`, `hexagons`, `hideout`, `anchors-away`, `brick-wall`, `overlapping-circles`, `plus`, and `leaf` (verbatim Hero Patterns SVGs by Steve Schoger, CC BY 4.0, attributed in `Views.backgroundGrid()`).
 
 - **Theme-adaptive masking:** `applyBackground()` sets `data-bg="<id>"` on `<html>`. `body::after` draws the active pattern using CSS `mask-image: var(--bg-pattern-mask)` filled with `--bg-pattern-color` (`color-mix(in srgb, var(--ink) 80%, var(--accent))`) and polarity-calibrated opacity (`--bg-pattern-opacity`: `0.055` light, `0.075` dark). Every theme inherits the tint automatically with zero per-theme SVG duplication.
 - **Shared preview tiles:** Each `.bg-preset-preview` element carries `data-bg="<id>"` and reuses the exact same `--bg-pattern-mask`/`--bg-pattern-size` variables in its `::after` pseudo-element.
@@ -1538,7 +1538,7 @@ node tools/test_backgrounds.mjs
 
 `test_fonts.mjs` checks the `window.GlobasaFonts` registry (14 offline presets), `sanitizeCustomName()` hardening, `Storage` round-trip/validation and legacy defaults, CSS `--sans`/`--serif`/`--mono` parity across `:root` and every `[data-font="<id>"]` block, and ensures zero external font URLs appear in `index.html` or `css/styles.css`.
 
-`test_backgrounds.mjs` checks the `window.GlobasaBackgrounds` registry (`empty`, `squares`, `hexagons`), `Storage.setBackground()` validation and legacy defaults, CSS `--bg-pattern-*` parity across `:root`, `[data-color-scheme="dark"]`, and `[data-bg="<id>"]`, `body::after` masking, `@media print` hiding, and the offline SVG data URI constraint.
+`test_backgrounds.mjs` checks the `window.GlobasaBackgrounds` registry (9 presets: `empty`, `squares`, `hexagons`, `hideout`, `anchors-away`, `brick-wall`, `overlapping-circles`, `plus`, `leaf`), `Storage.setBackground()` validation and legacy defaults, CSS `--bg-pattern-*` parity across `:root`, `[data-color-scheme="dark"]`, and `[data-bg="<id>"]`, `body::after` masking, `@media print` hiding, and the offline SVG data URI constraint.
 
 `test_review.mjs` runs the scheduler against an in-memory storage stub: ladder movement, the four lesson states, mastery initialisation, queue composition and quotas, question ranking, and per-lesson outcomes. It is the gate for any change to `js/review.js`.
 

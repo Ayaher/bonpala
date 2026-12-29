@@ -65,7 +65,7 @@ const Backgrounds = win.GlobasaBackgrounds;
 const Storage = win.GlobasaStorage;
 
 check("backgrounds global exists", Boolean(Backgrounds && Array.isArray(Backgrounds.BACKGROUNDS)));
-check("3 background presets", Backgrounds.BACKGROUNDS.length === 3, `got ${Backgrounds.BACKGROUNDS.length}`);
+check("9 background presets", Backgrounds.BACKGROUNDS.length === 9, `got ${Backgrounds.BACKGROUNDS.length}`);
 check("DEFAULT_BACKGROUND is empty", Backgrounds.DEFAULT_BACKGROUND === "empty");
 
 const ids = new Set();
@@ -74,7 +74,10 @@ for (const bg of Backgrounds.BACKGROUNDS) {
   ids.add(bg.id);
   check(`non-empty name: ${bg.id}`, typeof bg.name === "string" && bg.name.trim().length > 0);
 }
-check("contains empty, squares, hexagons", ids.has("empty") && ids.has("squares") && ids.has("hexagons"));
+check(
+  "contains all 9 expected ids",
+  ["empty", "squares", "hexagons", "hideout", "anchors-away", "brick-wall", "overlapping-circles", "plus", "leaf"].every((id) => ids.has(id))
+);
 check("isValid empty", Backgrounds.isValid("empty") === true);
 check("isValid squares", Backgrounds.isValid("squares") === true);
 check("isValid hexagons", Backgrounds.isValid("hexagons") === true);

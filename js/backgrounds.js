@@ -20,7 +20,13 @@
   var BACKGROUNDS = [
     { id: "empty", name: "Empty" },
     { id: "squares", name: "Squares" },
-    { id: "hexagons", name: "Hexagons" }
+    { id: "hexagons", name: "Hexagons" },
+    { id: "hideout", name: "Hideout" },
+    { id: "anchors-away", name: "Anchors Away" },
+    { id: "brick-wall", name: "Brick Wall" },
+    { id: "overlapping-circles", name: "Overlapping Circles" },
+    { id: "plus", name: "Plus" },
+    { id: "leaf", name: "Leaf" }
   ];
 
   var BY_ID = {};
