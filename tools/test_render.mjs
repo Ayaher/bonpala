@@ -239,6 +239,27 @@ check("theme-picker/background", bgPickerHtml);
 if (!/<button class="bg-preset is-active"[^>]*data-bg-id="hexagons"/.test(bgPickerHtml)) {
   failures.push("theme-picker/background: hexagons preset should be marked is-active");
 }
+const sThemeIdx = settingsHtml.indexOf('id="settings-theme-host"');
+const sBgIdx = settingsHtml.indexOf('id="settings-bg-host"');
+const sFontIdx = settingsHtml.indexOf('id="settings-font-host"');
+if (!(sThemeIdx > 0 && sThemeIdx < sFontIdx && sFontIdx < sBgIdx)) {
+  failures.push("settings: Appearance order must be Theme -> Font Family -> Background");
+}
+for (const subtitle of [
+  "Choose a colour theme for the whole app.",
+  "Choose a typeface preset or apply a font installed on your device.",
+  "Add a subtle pattern behind cards, tinted to match your active theme."
+]) {
+  if (settingsHtml.includes(subtitle)) {
+    failures.push(`settings: removed subtitle still present — "${subtitle}"`);
+  }
+}
+const pThemeIdx = themePickerHtml.indexOf('data-tab="theme"');
+const pBgIdx = themePickerHtml.indexOf('data-tab="background"');
+const pFontIdx = themePickerHtml.indexOf('data-tab="font"');
+if (!(pThemeIdx > 0 && pThemeIdx < pFontIdx && pFontIdx < pBgIdx)) {
+  failures.push("theme-picker: tab order must be Theme -> Font Family -> Background");
+}
 
 for (const area of curriculum.areas) {
   const areaHtml = views.areaPage(area.id);

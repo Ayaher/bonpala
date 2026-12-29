@@ -1422,13 +1422,13 @@
     return (
       '<div class="theme-picker-head">' +
         '<h2 id="theme-picker-title">Appearance</h2>' +
-        '<button class="theme-picker-close" id="theme-picker-close" type="button" aria-label="Close appearance picker">×</button>' +
+        '<button class="theme-picker-close" id="theme-picker-close" type="button" aria-label="Close appearance picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>' +
       '</div>' +
       '<div class="theme-picker-tabs" role="tablist" aria-label="Appearance options">' +
         '<button class="theme-picker-tab' + (tab === "theme" ? " is-active" : "") + '" type="button" role="tab"' +
-          ' data-action="picker-tab" data-tab="theme" aria-selected="' + (tab === "theme" ? "true" : "false") + '">Themes</button>' +
+          ' data-action="picker-tab" data-tab="theme" aria-selected="' + (tab === "theme" ? "true" : "false") + '">Theme</button>' +
         '<button class="theme-picker-tab' + (tab === "font" ? " is-active" : "") + '" type="button" role="tab"' +
-          ' data-action="picker-tab" data-tab="font" aria-selected="' + (tab === "font" ? "true" : "false") + '">Font</button>' +
+          ' data-action="picker-tab" data-tab="font" aria-selected="' + (tab === "font" ? "true" : "false") + '">Font Family</button>' +
         '<button class="theme-picker-tab' + (tab === "background" ? " is-active" : "") + '" type="button" role="tab"' +
           ' data-action="picker-tab" data-tab="background" aria-selected="' + (tab === "background" ? "true" : "false") + '">Background</button>' +
       '</div>' +
@@ -1560,16 +1560,16 @@
         '</section>' +
         '<section class="panel" id="settings-appearance">' +
           '<h2>Appearance</h2>' +
-          '<p>Choose a colour theme for the whole app.</p>' +
-          '<div id="settings-theme-host">' + themeGrid(activeThemeSetting, resolvedTheme) + '</div>' +
           '<div class="settings-subsection">' +
-            '<h3>Font family</h3>' +
-            '<p>Choose a typeface preset or apply a font installed on your device.</p>' +
+            '<h3>Theme</h3>' +
+            '<div id="settings-theme-host">' + themeGrid(activeThemeSetting, resolvedTheme) + '</div>' +
+          '</div>' +
+          '<div class="settings-subsection">' +
+            '<h3>Font Family</h3>' +
             '<div id="settings-font-host">' + fontGrid(activeFont, customFont) + '</div>' +
           '</div>' +
           '<div class="settings-subsection">' +
             '<h3>Background</h3>' +
-            '<p>Add a subtle pattern behind cards, tinted to match your active theme.</p>' +
             '<div id="settings-bg-host">' + backgroundGrid(activeBg) + '</div>' +
           '</div>' +
         '</section>' +
