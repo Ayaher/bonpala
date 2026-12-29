@@ -2040,7 +2040,8 @@ code .gl { font-family: inherit; font-size: inherit; font-style: inherit; }
   right: max(20px, calc((100vw - 1180px) / 2));
   z-index: 65;
   width: min(440px, calc(100vw - 32px));
-  max-height: min(560px, calc(100dvh - 92px));
+  max-height: calc(100vh - 88px);
+  max-height: calc(100dvh - 88px);
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 16px;
@@ -2111,6 +2112,13 @@ code .gl { font-family: inherit; font-size: inherit; font-style: inherit; }
 }
 .theme-picker .theme-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.theme-picker .theme-controls-top {
+  margin-bottom: 10px;
+}
+.theme-picker .theme-picker-tabs {
+  margin-bottom: 12px;
 }
 .theme-swatch {
   display: flex;
@@ -2233,6 +2241,11 @@ code .gl { font-family: inherit; font-size: inherit; font-style: inherit; }
 }
 .theme-picker .font-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.theme-picker .font-preset {
+  min-height: 36px;
+  padding: 6px 10px;
 }
 .font-preset {
   display: flex;
@@ -2554,7 +2567,7 @@ code .gl { font-family: inherit; font-size: inherit; font-style: inherit; }
     right: 12px;
     bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     width: auto;
-    max-height: 72dvh;
+    max-height: 82dvh;
     z-index: 70;
   }
   .theme-picker .theme-grid {
