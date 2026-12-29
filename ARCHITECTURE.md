@@ -65,6 +65,7 @@ node tools/test_diff.mjs            # translation diff tests
 node tools/test_render.mjs           # no authoring marker reaches the markup
 node tools/test_widget_keyboard.mjs  # mobile dictionary keyboard helper tests
 node tools/test_word_lookup.mjs      # inline Globasa word lookup tests
+node tools/test_word_classes.mjs     # dictionary word-class labels, guide & tooltip tests
 node tools/test_text_reader.mjs      # Reader tokenizer, affix fallback & HTML tests
 node tools/test_themes.mjs           # multi-theme registry, CSS parity & WCAG contrast tests
 node tools/test_fonts.mjs            # offline font presets, sanitization & CSS parity tests
@@ -98,6 +99,7 @@ index.html
   ├── js/review.js                   spaced-repetition scheduler
   ├── js/word-lookup.js              inline Globasa word lookup popup (and forced/derived lookup)
   ├── js/text-reader.js              pure tokenizer, affix fallback, and annotator for #/reader
+  ├── js/word-classes.js             dictionary word-class metadata, guide helpers, and #class-tooltip controller
   ├── js/views.js                    all HTML rendering functions
   ├── js/widget-keyboard.js          mobile-only custom keyboard for the dictionary widget
   └── js/app.js                      hash router, auth gate, event wiring, theme, boot
@@ -127,6 +129,7 @@ js/exercise-engine.js
 js/review.js
 js/word-lookup.js
 js/text-reader.js
+js/word-classes.js
 js/views.js
 js/widget-keyboard.js
 js/app.js
@@ -154,6 +157,7 @@ js/app.js
 | `window.GlobasaWidgetKeyboard` | `js/widget-keyboard.js` | Mobile-only compact keyboard for the dictionary widget |
 | `window.GlobasaWordLookup` | `js/word-lookup.js` | Inline Globasa word lookup popup (and forced/derived lookup) |
 | `window.GlobasaTextReader` | `js/text-reader.js` | Pure tokenizer, affix-decomposition fallback, and HTML annotator for `#/reader` |
+| `window.GlobasaWordClasses` | `js/word-classes.js` | Dictionary word-class metadata, guide helpers, and custom `#class-tooltip` controller |
 
 Avoid adding more globals unless necessary. A new module can attach one namespaced object, like the existing modules do.
 
@@ -187,6 +191,7 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [js/widget-keyboard.js](./js/widget-keyboard.js) | Mobile-only compact custom keyboard for the dictionary widget | Yes, with `tools/test_widget_keyboard.mjs` updated |
 | [js/word-lookup.js](./js/word-lookup.js) | Inline Globasa word lookup popup for exercise prompts, passages, and the Reader | Yes, with `tools/test_word_lookup.mjs` updated |
 | [js/text-reader.js](./js/text-reader.js) | Pure tokenizer, affix-decomposition fallback, HTML annotator, and local draft helper for `#/reader` | Yes, with `tools/test_text_reader.mjs` updated |
+| [js/word-classes.js](./js/word-classes.js) | Dictionary word-class metadata, guide helpers, and custom `#class-tooltip` controller | Yes, with `tools/test_word_classes.mjs` updated |
 | [js/app.js](./js/app.js) | Router, state, event delegation, theme | Yes |
 | [tools/build_words.py](./tools/build_words.py) | CSV → `data/words.js` | Yes |
 | [tools/validate_curriculum.mjs](./tools/validate_curriculum.mjs) | Content/schema validator | Yes |
@@ -201,6 +206,7 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [tools/test_render.mjs](./tools/test_render.mjs) | Marker-leak tests for every screen | Yes |
 | [tools/test_widget_keyboard.mjs](./tools/test_widget_keyboard.mjs) | Mobile dictionary keyboard helper tests | Yes |
 | [tools/test_word_lookup.mjs](./tools/test_word_lookup.mjs) | Inline word lookup indexing, tokenization, and default-setting tests | Yes |
+| [tools/test_word_classes.mjs](./tools/test_word_classes.mjs) | Dictionary word-class mapping, coverage, grouping, and tooltip tests | Yes |
 | [tools/test_themes.mjs](./tools/test_themes.mjs) | Multi-theme registry, CSS token parity, preview sync, WCAG contrast, and polarity hygiene tests | Yes |
 | [tools/test_fonts.mjs](./tools/test_fonts.mjs) | Offline font preset registry, custom font sanitization, CSS parity, and zero-external-font tests | Yes |
 | [tools/test_backgrounds.mjs](./tools/test_backgrounds.mjs) | Offline SVG background pattern registry, CSS mask parity, print hiding, and offline guard tests | Yes |
@@ -612,6 +618,7 @@ Hash routing is used so the app works from `file://` without a server rewrite.
 | `#/grammar/:chapterId` | One grammar chapter (`core`, section id, `tenses`, or `study`) | `Views.grammar(chapterId)` |
 | `#/tenses` | Compatibility alias for `#/grammar/tenses` | `Views.grammar("tenses")` |
 | `#/dictionary` | Dictionary browser | `Views.dictionary(state)` |
+| `#/dictionary/classes` | Dictionary word-classes guide | `Views.dictionaryClasses(state)` |
 | `#/reader` | Interactive Globasa text reader with Edit / Read switch | `Views.reader(state)` |
 | `#/reference` | Quick reference tables | `Views.reference()` |
 | `#/settings` | Settings: dynamic questions, reset progress, sign out | `Views.settings()` |
@@ -1520,6 +1527,7 @@ node tools/test_diff.mjs
 node tools/test_render.mjs
 node tools/test_widget_keyboard.mjs
 node tools/test_word_lookup.mjs
+node tools/test_word_classes.mjs
 node tools/test_text_reader.mjs
 node tools/test_themes.mjs
 node tools/test_fonts.mjs

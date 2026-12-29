@@ -33,6 +33,7 @@ Load order in `index.html` matters — each layer assumes earlier globals exist:
 | `js/review.js` | `window.GlobasaReview` | Spaced-repetition scheduler (`1, 3, 7, 16, 35, 75` day ladder) |
 | `js/word-lookup.js` | `window.GlobasaWordLookup` | Inline Globasa word lookup popup (and forced/derived lookup) |
 | `js/text-reader.js` | `window.GlobasaTextReader` | Pure tokenizer, affix-decomposition fallback, and HTML annotator for `#/reader` |
+| `js/word-classes.js` | `window.GlobasaWordClasses` | Dictionary word-class metadata, guide helpers, and custom `#class-tooltip` controller |
 | `js/views.js` | `window.GlobasaViews` | HTML string renderers for every screen |
 | `js/widget-keyboard.js` | `window.GlobasaWidgetKeyboard` | Mobile touch-only compact keyboard for `#dict-widget` |
 | `js/app.js` | *(IIFE)* | Hash router, auth/loading gate, event delegation, theme, chrome |
@@ -42,7 +43,7 @@ All styling lives in `css/styles.css` (design tokens at `:root` for default `lig
 ## Routing, Rendering & Escaping
 
 - **Hash routes** (handled by `parseRoute()` in `js/app.js`):
-  `#/`, `#/area/:areaId`, `#/lesson/:conceptId`, `#/reading/:conceptId`, `#/exercise/:conceptId/:index`, `#/results/:conceptId`, `#/grammar`, `#/grammar/:chapterId`, `#/tenses` (alias for `#/grammar/tenses`), `#/dictionary`, `#/reader`, `#/reference`, `#/settings`.
+  `#/`, `#/area/:areaId`, `#/lesson/:conceptId`, `#/reading/:conceptId`, `#/exercise/:conceptId/:index`, `#/results/:conceptId`, `#/grammar`, `#/grammar/:chapterId`, `#/tenses` (alias for `#/grammar/tenses`), `#/dictionary`, `#/dictionary/classes`, `#/reader`, `#/reference`, `#/settings`.
 - **Rendering:** `js/views.js` returns HTML strings into `#view`; interactions use delegated `data-action` / `submit` / `input` / `change` / `keydown` listeners in `js/app.js`.
 - **Escaping (mandatory — never inject raw HTML from data):**
   - `Views.esc()` for raw text, attributes, and CSV words.
@@ -58,6 +59,7 @@ Elements outside `#view` in `index.html` survive route changes:
 - **Navigation & mobile drawer (`#topbar`):** Desktop (`> 700px`) shows a sticky horizontal topbar with nav + theme picker toggle. Mobile (`<= 700px`) turns the same `#topbar` into a **left-side** slide-over drawer toggled by `#menu-toggle` (with `#menu-backdrop` and centered SVG `#menu-close`). Hide `#menu-close` on desktop via `.icon-button.menu-close` (after `.icon-button`). Keep `#main-nav` `hidden` in HTML until auth resolves. `#/` is labeled **Home** (`data-nav="home"`). Root sections (**Home**, **Grammar**, **Dictionary**, **Reader**, **Settings**) omit breadcrumbs; sub-sections show `Home / Area / Lesson` or `Grammar / Chapter`.
 - **Multi-theme & font picker (`#theme-picker` & `#settings-appearance`):** 12 theme presets (6 light: `light`/Parchment, `paper`, `rose-dawn`, `solarized-light`, `matcha`, `gruvbox-light`; 6 dark: `dark`/Forest, `nord`, `gruvbox`, `catppuccin`, `midnight`, `bouquet`), registered in `js/themes.js` (`window.GlobasaThemes`), and 14 offline system font presets (`default`/Editorial, `sans`, `modern-sans`, `classic-sans`, `humanist`, `reading-sans`, `rounded`, `geometric`, `book`, `reading-serif`, `old-style`, `slab`, `mono`, `typewriter`) plus sanitized custom local font input, registered in `js/fonts.js` (`window.GlobasaFonts`). `"auto"` is used only implicitly on first access (light OS → `light`/Parchment, dark OS → `dark`/Forest) with no **System (Auto)** button in the UI. Clicking `#theme-toggle` opens the persistent `#theme-picker` popover (`Themes` / `Font` / `Background` tabs, placed outside `#topbar` so mobile drawer `transform` does not clip `position: fixed`). Both `#theme-picker` and **Settings → Appearance** render through `Views.themeGrid()`, `Views.fontGrid()`, and `Views.backgroundGrid()`. `applyTheme()` sets `data-theme="<id>"` and `data-color-scheme="light"|"dark"` on `<html>` plus `#theme-color-meta`; `applyFont()` sets `data-font="<id>"` (and sanitized inline `--sans`/`--serif` only for `"custom"`); `applyBackground()` sets `data-bg="<id>"` (`body::after` renders the SVG mask tinted with a neutral `--ink`/`--accent` mix). Never write structural `[data-theme="dark"] .some-class` rules — use `[data-color-scheme="dark"]`.
 - **Quick reference (`#/reference`):** Accessible only from **Grammar** (`#/grammar` hero button and chapter sidebar), not the topbar. Sets `navFor("grammar")`.
+- **Dictionary word-class tooltips & guide (`#class-tooltip` & `#/dictionary/classes`):** `tools/build_words.py` maps raw `word-list.csv` `WordClass` codes into consistent labels and records raw codes in `window.GLOBASA_WORDS.classCodes`. Dictionary rows render `.dict-class-trigger[data-word-class]` buttons managed by `js/word-classes.js` (`window.GlobasaWordClasses.attachTooltip()`), showing `#class-tooltip` on desktop hover (`110 ms` intent delay), keyboard focus, or tap/click. The **Word classes** subpage (`#/dictionary/classes`) lists every class grouped with its dictionary label, raw CSV code(s), word count (clicking filters `#/dictionary`), full name, and meaning.
 - **Startup loading state:** `<main id="view">` starts with `.app-loading` spinner markup; `js/app.js` keeps it visible across `State.authReady` and `State.cloudReady` so signed-in users never see a blank dashboard before Firestore hydrates.
 - **Cloud sync errors:** There is no spinning sync indicator in the header. Sync runs silently and displays the dismissible `#sync-error-popup` only on `status === "error"` (auto-hidden on `status === "synced"`, close button, `Escape`, or sign-out).
 - **Floating dictionary widget (`#dict-widget`):** Visible only on `lesson`, `reading`, and `exercise` routes (`Ctrl`/`⌘` + `/`). Always opens empty (query and search input reset on open and close, both desktop and mobile). On `(pointer: coarse) and (hover: none)` devices, `js/widget-keyboard.js` docks it as a bottom sheet with a compact `a–z`, `-`, `space`, `⌫`, `Clear` keyboard (`inputmode="none"`), a **Device**/**Compact** fallback toggle, hardware-keyboard auto-fallback, and `visualViewport` sizing (`--vv-bottom`/`--vv-height`).
@@ -97,6 +99,7 @@ node tools/test_diff.mjs
 node tools/test_render.mjs
 node tools/test_widget_keyboard.mjs
 node tools/test_word_lookup.mjs
+node tools/test_word_classes.mjs
 node tools/test_text_reader.mjs
 node tools/test_themes.mjs
 node tools/test_fonts.mjs

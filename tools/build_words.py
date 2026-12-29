@@ -15,18 +15,25 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "resources" / "word-list.csv"
 TARGET = ROOT / "data" / "words.js"
 
+CATEGORY_ALIASES = {
+    "dericed": "derived",
+}
+
 CLASS_LABELS = {
     "b": "n/v",
     "b.oj": "v.tr",
     "b.oj.ru": "v.tr echo",
     "b.nenoj": "v.intr",
     "b.oro": "v.ambi",
-    "b.oro.jotay": "v.ambi motion",
+    "b.oro.harka": "v.ambi motion",
+    "b.oro.jotay": "v.ambi state",
     "b.oro.hisi": "v.ambi feeling",
     "b.lin": "v.cop",
     "b.lin.oj": "v.cop tr",
     "b.sah": "v.aux",
+    "f.lin": "v.cop",
     "f.sah": "v.aux",
+    "jm": "phrase",
     "n": "n",
     "s": "adj",
     "t": "adj/adv",
@@ -84,7 +91,7 @@ def class_label(code: str) -> str:
         elif base.endswith(".p"):
             label = class_label(base[:-2]) + " + prep"
         elif "nenhuru genu" in base:
-            label = "phrase"
+            label = "bound root"
         else:
             label = CLASS_LABELS.get(base, base)
         label += suffix
@@ -100,6 +107,7 @@ def main() -> None:
 
     entries = []
     classes: dict[str, int] = {}
+    class_codes: dict[str, set[str]] = {}
     categories: dict[str, int] = {}
     for row in rows:
         word = (row.get("Word") or "").strip()
@@ -108,15 +116,19 @@ def main() -> None:
         code = (row.get("WordClass") or "").strip()
         label = class_label(code)
         gloss = " ".join((row.get("TranslationEng") or "").split())
-        category = (row.get("Category") or "").strip() or "other"
+        raw_category = (row.get("Category") or "").strip() or "other"
+        category = CATEGORY_ALIASES.get(raw_category, raw_category)
         entries.append([word, label, gloss, category])
         classes[label] = classes.get(label, 0) + 1
+        if code:
+            class_codes.setdefault(label, set()).add(code)
         categories[category] = categories.get(category, 0) + 1
 
     entries.sort(key=lambda item: item[0].lower())
     payload = {
         "count": len(entries),
         "classes": dict(sorted(classes.items(), key=lambda kv: (-kv[1], kv[0]))),
+        "classCodes": {k: sorted(v) for k, v in sorted(class_codes.items())},
         "categories": dict(sorted(categories.items(), key=lambda kv: (-kv[1], kv[0]))),
         "entries": entries,
     }

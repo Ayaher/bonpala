@@ -1278,7 +1278,7 @@ textarea:focus, .text-input:focus, .select:focus, .search-input:focus { outline:
 .breakdown-row .type + .type { margin-left: 0; }
 .breakdown-row .type a { color: inherit; }
 
-.dictionary-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) 190px 170px; gap: 10px; margin: 18px 0 14px; }
+.dictionary-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) 240px 160px; gap: 10px; margin: 18px 0 14px; }
 .dictionary-meta { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
 .table-wrap { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); overflow: hidden; box-shadow: var(--shadow); }
 .dict-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
@@ -1288,10 +1288,152 @@ textarea:focus, .text-input:focus, .select:focus, .search-input:focus { outline:
 .dict-table tr:hover td { background: color-mix(in srgb, var(--accent-soft) 35%, transparent); }
 .dict-word { font-family: var(--serif); font-size: 16px; color: var(--ink); }
 .dict-class { white-space: nowrap; color: var(--accent-strong); font-size: 11.5px; font-weight: 700; }
+.dict-table .dict-class-trigger { white-space: normal; }
+.dict-table:not(.class-guide-table) td:nth-child(2) { max-width: 220px; }
+.dict-class-trigger {
+  appearance: none;
+  border: 0;
+  padding: 2px 5px;
+  margin: -2px -5px;
+  border-radius: 6px;
+  background: transparent;
+  font-family: inherit;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: underline dotted color-mix(in srgb, var(--accent) 52%, transparent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  cursor: help;
+  touch-action: manipulation;
+  transition: background 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+}
+@media (pointer: coarse) and (hover: none) {
+  .dict-class-trigger { cursor: pointer; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .dict-class-trigger:hover {
+    background: color-mix(in srgb, var(--accent-soft) 72%, transparent);
+    text-decoration-color: var(--accent);
+  }
+}
+.dict-class-trigger.is-tooltip-active {
+  background: var(--accent-soft);
+  text-decoration-color: var(--accent);
+}
+.dict-class-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.dict-class-hint { font-style: italic; }
+.col-tip-trigger {
+  appearance: none;
+  border: 0;
+  padding: 2px 5px;
+  margin: -2px -5px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: underline dotted color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: 3px;
+  cursor: help;
+  touch-action: manipulation;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.col-tip-icon {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.78;
+}
+@media (pointer: coarse) and (hover: none) {
+  .col-tip-trigger { cursor: pointer; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .col-tip-trigger:hover {
+    background: color-mix(in srgb, var(--accent-soft) 72%, transparent);
+    color: var(--ink);
+    text-decoration-color: var(--accent);
+  }
+}
+.col-tip-trigger.is-tooltip-active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  text-decoration-color: var(--accent);
+}
+.col-tip-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 .dict-gloss { color: var(--muted); }
 .dict-gloss em, .dw-gloss em { font-style: italic; color: color-mix(in srgb, var(--muted) 72%, var(--ink)); }
 .dict-cat { white-space: nowrap; color: var(--muted); font-size: 11.5px; }
 .pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; color: var(--muted); font-size: 13px; }
+
+/* Dictionary word-class guide (#/dictionary/classes) */
+.dictionary-classes-header { margin-top: 8px; }
+.class-guide-toolbar { margin: 18px 0 14px; max-width: 520px; }
+.class-guide-section { margin-top: 26px; }
+.class-guide-head { margin-bottom: 10px; }
+.class-guide-head h2 { font-size: 22px; margin: 0 0 4px; }
+.class-guide-lead { color: var(--muted); font-size: 14px; max-width: 70ch; margin: 0; }
+.class-guide-table th:nth-child(1),
+.class-guide-table td:nth-child(1) { width: 200px; }
+.class-guide-table th:nth-child(2),
+.class-guide-table td:nth-child(2) { width: 230px; }
+.class-guide-table .dict-class { white-space: normal; }
+.cg-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  margin-top: 5px;
+}
+.cg-csv { font-size: 11.5px; color: var(--muted); }
+.cg-csv code {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.cg-count-link {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.cg-count-link:hover { color: var(--accent-strong); text-decoration-color: var(--accent-strong); }
+.cg-count-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.cg-name { font-weight: 600; color: var(--ink); }
+.cg-meaning { color: var(--muted); line-height: 1.5; }
+.cg-meaning em { font-style: italic; color: var(--ink); }
+.class-guide-more { margin: 12px 0 0; font-size: 13px; }
+.class-guide-more a { color: var(--accent-strong); font-weight: 600; text-decoration: none; }
+.class-guide-more a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .reference-intro { max-width: 72ch; color: var(--muted); margin: 10px 0 22px; }
 .corr-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
@@ -1605,7 +1747,7 @@ textarea:focus, .text-input:focus, .select:focus, .search-input:focus { outline:
 }
 
 @media print {
-  .dict-widget, .dict-widget-toggle, .dw-keyboard, .word-lookup-popup { display: none !important; }
+  .dict-widget, .dict-widget-toggle, .dw-keyboard, .word-lookup-popup, .class-tooltip { display: none !important; }
   .has-word-lookup .gl-lookup,
   .reader-output .gl-lookup { text-decoration: none; background: transparent; box-shadow: none; }
 }
@@ -1749,6 +1891,94 @@ textarea:focus, .text-input:focus, .select:focus, .search-input:focus { outline:
 }
 .wlp-part-sub { margin-top: 4px; }
 .wlp-part-sub + .wlp-part-sub { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
+
+/* Custom dictionary word-class tooltip */
+.class-tooltip[hidden] { display: none; }
+.class-tooltip {
+  position: fixed;
+  z-index: 79;
+  width: min(340px, calc(100vw - 24px));
+  padding: 11px 13px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+[data-color-scheme="dark"] .class-tooltip {
+  border-color: color-mix(in srgb, var(--accent) 32%, var(--line-strong));
+}
+.class-tooltip::before,
+.class-tooltip::after {
+  content: "";
+  position: absolute;
+  left: var(--tip-arrow-x, 50%);
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.class-tooltip[data-placement="top"]::before {
+  top: 100%;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid var(--line-strong);
+}
+.class-tooltip[data-placement="top"]::after {
+  top: calc(100% - 1px);
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 7px solid var(--card);
+}
+[data-color-scheme="dark"] .class-tooltip[data-placement="top"]::before {
+  border-top-color: color-mix(in srgb, var(--accent) 32%, var(--line-strong));
+}
+.class-tooltip[data-placement="bottom"]::before {
+  bottom: 100%;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid var(--line-strong);
+}
+.class-tooltip[data-placement="bottom"]::after {
+  bottom: calc(100% - 1px);
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 7px solid var(--card);
+}
+[data-color-scheme="dark"] .class-tooltip[data-placement="bottom"]::before {
+  border-bottom-color: color-mix(in srgb, var(--accent) 32%, var(--line-strong));
+}
+.ct-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.ct-name {
+  font-family: var(--serif);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.ct-code {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-strong);
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  white-space: nowrap;
+}
+.ct-meaning {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12.8px;
+  line-height: 1.48;
+}
+.ct-meaning em { font-style: italic; color: var(--ink); }
 
 /* Reader view (#/reader) */
 .reader-header { margin: 4px 0 20px; }
@@ -2889,6 +3119,43 @@ body.is-dialog-open { overflow: hidden; }
   .fill-line { font-size: 17px; line-height: 2.6; }
   .blank-input { width: 130px; }
   .dict-table .hide-mobile { display: none; }
+  .class-guide-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .class-guide-table,
+  .class-guide-table tbody,
+  .class-guide-table tr,
+  .class-guide-table td {
+    display: block;
+    width: 100%;
+  }
+  .class-guide-table tr {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .class-guide-table tr:last-child { border-bottom: 0; }
+  .class-guide-table td {
+    width: auto !important;
+    padding: 0;
+    border-bottom: 0;
+  }
+  .class-guide-table .cg-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin-top: 4px;
+  }
+  .class-guide-table .cg-name-cell { margin-top: 8px; }
+  .class-guide-table .cg-meaning-cell { margin-top: 3px; }
   .stats-grid { grid-template-columns: 1fr; }
   .stat-art { width: 88px; height: 88px; bottom: -10px; }
   .stat-value { font-size: 24px; }

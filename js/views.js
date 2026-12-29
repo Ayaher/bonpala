@@ -4,6 +4,7 @@
 
   var C = window.GLOBASA_CURRICULUM;
   var W = window.GLOBASA_WORDS;
+  var WC = window.GlobasaWordClasses;
 
   function esc(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
@@ -1108,19 +1109,36 @@
 
   function dictionary(state) {
     navFor("dictionary");
-    var classes = Object.keys(W.classes).sort();
-    var categories = Object.keys(W.categories).sort();
+    var classes = Object.keys(W.classes).map(function (item) {
+      return {
+        value: item,
+        label: WC && typeof WC.describe === "function" ? WC.describe(item, W).name : item
+      };
+    }).sort(function (a, b) {
+      return a.label.localeCompare(b.label);
+    });
+    var categories = Object.keys(W.categories).map(function (item) {
+      return {
+        value: item,
+        label: WC && typeof WC.categoryLabel === "function" ? WC.categoryLabel(item) : item
+      };
+    }).sort(function (a, b) {
+      return a.label.localeCompare(b.label);
+    });
     var classOptions = '<option value="all">All word classes</option>' + classes.map(function (item) {
-      return '<option value="' + esc(item) + '"' + (state.dict.classFilter === item ? " selected" : "") + '>' + esc(item) + '</option>';
+      return '<option value="' + esc(item.value) + '"' + (state.dict.classFilter === item.value ? " selected" : "") + '>' + esc(item.label) + '</option>';
     }).join("");
     var categoryOptions = '<option value="all">All categories</option>' + categories.map(function (item) {
-      return '<option value="' + esc(item) + '"' + (state.dict.categoryFilter === item ? " selected" : "") + '>' + esc(item) + '</option>';
+      return '<option value="' + esc(item.value) + '"' + (state.dict.categoryFilter === item.value ? " selected" : "") + '>' + esc(item.label) + '</option>';
     }).join("");
 
     return (
       '<header class="dictionary-header">' +
         '<h1 style="font-size:clamp(32px,4vw,46px);margin:0 0 8px">Dictionary</h1>' +
         '<p class="reference-intro">Search in Globasa or English. Entries come from the official <a href="https://github.com/Globasa-Team/cdn-files/blob/main/api2/word-list.csv" target="_blank" rel="noopener noreferrer"><code>word-list.csv</code></a>.</p>' +
+        '<div class="button-row" style="margin-top:14px">' +
+          '<a class="secondary" href="#/dictionary/classes">Word classes guide</a>' +
+        '</div>' +
       '</header>' +
       '<div class="dictionary-toolbar">' +
         '<label class="sr-only" for="dict-search">Search dictionary</label>' +
@@ -1134,23 +1152,44 @@
     );
   }
 
+  function classNameFor(code) {
+    return WC && typeof WC.describe === "function" ? WC.describe(code, W).name : code;
+  }
+
+  function colTipHeader(label, body) {
+    return (
+      '<th>' +
+        '<button class="col-tip-trigger" type="button" data-tip-title="' + esc(label) + '" data-tip-body="' + esc(body) + '">' +
+          '<span>' + esc(label) + '</span>' +
+          '<svg class="col-tip-icon" viewBox="0 0 16 16" aria-hidden="true">' +
+            '<circle cx="8" cy="8" r="6.5"></circle>' +
+            '<path d="M8 7.2v4M8 4.8h.01"></path>' +
+          '</svg>' +
+        '</button>' +
+      '</th>'
+    );
+  }
+
   function dictionaryResults(state) {
     var q = state.dict.query.trim().toLowerCase();
     var filtered = W.entries.filter(function (entry) {
       if (state.dict.classFilter !== "all" && entry[1] !== state.dict.classFilter) return false;
       if (state.dict.categoryFilter !== "all" && entry[3] !== state.dict.categoryFilter) return false;
       if (!q) return true;
-      return entry[0].toLowerCase().indexOf(q) !== -1 || entry[2].toLowerCase().indexOf(q) !== -1 || entry[1].toLowerCase().indexOf(q) !== -1;
+      return entry[0].toLowerCase().indexOf(q) !== -1 ||
+        entry[2].toLowerCase().indexOf(q) !== -1 ||
+        entry[1].toLowerCase().indexOf(q) !== -1 ||
+        classNameFor(entry[1]).toLowerCase().indexOf(q) !== -1;
     });
     var shown = filtered.slice(0, state.dict.limit);
     var rows = shown.map(function (entry) {
-      return '<tr><td><span class="dict-word">' + esc(entry[0]) + '</span></td><td><span class="dict-class">' + esc(entry[1]) + '</span></td><td><span class="dict-gloss">' + gloss(entry[2]) + '</span></td><td class="hide-mobile"><span class="dict-cat">' + esc(entry[3]) + '</span></td></tr>';
+      return '<tr><td><span class="dict-word">' + esc(entry[0]) + '</span></td><td><button class="dict-class dict-class-trigger" type="button" data-word-class="' + esc(entry[1]) + '">' + esc(classNameFor(entry[1])) + '</button></td><td><span class="dict-gloss">' + gloss(entry[2]) + '</span></td><td class="hide-mobile"><span class="dict-cat">' + esc(entry[3]) + '</span></td></tr>';
     }).join("");
     var more = filtered.length > state.dict.limit ?
       '<button class="secondary" type="button" data-action="dict-more">Show more</button>' :
       '<span></span>';
     return (
-      '<p class="dictionary-meta">' + filtered.length.toLocaleString() + ' results' + (filtered.length > shown.length ? ' · showing ' + shown.length.toLocaleString() : '') + '</p>' +
+      '<p class="dictionary-meta">' + filtered.length.toLocaleString() + ' results' + (filtered.length > shown.length ? ' · showing ' + shown.length.toLocaleString() : '') + ' · <span class="dict-class-hint">Hover or tap any class label for details.</span></p>' +
       '<div class="table-wrap">' +
         '<table class="dict-table"><thead><tr><th>Word</th><th>Class</th><th>English</th><th class="hide-mobile">Category</th></tr></thead><tbody>' +
         (rows || '<tr><td colspan="4"><div class="empty"><h2>No matches</h2><p>Try a shorter search or clear a filter.</p></div></td></tr>') +
@@ -1158,6 +1197,103 @@
       '</div>' +
       '<div class="pagination"><span>Showing ' + shown.length.toLocaleString() + ' of ' + filtered.length.toLocaleString() + '</span>' + more + '</div>'
     );
+  }
+
+  function classMeaning(value) {
+    if (WC && typeof WC.formatMeaning === "function") {
+      return WC.formatMeaning(value, esc);
+    }
+    return esc(value).replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  }
+
+  function dictionaryClasses(state) {
+    navFor("dictionary");
+    var q = state && state.dict ? (state.dict.classesQuery || "") : "";
+    return (
+      '<div class="crumbs"><a href="#/dictionary">Dictionary</a><span class="sep">/</span><span>Word classes</span></div>' +
+      '<header class="dictionary-classes-header">' +
+        '<h1 style="font-size:clamp(32px,4vw,46px);margin:0 0 8px">Word classes</h1>' +
+        '<p class="reference-intro">Bonpala maps the raw class codes from <a href="https://github.com/Globasa-Team/cdn-files/blob/main/api2/word-list.csv" target="_blank" rel="noopener noreferrer"><code>word-list.csv</code></a> into clear dictionary labels and full grammatical names. Each row below shows the short class code (with its raw CSV code), its full name, and how it works in Globasa.</p>' +
+        '<div class="button-row" style="margin-top:14px">' +
+          '<a class="ghost" href="#/dictionary">Back to Dictionary</a>' +
+        '</div>' +
+      '</header>' +
+      '<div class="class-guide-toolbar">' +
+        '<label class="sr-only" for="dict-classes-search">Filter word classes</label>' +
+        '<input class="search-input" id="dict-classes-search" type="search" placeholder="Filter classes by code, CSV code, name, or meaning…" value="' + esc(q) + '" autocomplete="off">' +
+      '</div>' +
+      '<div id="dict-classes-results">' + dictionaryClassesTables(state) + '</div>'
+    );
+  }
+
+  function dictionaryClassesTables(state) {
+    if (!WC || typeof WC.grouped !== "function") {
+      return '<div class="empty"><h2>Unavailable</h2><p>Word-class definitions did not load.</p></div>';
+    }
+    var rawQuery = state && state.dict ? (state.dict.classesQuery || "") : "";
+    var q = rawQuery.trim().toLowerCase();
+    var groups = WC.grouped(W);
+    var totalMatched = 0;
+
+    var sections = groups.map(function (group) {
+      var matched = group.items.filter(function (item) {
+        if (!q) return true;
+        var haystack = [
+          item.code,
+          (item.csvCodes || []).join(" "),
+          item.name,
+          item.meaning
+        ].join(" ").toLowerCase();
+        return haystack.indexOf(q) !== -1;
+      });
+      if (!matched.length) return "";
+      totalMatched += matched.length;
+      var rows = matched.map(function (item) {
+        var csvText = item.csvCodes && item.csvCodes.length ? item.csvCodes.join(", ") : "";
+        var csvHtml = csvText ? '<span class="cg-csv">CSV: <code>' + esc(csvText) + '</code></span>' : "";
+        var countLabel = item.count.toLocaleString() + (item.count === 1 ? " word" : " words");
+        var countHtml = item.count > 0 ?
+          '<button class="cg-count-link" type="button" data-action="dict-filter-class" data-class="' + esc(item.code) + '">' + esc(countLabel) + '</button>' :
+          "";
+        var metaHtml = (csvHtml || countHtml) ? '<span class="cg-meta">' + csvHtml + countHtml + '</span>' : "";
+        return (
+          '<tr>' +
+            '<td class="cg-code-cell">' +
+              '<span class="dict-class">' + esc(item.code) + '</span>' +
+              metaHtml +
+            '</td>' +
+            '<td class="cg-name-cell"><span class="cg-name">' + esc(item.name) + '</span></td>' +
+            '<td class="cg-meaning-cell"><span class="cg-meaning">' + classMeaning(item.meaning) + '</span></td>' +
+          '</tr>'
+        );
+      }).join("");
+      return (
+        '<section class="class-guide-section">' +
+          '<div class="class-guide-head">' +
+            '<h2>' + esc(group.title) + '</h2>' +
+            '<p class="class-guide-lead">' + esc(group.intro) + '</p>' +
+          '</div>' +
+          '<div class="table-wrap">' +
+            '<table class="dict-table class-guide-table">' +
+              '<thead><tr>' +
+                colTipHeader("Class", "The short dictionary class label, its raw *word-list.csv* code, and the number of matching entries — click the count to filter the Dictionary.") +
+                colTipHeader("Full name", "The full grammatical name displayed in the Dictionary table and word-class filter menu.") +
+                colTipHeader("Meaning", "A plain-English explanation of the grammatical concept and how words in this class work in Globasa.") +
+              '</tr></thead>' +
+              '<tbody>' + rows + '</tbody>' +
+            '</table>' +
+          '</div>' +
+        '</section>'
+      );
+    }).join("");
+
+    if (!totalMatched) {
+      return '<div class="empty"><h2>No matching word classes</h2><p>Try a shorter filter or clear the search box.</p></div>';
+    }
+    var summary = q ?
+      '<p class="dictionary-meta">' + totalMatched.toLocaleString() + ' matching class' + (totalMatched === 1 ? "" : "es") + '</p>' :
+      '<p class="dictionary-meta">' + totalMatched.toLocaleString() + ' word classes across ' + groups.length + ' groups</p>';
+    return summary + sections;
   }
 
   var WIDGET_LIMIT = 30;
@@ -1287,7 +1423,7 @@
       '<h2 style="font-size:25px;margin:22px 0 10px">Table of correlatives</h2>' +
       '<div class="corr-wrap"><table class="corr-table"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
       '<div class="reference-grid">' +
-        '<section class="panel"><h2>Word classes</h2><div class="class-list">' + classes + '</div></section>' +
+        '<section class="panel"><h2>Word classes</h2><div class="class-list">' + classes + '</div><p class="class-guide-more"><a href="#/dictionary/classes">View all dictionary word classes →</a></p></section>' +
         '<section class="panel"><h2>Relative clause patterns</h2>' +
           '<div class="examples">' +
             '<div class="example"><span class="gl">femixu hu da lubi mi</span><span class="en">the woman who loves me (subject gap → da)</span></div>' +
@@ -1670,6 +1806,9 @@
     grammarChapterTitle: grammarChapterTitle,
     dictionary: dictionary,
     dictionaryResults: dictionaryResults,
+    dictionaryClasses: dictionaryClasses,
+    dictionaryClassesTables: dictionaryClassesTables,
+    esc: esc,
     reader: reader,
     reference: reference,
     themeGrid: themeGrid,

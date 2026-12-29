@@ -39,6 +39,7 @@ const FILES = [
   "js/review.js",
   "js/word-lookup.js",
   "js/text-reader.js",
+  "js/word-classes.js",
   "js/views.js"
 ];
 
@@ -66,17 +67,51 @@ function check(label, html) {
   if (html.includes('class="eyebrow"')) failures.push(`${label}: unexpected eyebrow element`);
 }
 
-const dictState = { dict: { query: "", classFilter: "all", categoryFilter: "all", limit: 40 } };
+const dictState = { dict: { query: "", classFilter: "all", categoryFilter: "all", limit: 40, classesQuery: "" } };
 const dashboardHtml = views.dashboard({});
 check("dashboard", dashboardHtml);
 const grammarHtml = views.grammar();
 const settingsHtml = views.settings();
 const referenceHtml = views.reference();
 const dictionaryHtml = views.dictionary(dictState);
+const dictionaryClassesHtml = views.dictionaryClasses(dictState);
 check("grammar", grammarHtml);
 check("settings", settingsHtml);
 check("reference", referenceHtml);
 check("dictionary", dictionaryHtml);
+check("dictionary-classes", dictionaryClassesHtml);
+if (!dictionaryHtml.includes('href="#/dictionary/classes"')) {
+  failures.push("dictionary: missing link to #/dictionary/classes");
+}
+if (!dictionaryHtml.includes('data-word-class=')) {
+  failures.push("dictionary: missing data-word-class tooltip triggers");
+}
+if (!dictionaryHtml.includes('<option value="v.ambi motion">Ambitransitive verb of motion</option>')) {
+  failures.push("dictionary: #dict-class select should display full class names");
+}
+if (!dictionaryHtml.includes('<option value="proper word">Proper word</option>') || !dictionaryHtml.includes('<option value="derived">Derived</option>')) {
+  failures.push("dictionary: #dict-category select should display normalized category labels");
+}
+if (!dictionaryHtml.includes('data-word-class="prep phrase">Prepositional phrase</button>')) {
+  failures.push("dictionary: table class column should display full class names");
+}
+if (!dictionaryClassesHtml.includes('data-tip-title="Class"') || !dictionaryClassesHtml.includes('data-tip-title="Full name"') || !dictionaryClassesHtml.includes('data-tip-title="Meaning"')) {
+  failures.push("dictionary-classes: missing column header tooltips");
+}
+if (!dictionaryClassesHtml.includes('<div class="crumbs"><a href="#/dictionary">Dictionary</a><span class="sep">/</span><span>Word classes</span></div>')) {
+  failures.push("dictionary-classes: breadcrumb should be Dictionary / Word classes");
+}
+for (const cls of Object.keys(sandbox.window.GLOBASA_WORDS.classes)) {
+  const escaped = cls
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+  if (!dictionaryClassesHtml.includes(`data-class="${escaped}"`)) {
+    failures.push(`dictionary-classes: missing word class row for "${cls}"`);
+  }
+}
 const readerEditHtml = views.reader({ reader: { text: "", mode: "edit" } });
 check("reader/edit", readerEditHtml);
 if (!readerEditHtml.includes('id="reader-input"') || !readerEditHtml.includes('id="reader-read-btn"')) {
@@ -122,6 +157,7 @@ for (const [label, rootHtml] of [
   }
 }
 
+assertNoDashboardLabel("dictionary-classes", dictionaryClassesHtml);
 assertNoDashboardLabel("reference", referenceHtml);
 assertNoGrammarPageRef("reference", referenceHtml);
 if (!referenceHtml.includes('<div class="crumbs"><a href="#/grammar">Grammar</a><span class="sep">/</span><span>Quick reference</span></div>')) {

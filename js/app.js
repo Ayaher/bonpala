@@ -17,7 +17,7 @@
 
   var State = {
     session: null,
-    dict: { query: "", classFilter: "all", categoryFilter: "all", limit: 80 },
+    dict: { query: "", classFilter: "all", categoryFilter: "all", limit: 80, classesQuery: "" },
     reader: { text: initialReaderDraft, mode: initialReaderDraft.trim() ? "read" : "edit" },
     widget: { open: false, query: "" },
     menuOpen: false,
@@ -45,6 +45,7 @@
   var widgetKeyboardHost = document.getElementById("dict-widget-keyboard");
   var widgetKbToggle = document.getElementById("dict-widget-kb-toggle");
   var wordLookupPopup = document.getElementById("word-lookup-popup");
+  var classTooltipEl = document.getElementById("class-tooltip");
   var confirmBackdrop = document.getElementById("confirm-backdrop");
   var confirmDialogEl = document.getElementById("confirm-dialog");
   var mainNav = document.getElementById("main-nav");
@@ -67,6 +68,14 @@
       resolveDerived: TextReader ? function (key) {
         return TextReader.decomposeWord(key, TextReader.defaultIndex());
       } : null
+    }) : null;
+
+  var classTooltip = window.GlobasaWordClasses && classTooltipEl && window.GLOBASA_WORDS ?
+    window.GlobasaWordClasses.attachTooltip({
+      view: view,
+      tooltip: classTooltipEl,
+      words: window.GLOBASA_WORDS,
+      escapeHtml: Views.esc
     }) : null;
 
   var confirmDialog = window.GlobasaDialog && confirmBackdrop && confirmDialogEl ?
@@ -700,7 +709,11 @@
     }
     /* The tense lab is a chapter of the grammar section. */
     if (parts[0] === "tenses") return { view: "grammar", chapter: "tenses" };
-    if (parts[0] === "dictionary") return { view: "dictionary" };
+    if (parts[0] === "dictionary") {
+      if (parts[1] === "classes" && parts.length === 2) return { view: "dictionary-classes" };
+      if (parts.length === 1) return { view: "dictionary" };
+      return { view: "not-found" };
+    }
     if (parts[0] === "reader") return { view: "reader" };
     if (parts[0] === "reference") return { view: "reference" };
     if (parts[0] === "settings") return { view: "settings" };
@@ -790,6 +803,9 @@
     } else if (route.view === "dictionary") {
       html = Views.dictionary(State);
       title = "Dictionary · Bonpala";
+    } else if (route.view === "dictionary-classes") {
+      html = Views.dictionaryClasses(State);
+      title = "Word classes · Dictionary · Bonpala";
     } else if (route.view === "reader") {
       html = Views.reader(State);
       title = "Reader · Bonpala";
@@ -807,6 +823,7 @@
     document.title = title;
     if (State.menuOpen) setMenuOpen(false);
     syncWidgetVisibility(route);
+    if (classTooltip) classTooltip.close();
     if (wordLookup) wordLookup.refresh();
 
     if (State.lastHash !== window.location.hash) {
@@ -958,8 +975,15 @@
   }
 
   function updateDictionaryResults() {
+    if (classTooltip) classTooltip.close();
     var host = document.getElementById("dict-results");
     if (host) host.innerHTML = Views.dictionaryResults(State);
+  }
+
+  function updateDictionaryClasses() {
+    if (classTooltip) classTooltip.close();
+    var host = document.getElementById("dict-classes-results");
+    if (host) host.innerHTML = Views.dictionaryClassesTables(State);
   }
 
   function focusReaderInput() {
@@ -1045,6 +1069,11 @@
     } else if (action === "dict-more") {
       State.dict.limit += 80;
       updateDictionaryResults();
+    } else if (action === "dict-filter-class") {
+      State.dict.classFilter = button.getAttribute("data-class") || "all";
+      State.dict.query = "";
+      State.dict.limit = 80;
+      window.location.hash = "#/dictionary";
     } else if (action === "reader-read") {
       setReaderMode("read");
     } else if (action === "reader-mode") {
@@ -1077,6 +1106,9 @@
       State.dict.query = event.target.value;
       State.dict.limit = 80;
       updateDictionaryResults();
+    } else if (event.target && event.target.id === "dict-classes-search") {
+      State.dict.classesQuery = event.target.value;
+      updateDictionaryClasses();
     } else if (event.target && event.target.id === "reader-input") {
       State.reader.text = event.target.value;
       if (TextReader) TextReader.saveDraft(State.reader.text);
@@ -1179,6 +1211,11 @@
 
     if (event.key === "Escape" && wordLookup && wordLookup.isOpen()) {
       wordLookup.close();
+      return;
+    }
+
+    if (event.key === "Escape" && classTooltip && classTooltip.isOpen()) {
+      classTooltip.close();
       return;
     }
 
