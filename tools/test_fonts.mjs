@@ -48,7 +48,7 @@ const Fonts = win.GlobasaFonts;
 const Storage = win.GlobasaStorage;
 
 check("fonts global exists", Boolean(Fonts && Array.isArray(Fonts.FONTS)));
-check("8 font presets", Fonts.FONTS.length === 8, `got ${Fonts.FONTS.length}`);
+check("10 font presets", Fonts.FONTS.length === 10, `got ${Fonts.FONTS.length}`);
 check("DEFAULT_FONT registered", Boolean(Fonts.get(Fonts.DEFAULT_FONT)));
 
 const ids = new Set();

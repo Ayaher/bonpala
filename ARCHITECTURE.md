@@ -89,7 +89,7 @@ index.html
   ├── js/diff.js                     word/character diff for wrong translations
   ├── js/storage.js                  local cache + Firestore sync layer
   ├── js/themes.js                   multi-theme registry (12 presets: 6 light, 6 dark)
-  ├── js/fonts.js                    offline font presets (8 system stacks + local custom font)
+  ├── js/fonts.js                    offline font presets (10 system stacks + local custom font)
   ├── js/exercise-engine.js          answer evaluation + in-memory lesson sessions
   ├── js/review.js                   spaced-repetition scheduler
   ├── js/word-lookup.js              inline Globasa word lookup popup (and forced/derived lookup)
@@ -170,7 +170,7 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [js/firebase-config.js](./js/firebase-config.js) | Firebase placeholders and service wrapper | Yes |
 | [js/storage.js](./js/storage.js) | Progress schema, local cache, and cloud sync | Yes, with migration care |
 | [js/themes.js](./js/themes.js) | Multi-theme registry (12 presets: 6 light, 6 dark), validation, and resolution | Yes, with `tools/test_themes.mjs` updated |
-| [js/fonts.js](./js/fonts.js) | Offline font preset registry (8 system stacks + local custom font), sanitization, and resolution | Yes, with `tools/test_fonts.mjs` updated |
+| [js/fonts.js](./js/fonts.js) | Offline font preset registry (10 system stacks + local custom font), sanitization, and resolution | Yes, with `tools/test_fonts.mjs` updated |
 | [js/exercise-engine.js](./js/exercise-engine.js) | Evaluation and scoring | Yes |
 | [js/review.js](./js/review.js) | Spaced-review scheduling | Yes, with `tools/test_review.mjs` updated |
 | [js/views.js](./js/views.js) | HTML for every screen | Yes |
@@ -1451,7 +1451,7 @@ Separating palette from polarity means adding a new light or dark theme automati
 
 ### 16.3 Font presets & local fonts
 
-Bonpala stays 100% offline with zero external fonts. Users can switch between 8 curated cross-platform system font presets (`default`/Editorial, `sans`, `humanist`, `rounded`, `geometric`, `book`, `mono`, `typewriter`) or apply any font installed locally on their device.
+Bonpala stays 100% offline with zero external fonts. Users can switch between 10 curated cross-platform system font presets (`default`/Editorial, `sans`, `humanist`, `reading-sans`, `rounded`, `geometric`, `book`, `reading-serif`, `mono`, `typewriter`) or apply any font installed locally on their device.
 
 - **Single source of truth:** [js/fonts.js](./js/fonts.js) (`window.GlobasaFonts`) defines `FONTS`, `DEFAULT_FONT`, `get()`, `isValid()`, `sanitizeCustomName()`, and `resolve()`.
 - **Shared UI:** `Views.fontGrid(activeFontId, customFontName)` renders the preset pill grid and custom local font form inside both the **Font** tab of `#theme-picker` and **Settings → Appearance** (`#settings-font-host`).
@@ -1519,7 +1519,7 @@ node tools/test_fonts.mjs
 
 `test_themes.mjs` checks the `window.GlobasaThemes` registry (12 presets: 6 light, 6 dark), `Storage.setTheme()` validation, CSS token completeness in `:root` and every `[data-theme="<id>"]` block, `metaColor`/`preview` parity with `css/styles.css`, automated WCAG contrast ratios across all 12 themes, and polarity-selector hygiene (no structural `[data-theme="dark"]` overrides, `@media print` resets `:root, [data-theme]` and hides `.theme-picker`).
 
-`test_fonts.mjs` checks the `window.GlobasaFonts` registry (8 offline presets), `sanitizeCustomName()` hardening, `Storage` round-trip/validation and legacy defaults, CSS `--sans`/`--serif`/`--mono` parity across `:root` and every `[data-font="<id>"]` block, and ensures zero external font URLs appear in `index.html` or `css/styles.css`.
+`test_fonts.mjs` checks the `window.GlobasaFonts` registry (10 offline presets), `sanitizeCustomName()` hardening, `Storage` round-trip/validation and legacy defaults, CSS `--sans`/`--serif`/`--mono` parity across `:root` and every `[data-font="<id>"]` block, and ensures zero external font URLs appear in `index.html` or `css/styles.css`.
 
 `test_review.mjs` runs the scheduler against an in-memory storage stub: ladder movement, the four lesson states, mastery initialisation, queue composition and quotas, question ranking, and per-lesson outcomes. It is the gate for any change to `js/review.js`.
 

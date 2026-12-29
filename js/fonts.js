@@ -30,6 +30,11 @@
       previewStack: '"Atkinson Hyperlegible", "Segoe UI", Ubuntu, Cantarell, "Noto Sans", Verdana, "DejaVu Sans", sans-serif'
     },
     {
+      id: "reading-sans",
+      name: "Reading Sans",
+      previewStack: 'Lexend, "Lexend Deca", "Source Sans 3", "Source Sans Pro", "Open Sans", Verdana, Geneva, "DejaVu Sans", sans-serif'
+    },
+    {
       id: "rounded",
       name: "Rounded",
       previewStack: 'ui-rounded, "SF Pro Rounded", Nunito, Comfortaa, Quicksand, "Hiragino Maru Gothic ProN", "Trebuchet MS", sans-serif'
@@ -43,6 +48,11 @@
       id: "book",
       name: "Book Serif",
       previewStack: 'Georgia, Charter, "Bitstream Charter", Cambria, "Noto Serif", "Liberation Serif", serif'
+    },
+    {
+      id: "reading-serif",
+      name: "Reading Serif",
+      previewStack: 'Literata, "Source Serif 4", "Source Serif Pro", Bookerly, "Sitka Text", "Palatino Linotype", Palatino, "URW Palladio L", "DejaVu Serif", serif'
     },
     {
       id: "mono",
