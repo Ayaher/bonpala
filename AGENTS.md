@@ -28,6 +28,7 @@ Load order in `index.html` matters — each layer assumes earlier globals exist:
 | `js/themes.js` | `window.GlobasaThemes` | Multi-theme registry (12 presets: 6 light, 6 dark), validation, and resolution |
 | `js/fonts.js` | `window.GlobasaFonts` | Offline font presets (14 system stacks + local custom font), sanitization, and resolution |
 | `js/backgrounds.js` | `window.GlobasaBackgrounds` | Offline SVG background patterns (9 presets from Hero Patterns, CC BY 4.0: `empty`, `squares`, `hexagons`, `hideout`, `anchors-away`, `brick-wall`, `overlapping-circles`, `plus`, `leaf`) |
+| `js/dialog.js` | `window.GlobasaDialog` | Reusable confirmation dialog (`info` / `danger` tones + optional typed-keyword gate) |
 | `js/exercise-engine.js` | `window.GlobasaEngine` | Per-type evaluation, dynamic slot variants, session scoring |
 | `js/review.js` | `window.GlobasaReview` | Spaced-repetition scheduler (`1, 3, 7, 16, 35, 75` day ladder) |
 | `js/word-lookup.js` | `window.GlobasaWordLookup` | Inline Globasa word lookup popup (and forced/derived lookup) |
@@ -100,6 +101,7 @@ node tools/test_text_reader.mjs
 node tools/test_themes.mjs
 node tools/test_fonts.mjs
 node tools/test_backgrounds.mjs
+node tools/test_dialog.mjs
 ```
 
 Also smoke-test both light/dark themes and desktop (`> 700px`) / mobile (`<= 700px`) layouts when changing CSS or interactive chrome.

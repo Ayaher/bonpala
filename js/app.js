@@ -45,6 +45,8 @@
   var widgetKeyboardHost = document.getElementById("dict-widget-keyboard");
   var widgetKbToggle = document.getElementById("dict-widget-kb-toggle");
   var wordLookupPopup = document.getElementById("word-lookup-popup");
+  var confirmBackdrop = document.getElementById("confirm-backdrop");
+  var confirmDialogEl = document.getElementById("confirm-dialog");
   var mainNav = document.getElementById("main-nav");
   var syncErrorPopup = document.getElementById("sync-error-popup");
   var syncErrorMessage = document.getElementById("sync-error-message");
@@ -65,6 +67,13 @@
       resolveDerived: TextReader ? function (key) {
         return TextReader.decomposeWord(key, TextReader.defaultIndex());
       } : null
+    }) : null;
+
+  var confirmDialog = window.GlobasaDialog && confirmBackdrop && confirmDialogEl ?
+    window.GlobasaDialog.attach({
+      backdrop: confirmBackdrop,
+      dialog: confirmDialogEl,
+      escapeHtml: Views.esc
     }) : null;
 
   var widgetKb = window.GlobasaWidgetKeyboard && widgetPanel && widgetSearch && widgetKeyboardHost && widgetKbToggle ?
@@ -309,6 +318,61 @@
     toast("Appearance reset to defaults.");
   }
 
+  function confirmResetAppearance(fromPicker) {
+    if (!confirmDialog) {
+      resetAppearance(fromPicker);
+      return;
+    }
+    confirmDialog.confirm({
+      tone: "info",
+      title: "Reset appearance?",
+      message: "Your theme will return to your device default, the font will switch back to Editorial, and the background pattern will be cleared.",
+      confirmLabel: "Reset appearance",
+      cancelLabel: "Cancel",
+      onConfirm: function () { resetAppearance(fromPicker); }
+    });
+  }
+
+  function confirmSignOut() {
+    if (!confirmDialog) {
+      signOut();
+      return;
+    }
+    confirmDialog.confirm({
+      tone: "info",
+      title: "Sign out?",
+      message: "You'll need to sign in again to continue practising and access your saved progress.",
+      confirmLabel: "Sign out",
+      cancelLabel: "Cancel",
+      onConfirm: signOut
+    });
+  }
+
+  function confirmResetProgress() {
+    var runReset = function () {
+      Storage.reset();
+      State.session = null;
+      applyTheme();
+      applyFont();
+      applyBackground();
+      renderRoute();
+      toast("Progress reset.");
+    };
+    if (!confirmDialog) {
+      if (window.confirm("Reset every lesson score and completed exercise? This cannot be undone.")) runReset();
+      return;
+    }
+    confirmDialog.confirm({
+      tone: "danger",
+      title: "Reset all progress?",
+      message: "This permanently clears every lesson score, completed exercise, and review schedule. This cannot be undone.",
+      requireText: "globasa",
+      confirmLabel: "Reset all progress",
+      cancelLabel: "Cancel",
+      onConfirm: runReset
+    });
+  }
+
   function applyTheme() {
     var info = currentThemeInfo();
     document.documentElement.setAttribute("data-theme", info.resolved.id);
@@ -507,6 +571,7 @@
   }
 
   function renderLogin() {
+    if (confirmDialog && confirmDialog.isOpen()) confirmDialog.close(false);
     if (State.menuOpen) setMenuOpen(false);
     if (State.themePickerOpen) setThemePickerOpen(false);
     if (widgetToggle) widgetToggle.hidden = true;
@@ -999,19 +1064,11 @@
     } else if (action === "select-bg") {
       selectBackground(button.getAttribute("data-bg-id"), document.getElementById("settings-bg-host"));
     } else if (action === "reset-appearance") {
-      resetAppearance(false);
+      confirmResetAppearance(false);
     } else if (action === "reset-progress") {
-      if (window.confirm("Reset every lesson score and completed exercise? This cannot be undone.")) {
-        Storage.reset();
-        State.session = null;
-        applyTheme();
-        applyFont();
-        applyBackground();
-        renderRoute();
-        toast("Progress reset.");
-      }
+      confirmResetProgress();
     } else if (action === "sign-out") {
-      signOut();
+      confirmSignOut();
     }
   });
 
@@ -1095,6 +1152,15 @@
 
     var active = document.activeElement;
     var typing = isTextEntry(active);
+
+    if (event.key === "Escape" && confirmDialog && confirmDialog.isOpen()) {
+      confirmDialog.close(true);
+      return;
+    }
+
+    if (confirmDialog && confirmDialog.isOpen()) {
+      return;
+    }
 
     if (event.key === "Escape" && syncErrorPopup && !syncErrorPopup.hidden) {
       hideSyncError();
@@ -1232,7 +1298,7 @@
         return;
       }
       if (event.target.closest('[data-action="reset-appearance"]')) {
-        resetAppearance(true);
+        confirmResetAppearance(true);
         return;
       }
       var tabBtn = event.target.closest('[data-action="picker-tab"]');
@@ -1339,6 +1405,7 @@
   });
 
   window.addEventListener("hashchange", function () {
+    if (confirmDialog && confirmDialog.isOpen()) confirmDialog.close(false);
     if (State.themePickerOpen) setThemePickerOpen(false);
     if (State.skipLeaveGuard) {
       State.skipLeaveGuard = false;

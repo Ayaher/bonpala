@@ -1549,24 +1549,24 @@
     return (
       '<header class="lesson-header settings-header">' +
         '<h1>Settings</h1>' +
-        '<p class="lead">Adjust how practise works and manage the progress saved for this account.</p>' +
+        '<p class="lead">Customise how you practise, personalise the look of the app, and manage your account.</p>' +
       '</header>' +
       '<div class="settings-grid">' +
         '<section class="panel">' +
           '<h2>Practice</h2>' +
-          '<p>Change how exercises adapt on each attempt.</p>' +
+          '<p>Choose how exercises behave while you study.</p>' +
           '<div class="setting-row">' +
             '<label class="switch" for="dynamic-toggle">' +
               '<input type="checkbox" id="dynamic-toggle"' + (dynamicOn ? " checked" : "") + '>' +
               '<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>' +
-              '<span class="switch-text"><strong>Dynamic questions</strong><span>Swap numbers, subjects and forms on every attempt. Takes effect from your next run.</span></span>' +
+              '<span class="switch-text"><strong>Dynamic questions</strong><span>Vary numbers, subjects, and wording on each try. Applies from your next run.</span></span>' +
             '</label>' +
           '</div>' +
           '<div class="setting-row">' +
             '<label class="switch" for="word-lookup-toggle">' +
               '<input type="checkbox" id="word-lookup-toggle"' + (lookupOn ? " checked" : "") + '>' +
               '<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>' +
-              '<span class="switch-text"><strong>Inline word lookup</strong><span>Hover (desktop) or tap (mobile) Globasa words in exercise prompts and passages to see their dictionary entry.</span></span>' +
+              '<span class="switch-text"><strong>Inline word lookup</strong><span>Hover or tap Globasa words in prompts and passages to see their meaning.</span></span>' +
             '</label>' +
           '</div>' +
         '</section>' +
@@ -1592,14 +1592,14 @@
         '</section>' +
         '<section class="panel">' +
           '<h2>Progress</h2>' +
-          '<p>Your answers and best scores are stored in this browser with <code>localStorage</code> and synced to your account. Resetting clears every lesson score, completed exercise, and the last-opened lesson.</p>' +
+          '<p>Your scores, completed exercises, and review schedule are saved to your account. Resetting starts everything over from scratch.</p>' +
           '<div class="settings-actions">' +
-            '<button class="secondary" type="button" data-action="reset-progress">Reset all progress</button>' +
+            '<button class="secondary danger-outline" type="button" data-action="reset-progress">Reset all progress</button>' +
           '</div>' +
         '</section>' +
         '<section class="panel">' +
           '<h2>Account</h2>' +
-          '<p>Signed in with cloud sync enabled. Signing out stops syncing on this device; your progress stays saved locally.</p>' +
+          '<p>You are signed in and your progress is saved automatically to your account.</p>' +
           '<div class="settings-actions">' +
             '<button class="secondary" type="button" data-action="sign-out">Sign out</button>' +
           '</div>' +

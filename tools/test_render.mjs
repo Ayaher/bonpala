@@ -254,6 +254,9 @@ for (const subtitle of [
     failures.push(`settings: removed subtitle still present — "${subtitle}"`);
   }
 }
+if (/localstorage/i.test(settingsHtml)) {
+  failures.push("settings: must not expose the term localStorage in user-facing copy");
+}
 if (!settingsHtml.includes('id="settings-reset-appearance"') ||
   !settingsHtml.includes('data-action="reset-appearance"')) {
   failures.push("settings: reset appearance button is missing");

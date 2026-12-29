@@ -69,6 +69,7 @@ node tools/test_text_reader.mjs      # Reader tokenizer, affix fallback & HTML t
 node tools/test_themes.mjs           # multi-theme registry, CSS parity & WCAG contrast tests
 node tools/test_fonts.mjs            # offline font presets, sanitization & CSS parity tests
 node tools/test_backgrounds.mjs      # offline Hero Patterns SVG backgrounds & CSS parity tests
+node tools/test_dialog.mjs           # reusable info/danger confirmation dialog tests
 ```
 
 ---
@@ -92,6 +93,7 @@ index.html
   ├── js/themes.js                   multi-theme registry (12 presets: 6 light, 6 dark)
   ├── js/fonts.js                    offline font presets (14 system stacks + local custom font)
   ├── js/backgrounds.js              offline SVG background patterns (Hero Patterns, CC BY 4.0)
+  ├── js/dialog.js                   reusable info/danger confirmation dialog
   ├── js/exercise-engine.js          answer evaluation + in-memory lesson sessions
   ├── js/review.js                   spaced-repetition scheduler
   ├── js/word-lookup.js              inline Globasa word lookup popup (and forced/derived lookup)
@@ -120,6 +122,7 @@ js/storage.js
 js/themes.js
 js/fonts.js
 js/backgrounds.js
+js/dialog.js
 js/exercise-engine.js
 js/review.js
 js/word-lookup.js
@@ -144,6 +147,7 @@ js/app.js
 | `window.GlobasaThemes` | `js/themes.js` | Multi-theme registry, validation, and resolution |
 | `window.GlobasaFonts` | `js/fonts.js` | Offline font preset registry, custom name sanitization, and resolution |
 | `window.GlobasaBackgrounds` | `js/backgrounds.js` | Offline SVG background pattern registry, validation, and resolution |
+| `window.GlobasaDialog` | `js/dialog.js` | Reusable confirmation dialog (`info` / `danger` tones + optional typed-keyword gate) |
 | `window.GlobasaEngine` | `js/exercise-engine.js` | Per-type evaluation and session scoring |
 | `window.GlobasaReview` | `js/review.js` | Spaced-review states, queue building, ladder updates |
 | `window.GlobasaViews` | `js/views.js` | Screen rendering functions |
@@ -176,6 +180,7 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [js/themes.js](./js/themes.js) | Multi-theme registry (12 presets: 6 light, 6 dark), validation, and resolution | Yes, with `tools/test_themes.mjs` updated |
 | [js/fonts.js](./js/fonts.js) | Offline font preset registry (14 system stacks + local custom font), sanitization, and resolution | Yes, with `tools/test_fonts.mjs` updated |
 | [js/backgrounds.js](./js/backgrounds.js) | Offline SVG background pattern registry (`empty`, `squares`, `hexagons`, `hideout`, `anchors-away`, `brick-wall`, `overlapping-circles`, `plus`, `leaf`), validation, and resolution | Yes, with `tools/test_backgrounds.mjs` updated |
+| [js/dialog.js](./js/dialog.js) | Reusable confirmation dialog (`info` / `danger`, optional typed-keyword confirmation) | Yes, with `tools/test_dialog.mjs` updated |
 | [js/exercise-engine.js](./js/exercise-engine.js) | Evaluation and scoring | Yes |
 | [js/review.js](./js/review.js) | Spaced-review scheduling | Yes, with `tools/test_review.mjs` updated |
 | [js/views.js](./js/views.js) | HTML for every screen | Yes |
@@ -199,6 +204,7 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [tools/test_themes.mjs](./tools/test_themes.mjs) | Multi-theme registry, CSS token parity, preview sync, WCAG contrast, and polarity hygiene tests | Yes |
 | [tools/test_fonts.mjs](./tools/test_fonts.mjs) | Offline font preset registry, custom font sanitization, CSS parity, and zero-external-font tests | Yes |
 | [tools/test_backgrounds.mjs](./tools/test_backgrounds.mjs) | Offline SVG background pattern registry, CSS mask parity, print hiding, and offline guard tests | Yes |
+| [tools/test_dialog.mjs](./tools/test_dialog.mjs) | Confirmation dialog keyword matching, markup escaping, and lifecycle tests | Yes |
 
 Source material under `resources/` (git-ignored; see `resources/index.md`):
 
@@ -1518,6 +1524,7 @@ node tools/test_text_reader.mjs
 node tools/test_themes.mjs
 node tools/test_fonts.mjs
 node tools/test_backgrounds.mjs
+node tools/test_dialog.mjs
 ```
 
 `validate_curriculum.mjs` is the gate for content changes. It loads the data with Node's `vm`, checks every curriculum invariant, validates the grammar summary sections/tables/study links, validates the tense cards/tables/practice links, and exits non-zero on failure. Do not merge content changes that skip it.
@@ -1539,6 +1546,8 @@ node tools/test_backgrounds.mjs
 `test_fonts.mjs` checks the `window.GlobasaFonts` registry (14 offline presets), `sanitizeCustomName()` hardening, `Storage` round-trip/validation and legacy defaults, CSS `--sans`/`--serif`/`--mono` parity across `:root` and every `[data-font="<id>"]` block, and ensures zero external font URLs appear in `index.html` or `css/styles.css`.
 
 `test_backgrounds.mjs` checks the `window.GlobasaBackgrounds` registry (9 presets: `empty`, `squares`, `hexagons`, `hideout`, `anchors-away`, `brick-wall`, `overlapping-circles`, `plus`, `leaf`), `Storage.setBackground()` validation and legacy defaults, CSS `--bg-pattern-*` parity across `:root`, `[data-color-scheme="dark"]`, and `[data-bg="<id>"]`, `body::after` masking, `@media print` hiding, and the offline SVG data URI constraint.
+
+`test_dialog.mjs` checks `window.GlobasaDialog` keyword matching, HTML escaping for `info` and `danger` dialogs, disabled-until-matched submit gating, backdrop click cancellation, and event propagation isolation.
 
 `test_review.mjs` runs the scheduler against an in-memory storage stub: ladder movement, the four lesson states, mastery initialisation, queue composition and quotas, question ranking, and per-lesson outcomes. It is the gate for any change to `js/review.js`.
 
