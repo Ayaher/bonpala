@@ -5,6 +5,7 @@
   var C = window.GLOBASA_CURRICULUM;
   var W = window.GLOBASA_WORDS;
   var WC = window.GlobasaWordClasses;
+  var BACK_ICON = '<svg class="btn-back-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>';
 
   function esc(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
@@ -264,7 +265,7 @@
           '<span class="chip' + (mastered ? " accent" : "") + '">' + mastered + ' mastered</span>' +
         '</div>' +
         '<div class="button-row">' +
-          '<a class="ghost" href="#/">Back to home</a>' +
+          '<a class="secondary btn-back" href="#/">' + BACK_ICON + 'Back to home</a>' +
         '</div>' +
       '</header>' +
       '<section class="area-section" aria-label="' + esc(areaItem.title) + ' concepts">' +
@@ -425,7 +426,7 @@
         '</div>' +
         '<div class="button-row">' +
           '<button class="primary" type="button" data-action="start-lesson" data-concept="' + esc(item.id) + '" aria-keyshortcuts="x">' + actionLabel + '<kbd class="keycap" aria-hidden="true">X</kbd></button>' +
-          '<a class="ghost" href="#/" aria-keyshortcuts="Escape">Back to home<kbd class="keycap" aria-hidden="true">Esc</kbd></a>' +
+          '<a class="ghost btn-back" href="#/" aria-keyshortcuts="Escape">' + BACK_ICON + 'Back to home<kbd class="keycap" aria-hidden="true">Esc</kbd></a>' +
         '</div>' +
       '</header>' +
       '<div class="lesson-grid">' +
@@ -491,7 +492,7 @@
           '<div class="reading-text" data-gl-lookup="all">' + body + '</div>' +
           '<div class="actions">' +
             '<button class="primary" type="button" data-action="start-questions" data-concept="' + esc(item.id) + '" aria-keyshortcuts="Enter">Next</button>' +
-            '<a class="ghost" href="#/lesson/' + esc(item.id) + '" aria-keyshortcuts="Escape">Back to lesson</a>' +
+            '<a class="ghost btn-back" href="#/lesson/' + esc(item.id) + '" aria-keyshortcuts="Escape">' + BACK_ICON + 'Back to lesson</a>' +
             '<span class="key-hint">Enter for questions · Esc to go back</span>' +
           '</div>' +
         '</article>' +
@@ -609,8 +610,8 @@
     var passageLookupAttr = current.id === "bas-alphabet-6" ? "" : ' data-gl-lookup="all"';
     var passage = current.passage ? '<div class="passage"' + passageLookupAttr + '><span class="passage-label">Read the passage</span>' + prose(current.passage) + '</div>' : "";
     var backLink = item.review
-      ? '<a class="ghost" href="#/">Back to home</a>'
-      : '<a class="ghost" href="#/lesson/' + esc(item.id) + '">Back to lesson</a>';
+      ? '<a class="ghost btn-back" href="#/">' + BACK_ICON + 'Back to home</a>'
+      : '<a class="ghost btn-back" href="#/lesson/' + esc(item.id) + '">' + BACK_ICON + 'Back to lesson</a>';
     var actions;
     if (!submitted) {
       var hint = current.type === "translate" ? "Ctrl/⌘ + Enter to check" :
@@ -660,7 +661,7 @@
         '<p>A review queue lives only for the length of one sitting, so a reload or a new tab starts over. Nothing was lost: your lesson progress and schedule are saved.</p>' +
         '<div class="button-row" style="justify-content:center;margin-top:16px">' +
           '<button class="primary" type="button" data-action="start-review">Start a new review</button>' +
-          '<a class="ghost" href="#/">Home</a>' +
+          '<a class="ghost btn-back" href="#/">' + BACK_ICON + 'Back to home</a>' +
         '</div>' +
       '</div>'
     );
@@ -721,7 +722,7 @@
           (rows ? '<div class="breakdown">' + rows + '</div>' : "") +
           '<div class="button-row" style="justify-content:center;margin-top:22px">' +
             '<button class="primary" type="button" data-action="start-review" aria-keyshortcuts="r">Another review<kbd class="keycap" aria-hidden="true">R</kbd></button>' +
-            '<a class="ghost" href="#/" aria-keyshortcuts="h">Home<kbd class="keycap" aria-hidden="true">H</kbd></a>' +
+            '<a class="ghost btn-back" href="#/" aria-keyshortcuts="h">' + BACK_ICON + 'Home<kbd class="keycap" aria-hidden="true">H</kbd></a>' +
           '</div>' +
         '</section>' +
         '<p class="muted" style="text-align:center;margin-top:16px">A lesson advances only when every question asked from it was answered correctly. Lessons with no schedule yet stay in your normal rotation until a full 10/10 lesson run.</p>' +
@@ -783,7 +784,7 @@
             (next ? '<a class="primary" href="#/lesson/' + esc(next.id) + '" aria-keyshortcuts="n" title="Next: ' + esc(next.title) + '">Next concept<kbd class="keycap" aria-hidden="true">N</kbd></a>' : "") +
             '<button class="' + (next ? "secondary" : "primary") + '" type="button" data-action="retry-lesson" data-concept="' + esc(item.id) + '" aria-keyshortcuts="r">' + (hasScore ? "Retry lesson" : "Start lesson") + '<kbd class="keycap" aria-hidden="true">R</kbd></button>' +
             '<a class="secondary" href="#/lesson/' + esc(item.id) + '" aria-keyshortcuts="Escape">Review notes<kbd class="keycap" aria-hidden="true">Esc</kbd></a>' +
-            '<a class="ghost" href="#/" aria-keyshortcuts="h">Home<kbd class="keycap" aria-hidden="true">H</kbd></a>' +
+            '<a class="ghost btn-back" href="#/" aria-keyshortcuts="h">' + BACK_ICON + 'Home<kbd class="keycap" aria-hidden="true">H</kbd></a>' +
           '</div>' +
         '</section>' +
       '</div>'
@@ -978,7 +979,7 @@
       '<header class="grammar-chapter-head">' +
         '<h1>' + inlineFormat(chapter.title) + '</h1>' +
         '<p class="lead">' + inlineFormat(chapter.lead) + '</p>' +
-        '<div class="button-row"><a class="ghost" href="#/grammar">All chapters</a></div>' +
+        '<div class="button-row"><a class="secondary btn-back" href="#/grammar">' + BACK_ICON + 'All chapters</a></div>' +
       '</header>' +
       '<div class="grammar-layout">' +
         '<aside class="grammar-toc"><h2>Chapters</h2><nav>' + nav + '</nav><h2 class="grammar-toc-sub">Tables</h2><nav><a href="#/reference">Quick reference</a></nav>' + localToc + '</aside>' +
@@ -1231,7 +1232,7 @@
         '<h1 style="font-size:clamp(32px,4vw,46px);margin:0 0 8px">Word classes</h1>' +
         '<p class="reference-intro">Bonpala maps the raw class codes from <a href="https://github.com/Globasa-Team/cdn-files/blob/main/api2/word-list.csv" target="_blank" rel="noopener noreferrer"><code>word-list.csv</code></a> into clear dictionary labels and full grammatical names. Each row below shows the short class code (with its raw CSV code), its full name, and how it works in Globasa.</p>' +
         '<div class="button-row" style="margin-top:14px">' +
-          '<a class="ghost" href="#/dictionary">Back to Dictionary</a>' +
+          '<a class="secondary btn-back" href="#/dictionary">' + BACK_ICON + 'Back to Dictionary</a>' +
         '</div>' +
       '</header>' +
       '<div class="class-guide-toolbar">' +
@@ -1434,7 +1435,7 @@
       '<div class="crumbs"><a href="#/grammar">Grammar</a><span class="sep">/</span><span>Quick reference</span></div>' +
       '<h1 style="font-size:clamp(32px,4vw,46px);margin:0 0 8px">Quick reference</h1>' +
       '<p class="reference-intro">Correlatives, dictionary word-class labels, relative clauses, and basic word order in one place.</p>' +
-      '<div class="button-row" style="margin-top:14px"><a class="ghost" href="#/grammar">Back to Grammar</a></div>' +
+      '<div class="button-row" style="margin-top:14px"><a class="secondary btn-back" href="#/grammar">' + BACK_ICON + 'Back to Grammar</a></div>' +
       '<h2 style="font-size:25px;margin:22px 0 10px">Table of correlatives</h2>' +
       '<div class="corr-wrap"><table class="corr-table"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
       '<div class="reference-grid">' +

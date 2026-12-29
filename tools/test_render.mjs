@@ -119,6 +119,9 @@ if (!filledClassesHtml.includes('data-action="clear-search" data-target="dict-cl
 if (!dictionaryClassesHtml.includes('<div class="crumbs"><a href="#/dictionary">Dictionary</a><span class="sep">/</span><span>Word classes</span></div>')) {
   failures.push("dictionary-classes: breadcrumb should be Dictionary / Word classes");
 }
+if (!dictionaryClassesHtml.includes('class="secondary btn-back" href="#/dictionary"') || !dictionaryClassesHtml.includes('btn-back-icon')) {
+  failures.push("dictionary-classes: standalone back button should use secondary btn-back with icon");
+}
 for (const cls of Object.keys(sandbox.window.GLOBASA_WORDS.classes)) {
   const escaped = cls
     .replace(/&/g, "&amp;")
@@ -181,6 +184,9 @@ assertNoGrammarPageRef("reference", referenceHtml);
 if (!referenceHtml.includes('<div class="crumbs"><a href="#/grammar">Grammar</a><span class="sep">/</span><span>Quick reference</span></div>')) {
   failures.push("reference: breadcrumb should be Grammar / Quick reference");
 }
+if (!referenceHtml.includes('class="secondary btn-back" href="#/grammar"') || !referenceHtml.includes('btn-back-icon')) {
+  failures.push("reference: standalone back button should use secondary btn-back with icon");
+}
 
 assertNoDashboardLabel("grammar", grammarHtml);
 assertNoGrammarPageRef("grammar", grammarHtml);
@@ -192,6 +198,9 @@ const reviewExpiredHtml = views.reviewExpired();
 const notFoundHtml = views.notFound();
 assertNoDashboardLabel("reviewExpired", reviewExpiredHtml);
 assertNoDashboardLabel("notFound", notFoundHtml);
+if (!reviewExpiredHtml.includes('class="ghost btn-back" href="#/"') || !reviewExpiredHtml.includes('btn-back-icon')) {
+  failures.push("reviewExpired: paired back button should use ghost btn-back with icon");
+}
 
 const grammarData = sandbox.window.GLOBASA_GRAMMAR;
 const grammarChapterIds = ["core"].concat(grammarData.sections.map((section) => section.id)).concat(["tenses", "study"]);
@@ -202,6 +211,9 @@ for (const chapterId of grammarChapterIds) {
   assertNoGrammarPageRef(`grammar/${chapterId}`, chHtml);
   if (!chHtml.includes('<div class="crumbs"><a href="#/grammar">Grammar</a><span class="sep">/</span><span>')) {
     failures.push(`grammar/${chapterId}: breadcrumb should start with Grammar`);
+  }
+  if (!chHtml.includes('class="secondary btn-back" href="#/grammar"') || !chHtml.includes('btn-back-icon')) {
+    failures.push(`grammar/${chapterId}: standalone back button should use secondary btn-back with icon`);
   }
 }
 if (!grammarHtml.includes('href="#/grammar/core"') || !grammarHtml.includes('href="#/grammar/tenses"')) {
@@ -360,6 +372,9 @@ if (views.isChallenge(curriculum.byId["read-s14-tyojan-de-bwaw"])) {
 if (!/class="concept-card [^"]*is-challenge/.test(foundationArea)) {
   failures.push("area/foundations: challenge card styling is missing");
 }
+if (!foundationArea.includes('class="secondary btn-back" href="#/"') || !foundationArea.includes('btn-back-icon')) {
+  failures.push("area/foundations: standalone back button should use secondary btn-back with icon");
+}
 if (foundationArea.includes("challenge-tag")) {
   failures.push("area/foundations: challenge chip should not be rendered");
 }
@@ -371,6 +386,9 @@ const transitiveLessonHtml = views.lesson("wc-transitive");
 const expectedTransitiveCrumb = '<div class="crumbs"><a href="#/">Home</a><span class="sep">/</span><a href="#/area/word-classes">Word categorization</a><span class="sep">/</span><span>Transitive verbs</span></div>';
 if (!transitiveLessonHtml.includes(expectedTransitiveCrumb)) {
   failures.push("lesson/wc-transitive: breadcrumb should be Home / Word categorization / Transitive verbs");
+}
+if (!transitiveLessonHtml.includes('class="ghost btn-back" href="#/" aria-keyshortcuts="Escape"') || !transitiveLessonHtml.includes('btn-back-icon')) {
+  failures.push("lesson/wc-transitive: paired back button should use ghost btn-back with icon");
 }
 if (transitiveLessonHtml.includes("10 exercises")) {
   failures.push("lesson/wc-transitive: lesson header should not show '10 exercises'");
@@ -405,6 +423,9 @@ if (!masteredResults.includes('aria-keyshortcuts="n"')) {
 if (!masteredResults.includes('aria-keyshortcuts="h"')) {
   failures.push("results: Home shortcut (H) is missing");
 }
+if (!masteredResults.includes('class="ghost btn-back" href="#/" aria-keyshortcuts="h"') || !masteredResults.includes('btn-back-icon')) {
+  failures.push("results: paired back button should use ghost btn-back with icon");
+}
 assertNoDashboardLabel("results/mastered", masteredResults);
 if (!masteredResults.includes(`<a href="#/area/${firstConcept.area}">`)) {
   failures.push("results: breadcrumb should include area link");
@@ -438,6 +459,9 @@ for (const concept of curriculum.concepts) {
     if (!readHtml.includes(`href="#/lesson/${concept.id}"`)) {
       failures.push(`reading/${concept.id}: missing back-to-lesson link`);
     }
+    if (!readHtml.includes(`class="ghost btn-back" href="#/lesson/${concept.id}"`) || !readHtml.includes('btn-back-icon')) {
+      failures.push(`reading/${concept.id}: paired back button should use ghost btn-back with icon`);
+    }
     const enTitleInLookup = /data-gl-lookup="[^"]*"[^>]*>[^<]*reading-title-en/.test(readHtml) ||
       /data-gl-lookup="[^"]*">[^<]*<span class="reading-title-en">/.test(readHtml);
     if (enTitleInLookup) {
@@ -454,6 +478,9 @@ for (const concept of curriculum.concepts) {
     assertNoDashboardLabel(`exercise/${exercise.id}`, exHtml);
     if (!exHtml.includes(`<a href="#/area/${concept.area}">`)) {
       failures.push(`exercise/${exercise.id}: breadcrumb should include area link`);
+    }
+    if (!exHtml.includes(`class="ghost btn-back" href="#/lesson/${concept.id}"`) || !exHtml.includes('btn-back-icon')) {
+      failures.push(`exercise/${exercise.id}: paired back button should use ghost btn-back with icon`);
     }
 
     /* Answer it wrong so the feedback branch — correct answer, diff, explanation
