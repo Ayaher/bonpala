@@ -205,6 +205,23 @@ check("theme-picker/font", fontPickerHtml);
 if (!fontPickerHtml.includes('data-action="select-font"') || !fontPickerHtml.includes('data-form="custom-font"')) {
   failures.push("theme-picker/font: preset buttons or custom font form missing");
 }
+const fontGridUnlockedHtml = views.fontGrid("default", "");
+check("font-grid/default", fontGridUnlockedHtml);
+if (!fontGridUnlockedHtml.includes('class="secondary font-custom-apply"') ||
+  fontGridUnlockedHtml.includes("is-locked") ||
+  fontGridUnlockedHtml.includes("readonly")) {
+  failures.push("font-grid/default: unlocked state should show editable input and Use local button");
+}
+const fontGridLockedHtml = views.fontGrid("custom", "Roboto Mono");
+check("font-grid/custom", fontGridLockedHtml);
+if (!fontGridLockedHtml.includes("font-custom-field is-locked") ||
+  !fontGridLockedHtml.includes("readonly") ||
+  !fontGridLockedHtml.includes("font-local-badge") ||
+  !fontGridLockedHtml.includes('value="Roboto Mono"') ||
+  !fontGridLockedHtml.includes('data-action="clear-custom-font"') ||
+  fontGridLockedHtml.includes("font-custom-apply")) {
+  failures.push("font-grid/custom: locked local font state is missing expected badge, readonly input, or clear control");
+}
 
 for (const area of curriculum.areas) {
   const areaHtml = views.areaPage(area.id);

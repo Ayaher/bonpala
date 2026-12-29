@@ -1460,22 +1460,43 @@
     var presetButtons = Fonts.FONTS.map(function (font) {
       return fontPresetHtml(font, !isCustom && active.id === font.id);
     }).join("");
-    var inputValue = Fonts.sanitizeCustomName(customFontName);
+    var customFormHtml = isCustom ? (
+      '<form class="font-custom-form is-locked" data-form="custom-font">' +
+        '<div class="font-custom-field is-locked">' +
+          '<span class="font-local-badge">Local</span>' +
+          '<input class="font-custom-input" type="text" name="customFont"' +
+            ' value="' + esc(active.customName) + '"' +
+            ' readonly aria-readonly="true"' +
+            ' aria-label="Active local font">' +
+          '<button class="font-custom-clear" type="button" data-action="clear-custom-font"' +
+            ' aria-label="Clear local font and restore Editorial"' +
+            ' title="Clear local font (restores Editorial)">×</button>' +
+        '</div>' +
+      '</form>' +
+      '<p class="font-custom-note">Using a local font from this device. Clear it to return to Editorial.</p>'
+    ) : (
+      '<form class="font-custom-form" data-form="custom-font">' +
+        '<div class="font-custom-field">' +
+          '<input class="font-custom-input" type="text" name="customFont"' +
+            ' value=""' +
+            ' placeholder="Local font (e.g. Roboto Mono, OpenDyslexic)…"' +
+            ' autocomplete="off" spellcheck="false" maxlength="64"' +
+            ' aria-label="Custom local font name">' +
+          '<button class="font-custom-clear" type="button" data-action="clear-custom-font"' +
+            ' aria-label="Clear local font input"' +
+            ' title="Clear" hidden>×</button>' +
+        '</div>' +
+        '<button class="secondary font-custom-apply" type="submit">Use local</button>' +
+      '</form>' +
+      '<p class="font-custom-note">Uses any font already installed on this device (stays 100% offline).</p>'
+    );
 
     return (
       '<div class="theme-controls-top">' +
         '<span class="theme-active-summary">' + esc(summary) + '</span>' +
       '</div>' +
       '<div class="font-grid">' + presetButtons + '</div>' +
-      '<form class="font-custom-form" data-form="custom-font">' +
-        '<input class="font-custom-input" type="text" name="customFont"' +
-          ' value="' + esc(inputValue) + '"' +
-          ' placeholder="Local font (e.g. Roboto Mono, OpenDyslexic)…"' +
-          ' autocomplete="off" spellcheck="false" maxlength="64"' +
-          ' aria-label="Custom local font name">' +
-        '<button class="secondary font-custom-apply' + (isCustom ? " is-active" : "") + '" type="submit">Use local</button>' +
-      '</form>' +
-      '<p class="font-custom-note">Uses any font already installed on this device (stays 100% offline).</p>'
+      customFormHtml
     );
   }
 

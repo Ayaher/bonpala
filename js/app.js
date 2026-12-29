@@ -299,6 +299,7 @@
 
   function selectFont(fontId, focusContainer) {
     if (!Fonts || !Fonts.isValid(fontId) || fontId === "custom") return;
+    if (Storage.getCustomFont()) Storage.setCustomFont("");
     Storage.setFont(fontId);
     applyFont();
     if (focusContainer) {
@@ -310,6 +311,28 @@
     }
   }
 
+  function clearCustomFont(focusContainer) {
+    if (!Fonts) return;
+    var wasCustom = Storage.getFont() === "custom" || Boolean(Storage.getCustomFont());
+    Storage.setCustomFont("");
+    if (Storage.getFont() === "custom" || (wasCustom && Storage.getFont() !== Fonts.DEFAULT_FONT)) {
+      Storage.setFont(Fonts.DEFAULT_FONT);
+      applyFont();
+      toast("Restored Editorial font.");
+    } else if (focusContainer) {
+      var draftInput = focusContainer.querySelector(".font-custom-input");
+      if (draftInput) draftInput.value = "";
+      var draftClear = focusContainer.querySelector(".font-custom-clear");
+      if (draftClear) draftClear.hidden = true;
+    }
+    if (focusContainer) {
+      var input = focusContainer.querySelector(".font-custom-input");
+      if (input) {
+        try { input.focus({ preventScroll: true }); } catch (error) { input.focus(); }
+      }
+    }
+  }
+
   function applyCustomFont(rawName, focusContainer) {
     if (!Fonts) return;
     var clean = Fonts.sanitizeCustomName(rawName);
@@ -317,18 +340,34 @@
       Storage.setCustomFont("");
       Storage.setFont(Fonts.DEFAULT_FONT);
       applyFont();
-      toast("Restored default font.");
-    } else {
-      Storage.setCustomFont(clean);
-      Storage.setFont("custom");
-      applyFont();
-      toast('Using local font "' + clean + '".');
-    }
-    if (focusContainer) {
-      var input = focusContainer.querySelector(".font-custom-input");
-      if (input) {
-        try { input.focus({ preventScroll: true }); } catch (error) { input.focus(); }
+      toast("Restored Editorial font.");
+      if (focusContainer) {
+        var emptyInput = focusContainer.querySelector(".font-custom-input");
+        if (emptyInput) {
+          try { emptyInput.focus({ preventScroll: true }); } catch (error) { emptyInput.focus(); }
+        }
       }
+      return;
+    }
+    Storage.setCustomFont(clean);
+    Storage.setFont("custom");
+    applyFont();
+    toast('Using local font "' + clean + '".');
+    if (focusContainer) {
+      var clearBtn = focusContainer.querySelector(".font-custom-clear");
+      if (clearBtn) {
+        try { clearBtn.focus({ preventScroll: true }); } catch (error) { clearBtn.focus(); }
+      }
+    }
+  }
+
+  function handleCustomFontInput(inputEl, focusContainer) {
+    if (!inputEl || inputEl.readOnly) return;
+    var field = inputEl.closest ? inputEl.closest(".font-custom-field") : null;
+    var clearBtn = field ? field.querySelector(".font-custom-clear") : null;
+    if (clearBtn) clearBtn.hidden = !inputEl.value.length;
+    if (!inputEl.value.trim() && Storage.getFont() === "custom") {
+      clearCustomFont(focusContainer);
     }
   }
 
@@ -885,6 +924,8 @@
       selectTheme(button.getAttribute("data-theme-id"), document.getElementById("settings-theme-host"));
     } else if (action === "select-font") {
       selectFont(button.getAttribute("data-font-id"), document.getElementById("settings-font-host"));
+    } else if (action === "clear-custom-font") {
+      clearCustomFont(document.getElementById("settings-font-host"));
     } else if (action === "reset-progress") {
       if (window.confirm("Reset every lesson score and completed exercise? This cannot be undone.")) {
         Storage.reset();
@@ -908,6 +949,8 @@
       State.reader.text = event.target.value;
       if (TextReader) TextReader.saveDraft(State.reader.text);
       updateReaderMeta();
+    } else if (event.target && event.target.classList && event.target.classList.contains("font-custom-input")) {
+      handleCustomFontInput(event.target, document.getElementById("settings-font-host"));
     }
   });
 
@@ -1132,6 +1175,15 @@
       var fontBtn = event.target.closest('[data-action="select-font"]');
       if (fontBtn) {
         selectFont(fontBtn.getAttribute("data-font-id"), themePickerEl);
+        return;
+      }
+      if (event.target.closest('[data-action="clear-custom-font"]')) {
+        clearCustomFont(themePickerEl);
+      }
+    });
+    themePickerEl.addEventListener("input", function (event) {
+      if (event.target && event.target.classList && event.target.classList.contains("font-custom-input")) {
+        handleCustomFontInput(event.target, themePickerEl);
       }
     });
     themePickerEl.addEventListener("submit", function (event) {

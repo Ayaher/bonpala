@@ -2255,32 +2255,98 @@ code .gl { font-family: inherit; font-size: inherit; font-style: inherit; }
   gap: 8px;
   margin-top: 12px;
 }
-.font-custom-input {
+.font-custom-field {
+  position: relative;
   flex: 1;
   min-width: 0;
-  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--line-strong);
   background: var(--bg-elevated);
+  padding: 0 6px 0 12px;
+  transition: border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+.font-custom-field:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.font-custom-field.is-locked {
+  border: 1.5px solid var(--accent);
+  background: var(--accent-soft);
+  padding: 4px 6px 4px 10px;
+}
+.font-custom-field.is-locked:focus-within {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.font-local-badge {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent, var(--bg-elevated));
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.font-custom-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
   color: var(--ink);
   font-family: var(--sans);
   font-size: 13px;
 }
 .font-custom-input:focus {
   outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.font-custom-field.is-locked .font-custom-input {
+  padding: 4px 0;
+  color: var(--accent-strong);
+  font-weight: 700;
+  cursor: default;
+}
+.font-custom-clear[hidden] { display: none; }
+.font-custom-clear {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.font-custom-clear:hover {
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  color: var(--ink);
+}
+.font-custom-field.is-locked .font-custom-clear {
+  color: var(--accent-strong);
+}
+.font-custom-field.is-locked .font-custom-clear:hover {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.font-custom-clear:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }
 .font-custom-apply {
   min-height: 36px;
   padding: 7px 13px;
   font-size: 12.5px;
   white-space: nowrap;
-}
-.font-custom-apply.is-active {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent-strong);
 }
 .font-custom-note {
   margin-top: 6px;
