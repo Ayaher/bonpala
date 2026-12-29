@@ -1414,7 +1414,7 @@ When you add a Globasa gloss to English copy, add the markers in the same edit. 
 
 ### 16.2 Multi-theme system (architecture & how to add a theme)
 
-Bonpala ships 12 preset themes (6 light, 6 dark) plus `"auto"` (follow OS `prefers-color-scheme`), selectable from either the topbar quick-picker (`#theme-toggle` → `#theme-picker`) or **Settings → Appearance** (`#settings-appearance`).
+Bonpala ships 12 preset themes (6 light, 6 dark), selectable from either the topbar quick-picker (`#theme-toggle` → `#theme-picker`) or **Settings → Appearance** (`#settings-appearance`). `"auto"` is used only as an implicit initial default on first access (resolving to `light`/Parchment on light OS and `dark`/Forest on dark OS) and is not rendered as a button in the UI.
 
 #### Two-attribute contract on `<html>`
 
@@ -1431,7 +1431,7 @@ Separating palette from polarity means adding a new light or dark theme automati
 
 - **[js/themes.js](./js/themes.js)** (`window.GlobasaThemes`) is the single registry of theme metadata (`id`, `name`, `scheme`, `metaColor`, `preview`). It also provides `get(id)`, `isValid(id)`, `listByScheme(scheme)`, and `resolve(setting, prefersDark)`.
 - **Persistence & cloud sync:** `state.settings.theme` in `localStorage` (`globasa.progress.v1`) stores `"auto"` or any valid preset ID and syncs automatically to Firestore without a schema bump. `Storage.setTheme()` validates against `GlobasaThemes.isValid()`, falling back to `"auto"` on unknown values. On sign-in, `handleAuthState()` calls `applyTheme()` after `Storage.initCloudSync()` resolves so a cloud-synced theme applies immediately.
-- **Shared renderer:** `Views.themeGrid(activeSetting, resolvedTheme)` renders the **System (Auto)** button and both swatch grids (**Light** / **Dark**). It powers both `#settings-theme-host` (in `#/settings`) and `Views.themePicker(...)` (inside `#theme-picker`).
+- **Shared renderer:** `Views.themeGrid(activeSetting, resolvedTheme)` renders the active-theme summary and both swatch grids (**Light** / **Dark**), highlighting whichever resolved preset is active (no explicit System/Auto button). It powers both `#settings-theme-host` (in `#/settings`) and `Views.themePicker(...)` (inside `#theme-picker`).
 - **Chrome placement:** `<aside id="theme-picker">` lives **outside** `<header id="topbar">` in [index.html](./index.html). On mobile (`<= 700px`), `#topbar` becomes a transformed slide-over drawer, and placing a `position: fixed` popover inside a transformed ancestor would trap its positioning and clip it.
 - **Default IDs stay stable:** The original light and dark themes keep IDs `"light"` (*Parchment*, defined on `:root`) and `"dark"` (*Forest*, defined on `[data-theme="dark"]`) so `"auto"` mode and legacy saved states remain 100% compatible.
 

@@ -1394,23 +1394,17 @@
   function themeGrid(activeSetting, resolvedTheme) {
     var Themes = window.GlobasaThemes;
     if (!Themes) return "";
-    var isAuto = activeSetting === "auto";
     var active = resolvedTheme || Themes.resolve(activeSetting, false);
-    var summary = isAuto ? "System · " + active.name : "Active: " + active.name;
+    var summary = "Active: " + active.name;
     var lightSwatches = Themes.listByScheme("light").map(function (theme) {
-      return themeSwatchHtml(theme, !isAuto && active.id === theme.id);
+      return themeSwatchHtml(theme, active.id === theme.id);
     }).join("");
     var darkSwatches = Themes.listByScheme("dark").map(function (theme) {
-      return themeSwatchHtml(theme, !isAuto && active.id === theme.id);
+      return themeSwatchHtml(theme, active.id === theme.id);
     }).join("");
 
     return (
       '<div class="theme-controls-top">' +
-        '<button class="theme-auto-btn' + (isAuto ? " is-active" : "") + '" type="button"' +
-          ' data-action="select-theme" data-theme-id="auto"' +
-          ' aria-pressed="' + (isAuto ? "true" : "false") + '">' +
-          '<span>System (Auto)</span>' +
-        '</button>' +
         '<span class="theme-active-summary">' + esc(summary) + '</span>' +
       '</div>' +
       '<div class="theme-group">' +
@@ -1520,7 +1514,7 @@
         '</section>' +
         '<section class="panel" id="settings-appearance">' +
           '<h2>Appearance</h2>' +
-          '<p>Choose a colour theme for the whole app, or follow your device setting.</p>' +
+          '<p>Choose a colour theme for the whole app.</p>' +
           '<div id="settings-theme-host">' + themeGrid(activeThemeSetting, resolvedTheme) + '</div>' +
           '<div class="settings-subsection">' +
             '<h3>Font family</h3>' +

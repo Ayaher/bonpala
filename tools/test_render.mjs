@@ -165,10 +165,12 @@ if (views.grammarChapterTitle("tenses") !== "Verb tenses, without conjugation") 
 if (!settingsHtml.includes('id="dynamic-toggle"') ||
   !settingsHtml.includes('id="settings-appearance"') ||
   !settingsHtml.includes('data-action="select-theme"') ||
-  !settingsHtml.includes('data-theme-id="auto"') ||
   !settingsHtml.includes('data-action="reset-progress"') ||
   !settingsHtml.includes('data-action="sign-out"')) {
   failures.push("settings: practice, appearance, progress, or sign-out control is missing");
+}
+if (settingsHtml.includes('data-theme-id="auto"') || settingsHtml.includes("theme-auto-btn")) {
+  failures.push("settings: System (Auto) button must not be rendered");
 }
 const themes = sandbox.window.GlobasaThemes;
 for (const theme of themes.THEMES) {
@@ -180,6 +182,12 @@ const themePickerHtml = views.themePicker("auto", themes.get("light"));
 check("theme-picker", themePickerHtml);
 if (!themePickerHtml.includes('id="theme-picker-title"') || !themePickerHtml.includes('id="theme-picker-close"')) {
   failures.push("theme-picker: header or close control is missing");
+}
+if (themePickerHtml.includes('data-theme-id="auto"') || themePickerHtml.includes("theme-auto-btn")) {
+  failures.push("theme-picker: System (Auto) button must not be rendered");
+}
+if (!/<button class="theme-swatch is-active"[^>]*data-theme-id="light"/.test(themePickerHtml)) {
+  failures.push("theme-picker: auto-resolved light theme should highlight the Parchment swatch");
 }
 const fonts = sandbox.window.GlobasaFonts;
 if (!settingsHtml.includes('id="settings-font-host"') ||
