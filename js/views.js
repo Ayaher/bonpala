@@ -365,26 +365,18 @@
         '</div>' +
       '</section>';
 
+    var nextLabel = done >= concepts.length ? "Revisit" : "Next";
+
     return (
       '<section class="hero">' +
-        '<div>' +
+        '<div class="hero-copy">' +
           '<h1>Practise <em>Globasa</em></h1>' +
-          '<p class="lead">Short 10-question lessons covering grammar, vocabulary, and short stories. Read passages, translate both ways, and fill in missing words.</p>' +
-          '<div class="hero-actions">' +
-            '<a class="primary" href="#/lesson/' + esc(startConcept.id) + '">' + (answered ? "Continue learning" : "Start learning") + '</a>' +
-          '</div>' +
+          '<p class="lead">Ten-question lessons in grammar, vocabulary, and short stories. Read passages, translate both ways, and complete sentences.</p>' +
         '</div>' +
-        '<aside class="hero-art" aria-label="How lessons work">' +
-          '<h2>How lessons work</h2>' +
-          '<p>10 questions per lesson, shuffled on each try.</p>' +
-          '<div class="hero-art-list">' +
-            '<div class="hero-art-item"><span class="dot"></span><div><strong>Reading</strong><span>Choose the meaning that matches a short passage.</span></div></div>' +
-            '<div class="hero-art-item"><span class="dot"></span><div><strong>Translation</strong><span>Translate between English and Globasa.</span></div></div>' +
-            '<div class="hero-art-item"><span class="dot"></span><div><strong>Fill in the blank</strong><span>Type the missing word to match the English line.</span></div></div>' +
-            '<div class="hero-art-item"><span class="dot"></span><div><strong>Explanations</strong><span>See why an answer is right or wrong after each question.</span></div></div>' +
-            '<div class="hero-art-item"><span class="dot"></span><div><strong>Best score kept</strong><span>Retry any lesson as often as you like.</span></div></div>' +
-          '</div>' +
-        '</aside>' +
+        '<div class="hero-side">' +
+          '<a class="primary" href="#/lesson/' + esc(startConcept.id) + '">' + (answered ? "Continue learning" : "Start learning") + '</a>' +
+          '<span class="hero-next">' + esc(nextLabel) + ': <strong>' + esc(startConcept.title) + '</strong></span>' +
+        '</div>' +
       '</section>' +
       '<section class="stats-grid" aria-label="Progress summary">' +
         statCard({ label: "Lessons complete", value: done, total: concepts.length, tone: "lessons", icon: "book" }) +
