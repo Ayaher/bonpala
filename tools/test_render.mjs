@@ -254,6 +254,16 @@ for (const subtitle of [
     failures.push(`settings: removed subtitle still present — "${subtitle}"`);
   }
 }
+if (!settingsHtml.includes('id="settings-reset-appearance"') ||
+  !settingsHtml.includes('data-action="reset-appearance"')) {
+  failures.push("settings: reset appearance button is missing");
+}
+if (!/<button class="theme-picker-reset"[^>]*data-action="reset-appearance" disabled>/.test(themePickerHtml)) {
+  failures.push("theme-picker: reset button should be disabled when all appearance settings are default");
+}
+if (!/<button class="theme-picker-reset"[^>]*data-action="reset-appearance">/.test(bgPickerHtml)) {
+  failures.push("theme-picker/background: reset button should be enabled when background is non-default");
+}
 const pThemeIdx = themePickerHtml.indexOf('data-tab="theme"');
 const pBgIdx = themePickerHtml.indexOf('data-tab="background"');
 const pFontIdx = themePickerHtml.indexOf('data-tab="font"');

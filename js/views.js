@@ -1410,9 +1410,17 @@
     );
   }
 
+  function isDefaultAppearance(themeSetting, fontSetting, customFont, bgSetting) {
+    return (themeSetting || "auto") === "auto" &&
+      (fontSetting || "default") === "default" &&
+      !customFont &&
+      (bgSetting || "empty") === "empty";
+  }
+
   function themePicker(activeSetting, resolvedTheme, options) {
     var opts = options || {};
     var tab = opts.tab === "font" ? "font" : opts.tab === "background" ? "background" : "theme";
+    var atDefault = isDefaultAppearance(activeSetting, opts.font, opts.customFont, opts.background);
     var bodyHtml = tab === "font" ?
       fontGrid(opts.font || "default", opts.customFont || "") :
       tab === "background" ?
@@ -1422,7 +1430,10 @@
     return (
       '<div class="theme-picker-head">' +
         '<h2 id="theme-picker-title">Appearance</h2>' +
-        '<button class="theme-picker-close" id="theme-picker-close" type="button" aria-label="Close appearance picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>' +
+        '<div class="theme-picker-head-actions">' +
+          '<button class="theme-picker-reset" type="button" data-action="reset-appearance"' + (atDefault ? " disabled" : "") + '>Reset</button>' +
+          '<button class="theme-picker-close" id="theme-picker-close" type="button" aria-label="Close appearance picker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>' +
+        '</div>' +
       '</div>' +
       '<div class="theme-picker-tabs" role="tablist" aria-label="Appearance options">' +
         '<button class="theme-picker-tab' + (tab === "theme" ? " is-active" : "") + '" type="button" role="tab"' +
@@ -1534,6 +1545,7 @@
     var activeFont = window.GlobasaStorage.getFont ? window.GlobasaStorage.getFont() : "default";
     var customFont = window.GlobasaStorage.getCustomFont ? window.GlobasaStorage.getCustomFont() : "";
     var activeBg = window.GlobasaStorage.getBackground ? window.GlobasaStorage.getBackground() : "empty";
+    var appearanceDefault = isDefaultAppearance(activeThemeSetting, activeFont, customFont, activeBg);
     return (
       '<header class="lesson-header settings-header">' +
         '<h1>Settings</h1>' +
@@ -1571,6 +1583,11 @@
           '<div class="settings-subsection">' +
             '<h3>Background</h3>' +
             '<div id="settings-bg-host">' + backgroundGrid(activeBg) + '</div>' +
+          '</div>' +
+          '<div class="settings-subsection settings-appearance-foot">' +
+            '<div class="settings-actions">' +
+              '<button class="secondary" id="settings-reset-appearance" type="button" data-action="reset-appearance"' + (appearanceDefault ? " disabled" : "") + '>Reset appearance</button>' +
+            '</div>' +
           '</div>' +
         '</section>' +
         '<section class="panel">' +

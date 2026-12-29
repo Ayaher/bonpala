@@ -103,6 +103,24 @@ const legacyWin = makeSandbox({
 });
 check("legacy state defaults background to empty", legacyWin.GlobasaStorage.getBackground() === "empty");
 
+/* 2b. resetAppearance resets only appearance settings */
+const resetWin = makeSandbox({
+  "globasa.progress.v1": JSON.stringify({
+    version: 1,
+    concepts: { "syn-svo": { bestScore: 9, lastScore: 9, runs: 1, answers: {} } },
+    lastConcept: "syn-svo",
+    settings: { theme: "nord", font: "custom", customFont: "Fira Code", background: "hexagons", wordLookup: false }
+  })
+});
+resetWin.GlobasaStorage.resetAppearance();
+check("resetAppearance resets theme -> auto", resetWin.GlobasaStorage.getTheme() === "auto");
+check("resetAppearance resets font -> default", resetWin.GlobasaStorage.getFont() === "default");
+check("resetAppearance clears customFont", resetWin.GlobasaStorage.getCustomFont() === "");
+check("resetAppearance resets background -> empty", resetWin.GlobasaStorage.getBackground() === "empty");
+check("resetAppearance preserves wordLookup", resetWin.GlobasaStorage.getWordLookup() === false);
+check("resetAppearance preserves lesson progress", resetWin.GlobasaStorage.getConcept("syn-svo").bestScore === 9);
+check("resetAppearance preserves lastConcept", resetWin.GlobasaStorage.getState().lastConcept === "syn-svo");
+
 /* 3. CSS parity & offline guard */
 const css = fs.readFileSync("css/styles.css", "utf8");
 const rootTokens = parseTokenBlock(css, /(?:^|\n):root\s*\{([^}]*)\}/);

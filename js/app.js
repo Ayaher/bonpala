@@ -251,6 +251,16 @@
     });
   }
 
+  function syncAppearanceResetState() {
+    var btn = document.getElementById("settings-reset-appearance");
+    if (!btn) return;
+    var atDefault = Storage.getTheme() === "auto" &&
+      Storage.getFont() === "default" &&
+      !Storage.getCustomFont() &&
+      Storage.getBackground() === "empty";
+    btn.disabled = atDefault;
+  }
+
   function syncThemePickerUI(info) {
     if (themePickerEl && State.themePickerOpen && State.themePickerTab === "theme") {
       renderThemePicker();
@@ -259,6 +269,7 @@
     if (settingsHost) {
       settingsHost.innerHTML = Views.themeGrid(info.setting, info.resolved);
     }
+    syncAppearanceResetState();
   }
 
   function syncFontUI(info) {
@@ -269,6 +280,7 @@
     if (settingsHost) {
       settingsHost.innerHTML = Views.fontGrid(info.setting, info.customFont);
     }
+    syncAppearanceResetState();
   }
 
   function syncBackgroundUI(info) {
@@ -279,6 +291,22 @@
     if (settingsHost) {
       settingsHost.innerHTML = Views.backgroundGrid(info.setting);
     }
+    syncAppearanceResetState();
+  }
+
+  function resetAppearance(fromPicker) {
+    Storage.resetAppearance();
+    applyTheme();
+    applyFont();
+    applyBackground();
+    if (fromPicker && State.themePickerOpen && themePickerEl) {
+      renderThemePicker();
+      var closeBtn = themePickerEl.querySelector("#theme-picker-close");
+      if (closeBtn) {
+        try { closeBtn.focus({ preventScroll: true }); } catch (error) { closeBtn.focus(); }
+      }
+    }
+    toast("Appearance reset to defaults.");
   }
 
   function applyTheme() {
@@ -970,6 +998,8 @@
       clearCustomFont(document.getElementById("settings-font-host"));
     } else if (action === "select-bg") {
       selectBackground(button.getAttribute("data-bg-id"), document.getElementById("settings-bg-host"));
+    } else if (action === "reset-appearance") {
+      resetAppearance(false);
     } else if (action === "reset-progress") {
       if (window.confirm("Reset every lesson score and completed exercise? This cannot be undone.")) {
         Storage.reset();
@@ -1199,6 +1229,10 @@
       event.stopPropagation();
       if (event.target.closest("#theme-picker-close")) {
         setThemePickerOpen(false, true);
+        return;
+      }
+      if (event.target.closest('[data-action="reset-appearance"]')) {
+        resetAppearance(true);
         return;
       }
       var tabBtn = event.target.closest('[data-action="picker-tab"]');

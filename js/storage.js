@@ -216,6 +216,15 @@
     write(state);
   }
 
+  function resetAppearance() {
+    var state = read();
+    state.settings.theme = "auto";
+    state.settings.font = "default";
+    state.settings.customFont = "";
+    state.settings.background = "empty";
+    write(state);
+  }
+
   function getDynamic() {
     return Boolean(read().settings.dynamic);
   }
@@ -398,6 +407,7 @@
     setCustomFont: setCustomFont,
     getBackground: getBackground,
     setBackground: setBackground,
+    resetAppearance: resetAppearance,
     getDynamic: getDynamic,
     setDynamic: setDynamic,
     getWordLookup: getWordLookup,
