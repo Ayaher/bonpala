@@ -161,7 +161,10 @@
 
   function setTheme(theme) {
     var state = read();
-    state.settings.theme = theme;
+    var valid = window.GlobasaThemes && window.GlobasaThemes.isValid ?
+      window.GlobasaThemes.isValid(theme) :
+      (typeof theme === "string" && theme.length > 0);
+    state.settings.theme = valid ? theme : "auto";
     write(state);
   }
 

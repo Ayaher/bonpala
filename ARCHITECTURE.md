@@ -66,6 +66,7 @@ node tools/test_render.mjs           # no authoring marker reaches the markup
 node tools/test_widget_keyboard.mjs  # mobile dictionary keyboard helper tests
 node tools/test_word_lookup.mjs      # inline Globasa word lookup tests
 node tools/test_text_reader.mjs      # Reader tokenizer, affix fallback & HTML tests
+node tools/test_themes.mjs           # multi-theme registry, CSS parity & WCAG contrast tests
 ```
 
 ---
@@ -86,6 +87,7 @@ index.html
   ├── js/normalize.js                exact answer normalization contract
   ├── js/diff.js                     word/character diff for wrong translations
   ├── js/storage.js                  local cache + Firestore sync layer
+  ├── js/themes.js                   multi-theme registry (12 presets: 6 light, 6 dark)
   ├── js/exercise-engine.js          answer evaluation + in-memory lesson sessions
   ├── js/review.js                   spaced-repetition scheduler
   ├── js/word-lookup.js              inline Globasa word lookup popup (and forced/derived lookup)
@@ -111,6 +113,7 @@ js/firebase-config.js
 js/normalize.js
 js/diff.js
 js/storage.js
+js/themes.js
 js/exercise-engine.js
 js/review.js
 js/word-lookup.js
@@ -132,6 +135,7 @@ js/app.js
 | `window.GlobasaNormalize` | `js/normalize.js` | Lowercase/punctuation/space normalization |
 | `window.GlobasaDiff` | `js/diff.js` | Word/character diff and closest-answer selection |
 | `window.GlobasaStorage` | `js/storage.js` | Progress cache + cloud sync API |
+| `window.GlobasaThemes` | `js/themes.js` | Multi-theme registry, validation, and resolution |
 | `window.GlobasaEngine` | `js/exercise-engine.js` | Per-type evaluation and session scoring |
 | `window.GlobasaReview` | `js/review.js` | Spaced-review states, queue building, ladder updates |
 | `window.GlobasaViews` | `js/views.js` | Screen rendering functions |
@@ -161,6 +165,7 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [js/diff.js](./js/diff.js) | Diff for wrong translations | Yes, with `tools/test_diff.mjs` updated |
 | [js/firebase-config.js](./js/firebase-config.js) | Firebase placeholders and service wrapper | Yes |
 | [js/storage.js](./js/storage.js) | Progress schema, local cache, and cloud sync | Yes, with migration care |
+| [js/themes.js](./js/themes.js) | Multi-theme registry (12 presets: 6 light, 6 dark), validation, and resolution | Yes, with `tools/test_themes.mjs` updated |
 | [js/exercise-engine.js](./js/exercise-engine.js) | Evaluation and scoring | Yes |
 | [js/review.js](./js/review.js) | Spaced-review scheduling | Yes, with `tools/test_review.mjs` updated |
 | [js/views.js](./js/views.js) | HTML for every screen | Yes |
@@ -181,6 +186,7 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [tools/test_render.mjs](./tools/test_render.mjs) | Marker-leak tests for every screen | Yes |
 | [tools/test_widget_keyboard.mjs](./tools/test_widget_keyboard.mjs) | Mobile dictionary keyboard helper tests | Yes |
 | [tools/test_word_lookup.mjs](./tools/test_word_lookup.mjs) | Inline word lookup indexing, tokenization, and default-setting tests | Yes |
+| [tools/test_themes.mjs](./tools/test_themes.mjs) | Multi-theme registry, CSS token parity, preview sync, WCAG contrast, and polarity hygiene tests | Yes |
 
 Source material under `resources/` (git-ignored; see `resources/index.md`):
 
@@ -914,7 +920,7 @@ API:
 | `finishLesson(conceptId, score, total)` | Update last/best score, run count |
 | `setLastConcept(id)` | Set continue-card target |
 | `setReview(id, review)` | Write the spaced-review schedule for a lesson |
-| `getTheme()` / `setTheme(theme)` | `auto`, `light`, `dark` |
+| `getTheme()` / `setTheme(theme)` | `"auto"` or any registered preset ID in `window.GlobasaThemes` (e.g. `"light"`, `"paper"`, `"rose-dawn"`, `"solarized-light"`, `"matcha"`, `"gruvbox-light"`, `"dark"`, `"nord"`, `"gruvbox"`, `"catppuccin"`, `"midnight"`, `"bouquet"`) |
 | `getDynamic()` / `setDynamic(on)` | Toggle dynamic question variants (default `false`) |
 | `getWordLookup()` / `setWordLookup(on)` | Toggle inline Globasa word lookup (default `true`) |
 | `reset()` | Clear all progress and reset settings to defaults |
@@ -1334,12 +1340,12 @@ The dictionary view intentionally renders only 80 rows at a time. Keep the "Show
 
 All styling is in [css/styles.css](./css/styles.css). There are no external fonts or icon packs. Firebase SDK scripts load from `gstatic` CDN when auth/sync is enabled.
 
-- Design tokens are at the top of the file (`--bg`, `--ink`, `--accent`, `--gold`, `--danger`, `--success`, `--radius`, `--shadow`, etc.).
-- Dark mode is implemented with `[data-theme="dark"]` overrides. The theme is set on `<html>` by `applyTheme()` / `toggleTheme()` in `app.js`; `Storage` persists `auto`, `light`, or `dark`.
+- Design tokens are at the top of the file (`--bg`, `--ink`, `--accent`, `--gold`, `--danger`, `--success`, `--on-accent`, `--radius`, `--shadow`, etc.).
+- Multi-theme support uses 12 presets (6 light, 6 dark) plus `"auto"` (system preference), driven by `js/themes.js` (`window.GlobasaThemes`), `[data-theme="<id>"]` token blocks, and `[data-color-scheme="light"|"dark"]` polarity hooks. See **§16.2** below.
 - Layout is CSS Grid with breakpoints at `980px` and `700px`.
 - `prefers-reduced-motion` is respected.
 - On the signed-out login screen the topbar hides `.main-nav`, leaving only the brand and the theme toggle. The `hidden` attribute is backed by an explicit `display: none` rule because `.main-nav` sets its own `display`. On mobile (`<= 700px`), `.topbar` becomes a left-side slide-over drawer toggled by `#menu-toggle`.
-- Main components: `.topbar`, `.menu-toggle`, `.menu-backdrop`, `.sync-error-popup`, `.hero`, `.stats-grid`, `.stat`, `.stat--lessons`, `.stat--exercises`, `.stat--perfect`, `.stat-art`, `.stat-value`, `.stat-total`, `.stat-suffix`, `.stat-label`, `.stat-meter`, `.stat-meter-fill`, `.continue-card`, `.area-index`, `.area-track`, `.slot-strip`, `.slot`, `.slot-legend`, `.area-hero`, `.concept-grid`, `.concept-card`, `.progress-score`, `.lesson-header`, `.lesson-grid`, `.panel`, `.settings-grid`, `.settings-actions`, `.grammar-index`, `.grammar-chapter-card`, `.grammar-chapter-head`, `.grammar-chapter-nav`, `.exercise-card`, `.options`, `.option`, `.option-key`, `.feedback`, `.results-card`, `.score-ring`, `.dict-table`, `.corr-table`, `.word-lookup-popup`, `.dw-keyboard`.
+- Main components: `.topbar`, `.menu-toggle`, `.menu-backdrop`, `.theme-picker`, `.theme-grid`, `.theme-swatch`, `.sync-error-popup`, `.hero`, `.stats-grid`, `.stat`, `.stat--lessons`, `.stat--exercises`, `.stat--perfect`, `.stat-art`, `.stat-value`, `.stat-total`, `.stat-suffix`, `.stat-label`, `.stat-meter`, `.stat-meter-fill`, `.continue-card`, `.area-index`, `.area-track`, `.slot-strip`, `.slot`, `.slot-legend`, `.area-hero`, `.concept-grid`, `.concept-card`, `.progress-score`, `.lesson-header`, `.lesson-grid`, `.panel`, `.settings-grid`, `.settings-actions`, `.grammar-index`, `.grammar-chapter-card`, `.grammar-chapter-head`, `.grammar-chapter-nav`, `.exercise-card`, `.options`, `.option`, `.option-key`, `.feedback`, `.results-card`, `.score-ring`, `.dict-table`, `.corr-table`, `.word-lookup-popup`, `.dw-keyboard`.
 - Dashboard stats: `statCard({ label, value, total, suffix, tone, icon })` in [js/views.js](./js/views.js) renders `value/total` plus a decorative `role="progressbar"` meter (with `aria-valuemin/max/now`); `.stat-label` already names the card, so the bar needs no extra text and shows no percentage. Each tone sets `--stat-accent` / `--stat-soft`, which tint the card background, border, total, label and meter fill:
   - `lessons` → `--accent` (teal), icon `book`
   - `exercises` → `--gold`, icon `check`
@@ -1348,7 +1354,7 @@ All styling is in [css/styles.css](./css/styles.css). There are no external font
 - The dashboard renders one compact `.area-track` per area: its name, mastered count, and a `.slot-strip` with one `.slot` per concept. Slots are decorative (`aria-hidden`) and read `is-new`, `is-started` (diagonal stripe texture to read as unfinished), or `is-mastered` (solid green). Challenge concepts (`chal-*`) also get `is-challenge`, keeping a gold border and filling in theme gold (striped when started, solid gold gradient when mastered) rather than area or green colors. The strip uses a responsive grid and fills at least 60% of the row width (100% on narrow screens). The link's `aria-label` carries the area summary. Clicking a row opens `#/area/<id>`, rendered by `Views.areaPage()`, where each `.concept-card` is a full-card `<a>` link to `#/lesson/<id>`.
 - Concept cards (area pages) show `N of 10 answered` plus `scoreLabel(record)`, which prints `best 8/10`, `no score yet`, or `all answers correct` for a mastered lesson (the numbers are dropped because 10/10 is implied). Keep that helper as the single source of score wording.
 - Challenge styling is driven by `isChallenge()` in [js/views.js](./js/views.js), which checks the `chal-` id prefix rather than the title (some reading stories mention “challenge”). The `is-challenge` class is applied to the dashboard slot, concept card, lesson header, exercise wrap/card, and results card. Challenge chips were intentionally removed: the gold treatment and the “Challenge” title carry the meaning. CSS uses `--gold`/`--gold-soft`, so dark mode follows automatically.
-- The Settings page (`Views.settings()`) owns app-wide controls: the `#dynamic-toggle` switch, the `#word-lookup-toggle` switch, the reset-progress button, and the sign-out button. Sign-out uses the delegated `data-action="sign-out"` handler in `app.js`; the topbar keeps only navigation and the theme toggle.
+- The Settings page (`Views.settings()`) owns app-wide controls: the `#dynamic-toggle` switch, the `#word-lookup-toggle` switch, the `#settings-appearance` theme picker, the reset-progress button, and the sign-out button. Sign-out uses the delegated `data-action="sign-out"` handler in `app.js`; the topbar keeps navigation and the `#theme-toggle` quick-picker trigger.
 - Grammar and tense components: `.grammar-hero`, `.grammar-layout`, `.grammar-toc`, `.grammar-section`, `.grammar-core-card`, `.grammar-rule`, `.grammar-table`, `.study-steps`, `.tense-grid`, `.tense-card`, `.tense-marker`, `.tense-practice-card`. The print block hides navigation and the TOC.
 - Each area defines one `--area-accent` token (`.area-word-classes`, `.area-syntax`, …). It tints the concept-card background gradient, the card border (stronger on hover), and the `.area-dot`. Dark-theme overrides exist for the four areas whose accent is a dark hex (`tenses`, `foundations`, `vocabulary`, `nuances`). Without a custom rule the `--accent` fallback applies.
 - Concept-card titles are centred (`.concept-card h3 { flex: 1; text-align: center }`) so single-line and wrapped titles share one alignment; the area dot sits at the far left and the status pill at the far right.
@@ -1398,6 +1404,43 @@ Authoring rules:
 
 When you add a Globasa gloss to English copy, add the markers in the same edit. If the string is entirely Globasa, no marker is needed and adding one is a mistake.
 
+### 16.2 Multi-theme system (architecture & how to add a theme)
+
+Bonpala ships 12 preset themes (6 light, 6 dark) plus `"auto"` (follow OS `prefers-color-scheme`), selectable from either the topbar quick-picker (`#theme-toggle` → `#theme-picker`) or **Settings → Appearance** (`#settings-appearance`).
+
+#### Two-attribute contract on `<html>`
+
+`applyTheme()` in [js/app.js](./js/app.js) sets two distinct attributes on `document.documentElement`:
+
+| Attribute | Values | Responsibility |
+|---|---|---|
+| `data-theme` | Registered preset ID (`"light"`, `"paper"`, `"rose-dawn"`, `"solarized-light"`, `"matcha"`, `"gruvbox-light"`, `"dark"`, `"nord"`, `"gruvbox"`, `"catppuccin"`, `"midnight"`, `"bouquet"`) | Selects the palette token block (`--bg`, `--card`, `--ink`, `--accent`, etc.) |
+| `data-color-scheme` | `"light"` or `"dark"` | Controls polarity-dependent structural adjustments (card gradient strength, dark area-accent overrides, `.word-lookup-popup` border, `.reader-mode-btn` shadow, challenge slot sheen) and native CSS `color-scheme` |
+
+Separating palette from polarity means adding a new light or dark theme automatically inherits the right surface depth, scrollbar theme, and area-accent readability without duplicating structural CSS rules.
+
+#### Single source of truth & shared UI
+
+- **[js/themes.js](./js/themes.js)** (`window.GlobasaThemes`) is the single registry of theme metadata (`id`, `name`, `scheme`, `metaColor`, `preview`). It also provides `get(id)`, `isValid(id)`, `listByScheme(scheme)`, and `resolve(setting, prefersDark)`.
+- **Persistence & cloud sync:** `state.settings.theme` in `localStorage` (`globasa.progress.v1`) stores `"auto"` or any valid preset ID and syncs automatically to Firestore without a schema bump. `Storage.setTheme()` validates against `GlobasaThemes.isValid()`, falling back to `"auto"` on unknown values. On sign-in, `handleAuthState()` calls `applyTheme()` after `Storage.initCloudSync()` resolves so a cloud-synced theme applies immediately.
+- **Shared renderer:** `Views.themeGrid(activeSetting, resolvedTheme)` renders the **System (Auto)** button and both swatch grids (**Light** / **Dark**). It powers both `#settings-theme-host` (in `#/settings`) and `Views.themePicker(...)` (inside `#theme-picker`).
+- **Chrome placement:** `<aside id="theme-picker">` lives **outside** `<header id="topbar">` in [index.html](./index.html). On mobile (`<= 700px`), `#topbar` becomes a transformed slide-over drawer, and placing a `position: fixed` popover inside a transformed ancestor would trap its positioning and clip it.
+- **Default IDs stay stable:** The original light and dark themes keep IDs `"light"` (*Parchment*, defined on `:root`) and `"dark"` (*Forest*, defined on `[data-theme="dark"]`) so `"auto"` mode and legacy saved states remain 100% compatible.
+
+#### How to add a new theme
+
+1. **Add the CSS token block** in [css/styles.css](./css/styles.css) with all 22 required custom properties (`--bg`, `--bg-elevated`, `--card`, `--ink`, `--muted`, `--line`, `--line-strong`, `--accent`, `--accent-strong`, `--accent-soft`, `--on-accent`, `--gold`, `--gold-soft`, `--danger`, `--danger-soft`, `--success`, `--success-soft`, `--indigo`, `--indigo-soft`, `--rose`, `--shadow`, `--shadow-lg`).
+2. **Register the metadata** in `THEMES` inside [js/themes.js](./js/themes.js) (`id`, `name`, `scheme`, `metaColor === --bg`, and `preview` hexes matching `--bg`, `--card`, `--ink`, `--line-strong`, `--accent`, and `--gold`).
+3. **Run verification:** `node tools/test_themes.mjs` automatically checks token completeness, JS↔CSS color sync, WCAG contrast ratios, and polarity-selector hygiene; `node tools/test_render.mjs` verifies the new swatch renders cleanly in Settings and the popover.
+
+*(If you intentionally change the total number of presets, update the count assertion in `tools/test_themes.mjs` as well.)*
+
+#### Theme pitfalls to avoid
+
+- **Never add structural `[data-theme="dark"] .some-class` rules.** Only the token block `[data-theme="dark"] { ... }` may match `[data-theme="dark"]`; use `[data-color-scheme="dark"]` for behavioral/contrast overrides (`test_themes.mjs` enforces this).
+- **Never hardcode theme-specific `rgba()` tints** in global chrome or backgrounds (for example, `body::before` derives its ambient glow from `color-mix(in srgb, var(--accent) ..., transparent)` and `var(--gold)`).
+- **Keep `@media print` resetting `:root, [data-theme]`** (not just `[data-theme="dark"]`) and hiding `.theme-picker`.
+
 When changing layout, verify:
 
 - 390px wide mobile (no horizontal body overflow; exercise options remain readable).
@@ -1437,6 +1480,8 @@ node tools/test_diff.mjs
 node tools/test_render.mjs
 node tools/test_widget_keyboard.mjs
 node tools/test_word_lookup.mjs
+node tools/test_text_reader.mjs
+node tools/test_themes.mjs
 ```
 
 `validate_curriculum.mjs` is the gate for content changes. It loads the data with Node's `vm`, checks every curriculum invariant, validates the grammar summary sections/tables/study links, validates the tense cards/tables/practice links, and exits non-zero on failure. Do not merge content changes that skip it.
@@ -1452,6 +1497,8 @@ node tools/test_word_lookup.mjs
 `test_widget_keyboard.mjs` checks touch-device gating, full `a–z` + utility key coverage, and caret-aware `applyKey` editing behavior for the mobile dictionary keyboard.
 
 `test_word_lookup.mjs` checks the `settings.wordLookup` default/migration, Globasa-only dictionary indexing (including multi-word expressions, parenthetical prefixes, and homonyms), `tokenizeText()` boundary rules, and `attach()` desktop hover/exit and touch tap lifecycles.
+
+`test_themes.mjs` checks the `window.GlobasaThemes` registry (12 presets: 6 light, 6 dark), `Storage.setTheme()` validation, CSS token completeness in `:root` and every `[data-theme="<id>"]` block, `metaColor`/`preview` parity with `css/styles.css`, automated WCAG contrast ratios across all 12 themes, and polarity-selector hygiene (no structural `[data-theme="dark"]` overrides, `@media print` resets `:root, [data-theme]` and hides `.theme-picker`).
 
 `test_review.mjs` runs the scheduler against an in-memory storage stub: ladder movement, the four lesson states, mastery initialisation, queue composition and quotas, question ranking, and per-lesson outcomes. It is the gate for any change to `js/review.js`.
 
@@ -1509,7 +1556,6 @@ These are deliberately not implemented; the architecture leaves room for them:
 - **More gloss languages**: `word-list.csv` contains Spanish, Esperanto, German, French, Russian, Chinese, Hindi, and Arabic columns; extend `build_words.py` and the dictionary view.
 - **Playwright tests**: the app has stable data attributes and hash routes; add browser tests for the three exercise types and persistence.
 - **Content linting for Globasa**: optional dictionary/lookup integration to flag words not present in `word-list.csv`, with a curated allowlist for derived forms.
-- **Themes**: add a theme selector beyond light/dark, using CSS variables and the existing settings object.
 
 ---
 

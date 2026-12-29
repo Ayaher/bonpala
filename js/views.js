@@ -1367,10 +1367,80 @@
     );
   }
 
+  function themeSwatchHtml(theme, isSelected) {
+    var p = theme.preview;
+    var style =
+      "--swatch-bg:" + esc(p.bg) + ";" +
+      "--swatch-surface:" + esc(p.surface) + ";" +
+      "--swatch-ink:" + esc(p.ink) + ";" +
+      "--swatch-line:" + esc(p.line) + ";" +
+      "--swatch-accent:" + esc(p.accent) + ";" +
+      "--swatch-secondary:" + esc(p.secondary) + ";";
+    return (
+      '<button class="theme-swatch' + (isSelected ? " is-active" : "") + '" type="button"' +
+        ' data-action="select-theme" data-theme-id="' + esc(theme.id) + '"' +
+        ' aria-pressed="' + (isSelected ? "true" : "false") + '"' +
+        ' style="' + style + '">' +
+        '<span class="theme-swatch-name">' + esc(theme.name) + '</span>' +
+        '<span class="theme-swatch-dots" aria-hidden="true">' +
+          '<span class="theme-swatch-dot theme-swatch-dot--accent"></span>' +
+          '<span class="theme-swatch-dot theme-swatch-dot--secondary"></span>' +
+          '<span class="theme-swatch-dot theme-swatch-dot--surface"></span>' +
+        '</span>' +
+      '</button>'
+    );
+  }
+
+  function themeGrid(activeSetting, resolvedTheme) {
+    var Themes = window.GlobasaThemes;
+    if (!Themes) return "";
+    var isAuto = activeSetting === "auto";
+    var active = resolvedTheme || Themes.resolve(activeSetting, false);
+    var summary = isAuto ? "System · " + active.name : "Active: " + active.name;
+    var lightSwatches = Themes.listByScheme("light").map(function (theme) {
+      return themeSwatchHtml(theme, !isAuto && active.id === theme.id);
+    }).join("");
+    var darkSwatches = Themes.listByScheme("dark").map(function (theme) {
+      return themeSwatchHtml(theme, !isAuto && active.id === theme.id);
+    }).join("");
+
+    return (
+      '<div class="theme-controls-top">' +
+        '<button class="theme-auto-btn' + (isAuto ? " is-active" : "") + '" type="button"' +
+          ' data-action="select-theme" data-theme-id="auto"' +
+          ' aria-pressed="' + (isAuto ? "true" : "false") + '">' +
+          '<span>System (Auto)</span>' +
+        '</button>' +
+        '<span class="theme-active-summary">' + esc(summary) + '</span>' +
+      '</div>' +
+      '<div class="theme-group">' +
+        '<span class="theme-group-label">Light</span>' +
+        '<div class="theme-grid">' + lightSwatches + '</div>' +
+      '</div>' +
+      '<div class="theme-group">' +
+        '<span class="theme-group-label">Dark</span>' +
+        '<div class="theme-grid">' + darkSwatches + '</div>' +
+      '</div>'
+    );
+  }
+
+  function themePicker(activeSetting, resolvedTheme) {
+    return (
+      '<div class="theme-picker-head">' +
+        '<h2 id="theme-picker-title">Theme</h2>' +
+        '<button class="theme-picker-close" id="theme-picker-close" type="button" aria-label="Close theme picker">×</button>' +
+      '</div>' +
+      themeGrid(activeSetting, resolvedTheme)
+    );
+  }
+
   function settings() {
     navFor("settings");
     var dynamicOn = window.GlobasaStorage.getDynamic();
     var lookupOn = window.GlobasaStorage.getWordLookup();
+    var activeThemeSetting = window.GlobasaStorage.getTheme();
+    var prefersDark = Boolean(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    var resolvedTheme = window.GlobasaThemes ? window.GlobasaThemes.resolve(activeThemeSetting, prefersDark) : null;
     return (
       '<header class="lesson-header settings-header">' +
         '<h1>Settings</h1>' +
@@ -1394,6 +1464,11 @@
               '<span class="switch-text"><strong>Inline word lookup</strong><span>Hover (desktop) or tap (mobile) Globasa words in exercise prompts and passages to see their dictionary entry.</span></span>' +
             '</label>' +
           '</div>' +
+        '</section>' +
+        '<section class="panel" id="settings-appearance">' +
+          '<h2>Appearance</h2>' +
+          '<p>Choose a colour theme for the whole app, or follow your device setting.</p>' +
+          '<div id="settings-theme-host">' + themeGrid(activeThemeSetting, resolvedTheme) + '</div>' +
         '</section>' +
         '<section class="panel">' +
           '<h2>Progress</h2>' +
@@ -1477,6 +1552,8 @@
     dictionaryResults: dictionaryResults,
     reader: reader,
     reference: reference,
+    themeGrid: themeGrid,
+    themePicker: themePicker,
     settings: settings,
     reviewExpired: reviewExpired,
     notFound: notFound,

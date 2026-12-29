@@ -7,6 +7,7 @@
   var Storage = window.GlobasaStorage;
   var Engine = window.GlobasaEngine;
   var Review = window.GlobasaReview;
+  var Themes = window.GlobasaThemes;
   var TextReader = window.GlobasaTextReader;
   var Firebase = window.FirebaseService;
 
@@ -18,6 +19,7 @@
     reader: { text: initialReaderDraft, mode: initialReaderDraft.trim() ? "read" : "edit" },
     widget: { open: false, query: "" },
     menuOpen: false,
+    themePickerOpen: false,
     authReady: false,
     cloudReady: false,
     user: null,
@@ -28,8 +30,8 @@
 
   var view = document.getElementById("view");
   var themeButton = document.getElementById("theme-toggle");
+  var themePickerEl = document.getElementById("theme-picker");
   var themeColorMeta = document.getElementById("theme-color-meta");
-  var THEME_COLORS = { light: "#f7f4ec", dark: "#101614" };
   var toastEl = document.getElementById("toast");
   var toastTimer = null;
   var widgetToggle = document.getElementById("dict-widget-toggle");
@@ -127,6 +129,7 @@
     if (widgetPanel) widgetPanel.hidden = !State.widget.open;
     if (State.widget.open) {
       if (wordLookup) wordLookup.close();
+      if (State.themePickerOpen) setThemePickerOpen(false);
       if (!wasOpen) {
         var active = document.activeElement;
         State.widget.returnFocus = active && active !== document.body && active !== widgetToggle && !widgetPanel.contains(active) ? active : null;
@@ -209,26 +212,66 @@
     try { target.focus({ preventScroll: true }); } catch (error) { target.focus(); }
   }
 
-  function systemTheme() {
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  function prefersDarkScheme() {
+    return Boolean(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
   }
 
-  function setResolvedTheme(resolved) {
-    var theme = resolved === "dark" ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", theme);
-    if (themeColorMeta) themeColorMeta.setAttribute("content", THEME_COLORS[theme]);
+  function currentThemeInfo() {
+    var setting = Storage.getTheme();
+    var resolved = Themes.resolve(setting, prefersDarkScheme());
+    return { setting: setting, resolved: resolved };
+  }
+
+  function syncThemePickerUI(info) {
+    if (themePickerEl && State.themePickerOpen) {
+      themePickerEl.innerHTML = Views.themePicker(info.setting, info.resolved);
+    }
+    var settingsHost = document.getElementById("settings-theme-host");
+    if (settingsHost) {
+      settingsHost.innerHTML = Views.themeGrid(info.setting, info.resolved);
+    }
   }
 
   function applyTheme() {
-    var saved = Storage.getTheme();
-    setResolvedTheme(saved === "auto" ? systemTheme() : saved);
+    var info = currentThemeInfo();
+    document.documentElement.setAttribute("data-theme", info.resolved.id);
+    document.documentElement.setAttribute("data-color-scheme", info.resolved.scheme);
+    if (themeColorMeta) themeColorMeta.setAttribute("content", info.resolved.metaColor);
+    syncThemePickerUI(info);
   }
 
-  function toggleTheme() {
-    var current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-    var next = current === "dark" ? "light" : "dark";
-    Storage.setTheme(next);
-    setResolvedTheme(next);
+  function selectTheme(themeId, focusContainer) {
+    if (!Themes.isValid(themeId)) return;
+    Storage.setTheme(themeId);
+    applyTheme();
+    if (focusContainer) {
+      var selector = '[data-action="select-theme"][data-theme-id="' + themeId + '"]';
+      var nextBtn = focusContainer.querySelector(selector);
+      if (nextBtn) {
+        try { nextBtn.focus({ preventScroll: true }); } catch (error) { nextBtn.focus(); }
+      }
+    }
+  }
+
+  function setThemePickerOpen(open, restoreFocus) {
+    if (!themePickerEl) return;
+    State.themePickerOpen = Boolean(open);
+    themePickerEl.hidden = !State.themePickerOpen;
+    if (themeButton) themeButton.setAttribute("aria-expanded", State.themePickerOpen ? "true" : "false");
+    if (State.themePickerOpen) {
+      if (State.menuOpen) setMenuOpen(false);
+      if (wordLookup) wordLookup.close();
+      if (State.widget.open) setWidgetOpen(false);
+      var info = currentThemeInfo();
+      themePickerEl.innerHTML = Views.themePicker(info.setting, info.resolved);
+      var target = themePickerEl.querySelector('[data-action="select-theme"].is-active') ||
+        themePickerEl.querySelector("#theme-picker-close");
+      if (target) {
+        try { target.focus({ preventScroll: true }); } catch (error) { target.focus(); }
+      }
+    } else if (restoreFocus && themeButton && themeButton.offsetParent !== null) {
+      try { themeButton.focus({ preventScroll: true }); } catch (error) { themeButton.focus(); }
+    }
   }
 
   function authEnabled() {
@@ -270,6 +313,7 @@
     if (menuToggle) menuToggle.setAttribute("aria-expanded", State.menuOpen ? "true" : "false");
     if (State.menuOpen) {
       if (wordLookup) wordLookup.close();
+      if (State.themePickerOpen) setThemePickerOpen(false);
       if (State.widget.open) setWidgetOpen(false);
     } else if (restoreFocus && menuToggle) {
       try { menuToggle.focus({ preventScroll: true }); } catch (error) { menuToggle.focus(); }
@@ -278,6 +322,7 @@
 
   function renderLogin() {
     if (State.menuOpen) setMenuOpen(false);
+    if (State.themePickerOpen) setThemePickerOpen(false);
     if (widgetToggle) widgetToggle.hidden = true;
     if (State.widget.open) setWidgetOpen(false);
     if (wordLookup) wordLookup.close();
@@ -328,9 +373,11 @@
     renderLoading("Loading your progress…");
     Storage.initCloudSync(State.user.uid).then(function () {
       State.cloudReady = true;
+      applyTheme();
       renderRoute();
     }).catch(function (error) {
       State.cloudReady = true;
+      applyTheme();
       showSyncError(error && error.message ? error.message : "Could not load cloud progress.");
       renderRoute();
     });
@@ -749,6 +796,8 @@
       if (TextReader) TextReader.clearDraft();
       renderRoute();
       focusReaderInput();
+    } else if (action === "select-theme") {
+      selectTheme(button.getAttribute("data-theme-id"), document.getElementById("settings-theme-host"));
     } else if (action === "reset-progress") {
       if (window.confirm("Reset every lesson score and completed exercise? This cannot be undone.")) {
         Storage.reset();
@@ -848,6 +897,11 @@
 
     if (event.key === "Escape" && State.menuOpen) {
       setMenuOpen(false, true);
+      return;
+    }
+
+    if (event.key === "Escape" && State.themePickerOpen) {
+      setThemePickerOpen(false, true);
       return;
     }
 
@@ -960,7 +1014,29 @@
     }
   });
 
-  themeButton.addEventListener("click", toggleTheme);
+  themeButton.addEventListener("click", function () {
+    setThemePickerOpen(!State.themePickerOpen);
+  });
+
+  if (themePickerEl) {
+    themePickerEl.addEventListener("click", function (event) {
+      if (event.target.closest("#theme-picker-close")) {
+        setThemePickerOpen(false, true);
+        return;
+      }
+      var swatch = event.target.closest('[data-action="select-theme"]');
+      if (swatch) {
+        selectTheme(swatch.getAttribute("data-theme-id"), themePickerEl);
+      }
+    });
+  }
+
+  document.addEventListener("click", function (event) {
+    if (!State.themePickerOpen || !themePickerEl) return;
+    if (themePickerEl.contains(event.target)) return;
+    if (themeButton && themeButton.contains(event.target)) return;
+    setThemePickerOpen(false);
+  });
 
   if (menuToggle) {
     menuToggle.addEventListener("click", function () {
@@ -1013,6 +1089,7 @@
   });
 
   window.addEventListener("hashchange", function () {
+    if (State.themePickerOpen) setThemePickerOpen(false);
     if (State.skipLeaveGuard) {
       State.skipLeaveGuard = false;
       renderRoute();

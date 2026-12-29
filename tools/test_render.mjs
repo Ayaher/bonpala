@@ -32,6 +32,7 @@ const FILES = [
   "js/normalize.js",
   "js/diff.js",
   "js/storage.js",
+  "js/themes.js",
   "js/exercise-engine.js",
   "js/review.js",
   "js/word-lookup.js",
@@ -161,9 +162,23 @@ if (views.grammarChapterTitle("tenses") !== "Verb tenses, without conjugation") 
   failures.push("grammarChapterTitle: tense chapter title is missing");
 }
 if (!settingsHtml.includes('id="dynamic-toggle"') ||
+  !settingsHtml.includes('id="settings-appearance"') ||
+  !settingsHtml.includes('data-action="select-theme"') ||
+  !settingsHtml.includes('data-theme-id="auto"') ||
   !settingsHtml.includes('data-action="reset-progress"') ||
   !settingsHtml.includes('data-action="sign-out"')) {
-  failures.push("settings: practice, progress, or sign-out control is missing");
+  failures.push("settings: practice, appearance, progress, or sign-out control is missing");
+}
+const themes = sandbox.window.GlobasaThemes;
+for (const theme of themes.THEMES) {
+  if (!settingsHtml.includes(`data-theme-id="${theme.id}"`)) {
+    failures.push(`settings: missing theme swatch for "${theme.id}"`);
+  }
+}
+const themePickerHtml = views.themePicker("auto", themes.get("light"));
+check("theme-picker", themePickerHtml);
+if (!themePickerHtml.includes('id="theme-picker-title"') || !themePickerHtml.includes('id="theme-picker-close"')) {
+  failures.push("theme-picker: header or close control is missing");
 }
 
 for (const area of curriculum.areas) {
