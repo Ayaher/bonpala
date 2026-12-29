@@ -98,6 +98,21 @@ if (!dictionaryHtml.includes('data-word-class="prep phrase">Prepositional phrase
 if (!dictionaryClassesHtml.includes('data-tip-title="Class"') || !dictionaryClassesHtml.includes('data-tip-title="Full name"') || !dictionaryClassesHtml.includes('data-tip-title="Meaning"')) {
   failures.push("dictionary-classes: missing column header tooltips");
 }
+if (!dictionaryHtml.includes('data-action="clear-search" data-target="dict-search" aria-label="Clear search" hidden')) {
+  failures.push("dictionary: search clear button should be rendered hidden when query is empty");
+}
+if (!dictionaryClassesHtml.includes('data-action="clear-search" data-target="dict-classes-search" aria-label="Clear search" hidden')) {
+  failures.push("dictionary-classes: search clear button should be rendered hidden when query is empty");
+}
+const filledDictState = { dict: { query: "treme", classFilter: "all", categoryFilter: "all", limit: 40, classesQuery: "verb" } };
+const filledDictHtml = views.dictionary(filledDictState);
+const filledClassesHtml = views.dictionaryClasses(filledDictState);
+if (!filledDictHtml.includes('data-action="clear-search" data-target="dict-search" aria-label="Clear search">')) {
+  failures.push("dictionary: search clear button should be visible when query is non-empty");
+}
+if (!filledClassesHtml.includes('data-action="clear-search" data-target="dict-classes-search" aria-label="Clear search">')) {
+  failures.push("dictionary-classes: search clear button should be visible when query is non-empty");
+}
 if (!dictionaryClassesHtml.includes('<div class="crumbs"><a href="#/dictionary">Dictionary</a><span class="sep">/</span><span>Word classes</span></div>')) {
   failures.push("dictionary-classes: breadcrumb should be Dictionary / Word classes");
 }

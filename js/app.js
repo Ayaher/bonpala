@@ -974,6 +974,31 @@
     window.location.hash = "#/exercise/" + encodeURIComponent(concept.id) + "/" + session.index;
   }
 
+  function syncSearchClear(input) {
+    if (!input || !input.parentNode) return;
+    var btn = input.parentNode.querySelector(".search-clear");
+    if (btn) btn.hidden = !input.value;
+  }
+
+  function clearSearchInput(targetId) {
+    var input = targetId ? document.getElementById(targetId) : null;
+    if (input) {
+      input.value = "";
+      syncSearchClear(input);
+    }
+    if (targetId === "dict-search") {
+      State.dict.query = "";
+      State.dict.limit = 80;
+      updateDictionaryResults();
+    } else if (targetId === "dict-classes-search") {
+      State.dict.classesQuery = "";
+      updateDictionaryClasses();
+    }
+    if (input) {
+      try { input.focus({ preventScroll: true }); } catch (error) { input.focus(); }
+    }
+  }
+
   function updateDictionaryResults() {
     if (classTooltip) classTooltip.close();
     var host = document.getElementById("dict-results");
@@ -1066,6 +1091,8 @@
       nextExercise(button.getAttribute("data-concept"));
     } else if (action === "retry-lesson") {
       startLesson(button.getAttribute("data-concept"));
+    } else if (action === "clear-search") {
+      clearSearchInput(button.getAttribute("data-target"));
     } else if (action === "dict-more") {
       State.dict.limit += 80;
       updateDictionaryResults();
@@ -1105,9 +1132,11 @@
     if (event.target && event.target.id === "dict-search") {
       State.dict.query = event.target.value;
       State.dict.limit = 80;
+      syncSearchClear(event.target);
       updateDictionaryResults();
     } else if (event.target && event.target.id === "dict-classes-search") {
       State.dict.classesQuery = event.target.value;
+      syncSearchClear(event.target);
       updateDictionaryClasses();
     } else if (event.target && event.target.id === "reader-input") {
       State.reader.text = event.target.value;
@@ -1119,6 +1148,12 @@
   });
 
   view.addEventListener("keydown", function (event) {
+    if (event.target && (event.target.id === "dict-search" || event.target.id === "dict-classes-search") &&
+      event.key === "Escape" && event.target.value) {
+      event.preventDefault();
+      clearSearchInput(event.target.id);
+      return;
+    }
     if (event.target && event.target.id === "reader-input" &&
       event.key === "Enter" && (event.ctrlKey || event.metaKey) && !event.altKey) {
       event.preventDefault();

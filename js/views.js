@@ -1107,6 +1107,19 @@
     return { toc: toc, content: content };
   }
 
+  function clearableSearch(id, label, placeholder, value) {
+    var val = value == null ? "" : String(value);
+    return (
+      '<div class="search-field">' +
+        '<label class="sr-only" for="' + esc(id) + '">' + esc(label) + '</label>' +
+        '<input class="search-input" id="' + esc(id) + '" type="search" placeholder="' + esc(placeholder) + '" value="' + esc(val) + '" autocomplete="off">' +
+        '<button class="search-clear" type="button" data-action="clear-search" data-target="' + esc(id) + '" aria-label="Clear search"' + (val ? "" : " hidden") + '>' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>' +
+        '</button>' +
+      '</div>'
+    );
+  }
+
   function dictionary(state) {
     navFor("dictionary");
     var classes = Object.keys(W.classes).map(function (item) {
@@ -1141,8 +1154,7 @@
         '</div>' +
       '</header>' +
       '<div class="dictionary-toolbar">' +
-        '<label class="sr-only" for="dict-search">Search dictionary</label>' +
-        '<input class="search-input" id="dict-search" type="search" placeholder="Search in Globasa or English…" value="' + esc(state.dict.query) + '" autocomplete="off">' +
+        clearableSearch("dict-search", "Search dictionary", "Search in Globasa or English…", state.dict.query) +
         '<label class="sr-only" for="dict-class">Word class</label>' +
         '<select class="select" id="dict-class">' + classOptions + '</select>' +
         '<label class="sr-only" for="dict-category">Category</label>' +
@@ -1219,8 +1231,7 @@
         '</div>' +
       '</header>' +
       '<div class="class-guide-toolbar">' +
-        '<label class="sr-only" for="dict-classes-search">Filter word classes</label>' +
-        '<input class="search-input" id="dict-classes-search" type="search" placeholder="Filter classes by code, CSV code, name, or meaning…" value="' + esc(q) + '" autocomplete="off">' +
+        clearableSearch("dict-classes-search", "Filter word classes", "Filter classes by code, CSV code, name, or meaning…", q) +
       '</div>' +
       '<div id="dict-classes-results">' + dictionaryClassesTables(state) + '</div>'
     );
