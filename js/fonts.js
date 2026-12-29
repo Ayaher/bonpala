@@ -25,6 +25,16 @@
       previewStack: '"Inter", "Helvetica Neue", Helvetica, "Liberation Sans", Arial, sans-serif'
     },
     {
+      id: "modern-sans",
+      name: "Modern Sans",
+      previewStack: '"IBM Plex Sans", "Space Grotesk", Roboto, Lato, "Nimbus Sans", "DejaVu Sans", sans-serif'
+    },
+    {
+      id: "classic-sans",
+      name: "Classic Sans",
+      previewStack: '"Gill Sans", "Gill Sans MT", Optima, Candara, Montserrat, "Trebuchet MS", "Noto Sans", sans-serif'
+    },
+    {
       id: "humanist",
       name: "Humanist",
       previewStack: '"Atkinson Hyperlegible", "Segoe UI", Ubuntu, Cantarell, "Noto Sans", Verdana, "DejaVu Sans", sans-serif'
@@ -53,6 +63,16 @@
       id: "reading-serif",
       name: "Reading Serif",
       previewStack: 'Literata, "Source Serif 4", "Source Serif Pro", Bookerly, "Sitka Text", "Palatino Linotype", Palatino, "URW Palladio L", "DejaVu Serif", serif'
+    },
+    {
+      id: "old-style",
+      name: "Old Style",
+      previewStack: '"EB Garamond", Garamond, "Apple Garamond", Baskerville, "Baskerville Old Face", "Hoefler Text", "URW Bookman", "Nimbus Roman", "Times New Roman", serif'
+    },
+    {
+      id: "slab",
+      name: "Slab Serif",
+      previewStack: '"Roboto Slab", Bitter, "Zilla Slab", Arvo, Rockwell, "Rockwell Nova", "DejaVu Serif", "Liberation Serif", serif'
     },
     {
       id: "mono",

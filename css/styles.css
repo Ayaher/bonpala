@@ -320,6 +320,16 @@
   --serif: "Inter", "Helvetica Neue", Helvetica, "Liberation Sans", Arial, sans-serif;
 }
 
+[data-font="modern-sans"] {
+  --sans: "IBM Plex Sans", "Space Grotesk", Roboto, Lato, "Nimbus Sans", "DejaVu Sans", sans-serif;
+  --serif: "IBM Plex Sans", "Space Grotesk", Roboto, Lato, "Nimbus Sans", "DejaVu Sans", sans-serif;
+}
+
+[data-font="classic-sans"] {
+  --sans: "Gill Sans", "Gill Sans MT", Optima, Candara, Montserrat, "Trebuchet MS", "Noto Sans", sans-serif;
+  --serif: "Gill Sans", "Gill Sans MT", Optima, Candara, Montserrat, "Trebuchet MS", "Noto Sans", sans-serif;
+}
+
 [data-font="humanist"] {
   --sans: "Atkinson Hyperlegible", "Segoe UI", Ubuntu, Cantarell, "Noto Sans", Verdana, "DejaVu Sans", sans-serif;
   --serif: "Atkinson Hyperlegible", "Segoe UI", Ubuntu, Cantarell, "Noto Sans", Verdana, "DejaVu Sans", sans-serif;
@@ -352,6 +362,16 @@
 [data-font="reading-serif"] {
   --sans: Literata, "Source Serif 4", "Source Serif Pro", Bookerly, "Sitka Text", "Palatino Linotype", Palatino, "URW Palladio L", "DejaVu Serif", serif;
   --serif: Literata, "Source Serif 4", "Source Serif Pro", Bookerly, "Sitka Text", "Palatino Linotype", Palatino, "URW Palladio L", "DejaVu Serif", serif;
+}
+
+[data-font="old-style"] {
+  --sans: "EB Garamond", Garamond, "Apple Garamond", Baskerville, "Baskerville Old Face", "Hoefler Text", "URW Bookman", "Nimbus Roman", "Times New Roman", serif;
+  --serif: "EB Garamond", Garamond, "Apple Garamond", Baskerville, "Baskerville Old Face", "Hoefler Text", "URW Bookman", "Nimbus Roman", "Times New Roman", serif;
+}
+
+[data-font="slab"] {
+  --sans: "Roboto Slab", Bitter, "Zilla Slab", Arvo, Rockwell, "Rockwell Nova", "DejaVu Serif", "Liberation Serif", serif;
+  --serif: "Roboto Slab", Bitter, "Zilla Slab", Arvo, Rockwell, "Rockwell Nova", "DejaVu Serif", "Liberation Serif", serif;
 }
 
 [data-font="mono"] {
