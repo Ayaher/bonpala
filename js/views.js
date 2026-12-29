@@ -208,11 +208,7 @@
           status +
         '</div>' +
         '<p class="blurb">' + prose(item.blurb) + '</p>' +
-        '<div class="chips">' +
-          '<span class="chip">10 exercises</span>' +
-          '<span class="chip">' + esc(item.refs[0] || "Grammar") + '</span>' +
-          (cardReview ? '<span class="chip accent">' + esc(cardReview) + '</span>' : "") +
-        '</div>' +
+        (cardReview ? '<div class="chips"><span class="chip accent">' + esc(cardReview) + '</span></div>' : "") +
         '<div class="progress">' +
           '<div class="progress-meta"><span>' + count + ' of 10 answered</span><span class="progress-score' + (masteredCard ? " is-perfect" : "") + '">' + esc(scoreLabel(record)) + '</span></div>' +
           '<div class="progress-track"><div class="progress-bar" style="width:' + pct + '%"></div></div>' +
@@ -250,16 +246,15 @@
   }
 
   function areaPage(areaId) {
-    navFor("dashboard");
+    navFor("home");
     var areaItem = C.areas.filter(function (item) { return item.id === areaId; })[0];
     if (!areaItem) return notFound("That area does not exist.");
     var items = C.concepts.filter(function (item) { return item.area === areaItem.id; });
     var mastered = items.filter(function (item) { return recordFor(item.id).bestScore === 10; }).length;
     var cards = items.map(conceptCard).join("");
     return (
-      '<div class="crumbs"><a href="#/">Dashboard</a><span class="sep">/</span><span>' + esc(areaItem.title) + '</span></div>' +
+      '<div class="crumbs"><a href="#/">Home</a><span class="sep">/</span><span>' + esc(areaItem.title) + '</span></div>' +
       '<header class="area-hero area-' + esc(areaItem.id) + '">' +
-        '<span class="eyebrow">Area overview</span>' +
         '<h1>' + esc(areaItem.title) + '</h1>' +
         '<p class="lead">' + prose(areaItem.blurb) + '</p>' +
         '<div class="chips" style="margin-top:14px">' +
@@ -268,7 +263,7 @@
           '<span class="chip' + (mastered ? " accent" : "") + '">' + mastered + ' mastered</span>' +
         '</div>' +
         '<div class="button-row">' +
-          '<a class="ghost" href="#/">Back to dashboard</a>' +
+          '<a class="ghost" href="#/">Back to home</a>' +
         '</div>' +
       '</header>' +
       '<section class="area-section" aria-label="' + esc(areaItem.title) + ' concepts">' +
@@ -278,7 +273,7 @@
   }
 
   function dashboard() {
-    navFor("dashboard");
+    navFor("home");
     var concepts = C.concepts;
     var allRecords = concepts.map(function (item) { return recordFor(item.id); });
     var answered = concepts.reduce(function (sum, item, index) {
@@ -301,7 +296,7 @@
       reviewHtml =
         '<section class="review-card is-idle">' +
           '<div>' +
-            '<span class="eyebrow">Review</span>' +
+            '<span class="card-label">Review</span>' +
             '<h2>Finish a lesson to start reviewing</h2>' +
             '<p>Once you\'ve tried a lesson, its questions show up here. Mastered lessons come back every ' + review.LADDER.join(", ") + ' days.</p>' +
           '</div>' +
@@ -325,7 +320,7 @@
       reviewHtml =
         '<section class="review-card">' +
           '<div>' +
-            '<span class="eyebrow">Review</span>' +
+            '<span class="card-label">Review</span>' +
             '<h2>' + esc(headline) + '</h2>' +
             '<p>' + esc(detail) + '</p>' +
           '</div>' +
@@ -341,7 +336,7 @@
       continueHtml =
         '<section class="continue-card">' +
           '<div>' +
-            '<span class="eyebrow">Last lesson</span>' +
+            '<span class="card-label">Last lesson</span>' +
             '<h2>' + esc(lastConcept.title) + '</h2>' +
             '<p>' + answeredCount(lastRecord) + ' of 10 exercises answered · ' + esc(scoreLabel(lastRecord)) + '</p>' +
           '</div>' +
@@ -373,7 +368,6 @@
     return (
       '<section class="hero">' +
         '<div>' +
-          '<span class="eyebrow">' + C.totals.concepts + ' lessons · ' + C.totals.exercises + ' exercises</span>' +
           '<h1>Practise <em>Globasa</em></h1>' +
           '<p class="lead">Short 10-question lessons covering grammar, vocabulary, and short stories. Read passages, translate both ways, and fill in missing words.</p>' +
           '<div class="hero-actions">' +
@@ -404,7 +398,7 @@
   }
 
   function lesson(conceptId) {
-    navFor("dashboard");
+    navFor("home");
     var item = concept(conceptId);
     if (!item) return notFound("That lesson does not exist.");
     var record = recordFor(item.id);
@@ -426,13 +420,11 @@
     var reviewChip = window.GlobasaReview.dueLabel(record);
 
     return (
-      '<div class="crumbs"><a href="#/">Dashboard</a><span class="sep">/</span><a href="#/area/' + esc(areaItem.id) + '">' + esc(areaItem.title) + '</a><span class="sep">/</span><span>' + esc(item.title) + '</span></div>' +
+      '<div class="crumbs"><a href="#/">Home</a><span class="sep">/</span><a href="#/area/' + esc(areaItem.id) + '">' + esc(areaItem.title) + '</a><span class="sep">/</span><span>' + esc(item.title) + '</span></div>' +
       '<header class="lesson-header' + (challenge ? " is-challenge" : "") + '">' +
-        '<span class="eyebrow">' + esc(areaItem.title) + (challenge ? " · Area challenge" : "") + '</span>' +
         '<h1>' + esc(item.title) + '</h1>' +
         '<p class="lead">' + prose(item.blurb) + '</p>' +
         '<div class="chips" style="margin-top:14px">' +
-          '<span class="chip accent">10 exercises</span>' +
           '<span class="chip">' + count + ' of 10 answered</span>' +
           '<span class="chip">' + esc(scoreLabel(record)) + '</span>' +
           '<span class="chip">' + record.runs + ' attempt' + (record.runs === 1 ? "" : "s") + '</span>' +
@@ -440,7 +432,7 @@
         '</div>' +
         '<div class="button-row">' +
           '<button class="primary" type="button" data-action="start-lesson" data-concept="' + esc(item.id) + '" aria-keyshortcuts="x">' + actionLabel + '<kbd class="keycap" aria-hidden="true">X</kbd></button>' +
-          '<a class="ghost" href="#/" aria-keyshortcuts="Escape">Back to dashboard<kbd class="keycap" aria-hidden="true">Esc</kbd></a>' +
+          '<a class="ghost" href="#/" aria-keyshortcuts="Escape">Back to home<kbd class="keycap" aria-hidden="true">Esc</kbd></a>' +
         '</div>' +
       '</header>' +
       '<div class="lesson-grid">' +
@@ -476,9 +468,10 @@
   }
 
   function reading(conceptId) {
-    navFor("dashboard");
+    navFor("home");
     var item = concept(conceptId);
     if (!hasReadingText(item)) return notFound("That reading passage does not exist.");
+    var areaItem = area(item.area);
     var paragraphs = storyParagraphs(item.story);
     var wordCount = item.story.join(" ").trim().split(/\s+/).length;
     var titleParts = item.title.split(" — ");
@@ -496,11 +489,10 @@
     return (
       '<div class="exercise-wrap">' +
         '<div class="exercise-top">' +
-          '<div class="crumbs" style="margin:0"><a href="#/">Dashboard</a><span class="sep">/</span><a href="#/lesson/' + esc(item.id) + '">' + esc(item.title) + '</a></div>' +
+          '<div class="crumbs" style="margin:0"><a href="#/">Home</a><span class="sep">/</span><a href="#/area/' + esc(areaItem.id) + '">' + esc(areaItem.title) + '</a><span class="sep">/</span><a href="#/lesson/' + esc(item.id) + '">' + esc(item.title) + '</a></div>' +
           '<span class="meta">Complete text · ' + wordCount + ' words · ' + item.exercises.length + ' questions next</span>' +
         '</div>' +
         '<article class="exercise-card reading-card">' +
-          '<span class="eyebrow">Read the complete text</span>' +
           headingHtml +
           '<p class="reading-hint">' + esc(hint) + '</p>' +
           '<div class="reading-text" data-gl-lookup="all">' + body + '</div>' +
@@ -551,7 +543,7 @@
   }
 
   function exercise(conceptId, index, session) {
-    navFor("dashboard");
+    navFor("home");
     var item = concept(conceptId, session);
     if (!item) return notFound("That lesson does not exist.");
     var safeIndex = Math.max(0, Math.min(item.exercises.length - 1, index));
@@ -624,7 +616,7 @@
     var passageLookupAttr = current.id === "bas-alphabet-6" ? "" : ' data-gl-lookup="all"';
     var passage = current.passage ? '<div class="passage"' + passageLookupAttr + '><span class="passage-label">Read the passage</span>' + prose(current.passage) + '</div>' : "";
     var backLink = item.review
-      ? '<a class="ghost" href="#/">Back to dashboard</a>'
+      ? '<a class="ghost" href="#/">Back to home</a>'
       : '<a class="ghost" href="#/lesson/' + esc(item.id) + '">Back to lesson</a>';
     var actions;
     if (!submitted) {
@@ -640,9 +632,10 @@
       actions = '<div class="actions"><button class="primary" type="button" data-action="next-exercise" data-concept="' + esc(item.id) + '">' + (last ? "See results" : "Next exercise") + '</button>' + backLink + '<span class="key-hint">' + nextHint + '</span></div>';
     }
 
+    var areaItem = item.review ? null : area(item.area);
     var crumbs = item.review
-      ? '<a href="#/">Dashboard</a><span class="sep">/</span><span>Spaced review</span>'
-      : '<a href="#/">Dashboard</a><span class="sep">/</span><a href="#/lesson/' + esc(item.id) + '">' + esc(item.title) + '</a>';
+      ? '<a href="#/">Home</a><span class="sep">/</span><span>Spaced review</span>'
+      : '<a href="#/">Home</a><span class="sep">/</span><a href="#/area/' + esc(areaItem.id) + '">' + esc(areaItem.title) + '</a><span class="sep">/</span><a href="#/lesson/' + esc(item.id) + '">' + esc(item.title) + '</a>';
     var meta = 'Exercise ' + (position + 1) + ' of ' + item.exercises.length + ' · ' + typeLabel(current.type) +
       (challenge ? ' · Challenge' : "") +
       (current.reviewSourceTitle ? ' · from ' + esc(current.reviewSourceTitle) : "");
@@ -655,7 +648,6 @@
         '</div>' +
         '<div class="progress" style="margin-bottom:16px"><div class="progress-track"><div class="progress-bar" style="width:' + pct + '%"></div></div></div>' +
         '<form class="exercise-card' + (challenge ? " is-challenge" : "") + '" id="answer-form" novalidate>' +
-          '<span class="eyebrow">' + (challenge ? "Challenge · " : "") + esc(typeLabel(current.type)) + '</span>' +
           '<h1 data-gl-lookup="' + promptLookup + '">' + prose(current.prompt) + '</h1>' +
           passage +
           '<div class="prompt">' + (current.type === "mcq" ? "Choose the best answer." : current.type === "translate" ? "Write your translation." : "Complete the sentence.") + '</div>' +
@@ -668,15 +660,14 @@
   }
 
   function reviewExpired() {
-    navFor("dashboard");
+    navFor("home");
     return (
       '<div class="empty">' +
-        '<span class="eyebrow">Spaced review</span>' +
-        '<h1 style="margin:8px 0">That review run has ended</h1>' +
+        '<h1 style="margin:0 0 8px">That review run has ended</h1>' +
         '<p>A review queue lives only for the length of one sitting, so a reload or a new tab starts over. Nothing was lost: your lesson progress and schedule are saved.</p>' +
         '<div class="button-row" style="justify-content:center;margin-top:16px">' +
           '<button class="primary" type="button" data-action="start-review">Start a new review</button>' +
-          '<a class="ghost" href="#/">Dashboard</a>' +
+          '<a class="ghost" href="#/">Home</a>' +
         '</div>' +
       '</div>'
     );
@@ -723,9 +714,8 @@
 
     return (
       '<div class="results-wrap">' +
-        '<div class="crumbs"><a href="#/">Dashboard</a><span class="sep">/</span><span>Review</span><span class="sep">/</span><span>Results</span></div>' +
+        '<div class="crumbs"><a href="#/">Home</a><span class="sep">/</span><span>Review</span><span class="sep">/</span><span>Results</span></div>' +
         '<section class="results-card">' +
-          '<span class="eyebrow">Review complete</span>' +
           '<div class="score-ring" style="--score:' + percent + '"><strong>' + correct + "/" + answered + '</strong></div>' +
           '<h1>Spaced review</h1>' +
           '<p class="lead">' + esc(message) + '</p>' +
@@ -738,7 +728,7 @@
           (rows ? '<div class="breakdown">' + rows + '</div>' : "") +
           '<div class="button-row" style="justify-content:center;margin-top:22px">' +
             '<button class="primary" type="button" data-action="start-review" aria-keyshortcuts="r">Another review<kbd class="keycap" aria-hidden="true">R</kbd></button>' +
-            '<a class="ghost" href="#/" aria-keyshortcuts="d">Dashboard<kbd class="keycap" aria-hidden="true">D</kbd></a>' +
+            '<a class="ghost" href="#/" aria-keyshortcuts="h">Home<kbd class="keycap" aria-hidden="true">H</kbd></a>' +
           '</div>' +
         '</section>' +
         '<p class="muted" style="text-align:center;margin-top:16px">A lesson advances only when every question asked from it was answered correctly. Lessons with no schedule yet stay in your normal rotation until a full 10/10 lesson run.</p>' +
@@ -747,7 +737,7 @@
   }
 
   function results(conceptId, session) {
-    navFor("dashboard");
+    navFor("home");
     var item = concept(conceptId, session);
     if (!item) return notFound("That lesson does not exist.");
     if (item.review) {
@@ -763,9 +753,6 @@
     var challenge = isChallenge(item);
     var mastered = record.bestScore === 10;
     var next = mastered ? nextConcept(item.id) : null;
-    var eyebrow = hasScore
-      ? (challenge ? (mastered ? "Challenge mastered" : "Challenge complete") : "Lesson complete")
-      : (challenge ? "Challenge not attempted" : "No run yet");
     var message = !hasScore ? "This lesson has not been completed yet. Start it when you are ready." :
       percent === 100 ? (challenge ? "Perfect challenge. You cleared the whole area." : "Perfect lesson. This pattern is solid.") :
       percent >= 80 ? "Strong work. Review the misses and lock it in." :
@@ -784,11 +771,11 @@
       breakdown = '<p class="muted" style="margin-top:18px">Reloading the page clears the current run breakdown, but your saved score is shown above.</p>';
     }
 
+    var areaItem = area(item.area);
     return (
       '<div class="results-wrap">' +
-        '<div class="crumbs"><a href="#/">Dashboard</a><span class="sep">/</span><a href="#/lesson/' + esc(item.id) + '">' + esc(item.title) + '</a><span class="sep">/</span><span>Results</span></div>' +
+        '<div class="crumbs"><a href="#/">Home</a><span class="sep">/</span><a href="#/area/' + esc(areaItem.id) + '">' + esc(areaItem.title) + '</a><span class="sep">/</span><a href="#/lesson/' + esc(item.id) + '">' + esc(item.title) + '</a><span class="sep">/</span><span>Results</span></div>' +
         '<section class="results-card' + (challenge ? " is-challenge" : "") + '">' +
-          '<span class="eyebrow">' + esc(eyebrow) + '</span>' +
           '<div class="score-ring" style="--score:' + percent + '"><strong>' + (hasScore ? score + "/10" : "—") + '</strong></div>' +
           '<h1>' + esc(item.title) + '</h1>' +
           '<p class="lead">' + esc(message) + '</p>' +
@@ -803,7 +790,7 @@
             (next ? '<a class="primary" href="#/lesson/' + esc(next.id) + '" aria-keyshortcuts="n" title="Next: ' + esc(next.title) + '">Next concept<kbd class="keycap" aria-hidden="true">N</kbd></a>' : "") +
             '<button class="' + (next ? "secondary" : "primary") + '" type="button" data-action="retry-lesson" data-concept="' + esc(item.id) + '" aria-keyshortcuts="r">' + (hasScore ? "Retry lesson" : "Start lesson") + '<kbd class="keycap" aria-hidden="true">R</kbd></button>' +
             '<a class="secondary" href="#/lesson/' + esc(item.id) + '" aria-keyshortcuts="Escape">Review notes<kbd class="keycap" aria-hidden="true">Esc</kbd></a>' +
-            '<a class="ghost" href="#/" aria-keyshortcuts="d">Dashboard<kbd class="keycap" aria-hidden="true">D</kbd></a>' +
+            '<a class="ghost" href="#/" aria-keyshortcuts="h">Home<kbd class="keycap" aria-hidden="true">H</kbd></a>' +
           '</div>' +
         '</section>' +
       '</div>'
@@ -901,7 +888,6 @@
       id: "core",
       kind: "core",
       title: "Core rules",
-      source: "Overview",
       lead: "Ten key rules that cover most everyday Globasa sentences.",
       href: "#/grammar/core"
     }];
@@ -910,7 +896,6 @@
         id: section.id,
         kind: "section",
         title: section.title,
-        source: section.source,
         lead: section.lead,
         href: "#/grammar/" + section.id,
         section: section
@@ -922,7 +907,6 @@
         id: "tenses",
         kind: "tenses",
         title: "Verb tenses, without conjugation",
-        source: "Grammar pp. 55–58",
         lead: T.subtitle,
         href: "#/grammar/tenses"
       });
@@ -932,7 +916,6 @@
         id: "study",
         kind: "study",
         title: G.studyPlan.title,
-        source: "Study order",
         lead: G.studyPlan.intro,
         href: "#/grammar/study"
       });
@@ -951,7 +934,6 @@
     var cards = chapters.map(function (chapter) {
       return (
         '<a class="grammar-chapter-card" href="' + esc(chapter.href) + '">' +
-          '<span class="grammar-source">' + esc(chapter.source) + '</span>' +
           '<h2>' + inlineFormat(chapter.title) + '</h2>' +
           '<p>' + inlineFormat(chapter.lead) + '</p>' +
           '<span class="grammar-chapter-cta">Open chapter →</span>' +
@@ -960,7 +942,6 @@
     }).join("");
     return (
       '<div class="grammar-hero" id="g-grammar-top">' +
-        '<span class="eyebrow">Grammar</span>' +
         '<h1>Globasa <em>Grammar</em></h1>' +
         '<p class="lead">' + esc(G.subtitle) + '</p>' +
         '<p class="grammar-intro">' + inlineFormat(G.intro) + '</p>' +
@@ -1000,9 +981,8 @@
       '</nav>';
 
     return (
-      '<div class="crumbs"><a href="#/">Dashboard</a><span class="sep">/</span><a href="#/grammar">Grammar</a><span class="sep">/</span><span>' + inlineFormat(chapter.title) + '</span></div>' +
+      '<div class="crumbs"><a href="#/grammar">Grammar</a><span class="sep">/</span><span>' + inlineFormat(chapter.title) + '</span></div>' +
       '<header class="grammar-chapter-head">' +
-        '<span class="grammar-source">' + esc(chapter.source) + '</span>' +
         '<h1>' + inlineFormat(chapter.title) + '</h1>' +
         '<p class="lead">' + inlineFormat(chapter.lead) + '</p>' +
         '<div class="button-row"><a class="ghost" href="#/grammar">All chapters</a></div>' +
@@ -1112,7 +1092,7 @@
       '</section>' +
       groups +
       '<section class="grammar-section" id="tense-order">' +
-        '<div class="grammar-section-head"><div><span class="grammar-source">Grammar p. 65</span><h2>' + inlineFormat(T.order.title) + '</h2></div><a class="grammar-mini-link" href="#/grammar/tenses" data-scroll="g-tenses">Top ↑</a></div>' +
+        '<div class="grammar-section-head"><div><span class="grammar-source">Structure</span><h2>' + inlineFormat(T.order.title) + '</h2></div><a class="grammar-mini-link" href="#/grammar/tenses" data-scroll="g-tenses">Top ↑</a></div>' +
         '<p class="grammar-lead">' + inlineFormat(T.order.lead) + '</p>' +
         grammarTable({ head: T.order.head, rows: T.order.rows, note: T.order.note }) +
       '</section>' +
@@ -1146,10 +1126,10 @@
     }).join("");
 
     return (
-      '<div class="crumbs"><a href="#/">Dashboard</a><span class="sep">/</span><span>Dictionary</span></div>' +
-      '<span class="eyebrow">' + W.count.toLocaleString() + ' entries</span>' +
-      '<h1 style="font-size:clamp(32px,4vw,46px);margin:8px 0 8px">Dictionary</h1>' +
-      '<p class="reference-intro">Search in Globasa or English. Entries come from the official <a href="https://github.com/Globasa-Team/cdn-files/blob/main/api2/word-list.csv" target="_blank" rel="noopener noreferrer"><code>word-list.csv</code></a>.</p>' +
+      '<header class="dictionary-header">' +
+        '<h1 style="font-size:clamp(32px,4vw,46px);margin:0 0 8px">Dictionary</h1>' +
+        '<p class="reference-intro">Search in Globasa or English. Entries come from the official <a href="https://github.com/Globasa-Team/cdn-files/blob/main/api2/word-list.csv" target="_blank" rel="noopener noreferrer"><code>word-list.csv</code></a>.</p>' +
+      '</header>' +
       '<div class="dictionary-toolbar">' +
         '<label class="sr-only" for="dict-search">Search dictionary</label>' +
         '<input class="search-input" id="dict-search" type="search" placeholder="Search in Globasa or English…" value="' + esc(state.dict.query) + '" autocomplete="off">' +
@@ -1308,9 +1288,8 @@
     }).join("");
 
     return (
-      '<div class="crumbs"><a href="#/">Dashboard</a><span class="sep">/</span><a href="#/grammar">Grammar</a><span class="sep">/</span><span>Quick reference</span></div>' +
-      '<span class="eyebrow">Tables &amp; patterns</span>' +
-      '<h1 style="font-size:clamp(32px,4vw,46px);margin:8px 0 8px">Quick reference</h1>' +
+      '<div class="crumbs"><a href="#/grammar">Grammar</a><span class="sep">/</span><span>Quick reference</span></div>' +
+      '<h1 style="font-size:clamp(32px,4vw,46px);margin:0 0 8px">Quick reference</h1>' +
       '<p class="reference-intro">Correlatives, dictionary word-class labels, relative clauses, and basic word order in one place.</p>' +
       '<div class="button-row" style="margin-top:14px"><a class="ghost" href="#/grammar">Back to Grammar</a></div>' +
       '<h2 style="font-size:25px;margin:22px 0 10px">Table of correlatives</h2>' +
@@ -1368,9 +1347,7 @@
     }
 
     return (
-      '<div class="crumbs"><a href="#/">Dashboard</a><span class="sep">/</span><span>Reader</span></div>' +
       '<header class="reader-header">' +
-        '<span class="eyebrow">Reader</span>' +
         '<h1>Globasa <em>Reader</em></h1>' +
         '<p class="lead">Paste any Globasa passage and hover or tap words to look up definitions as you read.</p>' +
       '</header>' +
@@ -1395,9 +1372,7 @@
     var dynamicOn = window.GlobasaStorage.getDynamic();
     var lookupOn = window.GlobasaStorage.getWordLookup();
     return (
-      '<div class="crumbs"><a href="#/">Dashboard</a><span class="sep">/</span><span>Settings</span></div>' +
-      '<header class="lesson-header">' +
-        '<span class="eyebrow">Account & practice</span>' +
+      '<header class="lesson-header settings-header">' +
         '<h1>Settings</h1>' +
         '<p class="lead">Adjust how practise works and manage the progress saved for this account.</p>' +
       '</header>' +
@@ -1464,7 +1439,6 @@
     return (
       '<section class="login-screen">' +
         '<div class="login-card">' +
-          '<span class="eyebrow">Private access</span>' +
           '<h1>Sign in to Bonpala</h1>' +
           (configMissing ? '<div class="login-error" role="alert">Firebase is not configured yet. Add your project values in <code>js/firebase-config.js</code>.</div>' : "") +
           (error ? '<div class="login-error" role="alert">' + esc(error) + '</div>' : "") +
@@ -1482,7 +1456,7 @@
 
   function notFound(message) {
     navFor("");
-    return '<div class="empty"><span class="eyebrow">404</span><h1 style="margin:8px 0">Page not found</h1><p>' + esc(message || "Check the address or return to the dashboard.") + '</p><div class="button-row" style="justify-content:center;margin-top:16px"><a class="primary" href="#/">Back to dashboard</a></div></div>';
+    return '<div class="empty"><h1 style="margin:0 0 8px">Page not found</h1><p>' + esc(message || "Check the address or return to the home page.") + '</p><div class="button-row" style="justify-content:center;margin-top:16px"><a class="primary" href="#/">Back to home</a></div></div>';
   }
 
   window.GlobasaViews = {

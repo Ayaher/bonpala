@@ -130,15 +130,23 @@
       if (!wasOpen) {
         var active = document.activeElement;
         State.widget.returnFocus = active && active !== document.body && active !== widgetToggle && !widgetPanel.contains(active) ? active : null;
+        State.widget.query = "";
+        if (widgetSearch) widgetSearch.value = "";
       }
       if (widgetKb) widgetKb.onOpen();
       renderWidgetResults();
+      if (!wasOpen && widgetResults) widgetResults.scrollTop = 0;
       if (focusInput && widgetSearch && !(widgetKb && widgetKb.isCustomActive())) {
         try { widgetSearch.focus({ preventScroll: true }); } catch (error) { widgetSearch.focus(); }
       }
       return;
     }
-    if (widgetKb) widgetKb.onClose();
+    State.widget.query = "";
+    if (widgetSearch) widgetSearch.value = "";
+    if (widgetKb) {
+      widgetKb.syncValue("");
+      widgetKb.onClose();
+    }
     if (wasOpen && restoreFocus) {
       var target = State.widget.returnFocus;
       if (widgetKb && widgetKb.isMobile()) {
@@ -490,7 +498,7 @@
       html = Views.settings();
       title = "Settings · Bonpala";
     } else {
-      html = Views.notFound("Check the address or return to the dashboard.");
+      html = Views.notFound("Check the address or return to the home page.");
     }
 
     view.innerHTML = html;
@@ -865,7 +873,7 @@
 
     var route = parseRoute();
 
-    /* Results screen: R retries the lesson, Esc opens the notes, D returns to the dashboard. */
+    /* Results screen: R retries the lesson, Esc opens the notes, H returns to Home. */
     if (route.view === "results") {
       if (typing || event.ctrlKey || event.metaKey || event.altKey) return;
       var resultsKey = event.key.toLowerCase();
@@ -874,7 +882,7 @@
         event.preventDefault();
         if (reviewRun) startReview();
         else startLesson(route.id);
-      } else if (resultsKey === "d" && !event.repeat) {
+      } else if ((resultsKey === "h" || resultsKey === "d") && !event.repeat) {
         event.preventDefault();
         window.location.hash = "#/";
       } else if (resultsKey === "n" && !event.repeat) {

@@ -3,7 +3,7 @@
 window.GLOBASA_GRAMMAR = {
   "title": "Globasa Grammar in Brief",
   "subtitle": "A concise guide to how Globasa works, with examples for each topic.",
-  "intro": "Use these chapters to look up rules as you go or read through the basics before practising. Page numbers refer to the Complete Globasa Grammar.",
+  "intro": "Use these chapters to look up rules as you go or read through the basics before practising.",
   "coreRules": [
     {
       "title": "Words never change form",
@@ -1668,7 +1668,7 @@ window.GLOBASA_GRAMMAR = {
   ],
   "studyPlan": {
     "title": "A seven-step study path",
-    "intro": "Read the summary in this order. After each step, practise the linked concepts from the dashboard; the grammar is small enough to cycle through in a week.",
+    "intro": "Read the summary in this order. After each step, practise the linked concepts from Home; the grammar is small enough to cycle through in a week.",
     "steps": [
       {
         "title": "1. Sounds and stress",
@@ -1727,7 +1727,7 @@ window.GLOBASA_GRAMMAR = {
       },
       {
         "title": "7. Derivation and review",
-        "text": "Learn the high-value affixes, then return to the dashboard and mix concepts. Read the common-traps table before each translation session.",
+        "text": "Learn the high-value affixes, then return to Home and mix concepts. Read the common-traps table before each translation session.",
         "concepts": [
           "bas-word-formation",
           "bas-infinitive",

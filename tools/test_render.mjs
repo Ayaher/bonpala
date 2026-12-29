@@ -60,6 +60,7 @@ function check(label, html) {
   if (braces) failures.push(`${label}: unrendered marker — ${braces[0]}`);
   const ticks = html.match(/.{0,50}`.{0,50}/);
   if (ticks) failures.push(`${label}: unrendered backtick — ${ticks[0]}`);
+  if (html.includes('class="eyebrow"')) failures.push(`${label}: unexpected eyebrow element`);
 }
 
 const dictState = { dict: { query: "", classFilter: "all", categoryFilter: "all", limit: 40 } };
@@ -67,10 +68,12 @@ const dashboardHtml = views.dashboard({});
 check("dashboard", dashboardHtml);
 const grammarHtml = views.grammar();
 const settingsHtml = views.settings();
+const referenceHtml = views.reference();
+const dictionaryHtml = views.dictionary(dictState);
 check("grammar", grammarHtml);
 check("settings", settingsHtml);
-check("reference", views.reference());
-check("dictionary", views.dictionary(dictState));
+check("reference", referenceHtml);
+check("dictionary", dictionaryHtml);
 const readerEditHtml = views.reader({ reader: { text: "", mode: "edit" } });
 check("reader/edit", readerEditHtml);
 if (!readerEditHtml.includes('id="reader-input"') || !readerEditHtml.includes('id="reader-read-btn"')) {
@@ -90,10 +93,59 @@ if (readerReadHtml.includes("<script>") || !readerReadHtml.includes("&lt;script&
   failures.push("reader/read: failed to escape raw HTML");
 }
 
+function assertNoDashboardLabel(label, html) {
+  if (/dashboard/i.test(html)) {
+    failures.push(`${label}: still contains "dashboard"`);
+  }
+}
+
+function assertNoGrammarPageRef(label, html) {
+  if (/Grammar pp?\./.test(html)) {
+    failures.push(`${label}: still contains grammar page reference`);
+  }
+}
+
+for (const [label, rootHtml] of [
+  ["dashboard", dashboardHtml],
+  ["grammar", grammarHtml],
+  ["dictionary", dictionaryHtml],
+  ["reader/edit", readerEditHtml],
+  ["reader/read", readerReadHtml],
+  ["settings", settingsHtml]
+]) {
+  assertNoDashboardLabel(label, rootHtml);
+  if (rootHtml.includes('class="crumbs"')) {
+    failures.push(`${label}: root section must not render breadcrumbs`);
+  }
+}
+
+assertNoDashboardLabel("reference", referenceHtml);
+assertNoGrammarPageRef("reference", referenceHtml);
+if (!referenceHtml.includes('<div class="crumbs"><a href="#/grammar">Grammar</a><span class="sep">/</span><span>Quick reference</span></div>')) {
+  failures.push("reference: breadcrumb should be Grammar / Quick reference");
+}
+
+assertNoDashboardLabel("grammar", grammarHtml);
+assertNoGrammarPageRef("grammar", grammarHtml);
+if (grammarHtml.includes("Page numbers refer to")) {
+  failures.push("grammar: intro still mentions page numbers");
+}
+
+const reviewExpiredHtml = views.reviewExpired();
+const notFoundHtml = views.notFound();
+assertNoDashboardLabel("reviewExpired", reviewExpiredHtml);
+assertNoDashboardLabel("notFound", notFoundHtml);
+
 const grammarData = sandbox.window.GLOBASA_GRAMMAR;
 const grammarChapterIds = ["core"].concat(grammarData.sections.map((section) => section.id)).concat(["tenses", "study"]);
 for (const chapterId of grammarChapterIds) {
-  check(`grammar/${chapterId}`, views.grammar(chapterId));
+  const chHtml = views.grammar(chapterId);
+  check(`grammar/${chapterId}`, chHtml);
+  assertNoDashboardLabel(`grammar/${chapterId}`, chHtml);
+  assertNoGrammarPageRef(`grammar/${chapterId}`, chHtml);
+  if (!chHtml.includes('<div class="crumbs"><a href="#/grammar">Grammar</a><span class="sep">/</span><span>')) {
+    failures.push(`grammar/${chapterId}: breadcrumb should start with Grammar`);
+  }
 }
 if (!grammarHtml.includes('href="#/grammar/core"') || !grammarHtml.includes('href="#/grammar/tenses"')) {
   failures.push("grammar: chapter index links are missing");
@@ -115,7 +167,13 @@ if (!settingsHtml.includes('id="dynamic-toggle"') ||
 }
 
 for (const area of curriculum.areas) {
-  check(`area/${area.id}`, views.areaPage(area.id));
+  const areaHtml = views.areaPage(area.id);
+  check(`area/${area.id}`, areaHtml);
+  assertNoDashboardLabel(`area/${area.id}`, areaHtml);
+  assertNoGrammarPageRef(`area/${area.id}`, areaHtml);
+  if (!areaHtml.includes(`<div class="crumbs"><a href="#/">Home</a><span class="sep">/</span><span>`)) {
+    failures.push(`area/${area.id}: breadcrumb should start with Home`);
+  }
 }
 
 if (!dashboardHtml.includes('href="#/area/foundations"')) {
@@ -126,6 +184,9 @@ if (!/class="slot is-[a-z]+ is-challenge"/.test(dashboardHtml)) {
 }
 if (dashboardHtml.includes("challenge-tag") || dashboardHtml.includes("slot-star")) {
   failures.push("dashboard: challenge chip or slot star should not be rendered");
+}
+if (!dashboardHtml.includes('<span class="card-label">Review</span>')) {
+  failures.push("dashboard: idle review card label is missing");
 }
 
 const challengeConcept = curriculum.byId["chal-foundations"];
@@ -140,6 +201,18 @@ if (!/class="concept-card [^"]*is-challenge/.test(foundationArea)) {
 if (foundationArea.includes("challenge-tag")) {
   failures.push("area/foundations: challenge chip should not be rendered");
 }
+if (foundationArea.includes("10 exercises")) {
+  failures.push("area/foundations: concept cards should not show '10 exercises'");
+}
+
+const transitiveLessonHtml = views.lesson("wc-transitive");
+const expectedTransitiveCrumb = '<div class="crumbs"><a href="#/">Home</a><span class="sep">/</span><a href="#/area/word-classes">Word categorization</a><span class="sep">/</span><span>Transitive verbs</span></div>';
+if (!transitiveLessonHtml.includes(expectedTransitiveCrumb)) {
+  failures.push("lesson/wc-transitive: breadcrumb should be Home / Word categorization / Transitive verbs");
+}
+if (transitiveLessonHtml.includes("10 exercises")) {
+  failures.push("lesson/wc-transitive: lesson header should not show '10 exercises'");
+}
 
 const firstConcept = curriculum.concepts[0];
 const secondConcept = curriculum.concepts[1];
@@ -152,6 +225,14 @@ if (views.nextConcept(lastConcept.id) !== null) {
 }
 
 sandbox.window.GlobasaStorage.finishLesson(firstConcept.id, 10, 10);
+const activeDashboardHtml = views.dashboard({});
+check("dashboard/active", activeDashboardHtml);
+if (!activeDashboardHtml.includes('<span class="card-label">Review</span>')) {
+  failures.push("dashboard/active: review card label is missing");
+}
+if (!activeDashboardHtml.includes('<span class="card-label">Last lesson</span>')) {
+  failures.push("dashboard/active: last lesson card label is missing");
+}
 const masteredResults = views.results(firstConcept.id, null);
 if (!masteredResults.includes(`href="#/lesson/${secondConcept.id}"`)) {
   failures.push("results: mastered lesson has no next-concept link");
@@ -159,12 +240,22 @@ if (!masteredResults.includes(`href="#/lesson/${secondConcept.id}"`)) {
 if (!masteredResults.includes('aria-keyshortcuts="n"')) {
   failures.push("results: next-concept shortcut is missing");
 }
+if (!masteredResults.includes('aria-keyshortcuts="h"')) {
+  failures.push("results: Home shortcut (H) is missing");
+}
+assertNoDashboardLabel("results/mastered", masteredResults);
+if (!masteredResults.includes(`<a href="#/area/${firstConcept.area}">`)) {
+  failures.push("results: breadcrumb should include area link");
+}
 
 let screens = 0;
 let readingScreens = 0;
 for (const concept of curriculum.concepts) {
   const item = curriculum.byId[concept.id];
-  check(`lesson/${concept.id}`, views.lesson(concept.id));
+  const lessonHtml = views.lesson(concept.id);
+  check(`lesson/${concept.id}`, lessonHtml);
+  assertNoDashboardLabel(`lesson/${concept.id}`, lessonHtml);
+  assertNoGrammarPageRef(`lesson/${concept.id}`, lessonHtml);
 
   if (concept.area === "reading") {
     if (!views.hasReadingText(item)) failures.push(`hasReadingText: ${concept.id} returned false`);
@@ -172,6 +263,10 @@ for (const concept of curriculum.concepts) {
     screens += 1;
     readingScreens += 1;
     check(`reading/${concept.id}`, readHtml);
+    assertNoDashboardLabel(`reading/${concept.id}`, readHtml);
+    if (!readHtml.includes(`<a href="#/area/${concept.area}">`)) {
+      failures.push(`reading/${concept.id}: breadcrumb should include area link`);
+    }
     if (!readHtml.includes('class="reading-text" data-gl-lookup="all"')) {
       failures.push(`reading/${concept.id}: missing lookup-enabled .reading-text container`);
     }
@@ -192,7 +287,12 @@ for (const concept of curriculum.concepts) {
 
   concept.exercises.forEach((exercise, index) => {
     screens += 1;
-    check(`exercise/${exercise.id}`, views.exercise(concept.id, index, engine.createSession(item, index)));
+    const exHtml = views.exercise(concept.id, index, engine.createSession(item, index));
+    check(`exercise/${exercise.id}`, exHtml);
+    assertNoDashboardLabel(`exercise/${exercise.id}`, exHtml);
+    if (!exHtml.includes(`<a href="#/area/${concept.area}">`)) {
+      failures.push(`exercise/${exercise.id}: breadcrumb should include area link`);
+    }
 
     /* Answer it wrong so the feedback branch — correct answer, diff, explanation
        — is checked too. */
@@ -202,7 +302,9 @@ for (const concept of curriculum.concepts) {
     session.feedback = engine.evaluate(rendered, session.response);
     session.submitted = true;
     session.results[rendered.id] = session.feedback.correct;
-    check(`feedback/${exercise.id}`, views.exercise(concept.id, index, session));
+    const fbHtml = views.exercise(concept.id, index, session);
+    check(`feedback/${exercise.id}`, fbHtml);
+    assertNoDashboardLabel(`feedback/${exercise.id}`, fbHtml);
   });
 }
 
