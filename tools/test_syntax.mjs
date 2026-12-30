@@ -431,6 +431,10 @@ assert.equal(validateSentence('Mi le loga, "Bon.').some((d) => d.rule === "claus
   assert.ok(html.includes('id="reader-check-line-2"'));
   assert.ok(html.includes('class="reader-diag-mark is-s1"'));
   assert.ok(html.includes(`data-diag-id="${d1.id}"`));
+  assert.ok(html.includes(`data-diag-rule="${d1.rule}"`));
+  assert.ok(html.includes(`data-diag-severity="${d1.severity}"`));
+  assert.ok(html.includes("data-diag-message="));
+  assert.ok(!/class="reader-diag-mark[^"]*"[^>]*\stitle=/.test(html), "Must not emit native title attribute on .reader-diag-mark");
   assert.ok(html.includes(">no le</mark>"));
 
   const xssText = "<script>x</script>";

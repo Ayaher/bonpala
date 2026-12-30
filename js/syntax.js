@@ -2072,8 +2072,7 @@
         if (h.s > cursor) content += esc(line.slice(cursor, h.s));
         var sevClass = h.diag.severity === "S1" ? "is-s1" : "is-s2";
         var id = h.diag.id || ("diag-" + hi);
-        var titleAttr = esc(h.diag.rule + ": " + h.diag.message);
-        content += '<mark class="reader-diag-mark ' + sevClass + '" tabindex="0" role="button" data-action="reader-focus-diag" data-diag-id="' + esc(id) + '" data-line="' + lineNum + '" data-source="inline" title="' + titleAttr + '">' + esc(line.slice(h.s, h.e)) + "</mark>";
+        content += '<mark class="reader-diag-mark ' + sevClass + '" tabindex="0" role="button" data-action="reader-focus-diag" data-diag-id="' + esc(id) + '" data-line="' + lineNum + '" data-source="inline" data-diag-rule="' + esc(h.diag.rule) + '" data-diag-severity="' + esc(h.diag.severity) + '" data-diag-message="' + esc(h.diag.message) + '">' + esc(line.slice(h.s, h.e)) + "</mark>";
         cursor = h.e;
       }
       if (cursor < line.length) content += esc(line.slice(cursor));

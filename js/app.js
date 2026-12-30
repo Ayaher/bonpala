@@ -860,6 +860,7 @@
     syncWidgetVisibility(route);
     if (classTooltip) classTooltip.close();
     if (wordLookup) wordLookup.refresh();
+    hideReaderDiagTooltip();
 
     if (State.lastHash !== window.location.hash) {
       State.lastHash = window.location.hash;
@@ -1053,6 +1054,120 @@
 
   var readerResizeBound = false;
   var readerResizeObserver = null;
+  var readerDiagTooltipEl = null;
+  var activeReaderDiagMark = null;
+
+  function ensureReaderDiagTooltip() {
+    if (!readerDiagTooltipEl) {
+      readerDiagTooltipEl = document.getElementById("reader-diag-tooltip");
+      if (!readerDiagTooltipEl) {
+        readerDiagTooltipEl = document.createElement("div");
+        readerDiagTooltipEl.id = "reader-diag-tooltip";
+        readerDiagTooltipEl.className = "reader-diag-tooltip";
+        readerDiagTooltipEl.setAttribute("role", "tooltip");
+        readerDiagTooltipEl.hidden = true;
+        document.body.appendChild(readerDiagTooltipEl);
+      }
+    }
+    return readerDiagTooltipEl;
+  }
+
+  function hideReaderDiagTooltip() {
+    if (activeReaderDiagMark) {
+      activeReaderDiagMark.removeAttribute("aria-describedby");
+      activeReaderDiagMark = null;
+    }
+    if (readerDiagTooltipEl) {
+      readerDiagTooltipEl.hidden = true;
+    }
+  }
+
+  function showReaderDiagTooltip(mark) {
+    if (!mark) return;
+    var rule = mark.getAttribute("data-diag-rule") || "";
+    var sev = mark.getAttribute("data-diag-severity") === "S1" ? "S1" : "S2";
+    var message = mark.getAttribute("data-diag-message") || "";
+    if (!rule && !message) return;
+
+    if (activeReaderDiagMark && activeReaderDiagMark !== mark) {
+      activeReaderDiagMark.removeAttribute("aria-describedby");
+    }
+
+    var tip = ensureReaderDiagTooltip();
+    tip.className = "reader-diag-tooltip " + (sev === "S1" ? "is-s1" : "is-s2");
+    tip.textContent = "";
+
+    var head = document.createElement("div");
+    head.className = "reader-diag-tip-head";
+    var kind = document.createElement("span");
+    kind.className = "reader-diag-tip-kind";
+    kind.textContent = sev === "S1" ? "error" : "warning";
+    head.appendChild(kind);
+    if (rule) {
+      var ruleSpan = document.createElement("span");
+      ruleSpan.className = "reader-diag-tip-rule";
+      ruleSpan.textContent = rule;
+      head.appendChild(ruleSpan);
+    }
+    tip.appendChild(head);
+
+    if (message) {
+      var msg = document.createElement("div");
+      msg.className = "reader-diag-tip-msg";
+      msg.textContent = message;
+      tip.appendChild(msg);
+    }
+
+    tip.style.left = "0px";
+    tip.style.top = "0px";
+    tip.hidden = false;
+
+    var rect = mark.getBoundingClientRect();
+    var tipRect = tip.getBoundingClientRect();
+    var vw = window.innerWidth || document.documentElement.clientWidth || 1024;
+    var top = rect.top - tipRect.height - 8;
+    if (top < 10) top = rect.bottom + 8;
+    var left = rect.left + rect.width / 2 - tipRect.width / 2;
+    if (left < 12) left = 12;
+    if (left + tipRect.width > vw - 12) left = Math.max(12, vw - tipRect.width - 12);
+
+    tip.style.left = Math.round(left) + "px";
+    tip.style.top = Math.round(top) + "px";
+
+    activeReaderDiagMark = mark;
+    mark.setAttribute("aria-describedby", "reader-diag-tooltip");
+  }
+
+  view.addEventListener("mouseover", function (event) {
+    var mark = event.target && event.target.closest ? event.target.closest(".reader-diag-mark") : null;
+    if (!mark) return;
+    if (mark !== activeReaderDiagMark) showReaderDiagTooltip(mark);
+  });
+
+  view.addEventListener("mouseout", function (event) {
+    if (!activeReaderDiagMark) return;
+    var mark = event.target && event.target.closest ? event.target.closest(".reader-diag-mark") : null;
+    if (mark !== activeReaderDiagMark) return;
+    var related = event.relatedTarget;
+    if (!related || !activeReaderDiagMark.contains(related)) {
+      hideReaderDiagTooltip();
+    }
+  });
+
+  view.addEventListener("focusin", function (event) {
+    var mark = event.target && event.target.closest ? event.target.closest(".reader-diag-mark") : null;
+    if (mark) showReaderDiagTooltip(mark);
+  });
+
+  view.addEventListener("focusout", function (event) {
+    if (!activeReaderDiagMark) return;
+    var mark = event.target && event.target.closest ? event.target.closest(".reader-diag-mark") : null;
+    if (mark === activeReaderDiagMark) hideReaderDiagTooltip();
+  });
+
+  window.addEventListener("scroll", function () {
+    if (activeReaderDiagMark) hideReaderDiagTooltip();
+  }, true);
 
   function syncReaderGutter() {
     var input = document.getElementById("reader-input");
@@ -1249,6 +1364,7 @@
   }
 
   function setReaderMode(mode) {
+    hideReaderDiagTooltip();
     if (mode === "read" || mode === "check") {
       if (!State.reader.text || !State.reader.text.trim()) {
         toast("Paste or type some Globasa text first.");
@@ -1498,6 +1614,10 @@
       return;
     }
 
+    if (event.key === "Escape" && activeReaderDiagMark) {
+      hideReaderDiagTooltip();
+      return;
+    }
     if (event.key === "Escape" && classTooltip && classTooltip.isOpen()) {
       classTooltip.close();
       return;
