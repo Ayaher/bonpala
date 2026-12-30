@@ -18,7 +18,7 @@
   var State = {
     session: null,
     dict: { query: "", classFilter: "all", categoryFilter: "all", limit: 80, classesQuery: "" },
-    reader: { text: initialReaderDraft, mode: initialReaderDraft.trim() ? "read" : "edit" },
+    reader: { text: initialReaderDraft, mode: initialReaderDraft.trim() ? "read" : "edit", checkLexicon: true, poetry: false, activeDiagId: null },
     widget: { open: false, query: "" },
     themePickerOpen: false,
     themePickerTab: "theme",
@@ -869,6 +869,11 @@
 
     if (route.view === "exercise") {
       window.setTimeout(focusAnswerControl, 30);
+    } else if (route.view === "reader") {
+      wireReaderEditor();
+      if (State.reader.mode === "check" && State.reader.activeDiagId) {
+        applyActiveDiagnosticClasses(State.reader.activeDiagId);
+      }
     }
   }
 
@@ -1046,6 +1051,179 @@
     if (host) host.innerHTML = Views.dictionaryClassesTables(State);
   }
 
+  var readerResizeBound = false;
+  var readerResizeObserver = null;
+
+  function syncReaderGutter() {
+    var input = document.getElementById("reader-input");
+    var gutter = document.getElementById("reader-editor-gutter");
+    var mirror = document.getElementById("reader-editor-mirror");
+    if (!input || !gutter) return;
+
+    var text = String(input.value || "");
+    var lines = text.split("\n");
+    if (!lines.length) lines = [""];
+
+    var style = window.getComputedStyle ? window.getComputedStyle(input) : null;
+    var defaultLineH = style ? (parseFloat(style.lineHeight) || 28) : 28;
+    var useMirror = Boolean(mirror && style && input.clientWidth > 0);
+    if (useMirror) {
+      mirror.style.width = input.clientWidth + "px";
+      mirror.style.fontFamily = style.fontFamily;
+      mirror.style.fontSize = style.fontSize;
+      mirror.style.lineHeight = style.lineHeight;
+      mirror.style.letterSpacing = style.letterSpacing;
+      mirror.style.paddingLeft = style.paddingLeft;
+      mirror.style.paddingRight = style.paddingRight;
+      mirror.style.paddingTop = "0";
+      mirror.style.paddingBottom = "0";
+    }
+
+    var frag = document.createDocumentFragment();
+    var mFrag = useMirror ? document.createDocumentFragment() : null;
+    var measureNodes = [];
+
+    if (useMirror) {
+      mirror.textContent = "";
+      for (var i = 0; i < lines.length; i += 1) {
+        var mRow = document.createElement("div");
+        mRow.className = "reader-mirror-row";
+        mRow.textContent = lines[i].length ? lines[i] : "\u200b";
+        mFrag.appendChild(mRow);
+        measureNodes.push(mRow);
+      }
+      mirror.appendChild(mFrag);
+    }
+
+    for (var j = 0; j < lines.length; j += 1) {
+      var row = document.createElement("div");
+      row.className = "reader-gutter-row";
+      row.textContent = String(j + 1);
+      var h = useMirror ? measureNodes[j].getBoundingClientRect().height : defaultLineH;
+      if (!h || h < defaultLineH * 0.5) h = defaultLineH;
+      row.style.height = h + "px";
+      frag.appendChild(row);
+    }
+
+    gutter.textContent = "";
+    gutter.appendChild(frag);
+    gutter.scrollTop = input.scrollTop;
+  }
+
+  function wireReaderEditor() {
+    var input = document.getElementById("reader-input");
+    var gutter = document.getElementById("reader-editor-gutter");
+    if (!input || !gutter) {
+      if (readerResizeObserver) {
+        try { readerResizeObserver.disconnect(); } catch (error) { /* ignore */ }
+      }
+      return;
+    }
+
+    syncReaderGutter();
+    input.addEventListener("scroll", function () {
+      var g = document.getElementById("reader-editor-gutter");
+      if (g) g.scrollTop = input.scrollTop;
+    });
+
+    if (typeof window.ResizeObserver === "function") {
+      if (readerResizeObserver) {
+        try { readerResizeObserver.disconnect(); } catch (error) { /* ignore */ }
+      }
+      readerResizeObserver = new window.ResizeObserver(function () {
+        syncReaderGutter();
+      });
+      readerResizeObserver.observe(input);
+    } else if (!readerResizeBound) {
+      readerResizeBound = true;
+      window.addEventListener("resize", syncReaderGutter);
+    }
+  }
+
+  function applyActiveDiagnosticClasses(diagId) {
+    var oldMarks = view.querySelectorAll(".is-diag-active");
+    for (var i = 0; i < oldMarks.length; i += 1) oldMarks[i].classList.remove("is-diag-active");
+    if (!diagId) return;
+
+    var card = document.getElementById("reader-diag-card-" + diagId);
+    if (card) card.classList.add("is-diag-active");
+
+    var marks = view.querySelectorAll('.reader-diag-mark[data-diag-id="' + diagId + '"]');
+    var lineNum = null;
+    for (var m = 0; m < marks.length; m += 1) {
+      marks[m].classList.add("is-diag-active");
+      if (!lineNum) lineNum = marks[m].getAttribute("data-line");
+    }
+    if (!lineNum && card) {
+      var btn = card.querySelector("[data-line]");
+      if (btn) lineNum = btn.getAttribute("data-line");
+    }
+    if (lineNum) {
+      var lineEl = document.getElementById("reader-check-line-" + lineNum);
+      if (lineEl) lineEl.classList.add("is-diag-active");
+    }
+  }
+
+  function scrollToElement(el) {
+    if (!el || typeof el.scrollIntoView !== "function") return;
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    try {
+      el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+    } catch (error) {
+      el.scrollIntoView();
+    }
+  }
+
+  function focusReaderDiagnostic(diagId, source, lineAttr) {
+    if (!diagId) return;
+    State.reader.activeDiagId = diagId;
+    applyActiveDiagnosticClasses(diagId);
+
+    var card = document.getElementById("reader-diag-card-" + diagId);
+    var mark = view.querySelector('.reader-diag-mark[data-diag-id="' + diagId + '"]');
+    var lineEl = lineAttr ? document.getElementById("reader-check-line-" + lineAttr) : null;
+
+    if (source === "panel") {
+      scrollToElement(mark || lineEl);
+      if (mark) {
+        try { mark.focus({ preventScroll: true }); } catch (error) { /* ignore */ }
+      }
+    } else if (card) {
+      scrollToElement(card);
+    }
+  }
+
+  function editReaderAtLine(lineNum, colNum) {
+    var line = Math.max(1, parseInt(lineNum, 10) || 1);
+    var col = Math.max(1, parseInt(colNum, 10) || 1);
+    var text = String(State.reader.text || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+    var lines = text.split("\n");
+    var offset = 0;
+    for (var i = 0; i < line - 1 && i < lines.length; i += 1) {
+      offset += lines[i].length + 1;
+    }
+    var targetLine = lines[Math.min(line - 1, lines.length - 1)] || "";
+    offset += Math.min(col - 1, targetLine.length);
+
+    State.reader.mode = "edit";
+    State.reader.activeDiagId = null;
+    if (wordLookup && typeof wordLookup.close === "function") wordLookup.close();
+    renderRoute();
+
+    window.setTimeout(function () {
+      var input = document.getElementById("reader-input");
+      if (!input) return;
+      try { input.focus({ preventScroll: true }); } catch (error) { input.focus(); }
+      try { input.setSelectionRange(offset, offset); } catch (error) { /* ignore */ }
+      var gutterRow = view.querySelectorAll(".reader-gutter-row")[line - 1];
+      if (gutterRow) {
+        input.scrollTop = Math.max(0, gutterRow.offsetTop - input.clientHeight * 0.35);
+        var gutter = document.getElementById("reader-editor-gutter");
+        if (gutter) gutter.scrollTop = input.scrollTop;
+      }
+    }, 20);
+  }
+
   function focusReaderInput() {
     window.setTimeout(function () {
       var input = document.getElementById("reader-input");
@@ -1064,22 +1242,32 @@
     }
     var readBtn = document.getElementById("reader-read-btn");
     if (readBtn) readBtn.disabled = !hasText;
+    var checkBtn = document.getElementById("reader-check-btn");
+    if (checkBtn) checkBtn.disabled = !hasText;
     var clearBtn = document.getElementById("reader-clear-btn");
     if (clearBtn) clearBtn.disabled = !text;
   }
 
   function setReaderMode(mode) {
-    if (mode === "read") {
+    if (mode === "read" || mode === "check") {
       if (!State.reader.text || !State.reader.text.trim()) {
         toast("Paste or type some Globasa text first.");
         focusReaderInput();
         return;
       }
-      State.reader.mode = "read";
+      State.reader.mode = mode;
+      State.reader.activeDiagId = null;
+      if (mode === "check" && wordLookup && typeof wordLookup.close === "function") {
+        wordLookup.close();
+      }
       renderRoute();
       return;
     }
     State.reader.mode = "edit";
+    State.reader.activeDiagId = null;
+    if (wordLookup && typeof wordLookup.close === "function") {
+      wordLookup.close();
+    }
     renderRoute();
     focusReaderInput();
   }
@@ -1138,11 +1326,23 @@
       window.location.hash = "#/dictionary";
     } else if (action === "reader-read") {
       setReaderMode("read");
+    } else if (action === "reader-check") {
+      setReaderMode("check");
     } else if (action === "reader-mode") {
-      setReaderMode(button.getAttribute("data-mode") === "read" ? "read" : "edit");
+      var targetMode = button.getAttribute("data-mode");
+      setReaderMode(targetMode === "read" || targetMode === "check" ? targetMode : "edit");
+    } else if (action === "reader-focus-diag") {
+      focusReaderDiagnostic(
+        button.getAttribute("data-diag-id"),
+        button.getAttribute("data-source") || "panel",
+        button.getAttribute("data-line")
+      );
+    } else if (action === "reader-edit-line") {
+      editReaderAtLine(button.getAttribute("data-line"), button.getAttribute("data-col"));
     } else if (action === "reader-clear") {
       State.reader.text = "";
       State.reader.mode = "edit";
+      State.reader.activeDiagId = null;
       if (TextReader) TextReader.clearDraft();
       renderRoute();
       focusReaderInput();
@@ -1177,6 +1377,7 @@
       State.reader.text = event.target.value;
       if (TextReader) TextReader.saveDraft(State.reader.text);
       updateReaderMeta();
+      syncReaderGutter();
     } else if (event.target && event.target.classList && event.target.classList.contains("font-custom-input")) {
       handleCustomFontInput(event.target, document.getElementById("settings-font-host"));
     }
@@ -1192,7 +1393,17 @@
     if (event.target && event.target.id === "reader-input" &&
       event.key === "Enter" && (event.ctrlKey || event.metaKey) && !event.altKey) {
       event.preventDefault();
-      setReaderMode("read");
+      setReaderMode(event.shiftKey ? "check" : "read");
+      return;
+    }
+    if (event.target && event.target.classList && event.target.classList.contains("reader-diag-mark") &&
+      (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault();
+      focusReaderDiagnostic(
+        event.target.getAttribute("data-diag-id"),
+        "inline",
+        event.target.getAttribute("data-line")
+      );
     }
   });
 
@@ -1212,6 +1423,14 @@
       State.dict.categoryFilter = event.target.value;
       State.dict.limit = 80;
       updateDictionaryResults();
+    } else if (event.target && event.target.id === "reader-check-lexicon") {
+      State.reader.checkLexicon = event.target.checked;
+      State.reader.activeDiagId = null;
+      renderRoute();
+    } else if (event.target && event.target.id === "reader-check-poetry") {
+      State.reader.poetry = event.target.checked;
+      State.reader.activeDiagId = null;
+      renderRoute();
     } else if (event.target && event.target.name === "option") {
       var labels = view.querySelectorAll(".option");
       Array.prototype.forEach.call(labels, function (label) {

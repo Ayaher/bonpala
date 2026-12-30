@@ -39,6 +39,7 @@ const FILES = [
   "js/review.js",
   "js/word-lookup.js",
   "js/text-reader.js",
+  "js/syntax.js",
   "js/word-classes.js",
   "js/views.js"
 ];
@@ -139,8 +140,8 @@ for (const cls of Object.keys(sandbox.window.GLOBASA_WORDS.classes)) {
 }
 const readerEditHtml = views.reader({ reader: { text: "", mode: "edit" } });
 check("reader/edit", readerEditHtml);
-if (!readerEditHtml.includes('id="reader-input"') || !readerEditHtml.includes('id="reader-read-btn"')) {
-  failures.push("reader/edit: input or read button missing");
+if (!readerEditHtml.includes('id="reader-input"') || !readerEditHtml.includes('id="reader-read-btn"') || !readerEditHtml.includes('id="reader-check-btn"') || !readerEditHtml.includes('id="reader-editor-gutter"')) {
+  failures.push("reader/edit: input, gutter, read button, or check button missing");
 }
 const readerReadHtml = views.reader({
   reader: { text: 'Mi lubi nendoste.\n<script>alert("x")</script>', mode: "read" }
@@ -154,6 +155,29 @@ if (!readerReadHtml.includes("is-derived-lookup")) {
 }
 if (readerReadHtml.includes("<script>") || !readerReadHtml.includes("&lt;script&gt;")) {
   failures.push("reader/read: failed to escape raw HTML");
+}
+const readerCheckHtml = views.reader({
+  reader: { text: 'Mi no le yam pingo.\nTe le zorblax.\n<script>alert(1)</script>', mode: "check", checkLexicon: true, poetry: false }
+});
+check("reader/check", readerCheckHtml);
+if (!readerCheckHtml.includes('id="reader-check-box"') || !readerCheckHtml.includes("reader-diag-mark") || !readerCheckHtml.includes("reader-diag-card")) {
+  failures.push("reader/check: missing check box, inline mark, or diagnostic card");
+}
+if (!readerCheckHtml.includes("vp-no-before-tense") || !readerCheckHtml.includes("lexical-unknown-token") || !readerCheckHtml.includes("^^^^")) {
+  failures.push("reader/check: missing expected Rust-style diagnostic output");
+}
+if (readerCheckHtml.includes("data-gl-lookup-force")) {
+  failures.push("reader/check: must not enable word lookup in Check mode");
+}
+if (readerCheckHtml.includes("<script>") || !readerCheckHtml.includes("&lt;script&gt;")) {
+  failures.push("reader/check: failed to escape raw HTML");
+}
+const readerCheckCleanHtml = views.reader({
+  reader: { text: "Mi le yam pingo.", mode: "check", checkLexicon: true, poetry: false }
+});
+check("reader/check/clean", readerCheckCleanHtml);
+if (!readerCheckCleanHtml.includes("No syntax or spelling issues detected.")) {
+  failures.push("reader/check/clean: missing clean success message");
 }
 
 function assertNoDashboardLabel(label, html) {
@@ -174,6 +198,7 @@ for (const [label, rootHtml] of [
   ["dictionary", dictionaryHtml],
   ["reader/edit", readerEditHtml],
   ["reader/read", readerReadHtml],
+  ["reader/check", readerCheckHtml],
   ["settings", settingsHtml]
 ]) {
   assertNoDashboardLabel(label, rootHtml);

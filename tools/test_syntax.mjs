@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { root, CSV_DETERMINER_TYPOS, inferWordInfo } from "./lexicon-lib.mjs";
-import { RULES, cleanDoxoMarkdown, extractCanonicalSentences, validateSentence, validateText } from "./syntax-lib.mjs";
+import { RULES, cleanDoxoMarkdown, extractCanonicalSentences, validateSentence, validateText, buildRustSnippet, renderCheckedLinesHtml } from "./syntax-lib.mjs";
 
 const CLI = path.join(root, "tools/check_syntax.mjs");
 
@@ -341,7 +341,7 @@ for (const rule of RULES) {
       if (d.severity === "S1") canonicalErrors.push({ line, ...d });
     }
   }
-  assert.deepEqual(canonicalErrors, [], `Canonical sentences S1 errors: ${JSON.stringify(canonicalErrors, null, 2)}`);
+  assert.equal(canonicalErrors.length, 0, `Canonical sentences S1 errors: ${JSON.stringify(canonicalErrors, null, 2)}`);
 }
 
 // 3b. Doxo corpus (resources/doxo/*.md): strictly 0 S1 diagnostics across all 12 files.
@@ -357,7 +357,7 @@ for (const rule of RULES) {
       checkLexicon: false
     });
     const s1 = res.diagnostics.filter((d) => d.severity === "S1");
-    assert.deepEqual(s1, [], `Unexpected S1 diagnostics in ${file}: ${JSON.stringify(s1, null, 2)}`);
+    assert.equal(s1.length, 0, `Unexpected S1 diagnostics in ${file}: ${JSON.stringify(s1, null, 2)}`);
   }
 }
 
@@ -403,4 +403,48 @@ for (const rule of RULES) {
 // Validate single sentence API directly (quote check active in validateSentence)
 assert.equal(validateSentence('Mi le loga, "Bon.').some((d) => d.rule === "clause-unbalanced-delimiters"), true);
 
-console.log(`Syntax tests passed (${RULES.length} rules, POS inference, 150 canonical sentences, 12 Doxo files, CLI smoke tests).`);
+/* ------------------------------ 5. Offsets & Reader diagnostic UI helpers */
+{
+  const sample = 'Mi le yam pingo.\nTe no le ata.\nMi le loga, "Bon.';
+  const report = validateText(sample, { checkLexicon: false });
+  assert.equal(report.diagnostics.length, 2);
+
+  const d1 = report.diagnostics.find((d) => d.rule === "vp-no-before-tense");
+  assert.ok(d1, "Expected vp-no-before-tense on line 2");
+  assert.equal(d1.line, 2);
+  assert.equal(d1.col, 4);
+  assert.equal(sample.slice(d1.start, d1.end), "no le");
+  assert.equal(d1.lineText, "Te no le ata.");
+
+  const d2 = report.diagnostics.find((d) => d.rule === "clause-unbalanced-delimiters");
+  assert.ok(d2, "Expected clause-unbalanced-delimiters on line 3");
+  assert.equal(d2.line, 3);
+  assert.equal(sample.slice(d2.start, d2.end), '"');
+
+  const snip = buildRustSnippet(d1);
+  assert.equal(snip.lineLabel, "2");
+  assert.equal(snip.codeLine, "Te no le ata.");
+  assert.equal(snip.caretPad, "   ");
+  assert.equal(snip.carets, "^^^^^");
+
+  const html = renderCheckedLinesHtml(sample, report.diagnostics);
+  assert.ok(html.includes('id="reader-check-line-2"'));
+  assert.ok(html.includes('class="reader-diag-mark is-s1"'));
+  assert.ok(html.includes(`data-diag-id="${d1.id}"`));
+  assert.ok(html.includes(">no le</mark>"));
+
+  const xssText = "<script>x</script>";
+  const xssHtml = renderCheckedLinesHtml(xssText, validateText(xssText, { checkLexicon: true }).diagnostics);
+  assert.ok(!xssHtml.includes("<script>"), "Must escape raw HTML");
+  assert.ok(xssHtml.includes("&lt;") && xssHtml.includes("&gt;"), "Must escape angle brackets");
+
+  // Overlapping diagnostics on the same line must still produce valid non-nested HTML
+  const overlapHtml = renderCheckedLinesHtml("Mi no le yam.", [
+    { id: "diag-0", severity: "S1", rule: "r1", message: "m1", start: 3, end: 8, line: 1 },
+    { id: "diag-1", severity: "S2", rule: "r2", message: "m2", start: 5, end: 12, line: 1 }
+  ]);
+  assert.equal((overlapHtml.match(/<mark\b/g) || []).length, 1);
+  assert.equal((overlapHtml.match(/<\/mark>/g) || []).length, 1);
+}
+
+console.log(`Syntax tests passed (${RULES.length} rules, POS inference, 150 canonical sentences, 12 Doxo files, offsets/UI helpers, CLI smoke tests).`);

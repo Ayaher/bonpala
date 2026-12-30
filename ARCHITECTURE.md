@@ -99,6 +99,7 @@ index.html
   ├── js/review.js                   spaced-repetition scheduler
   ├── js/word-lookup.js              inline Globasa word lookup popup (and forced/derived lookup)
   ├── js/text-reader.js              pure tokenizer, affix fallback, and annotator for #/reader
+  ├── js/syntax.js                   shared Globasa syntax & spelling engine (21 rules) for #/reader Check and CLI
   ├── js/word-classes.js             dictionary word-class metadata, guide helpers, and #class-tooltip controller
   ├── js/views.js                    all HTML rendering functions
   ├── js/widget-keyboard.js          mobile-only custom keyboard for the dictionary widget
@@ -129,6 +130,7 @@ js/exercise-engine.js
 js/review.js
 js/word-lookup.js
 js/text-reader.js
+js/syntax.js
 js/word-classes.js
 js/views.js
 js/widget-keyboard.js
@@ -157,6 +159,7 @@ js/app.js
 | `window.GlobasaWidgetKeyboard` | `js/widget-keyboard.js` | Mobile-only compact keyboard for the dictionary widget |
 | `window.GlobasaWordLookup` | `js/word-lookup.js` | Inline Globasa word lookup popup (and forced/derived lookup) |
 | `window.GlobasaTextReader` | `js/text-reader.js` | Pure tokenizer, affix-decomposition fallback, and HTML annotator for `#/reader` |
+| `window.GlobasaSyntax` | `js/syntax.js` | Shared ES5 Globasa syntax & spelling validator (21 rules, line/col offsets, Rust-style snippets) for `#/reader` Check mode and Node tools |
 | `window.GlobasaWordClasses` | `js/word-classes.js` | Dictionary word-class metadata, guide helpers, and custom `#class-tooltip` controller |
 
 Avoid adding more globals unless necessary. A new module can attach one namespaced object, like the existing modules do.
@@ -191,12 +194,13 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [js/widget-keyboard.js](./js/widget-keyboard.js) | Mobile-only compact custom keyboard for the dictionary widget | Yes, with `tools/test_widget_keyboard.mjs` updated |
 | [js/word-lookup.js](./js/word-lookup.js) | Inline Globasa word lookup popup for exercise prompts, passages, and the Reader | Yes, with `tools/test_word_lookup.mjs` updated |
 | [js/text-reader.js](./js/text-reader.js) | Pure tokenizer, affix-decomposition fallback, HTML annotator, and local draft helper for `#/reader` | Yes, with `tools/test_text_reader.mjs` updated |
+| [js/syntax.js](./js/syntax.js) | Shared ES5 Globasa syntax & spelling validation engine (21 rules) used by `#/reader` Check mode and `tools/syntax-lib.mjs` | Yes, with `tools/test_syntax.mjs` updated |
 | [js/word-classes.js](./js/word-classes.js) | Dictionary word-class metadata, guide helpers, and custom `#class-tooltip` controller | Yes, with `tools/test_word_classes.mjs` updated |
 | [js/app.js](./js/app.js) | Router, state, event delegation, theme | Yes |
 | [tools/build_words.py](./tools/build_words.py) | CSV → `data/words.js` | Yes |
 | [tools/validate_curriculum.mjs](./tools/validate_curriculum.mjs) | Content/schema validator | Yes |
 | [tools/check_lexicon.mjs](./tools/check_lexicon.mjs) | Token-level Globasa lexicon/derivation check for Challenge content | Yes |
-| [tools/syntax-lib.mjs](./tools/syntax-lib.mjs) | Pure Globasa syntax validation engine (21 rules, calibrated on `resources/doxo/` and 150 Canonical Sentences) | Yes, with `tools/test_syntax.mjs` updated |
+| [tools/syntax-lib.mjs](./tools/syntax-lib.mjs) | Node ESM wrapper loading `data/words.js` + `js/syntax.js` (single source of truth for syntax rules) | Yes, with `tools/test_syntax.mjs` updated |
 | [tools/check_syntax.mjs](./tools/check_syntax.mjs) | Standalone CLI for validating Globasa sentences, JSON drafts, curriculum concepts, and reference corpora | Yes |
 | [tools/review_challenges.mjs](./tools/review_challenges.mjs) | Exercise review worksheet and mechanical flag triage (delegates grammar checks to `tools/syntax-lib.mjs`) | Yes |
 | [tools/lexicon-lib.mjs](./tools/lexicon-lib.mjs) | Shared lexicon loader, closed-class sets, and morphological POS inference (`inferWordInfo`) for Node tools | Yes |
@@ -673,7 +677,7 @@ Learners can inspect Globasa words directly inside exercise prompts, passages, a
 - Matching: `buildIndex()` indexes `GLOBASA_WORDS.entries` strictly by lowercased Globasa headword, supporting homonyms, multi-word expressions (greedy longest match without crossing punctuation), optional parenthetical prefixes such as `(fe) ban mara`, and hyphen-split compound fallback.
 - Interaction & single popup: desktop triggers on mouse hover (`pointerover` with a short 140 ms intent delay) and dismisses automatically when the mouse leaves the active word boundary (or the popup, if it overlapped the word); mobile triggers on tap (`click`). Only one popup instance and one highlighted `.gl-lookup.is-lookup-active` span exist at any time. The popup also closes on its `×` button, clicking/tapping elsewhere, pressing `Escape`, opening the floating dictionary widget, or navigating away.
 - Persistence: controlled by **Inline word lookup** (`#word-lookup-toggle`) on the Settings page, stored under `settings.wordLookup` (default `true`) in `localStorage` and synced to Firestore with the rest of `settings`.
-- Reader (`#/reader`): [js/text-reader.js](./js/text-reader.js) renders pasted Globasa text with an Edit / Read switch inside a `data-gl-lookup-force="true"` container, so lookup remains enabled even if `settings.wordLookup` is off. Unlisted words that decompose cleanly into dictionary affixes + a ≥3-letter root get `.is-derived-lookup` (gold underline) and show *"Not in dictionary · Possible breakdown"* in the popup; unrecognized words remain plain text. The last pasted draft is stored locally in `globasa.reader.draft.v1` (separate from `globasa.progress.v1`, never synced to Firestore).
+- Reader (`#/reader`): [js/text-reader.js](./js/text-reader.js) and [js/syntax.js](./js/syntax.js) power three mutually exclusive modes — **Edit** (line-numbered textarea with wrap-aligned mirror gutter), **Read** (inside a `data-gl-lookup-force="true"` container, so lookup remains enabled even if `settings.wordLookup` is off, with gold `.is-derived-lookup` affix breakdown), and **Check** (syntax & spelling diagnostics without word lookup, wavy inline marks, Rust-style diagnostic cards with `line:col` caret snippets, bidirectional focus, `Spelling` / `Poetry mode` toggles, and `Edit line N` caret jump). The last pasted draft is stored locally in `globasa.reader.draft.v1` (separate from `globasa.progress.v1`, never synced to Firestore).
 
 ### 6.3.2 Keyboard answering
 

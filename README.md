@@ -150,7 +150,7 @@ data/tenses.js              Authored verb-tense reference cards and practice lin
 tools/build_words.py        Regenerates data/words.js from word-list.csv
 tools/validate_curriculum.mjs  Schema/count/content checks and normalization contract
 tools/check_lexicon.mjs     Token-level Globasa lexicon/derivation check for Challenge content
-tools/syntax-lib.mjs        Pure Globasa syntax validation engine (21 rules)
+tools/syntax-lib.mjs        Node ESM wrapper around js/syntax.js (21 Globasa syntax rules)
 tools/check_syntax.mjs      Standalone CLI for validating Globasa sentences and curriculum concepts
 tools/review_challenges.mjs Review worksheet and mechanical flag triage for authored exercises
 tools/lexicon-lib.mjs       Shared lexicon helpers and POS inference for the Node tools

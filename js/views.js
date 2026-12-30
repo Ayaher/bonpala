@@ -1468,11 +1468,15 @@
 
   function reader(state) {
     navFor("reader");
-    var readerState = state && state.reader ? state.reader : { text: "", mode: "edit" };
+    var readerState = state && state.reader ? state.reader : { text: "", mode: "edit", checkLexicon: true, poetry: false };
     var text = typeof readerState.text === "string" ? readerState.text : "";
     var hasText = Boolean(text.trim());
-    var mode = readerState.mode === "read" && hasText ? "read" : "edit";
+    var requestedMode = readerState.mode === "read" || readerState.mode === "check" ? readerState.mode : "edit";
+    var mode = hasText ? requestedMode : "edit";
+    var checkLexicon = readerState.checkLexicon !== false;
+    var poetry = Boolean(readerState.poetry);
     var TR = window.GlobasaTextReader;
+    var Syntax = window.GlobasaSyntax;
     var wordCount = TR ? TR.countWords(text) : 0;
     var countLabel = wordCount ? plural(wordCount, "word") : "No text yet";
     var bodyHtml;
@@ -1480,18 +1484,105 @@
     if (mode === "edit") {
       bodyHtml =
         '<label class="sr-only" for="reader-input">Globasa text</label>' +
-        '<textarea class="reader-textarea" id="reader-input" placeholder="Paste or type Globasa text here\u2026" spellcheck="false">' + esc(text) + '</textarea>' +
+        '<div class="reader-editor-shell">' +
+          '<div class="reader-editor-gutter" id="reader-editor-gutter" aria-hidden="true"><div class="reader-gutter-row">1</div></div>' +
+          '<div class="reader-editor-input-wrap">' +
+            '<div class="reader-editor-mirror" id="reader-editor-mirror" aria-hidden="true"></div>' +
+            '<textarea class="reader-textarea" id="reader-input" placeholder="Paste or type Globasa text here\u2026" spellcheck="false">' + esc(text) + '</textarea>' +
+          '</div>' +
+        '</div>' +
         '<div class="actions">' +
           '<button class="primary" id="reader-read-btn" type="button" data-action="reader-read"' + (hasText ? "" : " disabled") + '>Read text</button>' +
+          '<button class="secondary" id="reader-check-btn" type="button" data-action="reader-check"' + (hasText ? "" : " disabled") + '>Check text</button>' +
           '<span class="key-hint">Ctrl/\u2318 + Enter to read \u00b7 Saved locally on this device</span>' +
         '</div>';
-    } else {
+    } else if (mode === "read") {
       var annotated = TR ? TR.renderAnnotatedHtml(text, TR.defaultIndex(), esc) : "<p>" + esc(text) + "</p>";
       bodyHtml =
         '<p class="reading-hint">Hover or tap any underlined word for its definition. Gold-underlined words are not in the dictionary and show a possible affix breakdown.</p>' +
         '<div class="reading-text reader-output has-word-lookup" data-gl-lookup-force="true">' + annotated + '</div>' +
         '<div class="actions">' +
+          '<button class="secondary" type="button" data-action="reader-mode" data-mode="check">Check text</button>' +
           '<button class="secondary" type="button" data-action="reader-mode" data-mode="edit">Edit text</button>' +
+          '<button class="ghost" type="button" data-action="reader-clear">Clear</button>' +
+        '</div>';
+    } else {
+      var report = Syntax
+        ? Syntax.validateText(text, { checkLexicon: checkLexicon, mode: poetry ? "poetry" : "prose" })
+        : { diagnostics: [], summary: { S1: 0, S2: 0, S3: 0, ok: true } };
+      var diags = report.diagnostics || [];
+      var errCount = report.summary.S1 || 0;
+      var warnCount = report.summary.S2 || 0;
+      var badgesHtml = "";
+      if (diags.length === 0) {
+        badgesHtml = '<span class="reader-pill is-ok">No issues found</span>';
+      } else {
+        if (errCount > 0) badgesHtml += '<span class="reader-pill is-error">' + esc(plural(errCount, "error")) + '</span>';
+        if (warnCount > 0) badgesHtml += '<span class="reader-pill is-warn">' + esc(plural(warnCount, "warning")) + '</span>';
+      }
+      var checkedHtml = Syntax
+        ? Syntax.renderCheckedLinesHtml(text, diags, esc)
+        : '<div class="reader-check-line" data-line="1" id="reader-check-line-1"><span class="reader-gutter" aria-hidden="true">1</span><span class="reader-line-content">' + esc(text) + '</span></div>';
+
+      var panelHtml;
+      if (diags.length === 0) {
+        panelHtml =
+          '<div class="reader-diag-empty">' +
+            '<strong>' + (checkLexicon ? "No syntax or spelling issues detected." : "No syntax issues detected (spelling check off).") + '</strong>' +
+            '<span>Switch to Read mode to look up words, or Edit to keep writing.</span>' +
+          '</div>';
+      } else {
+        var ruleMap = Syntax ? Syntax.RULE_MAP : {};
+        var cards = [];
+        for (var i = 0; i < diags.length; i += 1) {
+          var d = diags[i];
+          var isErr = d.severity === "S1";
+          var sevClass = isErr ? "is-s1" : "is-s2";
+          var kindLabel = isErr ? "error" : "warning";
+          var snip = Syntax.buildRustSnippet(d);
+          var ruleMeta = ruleMap[d.rule];
+          var sourceText = ruleMeta && ruleMeta.source ? ruleMeta.source : "Globasa grammar";
+          var diagId = d.id || ("diag-" + i);
+          var locLine = snip.line + ":" + snip.col;
+          cards.push(
+            '<article class="reader-diag-card ' + sevClass + '" id="reader-diag-card-' + esc(diagId) + '" data-diag-id="' + esc(diagId) + '" role="listitem">' +
+              '<button class="diag-body" type="button" data-action="reader-focus-diag" data-diag-id="' + esc(diagId) + '" data-line="' + esc(snip.line) + '" data-source="panel">' +
+                '<div class="diag-head">' +
+                  '<span class="diag-kind">' + kindLabel + '</span>' +
+                  '<span class="diag-bracket">[</span><span class="diag-rule">' + esc(d.rule) + '</span><span class="diag-bracket">]:</span> ' +
+                  '<span class="diag-message">' + esc(d.message) + '</span>' +
+                '</div>' +
+                '<pre class="diag-snippet">' +
+                  '<span class="diag-loc">' + esc(snip.gutterPad) + ' --&gt; line ' + esc(locLine) + '</span>\n' +
+                  '<span class="diag-pipe">' + esc(snip.gutterPad) + ' |</span>\n' +
+                  '<span class="diag-pipe">' + esc(snip.lineLabel) + ' | </span><span class="diag-code">' + esc(snip.codeLine) + '</span>\n' +
+                  '<span class="diag-pipe">' + esc(snip.gutterPad) + ' | </span><span class="diag-caret">' + esc(snip.caretPad + snip.carets) + '</span>' +
+                '</pre>' +
+              '</button>' +
+              '<div class="diag-footer">' +
+                '<span class="diag-source">= source: ' + esc(sourceText) + '</span>' +
+                '<button class="ghost diag-edit-btn" type="button" data-action="reader-edit-line" data-line="' + esc(snip.line) + '" data-col="' + esc(snip.col) + '">Edit line ' + esc(snip.line) + '</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }
+        panelHtml = '<div class="reader-diag-list" role="list" aria-label="Diagnostics">' + cards.join("") + '</div>';
+      }
+
+      bodyHtml =
+        '<p class="reading-hint">Click an underlined span or a diagnostic card below to jump between them. Word lookup is paused in Check mode to avoid overlapping highlights.</p>' +
+        '<div class="reader-check-bar">' +
+          '<div class="reader-check-badges">' + badgesHtml + '</div>' +
+          '<div class="reader-check-toggles">' +
+            '<label class="reader-check-opt"><input type="checkbox" id="reader-check-lexicon"' + (checkLexicon ? " checked" : "") + '> Spelling</label>' +
+            '<label class="reader-check-opt"><input type="checkbox" id="reader-check-poetry"' + (poetry ? " checked" : "") + '> Poetry mode</label>' +
+          '</div>' +
+        '</div>' +
+        '<div class="reading-text reader-check-box" id="reader-check-box" role="region" aria-label="Checked Globasa text">' + checkedHtml + '</div>' +
+        '<section class="reader-diag-panel" id="reader-diag-panel" aria-label="Validation diagnostics">' + panelHtml + '</section>' +
+        '<div class="actions">' +
+          '<button class="secondary" type="button" data-action="reader-mode" data-mode="edit">Edit text</button>' +
+          '<button class="secondary" type="button" data-action="reader-mode" data-mode="read">Read text</button>' +
           '<button class="ghost" type="button" data-action="reader-clear">Clear</button>' +
         '</div>';
     }
@@ -1499,13 +1590,14 @@
     return (
       '<header class="reader-header">' +
         '<h1>Globasa <em>Reader</em></h1>' +
-        '<p class="lead">Paste any Globasa passage and hover or tap words to look up definitions as you read.</p>' +
+        '<p class="lead">Paste or write Globasa text to look up words as you read, or check grammar and spelling.</p>' +
       '</header>' +
       '<section class="exercise-card reader-card">' +
         '<div class="reader-toolbar">' +
           '<div class="reader-mode-switch" role="group" aria-label="Reader mode">' +
             '<button class="reader-mode-btn' + (mode === "edit" ? " is-active" : "") + '" type="button" data-action="reader-mode" data-mode="edit" aria-pressed="' + (mode === "edit" ? "true" : "false") + '">Edit</button>' +
             '<button class="reader-mode-btn' + (mode === "read" ? " is-active" : "") + '" type="button" data-action="reader-mode" data-mode="read" aria-pressed="' + (mode === "read" ? "true" : "false") + '">Read</button>' +
+            '<button class="reader-mode-btn' + (mode === "check" ? " is-active" : "") + '" type="button" data-action="reader-mode" data-mode="check" aria-pressed="' + (mode === "check" ? "true" : "false") + '">Check</button>' +
           '</div>' +
           '<div class="reader-toolbar-meta">' +
             '<span class="meta" id="reader-word-count">' + esc(countLabel) + '</span>' +
