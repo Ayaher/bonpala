@@ -115,19 +115,80 @@ function checkConcept(concept) {
         }
       }
     } else if (exercise.type === "fill") {
-      const cleaned = stripSlots(String(exercise.prompt || "").replace(/___+/g, " "));
-      const spans = markerSpans(cleaned);
-      if (spans.length) {
-        checkMarkers(`${id}.prompt`, cleaned);
-      } else if (looksGlobasa(cleaned)) {
-        checkText(`${id}.prompt`, cleaned, { required: true });
-      }
-      for (const [index, blank] of (exercise.blanks || []).entries()) {
+      const rawPrompt = stripSlots(String(exercise.prompt || ""));
+      const blanks = exercise.blanks || [];
+      const blankMeta = [];
+      let promptOut = "";
+      let lastEnd = 0;
+      let blankIdx = 0;
+      const re = /___+/g;
+      let match;
+      while ((match = re.exec(rawPrompt)) !== null) {
+        const start = match.index;
+        const end = start + match[0].length;
+        const beforeSlice = rawPrompt.slice(0, start);
+        const afterSlice = rawPrompt.slice(end);
+        const leftMatch = beforeSlice.match(/([a-z-]+)((?:\{\{|\}\})*)$/i);
+        const rightMatch = afterSlice.match(/^((?:\{\{|\}\})*)([a-z-]+)/i);
+        const attachedLeft = Boolean(leftMatch);
+        const attachedRight = Boolean(rightMatch);
+        const attached = attachedLeft || attachedRight;
+        const leftText = leftMatch ? leftMatch[1] : "";
+        const leftMarkers = leftMatch ? leftMatch[2] : "";
+        const rightMarkers = rightMatch ? rightMatch[1] : "";
+        const rightText = rightMatch ? rightMatch[2] : "";
+        const blank = blanks[blankIdx] || {};
         const ans = stripSlots(String(blank.answer || "")).trim();
-        if (ans.length > 1 && !isKnownAffix(ans)) checkText(`${id}.blanks[${index}]`, ans, { required: true });
+
+        blankMeta.push({ attached, leftText, rightText });
+
+        if (attached && ans) {
+          // Keep markers outside the completed word so `___{{lala` -> `{{dulala` and `{{kasiru}}___` -> `{{kasirugi}}`.
+          let chunk = rawPrompt.slice(lastEnd, start);
+          if (leftMarkers) {
+            chunk = chunk.slice(0, chunk.length - leftMarkers.length);
+            promptOut += chunk + ans + leftMarkers;
+            lastEnd = end;
+          } else if (rightMarkers) {
+            promptOut += chunk + rightMarkers + ans;
+            lastEnd = end + rightMarkers.length;
+          } else {
+            promptOut += chunk + ans;
+            lastEnd = end;
+          }
+        } else {
+          promptOut += rawPrompt.slice(lastEnd, start) + " ";
+          lastEnd = end;
+        }
+        blankIdx += 1;
+      }
+      promptOut += rawPrompt.slice(lastEnd);
+
+      const spans = markerSpans(promptOut);
+      if (spans.length) {
+        checkMarkers(`${id}.prompt`, promptOut);
+      } else if (looksGlobasa(promptOut)) {
+        checkText(`${id}.prompt`, promptOut, { required: true });
+      }
+      for (const [index, blank] of blanks.entries()) {
+        const meta = blankMeta[index] || { attached: false, leftText: "", rightText: "" };
+        const ans = stripSlots(String(blank.answer || "")).trim();
+        if (ans && !isKnownAffix(ans)) {
+          if (meta.attached) {
+            checkText(`${id}.blanks[${index}]`, `${meta.leftText}${ans}${meta.rightText}`, { required: true });
+          } else if (ans.length > 1) {
+            checkText(`${id}.blanks[${index}]`, ans, { required: true });
+          }
+        }
         for (const [altIndex, alt] of (blank.accept || []).entries()) {
           const altTrim = stripSlots(String(alt || "")).trim();
-          if (altTrim.length > 1 && !isKnownAffix(altTrim)) checkText(`${id}.blanks[${index}].accept[${altIndex}]`, altTrim, { required: true });
+          if (altTrim && !isKnownAffix(altTrim)) {
+            if (meta.attached) {
+              checkText(`${id}.blanks[${index}].accept[${altIndex}]`, `${meta.leftText}${altTrim}${meta.rightText}`, { required: true });
+            } else if (altTrim.length > 1) {
+              checkText(`${id}.blanks[${index}].accept[${altIndex}]`, altTrim, { required: true });
+            }
+          }
         }
       }
     }

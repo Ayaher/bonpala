@@ -69,7 +69,7 @@ Te side ner fe sefide paper, har pentubroxa ji inku. Te oko paper. Te xidu na im
 
 Multi nyan pasa. Maymun nun sen lao. Te ergo in nongyodom hu te le warisa da. Te le no pifu broxa dur lungo watu. Kos jaxne, maymun bevisita sodar ji tesu bete. Un juni bete vole na onexa rasamu fe ajabu hewan tas maymun Tie.
 
-Maymun Tie swal: "Hinte sen ke hewan?
+Maymun Tie swal: "Hinte sen ke hewan?"
 
 Bete jawabu: "Te sen mumu!"
 

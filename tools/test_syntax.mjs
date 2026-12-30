@@ -77,6 +77,10 @@ function assertClean(text, ruleId, opts = {}) {
     assert.ok(info.roles.has("verb"), `${duVerb} should have verb role`);
     assert.equal(info.durative, true, `${duVerb} should be marked durative`);
   }
+
+  // Upstream CSV verb override (midiyam matches sobayam/axamyam = b.oj)
+  assert.ok(inferWordInfo("midiyam").roles.has("v_tr"), "midiyam should have v_tr role");
+  assertClean("Koski dur na midiyam, te loga.", "vp-missing-verb-after-marker");
 }
 
 /* ------------------------------------------- 2. Minimal pairs for every rule */
@@ -340,17 +344,11 @@ for (const rule of RULES) {
   assert.deepEqual(canonicalErrors, [], `Canonical sentences S1 errors: ${JSON.stringify(canonicalErrors, null, 2)}`);
 }
 
-// 3b. Doxo corpus (resources/doxo/*.md): 0 S1 false positives on all 10 clean prose files;
-//     2 documented upstream source anomalies verified explicitly.
+// 3b. Doxo corpus (resources/doxo/*.md): strictly 0 S1 diagnostics across all 12 files.
 {
   const doxoDir = path.join(root, "resources/doxo");
   const files = fs.readdirSync(doxoDir).filter((f) => f.endsWith(".md")).sort();
   assert.ok(files.length >= 12, `Expected >=12 Doxo files, got ${files.length}`);
-
-  const knownSourceAnomalies = new Map([
-    ["hikaye-fal-vanege.md", ["clause-unbalanced-delimiters"]], // missing closing '"' on line 71
-    ["poema-fal-sarin-ci.md", ["vp-missing-verb-after-marker"]] // poetic verb use of noun-only "midiyam"
-  ]);
 
   for (const file of files) {
     const cleaned = cleanDoxoMarkdown(fs.readFileSync(path.join(doxoDir, file), "utf8"));
@@ -359,9 +357,7 @@ for (const rule of RULES) {
       checkLexicon: false
     });
     const s1 = res.diagnostics.filter((d) => d.severity === "S1");
-    const allowed = knownSourceAnomalies.get(file) || [];
-    const unexpected = s1.filter((d) => !allowed.includes(d.rule));
-    assert.deepEqual(unexpected, [], `Unexpected S1 diagnostics in ${file}: ${JSON.stringify(unexpected, null, 2)}`);
+    assert.deepEqual(s1, [], `Unexpected S1 diagnostics in ${file}: ${JSON.stringify(s1, null, 2)}`);
   }
 }
 

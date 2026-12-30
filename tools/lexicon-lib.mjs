@@ -188,6 +188,9 @@ export const CSV_DETERMINER_TYPOS = new Set([
   "trafikolumin"
 ]);
 
+/* Upstream word-list.csv meal compounds mistagged as noun-only `b` (cf. sobayam, axamyam, lefeyam, xafeyam = b.oj). */
+export const CSV_VERB_OVERRIDES = new Set(["midiyam"]);
+
 export const TENSE_MOOD_PARTICLES = new Set([
   "nun", "le", "xa", "jale", "jaxa", "ger", "am", "na", "u"
 ]);
@@ -407,7 +410,11 @@ function inferLowerInfo(lower, depth = 0) {
   // 1. Exact dictionary lookup (with upstream typo override)
   if (dictionary.has(lower)) {
     const entry = dictionary.get(lower);
-    const rawCodes = CSV_DETERMINER_TYPOS.has(lower) ? ["b"] : rawClassCodesOf(entry);
+    const rawCodes = CSV_DETERMINER_TYPOS.has(lower)
+      ? ["b"]
+      : CSV_VERB_OVERRIDES.has(lower)
+        ? ["b.oj"]
+        : rawClassCodesOf(entry);
     const roles = rolesFromCodes(rawCodes, lower);
     const passive = lower.startsWith("be") && lower.length > 3 && entry.category === "derived" && entry.gloss.includes("passive");
     let durative = lower.startsWith("du") && lower.length > 3 && dictionary.has(lower.slice(2)) && entry.category === "derived" && rawCodes.some((c) => c.startsWith("b"));

@@ -89,11 +89,11 @@ Official CC0 literary, historical, and folktale texts downloaded as Markdown fro
 - `doxo/fabula-fal-esopo.md` — *Fabula fal Esopo*
 - `doxo/globatotal-deklaradoku-tem-insanli-haki.md` — *Globatotal Deklaradoku tem Insanli Haki*
 - `doxo/hikaye-fal-sarin-ci.md` — *Hikaye fal Sarin Ci*
-- `doxo/hikaye-fal-vanege.md` — *Hikaye fal Vanege* (note: 1 missing closing `"` on line 71)
+- `doxo/hikaye-fal-vanege.md` — *Hikaye fal Vanege*
 - `doxo/hin-din-in-histori.md` — *Hin Din in Histori*
 - `doxo/jaxnedin.md` — *Jaxnedin*
 - `doxo/pearili-hikaye.md` — *Hikaye fe Peari*
-- `doxo/poema-fal-sarin-ci.md` — *Poema fal Sarin Ci* (poetry; note: uses noun-only `midiyam` as a verb)
+- `doxo/poema-fal-sarin-ci.md` — *Poema fal Sarin Ci* (poetry)
 - `doxo/ruhologili-literatur.md` — *Ruhologili Literatur*
 - `doxo/siri-logane-tutum.md` — *Siri-logane Tutum, fal Edgar Allan Poe*
 
