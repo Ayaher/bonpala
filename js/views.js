@@ -1524,14 +1524,56 @@
         ? Syntax.renderCheckedLinesHtml(text, diags, esc)
         : '<div class="reader-check-line" data-line="1" id="reader-check-line-1"><span class="reader-gutter" aria-hidden="true">1</span><span class="reader-line-content">' + esc(text) + '</span></div>';
 
-      var panelHtml;
-      if (diags.length === 0) {
-        panelHtml =
-          '<div class="reader-diag-empty">' +
-            '<strong>' + (checkLexicon ? "No syntax or spelling issues detected." : "No syntax issues detected (spelling check off).") + '</strong>' +
-            '<span>Switch to Read mode to look up words, or Edit to keep writing.</span>' +
-          '</div>';
-      } else {
+      var scopes = [
+        { label: "Verb phrases", categories: ["vp"], enabled: true },
+        { label: "Noun phrases", categories: ["np"], enabled: true },
+        { label: "Clauses & word order", categories: ["clause"], enabled: true },
+        { label: "Punctuation & repetition", categories: ["punctuation", "lexical-order"], enabled: true },
+        { label: "Spelling", categories: ["lexicon"], enabled: checkLexicon }
+      ];
+      var scopeIcons = {
+        ok: '<svg class="reader-scope-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.8 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        error: '<svg class="reader-scope-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 4.2 11.8 11.8M11.8 4.2 4.2 11.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+        warn: '<svg class="reader-scope-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.6v5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="11.9" r="1.1" fill="currentColor"/></svg>',
+        off: '<svg class="reader-scope-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+      };
+      var scopeItemsHtml = [];
+      for (var sc = 0; sc < scopes.length; sc += 1) {
+        var scope = scopes[sc];
+        var scState = "ok";
+        var scMeta = "";
+        if (!scope.enabled) {
+          scState = "off";
+          scMeta = '<span class="scope-meta">Off</span>';
+        } else {
+          var scS1 = 0;
+          var scS2 = 0;
+          for (var sd = 0; sd < diags.length; sd += 1) {
+            if (scope.categories.indexOf(diags[sd].category) !== -1) {
+              if (diags[sd].severity === "S1") scS1 += 1;
+              else scS2 += 1;
+            }
+          }
+          if (scS1 > 0) {
+            scState = "error";
+            scMeta = '<span class="scope-meta">' + (scS1 + scS2) + '</span>';
+          } else if (scS2 > 0) {
+            scState = "warn";
+            scMeta = '<span class="scope-meta">' + scS2 + '</span>';
+          }
+        }
+        scopeItemsHtml.push(
+          '<li class="reader-scope-item is-' + scState + '">' +
+            scopeIcons[scState] +
+            '<span>' + esc(scope.label) + '</span>' +
+            scMeta +
+          '</li>'
+        );
+      }
+      var checklistHtml = '<ul class="reader-scope-checklist" aria-label="Validation scopes">' + scopeItemsHtml.join("") + '</ul>';
+
+      var panelHtml = checklistHtml;
+      if (diags.length > 0) {
         var ruleMap = Syntax ? Syntax.RULE_MAP : {};
         var cards = [];
         for (var i = 0; i < diags.length; i += 1) {
@@ -1566,16 +1608,26 @@
             '</article>'
           );
         }
-        panelHtml = '<div class="reader-diag-list" role="list" aria-label="Diagnostics">' + cards.join("") + '</div>';
+        panelHtml += '<div class="reader-diag-list" role="list" aria-label="Diagnostics">' + cards.join("") + '</div>';
       }
 
       bodyHtml =
-        '<p class="reading-hint">Click an underlined span or a diagnostic card below to jump between them. Word lookup is paused in Check mode to avoid overlapping highlights.</p>' +
+        '<p class="reading-hint">Select any underlined text or issue below to view it in context. Switch back to Read whenever you want word definitions.</p>' +
         '<div class="reader-check-bar">' +
           '<div class="reader-check-badges">' + badgesHtml + '</div>' +
           '<div class="reader-check-toggles">' +
-            '<label class="reader-check-opt"><input type="checkbox" id="reader-check-lexicon"' + (checkLexicon ? " checked" : "") + '> Spelling</label>' +
-            '<label class="reader-check-opt"><input type="checkbox" id="reader-check-poetry"' + (poetry ? " checked" : "") + '> Poetry mode</label>' +
+            '<label class="reader-check-opt">' +
+              '<input type="checkbox" id="reader-check-lexicon" aria-describedby="reader-tip-spelling"' + (checkLexicon ? " checked" : "") + '>' +
+              '<span>Spelling</span>' +
+              '<span class="reader-opt-info" aria-hidden="true">?</span>' +
+              '<span class="reader-opt-tip" role="tooltip" id="reader-tip-spelling">Flags words that aren\'t in the Globasa dictionary (proper names are ignored).</span>' +
+            '</label>' +
+            '<label class="reader-check-opt">' +
+              '<input type="checkbox" id="reader-check-poetry" aria-describedby="reader-tip-poetry"' + (poetry ? " checked" : "") + '>' +
+              '<span>Poetry mode</span>' +
+              '<span class="reader-opt-info" aria-hidden="true">?</span>' +
+              '<span class="reader-opt-tip" role="tooltip" id="reader-tip-poetry">Allows poetic word order using \'el\' (SOV/OSV) without flagging it as an error.</span>' +
+            '</label>' +
           '</div>' +
         '</div>' +
         '<div class="reading-text reader-check-box" id="reader-check-box" role="region" aria-label="Checked Globasa text">' + checkedHtml + '</div>' +

@@ -166,6 +166,15 @@ if (!readerCheckHtml.includes('id="reader-check-box"') || !readerCheckHtml.inclu
 if (!readerCheckHtml.includes("vp-no-before-tense") || !readerCheckHtml.includes("lexical-unknown-token") || !readerCheckHtml.includes("^^^^")) {
   failures.push("reader/check: missing expected Rust-style diagnostic output");
 }
+if (!readerCheckHtml.includes("reader-scope-checklist") || !readerCheckHtml.includes("reader-scope-item is-error") || !readerCheckHtml.includes("reader-scope-item is-warn")) {
+  failures.push("reader/check: missing scope checklist status badges");
+}
+if (!readerCheckHtml.includes("reader-opt-tip") || !readerCheckHtml.includes('id="reader-tip-spelling"') || !readerCheckHtml.includes('id="reader-tip-poetry"')) {
+  failures.push("reader/check: missing option tooltips");
+}
+if (readerCheckHtml.includes("Switch to Read mode to look up words")) {
+  failures.push("reader/check: should not contain removed helper line");
+}
 if (readerCheckHtml.includes("data-gl-lookup-force")) {
   failures.push("reader/check: must not enable word lookup in Check mode");
 }
@@ -176,8 +185,18 @@ const readerCheckCleanHtml = views.reader({
   reader: { text: "Mi le yam pingo.", mode: "check", checkLexicon: true, poetry: false }
 });
 check("reader/check/clean", readerCheckCleanHtml);
-if (!readerCheckCleanHtml.includes("No syntax or spelling issues detected.")) {
-  failures.push("reader/check/clean: missing clean success message");
+if (!readerCheckCleanHtml.includes("reader-scope-checklist") || (readerCheckCleanHtml.match(/reader-scope-item is-ok/g) || []).length !== 5 || readerCheckCleanHtml.includes("reader-diag-card")) {
+  failures.push("reader/check/clean: expected 5 passing scope checklist items and no diagnostic cards");
+}
+if (readerCheckCleanHtml.includes("Switch to Read mode to look up words")) {
+  failures.push("reader/check/clean: should not contain removed helper line");
+}
+const readerCheckNoSpellHtml = views.reader({
+  reader: { text: "Mi le yam pingo.", mode: "check", checkLexicon: false, poetry: false }
+});
+check("reader/check/no-spelling", readerCheckNoSpellHtml);
+if (!readerCheckNoSpellHtml.includes("reader-scope-item is-off") || (readerCheckNoSpellHtml.match(/reader-scope-item is-ok/g) || []).length !== 4) {
+  failures.push("reader/check/no-spelling: expected 4 ok scopes and 1 off scope (Spelling)");
 }
 
 function assertNoDashboardLabel(label, html) {
