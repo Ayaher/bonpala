@@ -375,13 +375,14 @@ function auditExercise(concept, exercise) {
   const shownTokens = new Set([
     ...tokens(exercise.passage || ""),
     ...tokens(exercise.prompt || ""),
+    ...(Array.isArray(exercise.options) ? exercise.options.flatMap((option) => tokens(option)) : []),
     ...tokens(keyText)
   ]);
   for (const span of markerSpans(explanation)) {
     for (const token of tokens(span)) {
       if (GRAMMAR_TERMS.has(token) || isFunctionWord(token) || classify(token) === "name") continue;
       if (!shownTokens.has(token)) {
-        add("S3", "explanation", `explanation cites "${token}", absent from passage/prompt/key — verify the claim`);
+        add("S3", "explanation", `explanation cites "${token}", absent from passage/prompt/options/key — verify the claim`);
       }
     }
   }

@@ -4841,7 +4841,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Bela xa kari neo baytu ner fe parke xafe ki te le awidi ex xaher.}}"
           ],
           "correct": 0,
-          "explanation": "{{Baytu de Bela sen daymo lama ji syahe}} and {{te le no vole na resta in to}} explain the move, and {{Nundin te ogar in lil neo baytu ner fe parke}} gives her present home. {{Haji}} in the second option reverses the move, and the size and colour details rule out the other options."
+          "explanation": "{{Baytu de Bela sen daymo lama ji syahe}} and {{te le no vole na resta in to}} explain the move, and {{Nundin te ogar in lil neo baytu ner fe parke}} gives her present home. The option with {{haji}} reverses the move, and the size, colour, and future-tense details rule out the other distractors."
         },
         {
           "id": "chal-syntax-2",
@@ -5513,7 +5513,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Imi le intizar dur des minuto koski dwer le sen klosido.}}"
           ],
           "correct": 1,
-          "explanation": "The text is a past counterfactual: {{Eger Bela le hare yawxe, imi ger le buka dwer}}. The key was missing, so we waited ten minutes and then the resident opened the door. Only the option that keeps the unreal condition with {{ger le}} preserves that meaning; {{fe hataya ki}} in the first option wrongly states that the door was opened."
+          "explanation": "The text is a past counterfactual: {{Eger Bela le hare yawxe, imi ger le buka dwer}}. The key was missing, so we waited ten minutes and then the resident opened the door. Only the option that keeps the unreal condition with {{ger le}} preserves that meaning; the distractor with {{fe hataya ki}} wrongly states that Bela opened the door."
         },
         {
           "id": "chal-tenses-3",
@@ -5543,7 +5543,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Te xa dudoxo gazeta ton patre xafe ki te fini reporti.}}"
           ],
           "correct": 3,
-          "explanation": "{{Le dudoxo}} is habitual past, so the daily reading with his father belongs to childhood. {{No haji doxo}} states that the habit has ended, and {{jale doxo}} only reports one report read just now. The first option reverses the ending, and the last one moves the habit into the future."
+          "explanation": "{{Le dudoxo}} is habitual past, so the daily reading with his father belongs to childhood. {{No haji doxo}} states that the habit has ended, and {{jale doxo}} only reports one report read just now. The distractor with {{haji doxo}} reverses the ending, and the one with {{xa dudoxo}} moves the habit into the future."
         },
         {
           "id": "chal-tenses-5",
@@ -5558,7 +5558,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Sam xa le no fini reporti lefe ki kwanliyen ruata, mas te le loga ki to xa fini jaxadin.}}"
           ],
           "correct": 4,
-          "explanation": "{{Xa le fini}} is a future perfect promise with a deadline in {{lefe ki kwanliyen ruata}}. At five o'clock {{te le no haji hare watu}}, so the deadline cannot be met; the promise moves to tomorrow morning, which is exactly what the last option reports."
+          "explanation": "{{Xa le fini}} is a future perfect promise with a deadline in {{lefe ki kwanliyen ruata}}. At five o'clock {{te le no haji hare watu}}, so the deadline cannot be met; the promise moves to tomorrow morning, which is what the correct option with {{xa le no fini}} reports."
         },
         {
           "id": "chal-tenses-6",
@@ -7923,7 +7923,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Ete le sen in sama tren, mas ete le exidi in aloloka trendom.}}"
           ],
           "correct": 4,
-          "explanation": "Both men used the same train ({{sama tren}}) yet got off at {{aloloka}} stations, so the last option keeps both facts without copying the passage. The options that give them separate trains or reverse who watched the water are false, and {{moy nyan}} belongs to Tim, not to Johan."
+          "explanation": "Both men used the same train ({{sama tren}}) yet got off at {{aloloka}} stations, so the option with {{sama tren}} and {{aloloka trendom}} keeps both facts without copying the passage. The distractors that give them separate trains or reverse who watched the water are false, and {{moy nyan}} belongs to Tim, not to Johan."
         },
         {
           "id": "chal-correlatives-5",
@@ -8645,14 +8645,14 @@ window.GLOBASA_CURRICULUM = {
           "passage": "Lefe ki tren le awidi, Ana le xerca sesu tiketo in total dudaokaxa, mas te le no ewreka to. Te le karar ki te le le sonxi to in hotel, fe folo te le kari neo tiketo in dukan ner fe trendom. Xafe to, te le resta in trendom dur dua satu ji le ruata cel ogar ton alo tren.",
           "prompt": "Keseba Ana le kari neo tiketo lefe ki te le ruata cel ogar ton alo tren?",
           "options": [
-            "{{Te le ewreka to in hotel, mas te le kari alo tiketo koski te le vole na hare neo un.}}",
+            "{{Te le ewreka to in hotel, mas te le kari alo tiketo koski te le vole na hare neo to.}}",
             "{{Tren le awidi lefe ki Ana le preata cel trendom, fe folo te le kari tiketo in hotel.}}",
             "{{Te le xerca to in total dudaokaxa wal na ewreka to, fe folo te le kari alo tiketo in dukan.}}",
             "{{Te le no ewreka sesu tiketo koski te le resta in dukan dur total dua satu.}}",
             "{{Te le hifazi sesu tiketo in dudaokaxa, fe hataya ki te le kari alo tiketo in trendom.}}"
           ],
           "correct": 2,
-          "explanation": "The passage says Ana searched ({{xerca}}) the whole suitcase but {{le no ewreka to}}, then decided she had lost it ({{sonxi}}) in the hotel and bought ({{kari}}) a new ticket at the shop near the station ({{dukan ner fe trendom}}). Any option claiming she found the ticket ({{ewreka}}) reverses a fact, and the fourth option inverts cause and effect by making the two hours in the station the reason for the loss."
+          "explanation": "The passage says Ana searched ({{xerca}}) the whole suitcase but {{le no ewreka to}}, then decided she had lost it ({{sonxi}}) in the hotel and bought ({{kari}}) a new ticket at the shop near the station ({{dukan ner fe trendom}}). Any option claiming she found the ticket ({{ewreka}}) reverses a fact, and the distractor blaming {{resta in dukan dur total dua satu}} inverts cause and effect."
         },
         {
           "id": "chal-vocabulary-2",
@@ -8667,7 +8667,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Te le hifazi mesaje de matre in kaxa, mas te le no resta in xaher dur dua din.}}"
           ],
           "correct": 4,
-          "explanation": "{{Hifazi}} means 'keep, hold on to' and takes an object ({{mesaje}}); {{resta}} means 'stay, remain' in a place. Sam kept ({{le hifazi}}) every message from his mother in a metal box, but when his friend asked whether he could stay ({{kama te abil na resta}}), he said he had to go back to work ({{musi na ruata cel ergo}}). The first option makes staying ({{resta}}) the result of keeping ({{hifazi}}), the second replaces keeping with losing ({{sonxi}}), and the third invents sending the messages to his friend."
+          "explanation": "{{Hifazi}} means 'keep, hold on to' and takes an object ({{mesaje}}); {{resta}} means 'stay, remain' in a place. Sam kept ({{le hifazi}}) every message from his mother in a metal box, but when his friend asked whether he could stay ({{kama te abil na resta}}), he said he had to go back to work ({{musi na ruata cel ergo}}). The distractors turn staying ({{resta}}) into the result of keeping ({{hifazi}}), replace keeping with losing ({{sonxi}}), or invent sending the messages ({{irsal}}) to his friend."
         },
         {
           "id": "chal-vocabulary-3",
@@ -8682,7 +8682,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Beni le xerca to in total kamer, mas te le ewreka to in dukan ner fe trendom.}}"
           ],
           "correct": 0,
-          "explanation": "{{Wanji}} means 'forget' (a fact or a place) and {{sonxi}} means 'lose or misplace' an object. Beni had not lost the map: {{te le wanji ki te le plasi sesu harita in sanduku}} (he forgot that he had put it in the suitcase), and he did find it there ({{xafe dua satu te le ewreka to in sanduku}}). The second option takes his passing guess ({{te le karar ki te le le sonxi to}}) as the truth."
+          "explanation": "{{Wanji}} means 'forget' (a fact or a place) and {{sonxi}} means 'lose or misplace' an object. Beni had not lost the map: {{te le wanji ki te le plasi sesu harita in sanduku}} (he forgot that he had put it in the suitcase), and he did find it there ({{xafe dua satu te le ewreka to in sanduku}}). The distractor with {{sonxi to fe dolo}} takes his passing guess ({{te le karar ki te le le sonxi to}}) as the truth."
         },
         {
           "id": "chal-vocabulary-4",
@@ -8697,7 +8697,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Mi no jixi ku yu suki na fley, mas tren sen maxmo velosi kom bus.}}"
           ],
           "correct": 1,
-          "explanation": "Bela asks for a place ({{denloka hu mi abil na ewreka to}}), so the useful reply names one and gives a time: the ticket box at the station that stays open ({{resta bukado}}) until eight. The third reply answers an unasked question about departure, the first and fourth are about hotels and cards rather than train tickets, and the fifth drifts to planes."
+          "explanation": "Bela asks for a place ({{denloka hu mi abil na ewreka to}}), so the useful reply names one and gives a time: the ticket box at the station that stays open ({{resta bukado}}) until eight. The distractors answer an unasked question about departure ({{le awidi}}), talk about hotels or cards ({{hotel}}, {{karta}}) rather than train tickets, or drift to planes ({{fley}})."
         },
         {
           "id": "chal-vocabulary-5",
@@ -8706,13 +8706,13 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "Ke jumle maxim bon duregi hin hikaye tem Tim ji tesu ergo in ofisikamer?",
           "options": [
             "{{Fe folo, Tim le karar na resta in ofisikamer dur total nyan.}}",
-            "{{Fe folo, Tim xa xerca alo ofisikamer koski te le no preata cel hin un.}}",
+            "{{Fe folo, Tim xa xerca alo ofisikamer koski te le no preata cel hinto.}}",
             "{{Fe folo, Tim le sonxi adresu de ofisikamer ji le ruata cel ogar.}}",
             "{{Fe folo, Tim musi na intizar jawabu de kwanliyen lefe ki te xoru ergo.}}",
             "{{Fe folo, Tim le wanji ki te le loga ton kwanliyen dur dua satu.}}"
           ],
           "correct": 3,
-          "explanation": "The manager promised an answer after a week ({{xa jawabu xafe un safta}}), so the only coherent next step is to wait for that answer ({{intizar jawabu}}) before starting the job. The second and fifth replies contradict what the passage already states (he arrived at the office and talked for two hours), and the first turns a single visit into a whole year."
+          "explanation": "The manager promised an answer after a week ({{xa jawabu xafe un safta}}), so the only coherent next step is to wait for that answer ({{intizar jawabu}}) before starting the job. The distractors claiming he did not arrive ({{no preata}}) or forgot the two-hour talk ({{le wanji}}) contradict the passage, and the one with {{dur total nyan}} turns a single visit into a whole year."
         },
         {
           "id": "chal-vocabulary-6",
@@ -10455,7 +10455,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Ana le ewreka janela bukado, mas te le klosi to koski vento le sen bardi.}}"
           ],
           "correct": 0,
-          "explanation": "The passage separates three shapes. {{Janela le sen klosido}} is a state: on arrival the window was in a closed state. {{To le beklosi vento}} is a passive event with {{to}} (the window) as patient subject and {{vento}} as agent object (no preposition), so the wind did the closing. Ana's own act is {{te le buka}}, in that order. The second option gives Ana as the agent of a passive {{beklosi}}, the fourth option lets the wind {{buka}}, and {{sen bukado}} would mean the window was standing open, which contradicts {{kamer le sen godomo termopul}}. Note also {{bardicu}} and {{termocu}}: the -cu forms name a change (become cold, become hot), not a state."
+          "explanation": "The passage separates three shapes. {{Janela le sen klosido}} is a state: on arrival the window was in a closed state. {{To le beklosi vento}} is a passive event with {{to}} (the window) as patient subject and {{vento}} as agent object (no preposition), so the wind did the closing. Ana's own act is {{te le buka}}, in that order. The distractor with {{beklosi Ana}} makes Ana the agent of the passive, the one with {{Vento le buka}} lets the wind open the window, and {{sen bukado}} would mean the window was standing open, which contradicts {{kamer le sen godomo termopul}}. Note also {{bardicu}} and {{termocu}}: the -cu forms name a change (become cold, become hot), not a state."
         },
         {
           "id": "chal-nuances-2",
@@ -10470,7 +10470,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Beni le danse solo dur dua satu in parti, ji xafe to te le lala ton plu doste.}}"
           ],
           "correct": 2,
-          "explanation": "{{Dudanse}} is the gerund noun used as the object of {{preferi}}, so it names the activity, not a single dance. {{Fe na lala}} is the simultaneous -ing clause ('while singing'), and {{pimpan}} makes it a habit. {{Fe na le danse}} marks the finished action that explains why he needed rest ({{le hare day haja na rahatu}}). The key keeps the preference for dancing alone and the actual dancing with friends; it does not claim that he sang at the party. Option one denies the dancing, option two reverses the order of singing and dancing, and option five moves the dancing into solitude."
+          "explanation": "{{Dudanse}} is the gerund noun used as the object of {{preferi}}, so it names the activity, not a single dance. {{Fe na lala}} is the simultaneous -ing clause ('while singing'), and {{pimpan}} makes it a habit. {{Fe na le danse}} marks the finished action that explains why he needed rest ({{le hare day haja na rahatu}}). The key keeps the preference for dancing alone and the actual dancing with friends; it does not claim that he sang at the party. The distractors deny the dancing ({{le no danse}}), reverse the order of singing and dancing ({{lefe ki te le danse}}), or move the party dancing into solitude ({{danse solo dur dua satu in parti}})."
         },
         {
           "id": "chal-nuances-3",
@@ -10500,7 +10500,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Fe folo, te xa somno fori koski te le sencu daymo pilodo.}}"
           ],
           "correct": 4,
-          "explanation": "{{Te le sencu daymo pilodo}} reports a result state produced by the long day, so sleeping earlier than usual is the coherent next step. {{Pilopul}} would describe an inherent quality without a stated cause, so the option that says he was {{pilopul}} all day misstates the result. The option with {{finigi}} puts the finishing before the sleep and then invents a daily restart, which contradicts the passage. The first option contradicts {{le fini to}}, and the second denies the finished report outright. The object relative {{reporti hu da le sen muhim}} keeps {{da}} in the subject slot."
+          "explanation": "{{Te le sencu daymo pilodo}} reports a result state produced by the long day, so sleeping earlier than usual is the coherent next step. {{Pilopul}} would describe an inherent quality without a stated cause, so the option that says he was {{pilopul}} all day misstates the result. The option with {{finigi}} puts the finishing before the sleep and then invents a daily restart, which contradicts the passage. The distractors claiming {{le no fini to}} or {{le no fini reporti}} deny the finished report outright. The object relative {{reporti hu da le sen muhim}} keeps {{da}} in the subject slot."
         },
         {
           "id": "chal-nuances-5",
@@ -10515,7 +10515,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Te le no abil na kari kafe, koski dukan ner fe parke le sen klosido.}}"
           ],
           "correct": 2,
-          "explanation": "{{Denloka hu Bela ogar}} is a fronted place clause ('where Bela lives'), while {{dukan hu denloka ren kari kafe}} is a relative clause modifying {{dukan}}. The shop she habitually uses {{le sen klosido}}, so she went to {{alo dukan}} near the park. Options one, two, four, and five invent waiting, a closure of every shop, a purchase in the closed shop, and a closure of the shop near the park."
+          "explanation": "{{Denloka hu Bela ogar}} is a fronted place clause ('where Bela lives'), while {{dukan hu denloka ren kari kafe}} is a relative clause modifying {{dukan}}. The shop she habitually uses {{le sen klosido}}, so she went to {{alo dukan}} near the park. The distractors invent waiting at the door ({{intizar fe dwer}}), a closure of every shop ({{moy dukan}}), buying coffee inside the closed shop, or a closure of the shop near the park."
         },
         {
           "id": "chal-nuances-6",
