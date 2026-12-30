@@ -1574,26 +1574,27 @@
 
       var panelHtml = checklistHtml;
       if (diags.length > 0) {
-        var ruleMap = Syntax ? Syntax.RULE_MAP : {};
         var cards = [];
         for (var i = 0; i < diags.length; i += 1) {
           var d = diags[i];
           var isErr = d.severity === "S1";
           var sevClass = isErr ? "is-s1" : "is-s2";
           var kindLabel = isErr ? "error" : "warning";
+          var kindIcon = isErr ? scopeIcons.error : scopeIcons.warn;
           var snip = Syntax.buildRustSnippet(d);
-          var ruleMeta = ruleMap[d.rule];
-          var sourceText = ruleMeta && ruleMeta.source ? ruleMeta.source : "Globasa grammar";
           var diagId = d.id || ("diag-" + i);
           var locLine = snip.line + ":" + snip.col;
           cards.push(
             '<article class="reader-diag-card ' + sevClass + '" id="reader-diag-card-' + esc(diagId) + '" data-diag-id="' + esc(diagId) + '" role="listitem">' +
+              '<div class="diag-header">' +
+                '<button class="diag-header-focus" type="button" data-action="reader-focus-diag" data-diag-id="' + esc(diagId) + '" data-line="' + esc(snip.line) + '" data-source="panel">' +
+                  '<span class="diag-pill">' + kindIcon + '<span>' + kindLabel + '</span></span>' +
+                  '<span class="diag-rule">' + esc(d.rule) + '</span>' +
+                '</button>' +
+                '<button class="ghost diag-edit-btn" type="button" data-action="reader-edit-line" data-line="' + esc(snip.line) + '" data-col="' + esc(snip.col) + '">Edit line ' + esc(snip.line) + '</button>' +
+              '</div>' +
               '<button class="diag-body" type="button" data-action="reader-focus-diag" data-diag-id="' + esc(diagId) + '" data-line="' + esc(snip.line) + '" data-source="panel">' +
-                '<div class="diag-head">' +
-                  '<span class="diag-kind">' + kindLabel + '</span>' +
-                  '<span class="diag-bracket">[</span><span class="diag-rule">' + esc(d.rule) + '</span><span class="diag-bracket">]:</span> ' +
-                  '<span class="diag-message">' + esc(d.message) + '</span>' +
-                '</div>' +
+                '<div class="diag-message">' + esc(d.message) + '</div>' +
                 '<pre class="diag-snippet">' +
                   '<span class="diag-loc">' + esc(snip.gutterPad) + ' --&gt; line ' + esc(locLine) + '</span>\n' +
                   '<span class="diag-pipe">' + esc(snip.gutterPad) + ' |</span>\n' +
@@ -1601,10 +1602,6 @@
                   '<span class="diag-pipe">' + esc(snip.gutterPad) + ' | </span><span class="diag-caret">' + esc(snip.caretPad + snip.carets) + '</span>' +
                 '</pre>' +
               '</button>' +
-              '<div class="diag-footer">' +
-                '<span class="diag-source">= source: ' + esc(sourceText) + '</span>' +
-                '<button class="ghost diag-edit-btn" type="button" data-action="reader-edit-line" data-line="' + esc(snip.line) + '" data-col="' + esc(snip.col) + '">Edit line ' + esc(snip.line) + '</button>' +
-              '</div>' +
             '</article>'
           );
         }

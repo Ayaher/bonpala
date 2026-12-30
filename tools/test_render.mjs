@@ -172,6 +172,12 @@ if (!readerCheckHtml.includes("reader-scope-checklist") || !readerCheckHtml.incl
 if (!readerCheckHtml.includes("reader-opt-tip") || !readerCheckHtml.includes('id="reader-tip-spelling"') || !readerCheckHtml.includes('id="reader-tip-poetry"')) {
   failures.push("reader/check: missing option tooltips");
 }
+if (!readerCheckHtml.includes("diag-header") || !readerCheckHtml.includes("diag-pill")) {
+  failures.push("reader/check: missing redesigned diagnostic header or severity pill");
+}
+if (readerCheckHtml.includes("= source:")) {
+  failures.push("reader/check: should not render removed source footer");
+}
 if (readerCheckHtml.includes("Switch to Read mode to look up words")) {
   failures.push("reader/check: should not contain removed helper line");
 }

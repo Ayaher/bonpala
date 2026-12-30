@@ -1900,7 +1900,6 @@ h4 .gl {
 
 .reading-text p {
   margin: 0;
-  max-width: 66ch;
 }
 
 .reading-text p+p {
@@ -4216,7 +4215,6 @@ textarea:focus,
 
 .reader-diag-card {
   border: 1px solid var(--line);
-  border-left-width: 4px;
   border-radius: var(--radius-sm);
   background: var(--bg-elevated);
   overflow: hidden;
@@ -4224,11 +4222,11 @@ textarea:focus,
 }
 
 .reader-diag-card.is-s1 {
-  border-left-color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 28%, var(--line));
 }
 
 .reader-diag-card.is-s2 {
-  border-left-color: var(--gold);
+  border-color: color-mix(in srgb, var(--gold) 34%, var(--line));
 }
 
 .reader-diag-card.is-diag-active {
@@ -4236,12 +4234,78 @@ textarea:focus,
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-.reader-diag-card.is-s1.is-diag-active {
-  border-left-color: var(--danger);
+.diag-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px 9px 14px;
+  border-bottom: 1px solid var(--line);
 }
 
-.reader-diag-card.is-s2.is-diag-active {
-  border-left-color: var(--gold);
+.reader-diag-card.is-s1 .diag-header {
+  background: color-mix(in srgb, var(--danger-soft) 45%, var(--bg-elevated));
+  border-bottom-color: color-mix(in srgb, var(--danger) 18%, var(--line));
+}
+
+.reader-diag-card.is-s2 .diag-header {
+  background: color-mix(in srgb, var(--gold-soft) 48%, var(--bg-elevated));
+  border-bottom-color: color-mix(in srgb, var(--gold) 22%, var(--line));
+}
+
+.diag-header-focus {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font-family: inherit;
+}
+
+.diag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.reader-diag-card.is-s1 .diag-pill {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+}
+
+.reader-diag-card.is-s2 .diag-pill {
+  color: var(--gold);
+  background: var(--gold-soft);
+  border: 1px solid color-mix(in srgb, var(--gold) 34%, transparent);
+}
+
+.diag-rule {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  word-break: break-word;
+}
+
+.diag-edit-btn {
+  flex: 0 0 auto;
+  min-height: 28px;
+  padding: 4px 10px;
+  font-size: 12px;
 }
 
 .diag-body {
@@ -4250,51 +4314,31 @@ textarea:focus,
   text-align: left;
   background: transparent;
   border: 0;
-  padding: 14px 16px 10px;
+  padding: 12px 14px 14px;
   cursor: pointer;
   color: inherit;
   font-family: inherit;
 }
 
 .diag-body:hover {
-  background: color-mix(in srgb, var(--line) 22%, transparent);
+  background: color-mix(in srgb, var(--line) 18%, transparent);
 }
 
-.diag-head {
-  font-family: var(--mono);
-  font-size: 13.5px;
-  line-height: 1.5;
-  margin-bottom: 10px;
-  word-break: break-word;
-}
-
-.diag-kind {
-  font-weight: 700;
-}
-
-.reader-diag-card.is-s1 .diag-kind,
 .reader-diag-card.is-s1 .diag-caret {
   color: var(--danger);
 }
 
-.reader-diag-card.is-s2 .diag-kind,
 .reader-diag-card.is-s2 .diag-caret {
   color: var(--gold);
 }
 
-.diag-bracket {
-  color: var(--muted);
-}
-
-.diag-rule {
-  font-weight: 700;
-  color: var(--ink);
-}
-
 .diag-message {
   font-family: var(--sans);
+  font-size: 14px;
   font-weight: 600;
+  line-height: 1.45;
   color: var(--ink);
+  margin-bottom: 10px;
 }
 
 .diag-snippet {
@@ -4322,28 +4366,6 @@ textarea:focus,
 
 .diag-caret {
   font-weight: 700;
-}
-
-.diag-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 8px 16px 10px;
-  border-top: 1px solid var(--line);
-  font-size: 12px;
-}
-
-.diag-source {
-  font-family: var(--mono);
-  color: var(--muted);
-}
-
-.diag-edit-btn {
-  min-height: 30px;
-  padding: 4px 10px;
-  font-size: 12px;
 }
 
 .reader-output {
@@ -6264,17 +6286,17 @@ body.is-dialog-open {
     font-size: 12px;
   }
 
+  .diag-header {
+    padding: 8px 10px 8px 12px;
+  }
+
   .diag-body {
-    padding: 12px 12px 8px;
+    padding: 10px 12px 12px;
   }
 
   .diag-snippet {
     font-size: 11.5px;
     padding: 8px 10px;
-  }
-
-  .diag-footer {
-    padding: 8px 12px;
   }
 
   .reader-toolbar {
