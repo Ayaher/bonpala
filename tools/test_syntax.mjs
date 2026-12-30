@@ -447,4 +447,32 @@ assert.equal(validateSentence('Mi le loga, "Bon.').some((d) => d.rule === "claus
   assert.equal((overlapHtml.match(/<\/mark>/g) || []).length, 1);
 }
 
-console.log(`Syntax tests passed (${RULES.length} rules, POS inference, 150 canonical sentences, 12 Doxo files, offsets/UI helpers, CLI smoke tests).`);
+/* ------------------------------ 6. All-21-rules baseline passage regression */
+{
+  const baselinePassage = [
+    "Avayar le sen Tamil fempoemayen. Te jiwa fe cennyan 3 LND (lefe nunli daywatumon.",
+    "Te sen daycinonpul, mas te le burfahuri. Ban din, te ger xa idi cel alo deha ji te musi cudu fruta.",
+    "Te no le xoru na anda. Hay multi termo. Te rahatu bax daymo drevo.",
+    "Drevo sen pul fe maxmo fruta, ji syahe prumu sen tesu. Te vole hin.",
+    "Mannini hu folpasa le beata. Avayar du anda, ji te voka el mannini.",
+    "Mannini le bevoka fal Avayar. Te peti of, cel na cudu bannumer fruta fruta. Fruta keloka?",
+    "Nini swal keto te vole, mas Avayar no jixi ki fruta sen kepul.",
+    "Avayar kam vole termodoo fruta or nentermodo fruta? Te haha ji loga, \"Kemaner to sen ible ki fruta sen termodo?\""
+  ].join("\n");
+
+  const fullRes = validateText(baselinePassage, { checkLexicon: true });
+  const hitRules = new Set(fullRes.diagnostics.map((d) => d.rule));
+  const missing = RULES.map((r) => r.id).filter((id) => !hitRules.has(id));
+  assert.equal(missing.length, 0, `Baseline passage missed rule(s): ${missing.join(", ")}`);
+  assert.equal(fullRes.diagnostics.length, 22);
+  assert.equal(fullRes.summary.S1, 17);
+  assert.equal(fullRes.summary.S2, 5);
+
+  const noLexRes = validateText(baselinePassage, { checkLexicon: false });
+  assert.equal(noLexRes.diagnostics.some((d) => d.rule === "lexical-unknown-token"), false);
+
+  const poetryRes = validateText(baselinePassage, { checkLexicon: true, mode: "poetry" });
+  assert.equal(poetryRes.diagnostics.some((d) => d.rule === "clause-el-in-svo"), false);
+}
+
+console.log(`Syntax tests passed (${RULES.length} rules, POS inference, 150 canonical sentences, 12 Doxo files, baseline passage, offsets/UI helpers, CLI smoke tests).`);

@@ -1549,6 +1549,45 @@ node tools/test_dialog.mjs
 
 `syntax-lib.mjs` + `check_syntax.mjs` form the standalone Globasa syntax validation engine (21 rules across verb phrases, noun phrases, clause structure, punctuation, lexical repetition, and optional lexicon checking), powered by morphological POS inference (`inferWordInfo`) in `tools/lexicon-lib.mjs`. It is calibrated against `resources/doxo/*.md` (official CC0 texts) and `resources/author-notes/150-canonical-sentences.md`, and consumed by `tools/review_challenges.mjs` for exercise review. Authors and LLM agents can validate standalone sentences (`node tools/check_syntax.mjs "Mi no le yam pingo."`), piped batches (`--stdin`), draft JSON (`--file draft.json`), curriculum concepts (`--concept <id>`, `--chal`, `--non-reading`, `--all`), or list all rules (`--rules`). Add `--json` for machine-readable output, `--strict` to exit non-zero on `S2` warnings, `--poetry` to permit poetic SOV/OSV `el` word order, and `--no-lexicon` to skip unknown-token checks. `test_syntax.mjs` tests every rule ID with positive/negative minimal pairs, POS inference, corpus regressions, and CLI exit codes.
 
+### Syntax Checker Baseline Passage (All 21 Rules)
+
+Adapted from `resources/doxo/alo-hikaye.md` (*Termodo or Nentermodo Fruta*). Paste into `#/reader` (**Check** mode) or pipe into `node tools/check_syntax.mjs --stdin` to smoke-test all **21 rules** (`17` errors / `S1`, `5` warnings / `S2` = `22` diagnostics), all **5 scope checklist badges**, the **Spelling** toggle (`lexical-unknown-token`), and **Poetry mode** (`clause-el-in-svo`). Locked as a regression test in `tools/test_syntax.mjs`.
+
+```text
+Avayar le sen Tamil fempoemayen. Te jiwa fe cennyan 3 LND (lefe nunli daywatumon.
+Te sen daycinonpul, mas te le burfahuri. Ban din, te ger xa idi cel alo deha ji te musi cudu fruta.
+Te no le xoru na anda. Hay multi termo. Te rahatu bax daymo drevo.
+Drevo sen pul fe maxmo fruta, ji syahe prumu sen tesu. Te vole hin.
+Mannini hu folpasa le beata. Avayar du anda, ji te voka el mannini.
+Mannini le bevoka fal Avayar. Te peti of, cel na cudu bannumer fruta fruta. Fruta keloka?
+Nini swal keto te vole, mas Avayar no jixi ki fruta sen kepul.
+Avayar kam vole termodoo fruta or nentermodo fruta? Te haha ji loga, "Kemaner to sen ible ki fruta sen termodo?"
+```
+
+| Line | Rule | Severity | Injected snippet |
+|---|---|---|---|
+| 1 | `clause-unbalanced-delimiters` | `S1` | `(lefe nunli daywatumon.` (missing `)`) |
+| 2 | `vp-missing-verb-after-marker` | `S1` | `te le burfahuri` (missing `sen`) |
+| 2 | `vp-invalid-tense-stack` | `S1` | `ger xa` |
+| 2 | `vp-modal-missing-na` | `S1` | `musi cudu` (missing `na`) |
+| 3 | `vp-no-before-tense` | `S1` | `no le` (should be `le no`) |
+| 3 | `np-specifier-order` | `S1` | `daymo drevo` |
+| 4 | `np-comparative-confusion` | `S1` | `maxmo fruta` (should be `max fruta`) |
+| 4 | `np-dangling-possessive` | `S1` | `sen tesu.` (missing `to`) |
+| 4 | `np-dangling-determiner` | `S1` | `vole hin.` (should be `hinto`) |
+| 5 | `clause-hu-missing-resumptive` | `S1` | `Mannini hu folpasa` (missing `da`) |
+| 5 | `vp-passive-intransitive` | `S1` | `beata` (`be-` on intransitive verb) |
+| 5 | `vp-detached-affix` | `S1` | `du anda` (also triggers `lexical-unknown-token` on `du`) |
+| 5 | `clause-el-in-svo` | `S1` | `voka el mannini` (cleared by **Poetry mode**) |
+| 6 | `vp-passive-agent-fal` | `S2` | `bevoka fal Avayar` |
+| 6 | `clause-preposition-dangling` | `S1` | `peti of,` |
+| 6 | `lexical-duplicate-word` | `S1` | `fruta fruta` |
+| 6 | `clause-missing-copula-ke` | `S2` | `Fruta keloka?` (missing `sen`) |
+| 7 | `clause-ku-missing-reported-question` | `S1` | `swal keto` (missing `ku`) |
+| 7 | `clause-ki-for-indirect-question` | `S1` | `jixi ki ... kepul` (should be `ku`) |
+| 8 | `clause-kam-misplaced` | `S2` | `Avayar kam vole` |
+| 8 | `lexical-unknown-token` | `S2` | `termodoo` (cleared when **Spelling** is off) |
+
 `test_normalize.mjs` protects the exact string-matching contract. If you intentionally change normalization, update this test and the corresponding section of the validator.
 
 `test_render.mjs` renders every page, every grammar chapter, every area, every lesson, and every exercise twice — unanswered and answered wrong — then fails if `{{…}}` or a backtick survives into the markup. It is the guard for the marker convention in §16.1: a view that escapes authored text with `esc()` instead of `prose()`/`inlineFormat()` shows up here, including inside attributes. It also asserts the dashboard's area links and challenge slot, `isChallenge()`/`nextConcept()` behaviour, and the mastered-results **Next concept** button.
