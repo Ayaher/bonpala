@@ -140,8 +140,8 @@ for (const cls of Object.keys(sandbox.window.GLOBASA_WORDS.classes)) {
 }
 const readerEditHtml = views.reader({ reader: { text: "", mode: "edit" } });
 check("reader/edit", readerEditHtml);
-if (!readerEditHtml.includes('id="reader-input"') || !readerEditHtml.includes('id="reader-read-btn"') || !readerEditHtml.includes('id="reader-check-btn"') || !readerEditHtml.includes('id="reader-editor-gutter"')) {
-  failures.push("reader/edit: input, gutter, read button, or check button missing");
+if (!readerEditHtml.includes('id="reader-input"') || !readerEditHtml.includes('id="reader-read-btn"') || !readerEditHtml.includes('id="reader-check-btn"') || !readerEditHtml.includes('id="reader-copy-btn"') || !readerEditHtml.includes('id="reader-editor-gutter"')) {
+  failures.push("reader/edit: input, gutter, read button, check button, or copy button missing");
 }
 const readerReadHtml = views.reader({
   reader: { text: 'Mi lubi nendoste.\n<script>alert("x")</script>', mode: "read" }

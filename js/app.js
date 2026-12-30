@@ -1359,8 +1359,43 @@
     if (readBtn) readBtn.disabled = !hasText;
     var checkBtn = document.getElementById("reader-check-btn");
     if (checkBtn) checkBtn.disabled = !hasText;
+    var copyBtn = document.getElementById("reader-copy-btn");
+    if (copyBtn) copyBtn.disabled = !text;
     var clearBtn = document.getElementById("reader-clear-btn");
     if (clearBtn) clearBtn.disabled = !text;
+  }
+
+  function fallbackCopyText(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.top = "-9999px";
+    area.style.left = "-9999px";
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (error) {
+      ok = false;
+    }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  function copyReaderText() {
+    var text = State.reader.text;
+    if (!text) return;
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(function () {
+        toast("Copied to clipboard.");
+      }, function () {
+        toast(fallbackCopyText(text) ? "Copied to clipboard." : "Could not copy text.");
+      });
+      return;
+    }
+    toast(fallbackCopyText(text) ? "Copied to clipboard." : "Could not copy text.");
   }
 
   function setReaderMode(mode) {
@@ -1386,6 +1421,32 @@
     }
     renderRoute();
     focusReaderInput();
+  }
+
+  function clearReader() {
+    hideReaderDiagTooltip();
+    State.reader.text = "";
+    State.reader.mode = "edit";
+    State.reader.activeDiagId = null;
+    if (TextReader) TextReader.clearDraft();
+    renderRoute();
+    focusReaderInput();
+  }
+
+  function confirmClearReader() {
+    if (!State.reader.text) return;
+    if (!confirmDialog) {
+      if (window.confirm("This will remove the current text from the Reader. This cannot be undone.")) clearReader();
+      return;
+    }
+    confirmDialog.confirm({
+      tone: "danger",
+      title: "Clear text?",
+      message: "This will remove the current text from the Reader. This cannot be undone.",
+      confirmLabel: "Clear text",
+      cancelLabel: "Cancel",
+      onConfirm: clearReader
+    });
   }
 
   view.addEventListener("submit", function (event) {
@@ -1455,13 +1516,10 @@
       );
     } else if (action === "reader-edit-line") {
       editReaderAtLine(button.getAttribute("data-line"), button.getAttribute("data-col"));
+    } else if (action === "reader-copy") {
+      copyReaderText();
     } else if (action === "reader-clear") {
-      State.reader.text = "";
-      State.reader.mode = "edit";
-      State.reader.activeDiagId = null;
-      if (TextReader) TextReader.clearDraft();
-      renderRoute();
-      focusReaderInput();
+      confirmClearReader();
     } else if (action === "select-theme") {
       selectTheme(button.getAttribute("data-theme-id"), document.getElementById("settings-theme-host"));
     } else if (action === "select-font") {

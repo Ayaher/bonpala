@@ -1650,6 +1650,7 @@
           '</div>' +
           '<div class="reader-toolbar-meta">' +
             '<span class="meta" id="reader-word-count">' + esc(countLabel) + '</span>' +
+            '<button class="ghost" id="reader-copy-btn" type="button" data-action="reader-copy"' + (text ? "" : " disabled") + '>Copy</button>' +
             '<button class="ghost" id="reader-clear-btn" type="button" data-action="reader-clear"' + (text ? "" : " disabled") + '>Clear</button>' +
           '</div>' +
         '</div>' +
