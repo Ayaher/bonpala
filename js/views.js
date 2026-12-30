@@ -1151,7 +1151,7 @@
 
     return (
       '<header class="dictionary-header">' +
-        '<h1 style="font-size:clamp(32px,4vw,46px);margin:0 0 8px">Dictionary</h1>' +
+        '<h1>Dictionary</h1>' +
         '<p class="reference-intro">Search in Globasa or English. Entries come from the official <a href="https://github.com/Globasa-Team/cdn-files/blob/main/api2/word-list.csv" target="_blank" rel="noopener noreferrer"><code>word-list.csv</code></a>.</p>' +
         '<div class="button-row" style="margin-top:14px">' +
           '<a class="secondary" href="#/dictionary/classes">Word classes guide</a>' +
@@ -1232,7 +1232,7 @@
     return (
       '<div class="crumbs"><a href="#/dictionary">Dictionary</a><span class="sep">/</span><span>Word classes</span></div>' +
       '<header class="dictionary-classes-header">' +
-        '<h1 style="font-size:clamp(32px,4vw,46px);margin:0 0 8px">Word classes</h1>' +
+        '<h1>Word classes</h1>' +
         '<p class="reference-intro">Bonpala maps the raw class codes from <a href="https://github.com/Globasa-Team/cdn-files/blob/main/api2/word-list.csv" target="_blank" rel="noopener noreferrer"><code>word-list.csv</code></a> into clear dictionary labels and full grammatical names. Each row below shows the short class code (with its raw CSV code), its full name, and how it works in Globasa.</p>' +
         '<div class="button-row" style="margin-top:14px">' +
           '<a class="secondary btn-back" href="#/dictionary">' + BACK_ICON + 'Back to Dictionary</a>' +
@@ -1436,9 +1436,11 @@
 
     return (
       '<div class="crumbs"><a href="#/grammar">Grammar</a><span class="sep">/</span><span>Quick reference</span></div>' +
-      '<h1 style="font-size:clamp(32px,4vw,46px);margin:0 0 8px">Quick reference</h1>' +
-      '<p class="reference-intro">Correlatives, dictionary word-class labels, relative clauses, and basic word order in one place.</p>' +
-      '<div class="button-row" style="margin-top:14px"><a class="secondary btn-back" href="#/grammar">' + BACK_ICON + 'Back to Grammar</a></div>' +
+      '<header class="reference-header">' +
+        '<h1>Quick reference</h1>' +
+        '<p class="reference-intro">Correlatives, dictionary word-class labels, relative clauses, and basic word order in one place.</p>' +
+        '<div class="button-row" style="margin-top:14px"><a class="secondary btn-back" href="#/grammar">' + BACK_ICON + 'Back to Grammar</a></div>' +
+      '</header>' +
       '<h2 style="font-size:25px;margin:22px 0 10px">Table of correlatives</h2>' +
       '<div class="corr-wrap"><table class="corr-table"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
       '<div class="reference-grid">' +
