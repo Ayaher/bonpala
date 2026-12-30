@@ -98,6 +98,10 @@ if (!dictionaryHtml.includes('data-word-class="prep phrase">Prepositional phrase
 if (!dictionaryHtml.includes('<span class="dict-cat">Phrase</span>') || dictionaryHtml.includes('<span class="dict-cat">phrase</span>')) {
   failures.push("dictionary: table category column should display normalized category labels");
 }
+const widgetMasHtml = views.dictionaryWidget("mas");
+if (!widgetMasHtml.includes('<span class="dw-class">Conjunction</span>') || widgetMasHtml.includes('<span class="dw-class">conj</span>')) {
+  failures.push("dictionaryWidget: class badge should display full class names");
+}
 if (!dictionaryClassesHtml.includes('data-tip-title="Class"') || !dictionaryClassesHtml.includes('data-tip-title="Full name"') || !dictionaryClassesHtml.includes('data-tip-title="Meaning"')) {
   failures.push("dictionary-classes: missing column header tooltips");
 }

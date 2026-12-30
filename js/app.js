@@ -59,6 +59,9 @@
       popup: wordLookupPopup,
       entries: window.GLOBASA_WORDS.entries,
       formatGloss: Views.gloss,
+      formatClass: window.GlobasaWordClasses ? function (code) {
+        return window.GlobasaWordClasses.describe(code, window.GLOBASA_WORDS).name;
+      } : null,
       escapeHtml: Views.esc,
       isEnabled: function () { return Storage.getWordLookup(); },
       resolveDerived: TextReader ? function (key) {

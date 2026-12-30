@@ -1352,7 +1352,8 @@
     var matches = W.entries.filter(function (entry) {
       return entry[0].toLowerCase().indexOf(q) !== -1 ||
         entry[2].toLowerCase().indexOf(q) !== -1 ||
-        entry[1].toLowerCase().indexOf(q) !== -1;
+        entry[1].toLowerCase().indexOf(q) !== -1 ||
+        classNameFor(entry[1]).toLowerCase().indexOf(q) !== -1;
     });
     if (!matches.length) {
       return '<p class="dw-empty"><strong>No matches.</strong> Try a shorter search or a different spelling.</p>';
@@ -1365,7 +1366,7 @@
     var rows = shown.map(function (entry) {
       return (
         '<li class="dw-row">' +
-          '<span class="dw-top"><span class="dw-word">' + esc(entry[0]) + '</span><span class="dw-class">' + esc(entry[1]) + '</span></span>' +
+          '<span class="dw-top"><span class="dw-word">' + esc(entry[0]) + '</span><span class="dw-class">' + esc(classNameFor(entry[1])) + '</span></span>' +
           '<span class="dw-gloss">' + gloss(entry[2]) + '</span>' +
         '</li>'
       );

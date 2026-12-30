@@ -231,7 +231,7 @@ function extractMediaPrintBlocks(source) {
 const printBody = extractMediaPrintBlocks(css).join("\n");
 check("@media print block found", printBody.length > 0);
 if (printBody.length > 0) {
-  check("@media print resets :root, [data-theme]", printBody.includes(":root, [data-theme]"));
+  check("@media print resets :root, [data-theme]", /:root\s*,\s*\[data-theme\]/.test(printBody));
   check("@media print hides .theme-picker", printBody.includes(".theme-picker"));
 }
 

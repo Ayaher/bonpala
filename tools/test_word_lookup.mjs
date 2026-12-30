@@ -573,6 +573,84 @@ check("view omits has-word-lookup when disabled on reading view", disabledReadin
   check("second Space closes active derived lookup word", forcedLookup.isOpen(), false);
 }
 
+/* 9. Full word-class names via formatClass */
+{
+  const timers = new Map();
+  let timerSeq = 1;
+  const view = makeElement("main", { className: "view" });
+  const popup = makeElement("div", { className: "word-lookup-popup" });
+  popup.hidden = true;
+
+  const masWord = makeElement("span", { className: "gl-lookup", attrs: { "data-lookup": "mas" } });
+  masWord.textContent = "mas";
+  const sofiWord = makeElement("span", { className: "gl-lookup", attrs: { "data-lookup": "sofi" } });
+  sofiWord.textContent = "sofi";
+  const derivedWord = makeElement("span", { className: "gl-lookup is-derived-lookup", attrs: { "data-lookup-derived": "nendoste" } });
+  derivedWord.textContent = "nendoste";
+  view.appendChild(masWord);
+  view.appendChild(sofiWord);
+  view.appendChild(derivedWord);
+
+  const docStub = {
+    contains: (node) => view.contains(node) || popup.contains(node),
+    addEventListener: () => {}
+  };
+  const sb = {
+    document: docStub,
+    window: {
+      innerWidth: 1200,
+      innerHeight: 800,
+      addEventListener: () => {},
+      setTimeout: (fn) => { const id = timerSeq++; timers.set(id, fn); return id; },
+      clearTimeout: (id) => { timers.delete(id); }
+    },
+    console
+  };
+  vm.createContext(sb);
+  vm.runInContext(fs.readFileSync(path.join(root, "data/words.js"), "utf8"), sb);
+  vm.runInContext(fs.readFileSync(path.join(root, "js/word-classes.js"), "utf8"), sb);
+  vm.runInContext(fs.readFileSync(path.join(root, "js/word-lookup.js"), "utf8"), sb);
+
+  const lookup = sb.window.GlobasaWordLookup.attach({
+    view,
+    popup,
+    entries: sb.window.GLOBASA_WORDS.entries,
+    isEnabled: () => true,
+    formatClass: (code) => sb.window.GlobasaWordClasses.describe(code, sb.window.GLOBASA_WORDS).name,
+    resolveDerived: (key) => {
+      if (key !== "nendoste") return null;
+      return [
+        { kind: "prefix", text: "nen-", key: "nen-", entries: [["nen-", "pfx", "pfx: un-, non-", "affix"]] },
+        { kind: "root", text: "doste", key: "doste", entries: [["doste", "n/v", "n: friend", "root"]] }
+      ];
+    }
+  });
+  lookup.refresh();
+
+  // Single-entry lookup: "mas" -> "Conjunction" (not "conj")
+  view.dispatch("click", { target: masWord });
+  check("single-entry lookup renders full class name Conjunction", popup.innerHTML.includes('<span class="dw-class">Conjunction</span>'), true);
+  check("single-entry lookup omits raw conj class code badge", popup.innerHTML.includes('>conj<'), false);
+  lookup.close();
+
+  // Multi-entry homonym lookup: "sofi" -> full class names for every entry
+  const sofiEntries = sb.window.GLOBASA_WORDS.entries.filter((e) => e[0].toLowerCase() === "sofi");
+  const expectedSofiBadges = sofiEntries.map((e) => `<span class="dw-class">${sb.window.GlobasaWordClasses.describe(e[1], sb.window.GLOBASA_WORDS).name}</span>`);
+  view.dispatch("click", { target: sofiWord });
+  check(
+    "multi-entry homonym lookup renders full class names for all entries",
+    expectedSofiBadges.every((badge) => popup.innerHTML.includes(badge)),
+    true
+  );
+  lookup.close();
+
+  // Derived breakdown lookup: "nendoste" -> "Prefix" and "Noun / Verb"
+  view.dispatch("click", { target: derivedWord });
+  check("derived lookup renders full class name Prefix", popup.innerHTML.includes('<span class="dw-class">Prefix</span>'), true);
+  check("derived lookup renders full class name Noun / Verb", popup.innerHTML.includes('<span class="dw-class">Noun / Verb</span>'), true);
+  lookup.close();
+}
+
 if (failed) {
   console.error(`\n${failed} word lookup test(s) failed.`);
   process.exit(1);

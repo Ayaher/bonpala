@@ -210,6 +210,7 @@
     var index = buildIndex(opts.entries);
     var escapeHtml = typeof opts.escapeHtml === "function" ? opts.escapeHtml : defaultEscape;
     var formatGloss = typeof opts.formatGloss === "function" ? opts.formatGloss : defaultGloss;
+    var formatClass = typeof opts.formatClass === "function" ? opts.formatClass : function (value) { return value; };
     var isEnabledFn = typeof opts.isEnabled === "function" ? opts.isEnabled : function () { return true; };
     var resolveDerived = typeof opts.resolveDerived === "function" ? opts.resolveDerived : null;
 
@@ -246,6 +247,11 @@
       popup.style.visibility = "";
     }
 
+    function classLabel(code) {
+      if (!code) return "";
+      return String(formatClass(code) || code);
+    }
+
     function renderEntries(key, matches) {
       var headword = matches[0] && matches[0][0] ? matches[0][0] : key;
       if (matches.length === 1) {
@@ -254,7 +260,7 @@
           '<div class="wlp-head">' +
             '<div class="wlp-title-row">' +
               '<span class="wlp-word">' + escapeHtml(single[0]) + '</span>' +
-              '<span class="dw-class">' + escapeHtml(single[1]) + '</span>' +
+              '<span class="dw-class">' + escapeHtml(classLabel(single[1])) + '</span>' +
             '</div>' +
             '<button class="wlp-close" id="word-lookup-close" type="button" aria-label="Close definition">\u00d7</button>' +
           '</div>' +
@@ -265,7 +271,7 @@
       var items = matches.map(function (entry) {
         return (
           '<div class="wlp-entry">' +
-            '<span class="dw-class">' + escapeHtml(entry[1]) + '</span>' +
+            '<span class="dw-class">' + escapeHtml(classLabel(entry[1])) + '</span>' +
             '<div class="wlp-gloss">' + formatGloss(entry[2]) + '</div>' +
           '</div>'
         );
@@ -288,7 +294,7 @@
             '<div class="wlp-entry">' +
               '<div class="wlp-part-head">' +
                 '<span class="wlp-part-word">' + escapeHtml(part.text) + '</span>' +
-                '<span class="dw-class">' + escapeHtml(single[1]) + '</span>' +
+                '<span class="dw-class">' + escapeHtml(classLabel(single[1])) + '</span>' +
               '</div>' +
               '<div class="wlp-gloss">' + formatGloss(single[2]) + '</div>' +
             '</div>'
@@ -297,7 +303,7 @@
         var subItems = entries.map(function (entry) {
           return (
             '<div class="wlp-part-sub">' +
-              '<span class="dw-class">' + escapeHtml(entry[1]) + '</span>' +
+              '<span class="dw-class">' + escapeHtml(classLabel(entry[1])) + '</span>' +
               '<div class="wlp-gloss">' + formatGloss(entry[2]) + '</div>' +
             '</div>'
           );
