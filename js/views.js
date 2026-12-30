@@ -158,7 +158,10 @@
   function navFor(viewName) {
     var links = document.querySelectorAll(".main-nav a");
     for (var i = 0; i < links.length; i += 1) {
-      links[i].classList.toggle("active", links[i].getAttribute("data-nav") === viewName);
+      var active = links[i].getAttribute("data-nav") === viewName;
+      links[i].classList.toggle("active", active);
+      if (active) links[i].setAttribute("aria-current", "page");
+      else links[i].removeAttribute("aria-current");
     }
   }
 

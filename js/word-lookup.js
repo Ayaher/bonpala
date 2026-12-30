@@ -343,11 +343,16 @@
       var popupH = popup.offsetHeight;
       var gap = 10;
       var topClear = window.innerWidth <= 700 ? 12 : 74;
+      var hasMobileBar = window.innerWidth <= 700 &&
+        document.body && document.body.classList &&
+        document.body.classList.contains("has-bottom-nav") &&
+        !document.body.classList.contains("is-keyboard-open");
+      var bottomClear = hasMobileBar ? 70 : gap;
       var top = rect.top - popupH - gap;
       if (top < vy + topClear) {
         top = rect.bottom + gap;
       }
-      var maxTop = Math.max(vy + gap, vy + vh - popupH - gap);
+      var maxTop = Math.max(vy + gap, vy + vh - popupH - bottomClear);
       top = Math.max(vy + gap, Math.min(top, maxTop));
 
       var left = rect.left + rect.width / 2 - popupW / 2;

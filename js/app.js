@@ -20,7 +20,6 @@
     dict: { query: "", classFilter: "all", categoryFilter: "all", limit: 80, classesQuery: "" },
     reader: { text: initialReaderDraft, mode: initialReaderDraft.trim() ? "read" : "edit" },
     widget: { open: false, query: "" },
-    menuOpen: false,
     themePickerOpen: false,
     themePickerTab: "theme",
     authReady: false,
@@ -53,9 +52,6 @@
   var syncErrorMessage = document.getElementById("sync-error-message");
   var syncErrorClose = document.getElementById("sync-error-close");
   var topbarEl = document.getElementById("topbar");
-  var menuToggle = document.getElementById("menu-toggle");
-  var menuClose = document.getElementById("menu-close");
-  var menuBackdrop = document.getElementById("menu-backdrop");
 
   var wordLookup = window.GlobasaWordLookup && wordLookupPopup && window.GLOBASA_WORDS ?
     window.GlobasaWordLookup.attach({
@@ -517,7 +513,6 @@
     themePickerEl.hidden = !State.themePickerOpen;
     if (themeButton) themeButton.setAttribute("aria-expanded", State.themePickerOpen ? "true" : "false");
     if (State.themePickerOpen) {
-      if (State.menuOpen) setMenuOpen(false);
       if (wordLookup) wordLookup.close();
       if (State.widget.open) setWidgetOpen(false);
       renderThemePicker();
@@ -550,9 +545,63 @@
     syncErrorPopup.hidden = true;
   }
 
+  function isVirtualKeyboardInput(element) {
+    if (!isTextEntry(element)) return false;
+    if (element.readOnly || element.disabled) return false;
+    return element.getAttribute("inputmode") !== "none";
+  }
+
+  function isCoarseMobile() {
+    return Boolean(window.matchMedia && window.matchMedia("(max-width: 700px) and (pointer: coarse)").matches);
+  }
+
+  var kbOrientation = window.innerWidth > window.innerHeight ? "land" : "port";
+  var kbBaselineHeight = window.innerHeight;
+  var kbSawViewportShrink = false;
+  var kbUserInputFocus = false;
+  var lastInputPointerTs = 0;
+  var kbBlurTimer = null;
+
+  function syncKeyboardVisibility() {
+    var orient = window.innerWidth > window.innerHeight ? "land" : "port";
+    if (orient !== kbOrientation) {
+      kbOrientation = orient;
+      kbBaselineHeight = window.innerHeight;
+      kbSawViewportShrink = false;
+    }
+
+    var active = document.activeElement;
+    var inputFocused = isVirtualKeyboardInput(active);
+    if (!inputFocused || window.innerHeight > kbBaselineHeight) {
+      kbBaselineHeight = Math.max(kbBaselineHeight, window.innerHeight);
+    }
+
+    if (!State.user || !isCoarseMobile()) {
+      document.body.classList.remove("is-keyboard-open");
+      return;
+    }
+
+    var vvH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    var inset = Math.max(window.innerHeight - vvH, kbBaselineHeight - vvH);
+    var open;
+    if (inset > 140) {
+      kbSawViewportShrink = true;
+      open = true;
+    } else if (kbSawViewportShrink && inset <= 100) {
+      open = false;
+      kbUserInputFocus = false;
+    } else {
+      open = Boolean(kbUserInputFocus && inputFocused);
+    }
+    document.body.classList.toggle("is-keyboard-open", open);
+  }
+
   function updateChrome() {
     var signedIn = Boolean(State.user);
     if (mainNav) mainNav.hidden = !signedIn;
+    if (topbarEl) topbarEl.classList.toggle("is-nav-hidden", !signedIn);
+    document.body.classList.toggle("has-bottom-nav", signedIn);
+    syncKeyboardVisibility();
   }
 
   function signOut() {
@@ -564,24 +613,8 @@
     });
   }
 
-  function setMenuOpen(open, restoreFocus) {
-    State.menuOpen = Boolean(open);
-    if (topbarEl) topbarEl.classList.toggle("is-menu-open", State.menuOpen);
-    document.body.classList.toggle("is-menu-open", State.menuOpen);
-    if (menuBackdrop) menuBackdrop.hidden = !State.menuOpen;
-    if (menuToggle) menuToggle.setAttribute("aria-expanded", State.menuOpen ? "true" : "false");
-    if (State.menuOpen) {
-      if (wordLookup) wordLookup.close();
-      if (State.themePickerOpen) setThemePickerOpen(false);
-      if (State.widget.open) setWidgetOpen(false);
-    } else if (restoreFocus && menuToggle) {
-      try { menuToggle.focus({ preventScroll: true }); } catch (error) { menuToggle.focus(); }
-    }
-  }
-
   function renderLogin() {
     if (confirmDialog && confirmDialog.isOpen()) confirmDialog.close(false);
-    if (State.menuOpen) setMenuOpen(false);
     if (State.themePickerOpen) setThemePickerOpen(false);
     if (widgetToggle) widgetToggle.hidden = true;
     if (State.widget.open) setWidgetOpen(false);
@@ -821,7 +854,6 @@
 
     view.innerHTML = html;
     document.title = title;
-    if (State.menuOpen) setMenuOpen(false);
     syncWidgetVisibility(route);
     if (classTooltip) classTooltip.close();
     if (wordLookup) wordLookup.refresh();
@@ -1234,11 +1266,6 @@
       return;
     }
 
-    if (event.key === "Escape" && State.menuOpen) {
-      setMenuOpen(false, true);
-      return;
-    }
-
     if (event.key === "Escape" && State.themePickerOpen) {
       setThemePickerOpen(false, true);
       return;
@@ -1426,29 +1453,42 @@
     setThemePickerOpen(false);
   });
 
-  if (menuToggle) {
-    menuToggle.addEventListener("click", function () {
-      setMenuOpen(!State.menuOpen);
-    });
+  function noteVirtualInputPointer(event) {
+    var target = event.target;
+    if (!target) return;
+    var input = isVirtualKeyboardInput(target) ? target : (target.closest ? target.closest("input, textarea, [contenteditable]") : null);
+    if (input && isVirtualKeyboardInput(input)) {
+      lastInputPointerTs = Date.now();
+    }
   }
-  if (menuClose) {
-    menuClose.addEventListener("click", function () {
-      setMenuOpen(false, true);
-    });
-  }
-  if (menuBackdrop) {
-    menuBackdrop.addEventListener("click", function () {
-      setMenuOpen(false);
-    });
-  }
-  if (window.matchMedia) {
-    var mobileMenuMq = window.matchMedia("(max-width: 700px)");
-    var onMobileMenuChange = function (event) {
-      if (!event.matches && State.menuOpen) setMenuOpen(false);
-    };
-    if (typeof mobileMenuMq.addEventListener === "function") mobileMenuMq.addEventListener("change", onMobileMenuChange);
-    else if (typeof mobileMenuMq.addListener === "function") mobileMenuMq.addListener(onMobileMenuChange);
 
+  document.addEventListener("pointerdown", noteVirtualInputPointer, true);
+  document.addEventListener("touchstart", noteVirtualInputPointer, true);
+
+  document.addEventListener("focusin", function (event) {
+    window.clearTimeout(kbBlurTimer);
+    if (isVirtualKeyboardInput(event.target) && Date.now() - lastInputPointerTs < 650) {
+      kbUserInputFocus = true;
+    }
+    syncKeyboardVisibility();
+  });
+
+  document.addEventListener("focusout", function () {
+    window.clearTimeout(kbBlurTimer);
+    kbBlurTimer = window.setTimeout(function () {
+      if (!isVirtualKeyboardInput(document.activeElement)) {
+        kbUserInputFocus = false;
+      }
+      syncKeyboardVisibility();
+    }, 80);
+  });
+
+  window.addEventListener("resize", syncKeyboardVisibility);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", syncKeyboardVisibility);
+  }
+
+  if (window.matchMedia) {
     var colorSchemeMq = window.matchMedia("(prefers-color-scheme: dark)");
     var onColorSchemeChange = function () {
       if (Storage.getTheme() === "auto") applyTheme();

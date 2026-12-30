@@ -590,13 +590,18 @@
       var tipW = tooltip.offsetWidth;
       var tipH = tooltip.offsetHeight;
       var topClear = window.innerWidth <= 700 ? VIEWPORT_PAD_PX : 74;
+      var hasMobileBar = window.innerWidth <= 700 &&
+        document.body && document.body.classList &&
+        document.body.classList.contains("has-bottom-nav") &&
+        !document.body.classList.contains("is-keyboard-open");
+      var bottomClear = hasMobileBar ? 70 : VIEWPORT_PAD_PX;
       var placement = "top";
       var top = rect.top - tipH - TOOLTIP_GAP_PX;
       if (top < vy + topClear) {
         placement = "bottom";
         top = rect.bottom + TOOLTIP_GAP_PX;
       }
-      var maxTop = Math.max(vy + VIEWPORT_PAD_PX, vy + vh - tipH - VIEWPORT_PAD_PX);
+      var maxTop = Math.max(vy + VIEWPORT_PAD_PX, vy + vh - tipH - bottomClear);
       top = Math.max(vy + VIEWPORT_PAD_PX, Math.min(top, maxTop));
 
       var centerX = rect.left + rect.width / 2;
