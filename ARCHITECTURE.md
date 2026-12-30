@@ -196,10 +196,13 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [tools/build_words.py](./tools/build_words.py) | CSV → `data/words.js` | Yes |
 | [tools/validate_curriculum.mjs](./tools/validate_curriculum.mjs) | Content/schema validator | Yes |
 | [tools/check_lexicon.mjs](./tools/check_lexicon.mjs) | Token-level Globasa lexicon/derivation check for Challenge content | Yes |
-| [tools/review_challenges.mjs](./tools/review_challenges.mjs) | Exercise review worksheet and mechanical flag triage | Yes |
-| [tools/lexicon-lib.mjs](./tools/lexicon-lib.mjs) | Shared lexicon loader for the Node tools | Yes |
+| [tools/syntax-lib.mjs](./tools/syntax-lib.mjs) | Pure Globasa syntax validation engine (21 rules, calibrated on `resources/doxo/` and 150 Canonical Sentences) | Yes, with `tools/test_syntax.mjs` updated |
+| [tools/check_syntax.mjs](./tools/check_syntax.mjs) | Standalone CLI for validating Globasa sentences, JSON drafts, curriculum concepts, and reference corpora | Yes |
+| [tools/review_challenges.mjs](./tools/review_challenges.mjs) | Exercise review worksheet and mechanical flag triage (delegates grammar checks to `tools/syntax-lib.mjs`) | Yes |
+| [tools/lexicon-lib.mjs](./tools/lexicon-lib.mjs) | Shared lexicon loader, closed-class sets, and morphological POS inference (`inferWordInfo`) for Node tools | Yes |
 | [tools/lookup_words.mjs](./tools/lookup_words.mjs) | Word-class/gloss lookup against `resources/word-list.csv` | Yes |
 | [tools/sync_grammar.py](./tools/sync_grammar.py) | Syncs `resources/grammar/` from live `xwexi.globasa.net` Markdown | Yes |
+| [tools/test_syntax.mjs](./tools/test_syntax.mjs) | Syntax engine unit, POS inference, Doxo/canonical regression, and CLI smoke tests | Yes |
 | [tools/test_normalize.mjs](./tools/test_normalize.mjs) | Normalization tests | Yes |
 | [tools/test_review.mjs](./tools/test_review.mjs) | Scheduler tests | Yes |
 | [tools/test_diff.mjs](./tools/test_diff.mjs) | Diff tests | Yes |
@@ -1521,6 +1524,7 @@ node --check data/curriculum.js
 for f in js/*.js data/*.js; do node --check "$f"; done
 node tools/validate_curriculum.mjs
 node tools/check_lexicon.mjs
+node tools/test_syntax.mjs
 node tools/test_normalize.mjs
 node tools/test_review.mjs
 node tools/test_diff.mjs
@@ -1538,6 +1542,8 @@ node tools/test_dialog.mjs
 `validate_curriculum.mjs` is the gate for content changes. It loads the data with Node's `vm`, checks every curriculum invariant, validates the grammar summary sections/tables/study links, validates the tense cards/tables/practice links, and exits non-zero on failure. Do not merge content changes that skip it.
 
 `check_lexicon.mjs` is the token-level Globasa gate for the Challenge concepts. It reads `resources/word-list.csv` and rejects any passage, option, answer, fill prompt, blank answer, or `{{…}}` span whose tokens are not exact word-list entries, hyphenated compounds of valid parts, or official affix derivations. Run it with no arguments (checks the `chal-*` concepts in `data/curriculum.js`) or with one or more concept JSON files. `lookup_words.mjs <word…>` prints the word class and gloss for vocabulary auditing.
+
+`syntax-lib.mjs` + `check_syntax.mjs` form the standalone Globasa syntax validation engine (21 rules across verb phrases, noun phrases, clause structure, punctuation, lexical repetition, and optional lexicon checking), powered by morphological POS inference (`inferWordInfo`) in `tools/lexicon-lib.mjs`. It is calibrated against `resources/doxo/*.md` (official CC0 texts) and `resources/author-notes/150-canonical-sentences.md`, and consumed by `tools/review_challenges.mjs` for exercise review. Authors and LLM agents can validate standalone sentences (`node tools/check_syntax.mjs "Mi no le yam pingo."`), piped batches (`--stdin`), draft JSON (`--file draft.json`), curriculum concepts (`--concept <id>`, `--chal`, `--non-reading`, `--all`), or list all rules (`--rules`). Add `--json` for machine-readable output, `--strict` to exit non-zero on `S2` warnings, `--poetry` to permit poetic SOV/OSV `el` word order, and `--no-lexicon` to skip unknown-token checks. `test_syntax.mjs` tests every rule ID with positive/negative minimal pairs, POS inference, corpus regressions, and CLI exit codes.
 
 `test_normalize.mjs` protects the exact string-matching contract. If you intentionally change normalization, update this test and the corresponding section of the validator.
 

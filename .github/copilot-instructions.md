@@ -83,6 +83,7 @@ Elements outside `#view` in `index.html` survive route changes:
 - Every MCQ has exactly **5 unique options**: full sentences with terminal punctuation for passage items; bare answer forms (no question restatement) for recall items.
 - Use `{{…}}` **only** for Globasa words inside English prose — never in `answer`, `accept`, `blanks`, `passage`, or standalone pure-Globasa lines. Keep `dyn` slot `pool[0]` reproducing the authored default byte-for-byte.
 - Challenge concepts (`chal-*`) must pass `tools/check_lexicon.mjs` against `resources/word-list.csv`.
+- **Syntax validation for authored Globasa:** Before adding or editing Globasa sentences in `data/curriculum.js`, validate candidate lines with `node tools/check_syntax.mjs "…"` (or `--stdin` / `--file draft.json`), then re-check every edited concept with `node tools/check_syntax.mjs --concept <id>` and `node tools/check_lexicon.mjs --concept <id>`. Use `tools/check_syntax.mjs --rules` to inspect all 21 rules (calibrated against `resources/doxo/*.md` and `resources/author-notes/150-canonical-sentences.md`).
 - Reading concepts (`read-sNN-*`) must match verbatim excerpts and sentence pairs from `resources/stories/thirty-short-stories-in-globasa.md`.
 
 ## Verification
@@ -93,6 +94,7 @@ Run these checks after code, style, or content edits:
 for f in js/*.js data/*.js; do node --check "$f" || exit 1; done
 node tools/validate_curriculum.mjs
 node tools/check_lexicon.mjs
+node tools/test_syntax.mjs
 node tools/test_normalize.mjs
 node tools/test_review.mjs
 node tools/test_diff.mjs

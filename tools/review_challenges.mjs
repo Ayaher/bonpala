@@ -19,8 +19,9 @@ import vm from "node:vm";
 import crypto from "node:crypto";
 import {
   root, classify, tokens, markerSpans, stripMarkers, looksGlobasa,
-  classCodes, isNoun, isNumeral, isAdjectiveOrAdverb
+  classCodes
 } from "./lexicon-lib.mjs";
+import { validateText } from "./syntax-lib.mjs";
 
 const CURRICULUM = path.join(root, "data/curriculum.js");
 const sandbox = { window: {} };
@@ -121,7 +122,6 @@ const GRAMMAR_TERMS = new Set([
 ]);
 
 const FUNCTION_CODES = new Set(["l", "p", "d", "m", "pn", "su"]);
-const DETERMINERS = new Set(["moy", "hin", "den", "ban", "nil", "alo", "sama", "ke"]);
 
 function isFunctionWord(token) {
   return classCodes(token).some((code) => FUNCTION_CODES.has(code));
@@ -338,7 +338,7 @@ function auditExercise(concept, exercise) {
     add("S1", "structure", `unknown exercise type "${exercise.type}"`);
   }
 
-  /* ---- grammar heuristics on Globasa text */
+  /* ---- grammar checks via shared syntax engine */
   const globasaTexts = itemFields(exercise)
     .filter(([, text, globasa]) => globasa && typeof text === "string")
     .map(([label, text]) => [label, text]);
@@ -347,57 +347,20 @@ function auditExercise(concept, exercise) {
     if (label.startsWith("blank") || text.includes("___")) continue;
     const flat = stripMarkers(text).replace(/\s+/g, " ");
 
-    for (const match of flat.matchAll(/\b([a-zà-ÿ]{3,})\s+\1\b/gi)) {
-      add("S1", "grammar", `${label}: duplicated word "${match[1]}"`);
+    const { diagnostics } = validateText(text, { checkLexicon: false });
+    for (const diag of diagnostics) {
+      add(diag.severity, "grammar", `${label}: [${diag.rule}] ${diag.message}`);
     }
+
     for (const match of flat.matchAll(/\b([a-zà-ÿ]{4,})\s+([a-zà-ÿ]{2,})\s+\1\b/gi)) {
       const first = match[1].toLowerCase();
       if (isFunctionWord(first) || GRAMMAR_TERMS.has(first)) continue;
       add("S2", "grammar", `${label}: repeated word "${match[1]}" with one word between`);
     }
-    for (const match of flat.matchAll(/\bno\s+(le|xa|nun|jale|jaxa|ger)\b/gi)) {
-      add("S2", "grammar", `${label}: "${match[0]}" puts no before the tense marker`);
-    }
-
-    for (const sentence of sentences(text)) {
-      if (/\bhu\b/i.test(sentence)) {
-        const adverbial = /\b(denloka|denwatu|denmaner|denseba|denkwanti|dennumer)\s+hu\b/i.test(sentence);
-        const huPlace = /\bhu\s+(denloka|denwatu|denmaner|denseba|in\s+da)\b/i.test(sentence);
-        const resumptive = /\b(da|dasu)\b/i.test(sentence);
-        if (!adverbial && !huPlace && !resumptive) {
-          add("S2", "grammar", `${label}: relative "hu" clause without da/dasu — ${sentence}`);
-        }
-      }
-      if (!/\bku\b/i.test(sentence) && !/[:«“]/.test(sentence)) {
-        const first = sentence.trim().split(/\s+/)[0].toLowerCase();
-        const questionWord = sentence.match(/\b(ke[a-z]+)\b/i);
-        const reported = /\b(jixi|swal|jawabu|pala|loga|sati|aham)\b/i.test(sentence);
-        if (questionWord && reported && !first.startsWith("ke")) {
-          add("S1", "grammar", `${label}: reported content question has no "ku" — ${sentence}`);
-        }
-      }
-    }
 
     const list = tokens(text);
     for (let i = 0; i < list.length; i += 1) {
       const token = list[i];
-      const next = list[i + 1];
-      if (DETERMINERS.has(token)) {
-        if (!next) add("S1", "grammar", `${label}: determiner "${token}" stands alone`);
-        else if (!isNoun(next) && !isAdjectiveOrAdverb(next) && !isNumeral(next) && next !== "plu") {
-          add("S2", "grammar", `${label}: determiner "${token}" is followed by "${next}", not a noun phrase`);
-        }
-      }
-      if (token === "maxmo" || token === "minmo") {
-        if (next && isNoun(next) && !isAdjectiveOrAdverb(next)) {
-          add("S1", "grammar", `${label}: ${token} before noun-like "${next}"`);
-        }
-      }
-      if (token === "max" || token === "min") {
-        if (next && isAdjectiveOrAdverb(next) && !isNoun(next)) {
-          add("S1", "grammar", `${label}: ${token} before adjective/adverb "${next}"`);
-        }
-      }
       if (token === "tesu" || token === "sesu" || token === "dasu") {
         add("S3", "grammar", `${label}: possessive "${token}" in "${list.slice(Math.max(0, i - 2), i + 3).join(" ")}"`);
       }

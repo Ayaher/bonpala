@@ -150,10 +150,13 @@ data/tenses.js              Authored verb-tense reference cards and practice lin
 tools/build_words.py        Regenerates data/words.js from word-list.csv
 tools/validate_curriculum.mjs  Schema/count/content checks and normalization contract
 tools/check_lexicon.mjs     Token-level Globasa lexicon/derivation check for Challenge content
+tools/syntax-lib.mjs        Pure Globasa syntax validation engine (21 rules)
+tools/check_syntax.mjs      Standalone CLI for validating Globasa sentences and curriculum concepts
 tools/review_challenges.mjs Review worksheet and mechanical flag triage for authored exercises
-tools/lexicon-lib.mjs       Shared lexicon helpers for the Node tools
+tools/lexicon-lib.mjs       Shared lexicon helpers and POS inference for the Node tools
 tools/lookup_words.mjs      Word-class/gloss lookup against resources/word-list.csv
 tools/sync_grammar.py       Syncs resources/grammar/ from live xwexi.globasa.net Markdown
+tools/test_syntax.mjs       Syntax engine, POS inference, Doxo/canonical corpus, and CLI tests
 tools/test_normalize.mjs    Focused normalization tests
 tools/test_review.mjs       Spaced-review scheduler tests
 tools/test_diff.mjs         Translation diff tests
@@ -163,6 +166,7 @@ tools/test_word_lookup.mjs  Inline word lookup indexing, tokenization, and defau
 resources/word-list.csv     Source dictionary
 resources/grammar/          Complete Globasa Grammar (Markdown)
 resources/author-notes/     Author follow-up posts and official guides
+resources/doxo/             Official CC0 Globasa texts from doxo.globasa.net (syntax calibration corpus)
 resources/stories/          Thirty Short Stories in Globasa (reading source)
 ```
 
@@ -179,6 +183,7 @@ Run the content, normalization and scheduler checks:
 ```bash
 node tools/validate_curriculum.mjs
 node tools/check_lexicon.mjs
+node tools/test_syntax.mjs
 node tools/test_normalize.mjs
 node tools/test_review.mjs
 node tools/test_diff.mjs

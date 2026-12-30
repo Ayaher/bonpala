@@ -512,7 +512,7 @@ TASK: Upgrade concept "<CONCEPT_ID>" (or author new concept "<CONCEPT_ID>") in d
    - 5–6 all-Globasa interpretive MCQs (each with a 2–4 sentence pure-Globasa `passage`, unique topic-anchored `prompt`, 5 paraphrased full-sentence Globasa `options` wrapped in `{{...}}`, and clear English `explanation` with `{{...}}` citations), using at least 3 distinct archetypes from Section 4.2.
    - 2–3 complex L3–L4 `translate` exercises (mix `gl-en` and `en-gl`).
    - 2 contextual multi-blank `fill` exercises with `gloss`.
-5. Run the Stage 4 token-level lexicon linter against resources/word-list.csv on every generated Globasa string; fix 100% of flagged unknown tokens.
+5. Run the Stage 4 token-level lexicon linter (`node tools/check_lexicon.mjs --concept <id>`) and syntax validator (`node tools/check_syntax.mjs --concept <id>` or `--file draft.json --json`) on every generated Globasa string; fix 100% of flagged `S1` syntax errors and unknown tokens.
 6. Run the Stage 5 blind back-translation & ambiguity audit on all 10 items.
 7. Update data/curriculum.js (removing obsolete `dyn` blocks on replaced items) and run the full test suite in Section 8.
 ```
@@ -521,14 +521,16 @@ TASK: Upgrade concept "<CONCEPT_ID>" (or author new concept "<CONCEPT_ID>") in d
 
 ## 8. Final Verification Gate (Must Pass 100% Before Finishing)
 
-Every change to `data/curriculum.js` must pass **both** the lexicon check and every repository validator:
+Every change to `data/curriculum.js` must pass **both** the lexicon/syntax checks and every repository validator:
 
 ```bash
-# 1. Syntax check all JS files
-for f in js/*.js data/*.js; do node --check "$f"; done
+# 1. Syntax check all JS and tool MJS files
+for f in js/*.js data/*.js tools/*.mjs; do node --check "$f"; done
 
-# 2. Run custom token-level Globasa lexicon check against resources/word-list.csv
-#    (Verify 0 unknown roots/morphemes across all newly authored/edited exercises)
+# 2. Run token-level Globasa lexicon check and syntax validator
+node tools/check_lexicon.mjs
+node tools/check_syntax.mjs --concept <id>   # or --chal / --non-reading / --json
+node tools/test_syntax.mjs
 
 # 3. Run Bonpala's full automated test suite
 node tools/validate_curriculum.mjs

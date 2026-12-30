@@ -11,7 +11,8 @@ Local, git-ignored reference corpus consolidated for LLM agents working on Bonpa
 1. `word-list.csv` — authority for exact spelling, word class, and English glosses.
 2. `grammar/` — primary grammar reference (live *Complete Globasa Grammar* mirrored from <https://xwexi.globasa.net/eng/gramati>).
 3. `author-notes/` — clarifications by the language author from r/Globasa and official guides. If any note conflicts with `grammar/`, prefer `grammar/`.
-4. `stories/` — read-only reading material, quoted verbatim by `read-*` concepts in `data/curriculum.js`.
+4. `doxo/` — official CC0 Globasa texts mirrored from <https://doxo.globasa.net/> (12 Markdown files, ~1,432 sentences / ~15.3k tokens). Primary positive calibration corpus for `tools/syntax-lib.mjs` / `tools/test_syntax.mjs`.
+5. `stories/` — community-wiki reading material, quoted verbatim by `read-*` concepts in `data/curriculum.js` (read-only provenance source; do not treat as primary syntax authority over `doxo/`).
 
 ## Grammar (`grammar/`)
 
@@ -78,6 +79,23 @@ To check for or apply upstream updates:
 | `author-notes/verbs-of-state-and-do-vs-pul-adjectives.md` | Grammar Adjustment - Verbs of State in parallel with Verbs of Feeling; Grammar Addition - Difference between -do and -pul adjectives |
 | `author-notes/words-for-tools-root-or-derived.md` | Words for tools - root word or derived word? |
 | `author-notes/x-do-vs-be-x-ne.md` | Difference between X-do and be-X-ne |
+
+## Doxo corpus (`doxo/`)
+
+Official CC0 literary, historical, and folktale texts downloaded as Markdown from <https://doxo.globasa.net/> (12 files, ~1,432 sentences / ~15,353 cleaned tokens; ~99.55% known lowercase lexicon coverage). Preferred over `stories/` as the positive regression/calibration corpus for `tools/syntax-lib.mjs` (`node tools/check_syntax.mjs --doxo`):
+
+- `doxo/alo-folklorli-hikaye.md` — *Alo Folklorli Hikaye*
+- `doxo/alo-hikaye.md` — *Alo Hikaye*
+- `doxo/fabula-fal-esopo.md` — *Fabula fal Esopo*
+- `doxo/globatotal-deklaradoku-tem-insanli-haki.md` — *Globatotal Deklaradoku tem Insanli Haki*
+- `doxo/hikaye-fal-sarin-ci.md` — *Hikaye fal Sarin Ci*
+- `doxo/hikaye-fal-vanege.md` — *Hikaye fal Vanege* (note: 1 missing closing `"` on line 71)
+- `doxo/hin-din-in-histori.md` — *Hin Din in Histori*
+- `doxo/jaxnedin.md` — *Jaxnedin*
+- `doxo/pearili-hikaye.md` — *Hikaye fe Peari*
+- `doxo/poema-fal-sarin-ci.md` — *Poema fal Sarin Ci* (poetry; note: uses noun-only `midiyam` as a verb)
+- `doxo/ruhologili-literatur.md` — *Ruhologili Literatur*
+- `doxo/siri-logane-tutum.md` — *Siri-logane Tutum, fal Edgar Allan Poe*
 
 ## Stories (`stories/`)
 
