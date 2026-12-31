@@ -156,7 +156,7 @@ js/app.js
 | `window.GlobasaEngine` | `js/exercise-engine.js` | Per-type evaluation and session scoring |
 | `window.GlobasaReview` | `js/review.js` | Spaced-review states, queue building, ladder updates |
 | `window.GlobasaViews` | `js/views.js` | Screen rendering functions |
-| `window.GlobasaWidgetKeyboard` | `js/widget-keyboard.js` | Mobile-only compact keyboard for the dictionary widget |
+| `window.GlobasaWidgetKeyboard` | `js/widget-keyboard.js` | Mobile-only compact keyboard for the dictionary widget (`attach`) and Globasa writing exercises (`attachExercise`, `isGlobasaTextExercise`) |
 | `window.GlobasaWordLookup` | `js/word-lookup.js` | Inline Globasa word lookup popup (and forced/derived lookup) |
 | `window.GlobasaTextReader` | `js/text-reader.js` | Pure tokenizer, affix-decomposition fallback, and HTML annotator for `#/reader` |
 | `window.GlobasaSyntax` | `js/syntax.js` | Shared ES5 Globasa syntax & spelling validator (21 rules, line/col offsets, Rust-style snippets) for `#/reader` Check mode and Node tools |
@@ -958,6 +958,7 @@ API:
 | `getBackground()` / `setBackground(bg)` | `"empty"` or any registered background ID in `window.GlobasaBackgrounds` (`"squares"`, `"hexagons"`, `"hideout"`, `"anchors-away"`, `"brick-wall"`, `"overlapping-circles"`, `"plus"`, `"leaf"`) |
 | `getDynamic()` / `setDynamic(on)` | Toggle dynamic question variants (default `false`) |
 | `getWordLookup()` / `setWordLookup(on)` | Toggle inline Globasa word lookup (default `true`) |
+| `getCustomKeyboard()` / `setCustomKeyboard(on)` | Toggle the mobile compact custom keyboard for Globasa writing exercises and the dictionary widget (default `true`) |
 | `reset()` | Clear all progress and reset settings to defaults |
 | `exportState()` | Deep copy for debugging/export |
 | `initCloudSync(uid)` | Hydrate from Firestore (remote wins) or write first cloud snapshot |

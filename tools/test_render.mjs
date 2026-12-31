@@ -284,11 +284,22 @@ if (views.grammarChapterTitle("tenses") !== "Verb tenses, without conjugation") 
   failures.push("grammarChapterTitle: tense chapter title is missing");
 }
 if (!settingsHtml.includes('id="dynamic-toggle"') ||
+  !settingsHtml.includes('id="custom-keyboard-toggle"') ||
   !settingsHtml.includes('id="settings-appearance"') ||
   !settingsHtml.includes('data-action="select-theme"') ||
   !settingsHtml.includes('data-action="reset-progress"') ||
   !settingsHtml.includes('data-action="sign-out"')) {
   failures.push("settings: practice, appearance, progress, or sign-out control is missing");
+}
+if (!/<input type="checkbox" id="custom-keyboard-toggle" checked>/.test(settingsHtml)) {
+  failures.push("settings: #custom-keyboard-toggle should be checked by default");
+}
+sandbox.window.GlobasaStorage.setCustomKeyboard(false);
+const settingsKbOffHtml = views.settings();
+sandbox.window.GlobasaStorage.setCustomKeyboard(true);
+if (/<input type="checkbox" id="custom-keyboard-toggle" checked>/.test(settingsKbOffHtml) ||
+  !settingsKbOffHtml.includes('id="custom-keyboard-toggle"')) {
+  failures.push("settings: #custom-keyboard-toggle should render unchecked when disabled");
 }
 if (settingsHtml.includes('data-theme-id="auto"') || settingsHtml.includes("theme-auto-btn")) {
   failures.push("settings: System (Auto) button must not be rendered");
@@ -530,6 +541,15 @@ for (const concept of curriculum.concepts) {
     const exHtml = views.exercise(concept.id, index, engine.createSession(item, index));
     check(`exercise/${exercise.id}`, exHtml);
     assertNoDashboardLabel(`exercise/${exercise.id}`, exHtml);
+    const renderedPreview = engine.instance(engine.createSession(item, index), exercise);
+    const expectGlKb = renderedPreview.type === "fill" || (renderedPreview.type === "translate" && renderedPreview.direction === "en-gl");
+    if (expectGlKb) {
+      if (!exHtml.includes('data-globasa-input="true"') || !exHtml.includes('id="exercise-kb-inline-toggle"')) {
+        failures.push(`exercise/${exercise.id}: Globasa writing exercise missing data-globasa-input or inline keyboard toggle`);
+      }
+    } else if (exHtml.includes('data-globasa-input="true"') || exHtml.includes('id="exercise-kb-inline-toggle"')) {
+      failures.push(`exercise/${exercise.id}: non-Globasa writing exercise must not expose custom Globasa keyboard hooks`);
+    }
     if (!exHtml.includes(`<a href="#/area/${concept.area}">`)) {
       failures.push(`exercise/${exercise.id}: breadcrumb should include area link`);
     }
@@ -548,6 +568,9 @@ for (const concept of curriculum.concepts) {
     const fbHtml = views.exercise(concept.id, index, session);
     check(`feedback/${exercise.id}`, fbHtml);
     assertNoDashboardLabel(`feedback/${exercise.id}`, fbHtml);
+    if (fbHtml.includes('id="exercise-kb-inline-toggle"')) {
+      failures.push(`feedback/${exercise.id}: submitted exercise must not render inline keyboard toggle`);
+    }
   });
 }
 

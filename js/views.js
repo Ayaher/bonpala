@@ -6,6 +6,16 @@
   var W = window.GLOBASA_WORDS;
   var WC = window.GlobasaWordClasses;
   var BACK_ICON = '<svg class="btn-back-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>';
+  var KEYBOARD_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"></rect><path d="M6.5 9.5h.01M10 9.5h.01M13.5 9.5h.01M17 9.5h.01M7 13h.01M10.5 13h.01M14 13h.01M17.5 13h.01M8 16h8"></path></svg>';
+
+  function exerciseKbInlineToggleHtml(extraClass) {
+    return (
+      '<button class="dict-widget-kb-toggle exercise-kb-inline-toggle' + (extraClass ? " " + extraClass : "") + '" id="exercise-kb-inline-toggle" type="button" aria-pressed="true" aria-label="Use compact keyboard" title="Use compact keyboard" hidden>' +
+        KEYBOARD_ICON +
+        '<span>Compact</span>' +
+      '</button>'
+    );
+  }
 
   function esc(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, function (ch) {
@@ -579,12 +589,17 @@
       body = '<fieldset class="options" ' + (submitted ? "disabled" : "") + '><legend class="sr-only">Choose one answer</legend>' + options + "</fieldset>";
     } else if (current.type === "translate") {
       var direction = current.direction === "en-gl" ? "English → Globasa" : "Globasa → English";
+      var isGlobasaWrite = current.direction === "en-gl";
       var value = submitted && typeof response === "string" ? response : "";
+      var glAttrs = isGlobasaWrite ? ' data-globasa-input="true" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"' : "";
       body =
-        '<span class="chip accent" style="margin-bottom:10px">' + direction + '</span>' +
+        '<div class="exercise-input-meta">' +
+          '<span class="chip accent">' + direction + '</span>' +
+          (isGlobasaWrite && !submitted ? exerciseKbInlineToggleHtml() : "") +
+        '</div>' +
         '<div class="translate-box">' +
           '<label class="sr-only" for="translation-input">Your translation</label>' +
-          '<textarea id="translation-input" name="translation" placeholder="Type your translation…" ' + (submitted ? "disabled" : "") + '>' + esc(value) + '</textarea>' +
+          '<textarea id="translation-input" name="translation" placeholder="Type your translation…"' + glAttrs + (submitted ? " disabled" : "") + '>' + esc(value) + '</textarea>' +
           '<p class="instruction">Case, punctuation and spacing are ignored, as are articles (a / the), contractions (<em>don\'t</em> / <em>do not</em>) and UK/US spelling. The words themselves must match.</p>' +
         '</div>';
     } else {
@@ -598,7 +613,7 @@
           if (submitted && session.feedback && session.feedback.details) {
             blankClasses += session.feedback.details[i] ? " is-correct" : " is-wrong";
           }
-          inputs.push('<input class="' + blankClasses + '" data-blank="' + i + '" type="text" autocomplete="off" spellcheck="false" aria-label="Blank ' + (i + 1) + '" value="' + esc(blankValue) + '"' + (submitted ? " disabled" : "") + '>');
+          inputs.push('<input class="' + blankClasses + '" data-blank="' + i + '" data-globasa-input="true" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Blank ' + (i + 1) + '" value="' + esc(blankValue) + '"' + (submitted ? " disabled" : "") + '>');
         }
       }
       var fillHint = current.gloss ?
@@ -606,6 +621,7 @@
         "Type the missing word or phrase into each blank.";
       var fillLookup = current.gloss ? "all" : "inline";
       body = (current.gloss ? '<div class="fill-gloss"><span class="fill-gloss-label">English</span><span>' + prose(current.gloss) + '</span></div>' : "") +
+        (!submitted ? exerciseKbInlineToggleHtml("exercise-kb-inline-toggle--fill") : "") +
         '<div class="fill-line" data-gl-lookup="' + fillLookup + '">' + inputs.join("") + '</div><p class="instruction">' + fillHint + '</p>';
     }
 
@@ -1839,6 +1855,7 @@
     navFor("settings");
     var dynamicOn = window.GlobasaStorage.getDynamic();
     var lookupOn = window.GlobasaStorage.getWordLookup();
+    var customKbOn = window.GlobasaStorage.getCustomKeyboard ? window.GlobasaStorage.getCustomKeyboard() : true;
     var activeThemeSetting = window.GlobasaStorage.getTheme();
     var prefersDark = Boolean(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
     var resolvedTheme = window.GlobasaThemes ? window.GlobasaThemes.resolve(activeThemeSetting, prefersDark) : null;
@@ -1867,6 +1884,13 @@
               '<input type="checkbox" id="word-lookup-toggle"' + (lookupOn ? " checked" : "") + '>' +
               '<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>' +
               '<span class="switch-text"><strong>Inline word lookup</strong><span>Hover or tap Globasa words in prompts and passages to see their meaning.</span></span>' +
+            '</label>' +
+          '</div>' +
+          '<div class="setting-row">' +
+            '<label class="switch" for="custom-keyboard-toggle">' +
+              '<input type="checkbox" id="custom-keyboard-toggle"' + (customKbOn ? " checked" : "") + '>' +
+              '<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>' +
+              '<span class="switch-text"><strong>Custom keyboard</strong><span>On touch devices, use the compact on-screen keyboard for Globasa writing exercises and the dictionary widget. English exercises always use your device keyboard.</span></span>' +
             '</label>' +
           '</div>' +
         '</section>' +

@@ -30,7 +30,7 @@
       version: VERSION,
       concepts: {},
       lastConcept: null,
-      settings: { theme: "auto", font: "default", customFont: "", background: "empty", wordLookup: true }
+      settings: { theme: "auto", font: "default", customFont: "", background: "empty", wordLookup: true, customKeyboard: true }
     };
   }
 
@@ -245,6 +245,16 @@
     write(state);
   }
 
+  function getCustomKeyboard() {
+    return read().settings.customKeyboard !== false;
+  }
+
+  function setCustomKeyboard(on) {
+    var state = read();
+    state.settings.customKeyboard = Boolean(on);
+    write(state);
+  }
+
   function reset() {
     memory = emptyState();
     try {
@@ -412,6 +422,8 @@
     setDynamic: setDynamic,
     getWordLookup: getWordLookup,
     setWordLookup: setWordLookup,
+    getCustomKeyboard: getCustomKeyboard,
+    setCustomKeyboard: setCustomKeyboard,
     reset: reset,
     exportState: exportState,
     initCloudSync: initCloudSync,

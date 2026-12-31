@@ -43,6 +43,12 @@
   var widgetResults = document.getElementById("dict-widget-results");
   var widgetKeyboardHost = document.getElementById("dict-widget-keyboard");
   var widgetKbToggle = document.getElementById("dict-widget-kb-toggle");
+  var exerciseKbDock = document.getElementById("exercise-kb-dock");
+  var exerciseKbHost = document.getElementById("exercise-kb-host");
+  var exerciseKbLabel = document.getElementById("exercise-kb-label");
+  var exerciseKbNext = document.getElementById("exercise-kb-next");
+  var exerciseKbToggle = document.getElementById("exercise-kb-toggle");
+  var exerciseKbHide = document.getElementById("exercise-kb-hide");
   var wordLookupPopup = document.getElementById("word-lookup-popup");
   var classTooltipEl = document.getElementById("class-tooltip");
   var confirmBackdrop = document.getElementById("confirm-backdrop");
@@ -90,11 +96,65 @@
       input: widgetSearch,
       host: widgetKeyboardHost,
       toggleBtn: widgetKbToggle,
+      isEnabled: function () { return Storage.getCustomKeyboard(); },
       onQueryChange: function (value) {
         State.widget.query = value;
         renderWidgetResults();
       }
     }) : null;
+
+  var exerciseKb = window.GlobasaWidgetKeyboard && window.GlobasaWidgetKeyboard.attachExercise &&
+    exerciseKbDock && exerciseKbHost ?
+    window.GlobasaWidgetKeyboard.attachExercise({
+      dock: exerciseKbDock,
+      host: exerciseKbHost,
+      labelEl: exerciseKbLabel,
+      nextBlankBtn: exerciseKbNext,
+      toggleBtn: exerciseKbToggle,
+      hideBtn: exerciseKbHide,
+      isEnabled: function () { return Storage.getCustomKeyboard(); }
+    }) : null;
+
+  function applyCustomKeyboardSetting() {
+    var enabled = Storage.getCustomKeyboard();
+    if (widgetKb && typeof widgetKb.setEnabled === "function") widgetKb.setEnabled(enabled);
+    if (exerciseKb && typeof exerciseKb.setEnabled === "function") exerciseKb.setEnabled(enabled);
+  }
+
+  function syncExerciseKbSuspension() {
+    if (!exerciseKb) return;
+    exerciseKb.setSuspended(Boolean(State.widget.open || State.themePickerOpen));
+  }
+
+  function syncExerciseKeyboard(route) {
+    if (!exerciseKb) return;
+    if (!route || route.view !== "exercise") {
+      exerciseKb.deactivate();
+      return;
+    }
+    var session = State.session;
+    var concept = conceptFor(route.id);
+    if (!session || !concept || session.conceptId !== concept.id || session.submitted) {
+      exerciseKb.deactivate();
+      return;
+    }
+    var raw = concept.exercises[session.index];
+    var current = raw ? Engine.instance(session, raw) : null;
+    var isGlobasa = window.GlobasaWidgetKeyboard && window.GlobasaWidgetKeyboard.isGlobasaTextExercise
+      ? window.GlobasaWidgetKeyboard.isGlobasaTextExercise(current)
+      : false;
+    if (!isGlobasa) {
+      exerciseKb.deactivate();
+      return;
+    }
+    var inputs = view.querySelectorAll('[data-globasa-input="true"]:not([disabled])');
+    if (!inputs.length) {
+      exerciseKb.deactivate();
+      return;
+    }
+    exerciseKb.activate(inputs, document.getElementById("exercise-kb-inline-toggle"));
+    syncExerciseKbSuspension();
+  }
 
   function toast(message) {
     if (!toastEl) return;
@@ -157,6 +217,7 @@
         if (widgetSearch) widgetSearch.value = "";
       }
       if (widgetKb) widgetKb.onOpen();
+      syncExerciseKbSuspension();
       renderWidgetResults();
       if (!wasOpen && widgetResults) widgetResults.scrollTop = 0;
       if (focusInput && widgetSearch && !(widgetKb && widgetKb.isCustomActive())) {
@@ -170,6 +231,7 @@
       widgetKb.syncValue("");
       widgetKb.onClose();
     }
+    syncExerciseKbSuspension();
     if (wasOpen && restoreFocus) {
       var target = State.widget.returnFocus;
       if (widgetKb && widgetKb.isMobile()) {
@@ -227,6 +289,7 @@
     if (!session || session.submitted) return;
     if (State.widget.open) return;
     if (widgetPanel && widgetPanel.contains(document.activeElement)) return;
+    if (exerciseKb && exerciseKb.isCustomActive()) return;
     var target = view.querySelector("#translation-input") || view.querySelector(".blank-input");
     if (!target) return;
     try { target.focus({ preventScroll: true }); } catch (error) { target.focus(); }
@@ -363,6 +426,7 @@
       applyTheme();
       applyFont();
       applyBackground();
+      applyCustomKeyboardSetting();
       renderRoute();
       toast("Progress reset.");
     };
@@ -515,6 +579,7 @@
     State.themePickerOpen = Boolean(open);
     themePickerEl.hidden = !State.themePickerOpen;
     if (themeButton) themeButton.setAttribute("aria-expanded", State.themePickerOpen ? "true" : "false");
+    syncExerciseKbSuspension();
     if (State.themePickerOpen) {
       if (wordLookup) wordLookup.close();
       if (State.widget.open) setWidgetOpen(false);
@@ -621,6 +686,7 @@
     if (State.themePickerOpen) setThemePickerOpen(false);
     if (widgetToggle) widgetToggle.hidden = true;
     if (State.widget.open) setWidgetOpen(false);
+    if (exerciseKb) exerciseKb.deactivate();
     if (wordLookup) wordLookup.close();
     view.innerHTML = Views.login({
       isLoading: State.login.loading,
@@ -641,6 +707,7 @@
   }
 
   function renderLoading(label) {
+    if (exerciseKb) exerciseKb.deactivate();
     view.innerHTML =
       '<div class="app-loading" role="status" aria-live="polite">' +
         '<span class="app-spinner" aria-hidden="true"></span>' +
@@ -672,12 +739,14 @@
       applyTheme();
       applyFont();
       applyBackground();
+      applyCustomKeyboardSetting();
       renderRoute();
     }).catch(function (error) {
       State.cloudReady = true;
       applyTheme();
       applyFont();
       applyBackground();
+      applyCustomKeyboardSetting();
       showSyncError(error && error.message ? error.message : "Could not load cloud progress.");
       renderRoute();
     });
@@ -858,6 +927,7 @@
     view.innerHTML = html;
     document.title = title;
     syncWidgetVisibility(route);
+    syncExerciseKeyboard(route);
     if (classTooltip) classTooltip.close();
     if (wordLookup) wordLookup.refresh();
     hideReaderDiagTooltip();
@@ -1554,6 +1624,22 @@
       syncReaderGutter();
     } else if (event.target && event.target.classList && event.target.classList.contains("font-custom-input")) {
       handleCustomFontInput(event.target, document.getElementById("settings-font-host"));
+    } else if (event.target && event.target.getAttribute && event.target.getAttribute("data-globasa-input") === "true") {
+      if (exerciseKb) exerciseKb.syncValue(event.target);
+    }
+  });
+
+  view.addEventListener("pointerdown", function (event) {
+    var target = event.target;
+    if (exerciseKb && target && target.getAttribute && target.getAttribute("data-globasa-input") === "true" && !target.disabled) {
+      exerciseKb.selectInput(target, true);
+    }
+  });
+
+  view.addEventListener("focusin", function (event) {
+    var target = event.target;
+    if (exerciseKb && target && target.getAttribute && target.getAttribute("data-globasa-input") === "true" && !target.disabled) {
+      exerciseKb.selectInput(target, true);
     }
   });
 
@@ -1589,6 +1675,10 @@
       window.GlobasaStorage.setWordLookup(event.target.checked);
       if (wordLookup) wordLookup.setEnabled(event.target.checked);
       toast(event.target.checked ? "Inline word lookup on." : "Inline word lookup off.");
+    } else if (event.target && event.target.id === "custom-keyboard-toggle") {
+      window.GlobasaStorage.setCustomKeyboard(event.target.checked);
+      applyCustomKeyboardSetting();
+      toast(event.target.checked ? "Custom keyboard on for touch devices." : "Custom keyboard off — using device keyboard.");
     } else if (event.target && event.target.id === "dict-class") {
       State.dict.classFilter = event.target.value;
       State.dict.limit = 80;
