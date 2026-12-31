@@ -241,6 +241,9 @@ if (!referenceHtml.includes('<div class="crumbs"><a href="#/grammar">Grammar</a>
 if (!referenceHtml.includes('class="secondary btn-back" href="#/grammar"') || !referenceHtml.includes('btn-back-icon')) {
   failures.push("reference: standalone back button should use secondary btn-back with icon");
 }
+if (referenceHtml.includes('<h2>Word classes</h2>') || referenceHtml.includes('class="class-list"')) {
+  failures.push("reference: Word classes card should be removed");
+}
 
 assertNoDashboardLabel("grammar", grammarHtml);
 assertNoGrammarPageRef("grammar", grammarHtml);

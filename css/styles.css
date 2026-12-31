@@ -2890,22 +2890,6 @@ textarea:focus,
   color: var(--ink);
 }
 
-.class-guide-more {
-  margin: 12px 0 0;
-  font-size: 13px;
-}
-
-.class-guide-more a {
-  color: var(--accent-strong);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.class-guide-more a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .reference-intro {
   max-width: 72ch;
   color: var(--muted);
@@ -2984,40 +2968,6 @@ textarea:focus,
 
 .reference-grid .panel {
   margin-top: 0;
-}
-
-.reference-grid .panel:last-child {
-  grid-column: 1 / -1;
-}
-
-.class-list {
-  display: grid;
-  gap: 6px;
-}
-
-.class-row {
-  display: grid;
-  grid-template-columns: 92px 1fr;
-  gap: 10px;
-  align-items: baseline;
-  padding: 7px 0;
-  border-bottom: 1px dashed var(--line);
-  font-size: 13.5px;
-}
-
-.class-row:last-child {
-  border-bottom: 0;
-}
-
-.class-code {
-  font-family: var(--mono);
-  color: var(--accent-strong);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.class-row span:last-child {
-  color: var(--muted);
 }
 
 .empty {

@@ -1419,37 +1419,16 @@
       return "<tr><td>" + esc(row[0]) + "</td>" + cells + "</tr>";
     }).join("");
 
-    var classes = [
-      ["b", "noun/verb — the same form can name a thing or an action"],
-      ["b.oj", "transitive verb — takes a direct object"],
-      ["b.oj.ru", "echo-object transitive verb — optional object repeats verb"],
-      ["b.nenoj", "intransitive verb — no direct object"],
-      ["b.oro", "patientive ambitransitive — transitive or intransitive"],
-      ["b.lin", "copula — links a subject to a complement"],
-      ["b.sah", "auxiliary — abil, ingay, musi"],
-      ["t", "adjective/adverb"],
-      ["m", "adverb"],
-      ["pn", "pronoun"],
-      ["d", "determiner — ke, hin, den, ban, moy, nil, alo, sama"],
-      ["p", "adposition / preposition"],
-      ["l", "conjunction"],
-      ["num", "numeral"],
-      ["par", "particle — le, xa, ger, am, na"]
-    ].map(function (row) {
-      return '<div class="class-row"><span class="class-code">' + esc(row[0]) + '</span><span>' + prose(row[1]) + '</span></div>';
-    }).join("");
-
     return (
       '<div class="crumbs"><a href="#/grammar">Grammar</a><span class="sep">/</span><span>Quick reference</span></div>' +
       '<header class="reference-header">' +
         '<h1>Quick reference</h1>' +
-        '<p class="reference-intro">Correlatives, dictionary word-class labels, relative clauses, and basic word order in one place.</p>' +
+        '<p class="reference-intro">Correlatives, relative clauses, and basic word order in one place.</p>' +
         '<div class="button-row" style="margin-top:14px"><a class="secondary btn-back" href="#/grammar">' + BACK_ICON + 'Back to Grammar</a></div>' +
       '</header>' +
       '<h2 style="font-size:25px;margin:22px 0 10px">Table of correlatives</h2>' +
       '<div class="corr-wrap"><table class="corr-table"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
       '<div class="reference-grid">' +
-        '<section class="panel"><h2>Word classes</h2><div class="class-list">' + classes + '</div><p class="class-guide-more"><a href="#/dictionary/classes">View all dictionary word classes →</a></p></section>' +
         '<section class="panel"><h2>Relative clause patterns</h2>' +
           '<div class="examples">' +
             '<div class="example"><span class="gl">femixu hu da lubi mi</span><span class="en">the woman who loves me (subject gap → da)</span></div>' +
