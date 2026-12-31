@@ -973,7 +973,7 @@
         '<h1>Globasa <em>Grammar</em></h1>' +
         '<p class="lead">' + esc(G.subtitle) + '</p>' +
         '<p class="grammar-intro">' + inlineFormat(G.intro) + '</p>' +
-        '<p class="grammar-credit">Source: <a href="https://xwexi.globasa.net/eng/gramati" target="_blank" rel="noopener noreferrer">Complete Globasa Grammar</a> · <a href="https://globasa.net" target="_blank" rel="noopener noreferrer">globasa.net</a></p>' +
+        '<p class="grammar-credit">Source: <a href="https://xwexi.globasa.net/eng/gramati" target="_blank" rel="noopener noreferrer">Complete Globasa Grammar</a></p>' +
         '<div class="button-row" style="margin-top:16px">' +
           '<a class="secondary" href="#/reference">Quick reference tables</a>' +
         '</div>' +
