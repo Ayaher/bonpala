@@ -1331,7 +1331,7 @@
       '<div class="crumbs"><a href="#/dictionary">Dictionary</a><span class="sep">/</span><span>Word classes</span></div>' +
       '<header class="page-header dictionary-classes-header">' +
         '<h1>Word classes</h1>' +
-        '<p class="lead">Bonpala maps the raw class codes from ' + dictionarySourceHtml(pack) + ' into clear dictionary labels and full grammatical names. Each row below shows the short class code (with its raw CSV code), its full name, and how it works in ' + esc(langName) + '.</p>' +
+        '<p class="lead">Globayu maps the raw class codes from ' + dictionarySourceHtml(pack) + ' into clear dictionary labels and full grammatical names. Each row below shows the short class code (with its raw CSV code), its full name, and how it works in ' + esc(langName) + '.</p>' +
         '<div class="button-row">' +
           '<a class="secondary btn-back" href="#/dictionary">' + BACK_ICON + 'Back to Dictionary</a>' +
         '</div>' +
@@ -2148,7 +2148,7 @@
     return (
       '<section class="login-screen">' +
         '<div class="login-card">' +
-          '<h1>Sign in to Bonpala</h1>' +
+          '<h1>Sign in to Globayu</h1>' +
           (configMissing ? '<div class="login-error" role="alert">Firebase is not configured yet. Add your project values in <code>js/firebase-config.js</code>.</div>' : "") +
           (error ? '<div class="login-error" role="alert">' + esc(error) + '</div>' : "") +
           '<form class="login-form" id="login-form" novalidate>' +

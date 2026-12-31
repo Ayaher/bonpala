@@ -1,6 +1,6 @@
-# Bonpala
+# Globayu
 
-*Bonpala* is `bon` (good) + `pala` (speech, speaking) — "good speech". It is a practice companion, not a coursebook: the name is the thing you build by using it.
+*Globayu* is `globa` (Globasa: world) + `yu` (Baseyu: language) — "world language". It is a practice companion, not a coursebook: the name is the thing you build by using it.
 
 An offline-first, no-build web app for learning Globasa through 860 exercises. It runs directly from `index.html` in a browser; no server, bundler, or package manager is required. Local practice works without a network connection, and optional Firebase auth/sync enables cloud-backed progress.
 
@@ -196,7 +196,7 @@ The validator enforces exactly 10 exercises per concept, unique IDs and prompts,
 
 ## Sources & credits
 
-Bonpala is an unofficial practice companion. All language material belongs to the Globasa project.
+Globayu is an unofficial practice companion. All language material belongs to the Globasa and Baseyu projects.
 
 - **Globasa home** — <https://globasa.net> for the language, community, and learning resources.
 - **Complete Globasa Grammar** — <https://xwexi.globasa.net/eng/gramati>. `resources/globasa/grammar/` mirrors the live per-chapter Markdown from `https://xwexi.globasa.net/eng/gramati` (refreshable via `python3 tools/globasa/sync_grammar.py`), while lesson page references cite the official PDF pagination (correlative table p. 42, relative clauses pp. 68–72, sentence structure pp. 73–81, word classes p. 97).

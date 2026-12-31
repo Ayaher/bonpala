@@ -728,14 +728,14 @@
 
     if (brandLinkEl) {
       brandLinkEl.setAttribute("href", defaultHref);
-      brandLinkEl.setAttribute("aria-label", "Bonpala — " + langName);
+      brandLinkEl.setAttribute("aria-label", "Globayu — " + langName);
     }
     if (brandLogoEl && brandLogoEl.getAttribute("src") !== logoSrc) {
       brandLogoEl.setAttribute("src", logoSrc);
     }
     if (mobileBrandLinkEl) {
       mobileBrandLinkEl.setAttribute("href", defaultHref);
-      mobileBrandLinkEl.setAttribute("aria-label", "Bonpala — " + langName);
+      mobileBrandLinkEl.setAttribute("aria-label", "Globayu — " + langName);
     }
     if (mobileBrandLogoEl && mobileBrandLogoEl.getAttribute("src") !== logoSrc) {
       mobileBrandLogoEl.setAttribute("src", logoSrc);
@@ -928,7 +928,7 @@
       errorCode: State.login.errorCode,
       configMissing: !authEnabled()
     });
-    document.title = "Sign in · Bonpala";
+    document.title = "Sign in · Globayu";
     if (State.lastHash !== window.location.hash) {
       State.lastHash = window.location.hash;
       window.scrollTo({ top: 0, behavior: "auto" });
@@ -1106,17 +1106,17 @@
     var multiLang = Boolean(Languages && Languages.hasMultiple());
     var langSuffix = multiLang ? " · " + langName : "";
     var html = "";
-    var title = "Bonpala — " + ((pack && pack.tagline) || (langName + " practice"));
+    var title = "Globayu — " + ((pack && pack.tagline) || (langName + " practice"));
 
     if (route.view === "dashboard") {
       html = Views.dashboard();
     } else if (route.view === "area") {
       var areaMeta = C.areas.filter(function (item) { return item.id === route.id; })[0];
-      if (areaMeta) title = areaMeta.title + langSuffix + " · Bonpala";
+      if (areaMeta) title = areaMeta.title + langSuffix + " · Globayu";
       html = Views.areaPage(route.id);
     } else if (route.view === "lesson") {
       var concept = C.byId[route.id];
-      if (concept) title = concept.title + langSuffix + " · Bonpala";
+      if (concept) title = concept.title + langSuffix + " · Globayu";
       html = Views.lesson(route.id);
     } else if (route.view === "reading") {
       var readConcept = C.byId[route.id];
@@ -1131,7 +1131,7 @@
       if (!exConcept && route.id === Review.REVIEW_ID) {
         /* A review queue lives only in memory, so a reload cannot rebuild it. */
         html = Views.reviewExpired();
-        title = "Review · Bonpala";
+        title = "Review · Globayu";
       } else if (exConcept) {
         var index = Math.max(0, Math.min(exConcept.exercises.length - 1, route.index));
         var live = State.session && State.session.conceptId === exConcept.id;
@@ -1161,7 +1161,7 @@
       var resultConcept = conceptFor(route.id);
       if (!resultConcept && route.id === Review.REVIEW_ID) {
         html = Views.reviewExpired();
-        title = "Review · Bonpala";
+        title = "Review · Globayu";
       } else {
         if (resultConcept) title = "Results · " + resultConcept.title;
         html = Views.results(route.id, State.session);
@@ -1169,22 +1169,22 @@
     } else if (route.view === "grammar") {
       html = Views.grammar(route.chapter);
       var chapterTitle = route.chapter ? Views.grammarChapterTitle(route.chapter) : null;
-      title = chapterTitle ? chapterTitle + " · Grammar · Bonpala" : (route.chapter ? "Not found · Bonpala" : "Grammar · Bonpala");
+      title = chapterTitle ? chapterTitle + " · Grammar · Globayu" : (route.chapter ? "Not found · Globayu" : "Grammar · Globayu");
     } else if (route.view === "dictionary") {
       html = Views.dictionary(State);
-      title = "Dictionary" + langSuffix + " · Bonpala";
+      title = "Dictionary" + langSuffix + " · Globayu";
     } else if (route.view === "dictionary-classes") {
       html = Views.dictionaryClasses(State);
-      title = "Word classes · Dictionary" + langSuffix + " · Bonpala";
+      title = "Word classes · Dictionary" + langSuffix + " · Globayu";
     } else if (route.view === "reader") {
       html = Views.reader(State);
-      title = "Reader" + langSuffix + " · Bonpala";
+      title = "Reader" + langSuffix + " · Globayu";
     } else if (route.view === "reference") {
       html = Views.reference();
-      title = "Quick reference · Bonpala";
+      title = "Quick reference · Globayu";
     } else if (route.view === "settings") {
       html = Views.settings();
-      title = "Settings · Bonpala";
+      title = "Settings · Globayu";
     } else {
       html = Views.notFound("Check the address or return to the home page.");
     }

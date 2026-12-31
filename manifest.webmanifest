@@ -1,7 +1,7 @@
 {
-  "name": "Bonpala — Globasa practice",
-  "short_name": "Bonpala",
-  "description": "An offline-first Globasa practice app: 860 sentences to read, translate, and complete.",
+  "name": "Globayu — Conlang practice",
+  "short_name": "Globayu",
+  "description": "An offline-first practice app for constructed languages (Globasa and Baseyu): exercises, grammar, dictionary, and reader.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

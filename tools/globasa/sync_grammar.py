@@ -27,7 +27,7 @@ DST = ROOT / "resources" / "globasa" / "grammar"
 
 INDEX_URL = "https://xwexi.globasa.net/eng/gramati.md"
 BASE_URL = "https://xwexi.globasa.net/eng/gramati/"
-USER_AGENT = "bonpala-sync-grammar/1.0"
+USER_AGENT = "globayu-sync-grammar/1.0"
 TIMEOUT_SECONDS = 20
 
 CHAPTERS = [

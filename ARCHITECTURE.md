@@ -1,4 +1,4 @@
-# Bonpala — Architecture & Developer Guide
+# Globayu — Architecture & Developer Guide
 
 This document explains how the app works, where the data lives, how scoring and persistence behave, and how to extend the curriculum safely. It is written for a developer who is new to the project and wants to add lessons or exercises without breaking the runtime.
 
@@ -1456,7 +1456,7 @@ When you add a Globasa gloss to English copy, add the markers in the same edit. 
 
 ### 16.2 Multi-theme system (architecture & how to add a theme)
 
-Bonpala ships 12 preset themes (6 light, 6 dark), selectable from either the topbar quick-picker (`#theme-toggle` → `#theme-picker`) or **Settings → Appearance** (`#settings-appearance`). `"auto"` is used only as an implicit initial default on first access (resolving to `light`/Parchment on light OS and `dark`/Forest on dark OS) and is not rendered as a button in the UI.
+Globayu ships 12 preset themes (6 light, 6 dark), selectable from either the topbar quick-picker (`#theme-toggle` → `#theme-picker`) or **Settings → Appearance** (`#settings-appearance`). `"auto"` is used only as an implicit initial default on first access (resolving to `light`/Parchment on light OS and `dark`/Forest on dark OS) and is not rendered as a button in the UI.
 
 #### Two-attribute contract on `<html>`
 
@@ -1493,7 +1493,7 @@ Separating palette from polarity means adding a new light or dark theme automati
 
 ### 16.3 Font presets & local fonts
 
-Bonpala stays 100% offline with zero external fonts. Users can switch between 14 curated cross-platform system font presets (`default`/Editorial, `sans`, `modern-sans`, `classic-sans`, `humanist`, `reading-sans`, `rounded`, `geometric`, `book`, `reading-serif`, `old-style`, `slab`, `mono`, `typewriter`) or apply any font installed locally on their device.
+Globayu stays 100% offline with zero external fonts. Users can switch between 14 curated cross-platform system font presets (`default`/Editorial, `sans`, `modern-sans`, `classic-sans`, `humanist`, `reading-sans`, `rounded`, `geometric`, `book`, `reading-serif`, `old-style`, `slab`, `mono`, `typewriter`) or apply any font installed locally on their device.
 
 - **Single source of truth:** [js/fonts.js](./js/fonts.js) (`window.GlobasaFonts`) defines `FONTS`, `DEFAULT_FONT`, `get()`, `isValid()`, `sanitizeCustomName()`, and `resolve()`.
 - **Shared UI:** `Views.fontGrid(activeFontId, customFontName)` renders the preset pill grid and custom local font form inside both the **Font** tab of `#theme-picker` and **Settings → Appearance** (`#settings-font-host`).
