@@ -73,7 +73,8 @@
     login: { loading: false, errorMsg: "", errorCode: "" },
     lastHash: null,
     pendingScroll: null,
-    skipLeaveGuard: false
+    skipLeaveGuard: false,
+    suppressHashChange: false
   };
 
   var view = document.getElementById("view");
@@ -257,11 +258,31 @@
     }
   }
 
-  function confirmLeaveRun() {
-    if (!activeRun()) return true;
-    if (!window.confirm(LEAVE_MESSAGE)) return false;
-    State.session = null;
-    return true;
+  function confirmLeaveRun(onConfirm, onCancel) {
+    if (!activeRun()) {
+      if (typeof onConfirm === "function") onConfirm();
+      return;
+    }
+    var leave = function () {
+      State.session = null;
+      if (typeof onConfirm === "function") onConfirm();
+    };
+    if (!confirmDialog) {
+      if (window.confirm(LEAVE_MESSAGE)) leave();
+      else if (typeof onCancel === "function") onCancel();
+      return;
+    }
+    if (State.langPickerOpen) setLangPickerOpen(false);
+    if (State.themePickerOpen) setThemePickerOpen(false);
+    confirmDialog.confirm({
+      tone: "danger",
+      title: "Leave this lesson run?",
+      message: "Your answers from this attempt will be discarded.",
+      confirmLabel: "Leave run",
+      cancelLabel: "Cancel",
+      onConfirm: leave,
+      onCancel: onCancel
+    });
   }
 
   function answerTextControl() {
@@ -766,14 +787,7 @@
     if (State.langPickerOpen) renderLangPicker();
   }
 
-  function selectLanguage(langId) {
-    if (!Languages || !Languages.isValid(langId)) return;
-    if (langId === activeLangId()) {
-      setLangPickerOpen(false, true);
-      return;
-    }
-    if (activeRun() && !confirmLeaveRun()) return;
-
+  function applyLanguageSwitch(langId) {
     Storage.setLanguage(langId);
     Languages.setActive(langId);
     State.session = null;
@@ -801,6 +815,17 @@
       renderRoute();
     }
     toast("Switched to " + activeLangName() + ".");
+  }
+
+  function selectLanguage(langId) {
+    if (!Languages || !Languages.isValid(langId)) return;
+    if (langId === activeLangId()) {
+      setLangPickerOpen(false, true);
+      return;
+    }
+    confirmLeaveRun(function () {
+      applyLanguageSwitch(langId);
+    });
   }
 
   function authEnabled() {
@@ -2284,14 +2309,17 @@
 
   /* Warn before leaving an unfinished run through any in-app link. */
   document.addEventListener("click", function (event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     var link = event.target && event.target.closest ? event.target.closest('a[href^="#/"]') : null;
     if (!link || !activeRun()) return;
     var href = link.getAttribute("href");
     if (!href || href === window.location.hash || goesToSameRun(href)) return;
-    if (!confirmLeaveRun()) {
-      event.preventDefault();
-      event.stopPropagation();
-    }
+    event.preventDefault();
+    event.stopPropagation();
+    confirmLeaveRun(function () {
+      State.skipLeaveGuard = true;
+      window.location.hash = href;
+    });
   }, true);
 
   /* Warn before closing or reloading the tab mid-run. */
@@ -2302,6 +2330,10 @@
   });
 
   window.addEventListener("hashchange", function () {
+    if (State.suppressHashChange) {
+      State.suppressHashChange = false;
+      return;
+    }
     if (confirmDialog && confirmDialog.isOpen()) confirmDialog.close(false);
     if (State.themePickerOpen) setThemePickerOpen(false);
     if (State.langPickerOpen) setLangPickerOpen(false);
@@ -2310,12 +2342,16 @@
       renderRoute();
       return;
     }
-    if (activeRun() && window.location.hash !== State.lastHash) {
-      if (!confirmLeaveRun()) {
+    if (activeRun() && window.location.hash !== State.lastHash && !goesToSameRun(window.location.hash)) {
+      var targetHash = window.location.hash || "#/";
+      var stayHash = State.lastHash || "#/";
+      State.suppressHashChange = true;
+      window.location.hash = stayHash;
+      confirmLeaveRun(function () {
         State.skipLeaveGuard = true;
-        window.location.hash = State.lastHash || "#/";
-        return;
-      }
+        window.location.hash = targetHash;
+      });
+      return;
     }
     renderRoute();
   });
