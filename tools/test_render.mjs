@@ -269,6 +269,18 @@ for (const chapterId of grammarChapterIds) {
   if (!chHtml.includes('class="secondary btn-back" href="#/grammar"') || !chHtml.includes('btn-back-icon')) {
     failures.push(`grammar/${chapterId}: standalone back button should use secondary btn-back with icon`);
   }
+  if (!chHtml.includes('<h2 class="grammar-toc-sub">On this page</h2>')) {
+    failures.push(`grammar/${chapterId}: missing "On this page" sidebar section`);
+  }
+  if (!chHtml.includes('data-scroll="g-chapter-top"')) {
+    failures.push(`grammar/${chapterId}: sidebar chapter links should scroll to g-chapter-top`);
+  }
+  const scrollTargets = [...chHtml.matchAll(/data-scroll="([^"]+)"/g)].map((m) => m[1]);
+  for (const targetId of new Set(scrollTargets)) {
+    if (!chHtml.includes(`id="${targetId}"`)) {
+      failures.push(`grammar/${chapterId}: data-scroll target "${targetId}" is missing from chapter HTML`);
+    }
+  }
 }
 if (!grammarHtml.includes('href="#/grammar/core"') || !grammarHtml.includes('href="#/grammar/tenses"')) {
   failures.push("grammar: chapter index links are missing");
@@ -293,8 +305,8 @@ if (!tenseHtml.includes('id="g-tenses"') || !tenseHtml.includes('id="tense-group
 if (tenseHtml.includes("tense-practice") || tenseHtml.includes("Practise this pattern") || tenseHtml.includes('href="#/lesson/')) {
   failures.push("grammar/tenses: practice shortcuts and lesson links should be removed");
 }
-if (views.grammarChapterTitle("tenses") !== "Verb tenses, without conjugation") {
-  failures.push("grammarChapterTitle: tense chapter title is missing");
+if (views.grammarChapterTitle("tenses") !== "Verb tenses") {
+  failures.push("grammarChapterTitle: tense chapter title is missing or outdated");
 }
 if (!settingsHtml.includes('id="dynamic-toggle"') ||
   !settingsHtml.includes('id="custom-keyboard-toggle"') ||

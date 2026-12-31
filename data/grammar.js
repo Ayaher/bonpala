@@ -1278,7 +1278,7 @@ window.GLOBASA_GRAMMAR = {
       ],
       "links": [
         {
-          "label": "Open the Verb tense lab",
+          "label": "Open Verb tenses",
           "href": "#/grammar/tenses"
         }
       ]

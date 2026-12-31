@@ -507,7 +507,7 @@ Renderer: `Views.grammar(chapterId)` in [js/views.js](./js/views.js). With no id
 - that chapter's core cards, rules, tables, notes, or optional study-page links,
 - previous/next chapter links at the bottom.
 
-The tense chapter also gets an “On this page” sidebar group using `data-scroll` links (not `#id` links, because those would collide with hash routing).
+Every grammar chapter gets an “On this page” sidebar group using `data-scroll` links (not `#id` links, because those would collide with hash routing), and sidebar chapter links carry `data-scroll="g-chapter-top"` to scroll to the start of `.grammar-content`.
 
 Editing rules:
 

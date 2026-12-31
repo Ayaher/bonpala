@@ -27,6 +27,7 @@
     user: null,
     login: { loading: false, errorMsg: "", errorCode: "" },
     lastHash: null,
+    pendingScroll: null,
     skipLeaveGuard: false
   };
 
@@ -934,7 +935,11 @@
 
     if (State.lastHash !== window.location.hash) {
       State.lastHash = window.location.hash;
-      window.scrollTo({ top: 0, behavior: "auto" });
+      var pendingScroll = State.pendingScroll;
+      State.pendingScroll = null;
+      if (!pendingScroll || !scrollToAnchor(pendingScroll)) {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
       try { view.focus({ preventScroll: true }); } catch (error) { view.focus(); }
     }
 
@@ -1533,18 +1538,31 @@
     }
   });
 
+  function scrollToAnchor(id) {
+    var target = id ? document.getElementById(id) : null;
+    if (!target) return false;
+    var root = document.documentElement;
+    var previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    target.scrollIntoView({ block: "start" });
+    root.style.scrollBehavior = previous;
+    return true;
+  }
+
   view.addEventListener("click", function (event) {
     var scrollLink = event.target.closest("[data-scroll]");
     if (scrollLink) {
-      event.preventDefault();
-      var target = document.getElementById(scrollLink.getAttribute("data-scroll"));
-      if (target) {
-        var root = document.documentElement;
-        var previous = root.style.scrollBehavior;
-        root.style.scrollBehavior = "auto";
-        target.scrollIntoView({ block: "start" });
-        root.style.scrollBehavior = previous;
+      var targetId = scrollLink.getAttribute("data-scroll");
+      var href = scrollLink.getAttribute("href");
+      var currentHash = window.location.hash || "#/";
+      if (href && href.charAt(0) === "#" && href !== currentHash) {
+        if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) {
+          State.pendingScroll = targetId;
+        }
+        return;
       }
+      event.preventDefault();
+      scrollToAnchor(targetId);
       return;
     }
     var button = event.target.closest("[data-action]");

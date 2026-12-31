@@ -4802,6 +4802,14 @@ body.has-exercise-kb .footer {
   min-width: 0;
 }
 
+.grammar-content,
+.grammar-core-card,
+.grammar-rule,
+.grammar-table-block,
+.grammar-notes {
+  scroll-margin-top: 88px;
+}
+
 .grammar-toc {
   position: sticky;
   top: 86px;
@@ -4848,6 +4856,12 @@ body.has-exercise-kb .footer {
   background: var(--accent-soft);
   color: var(--accent-strong);
   font-weight: 700;
+}
+
+.grammar-toc code {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1em;
 }
 
 .grammar-toc-sub {
@@ -5164,6 +5178,16 @@ code .gl {
   white-space: nowrap;
 }
 
+.tense-card .tense-marker code {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: inherit;
+  font-style: normal;
+  font-size: inherit;
+  color: inherit;
+}
+
 .tense-card h3 {
   font-family: var(--serif);
   font-size: 19px;
@@ -5232,7 +5256,12 @@ code .gl {
     font-size: 25px;
   }
 
-  .grammar-section {
+  .grammar-section,
+  .grammar-content,
+  .grammar-core-card,
+  .grammar-rule,
+  .grammar-table-block,
+  .grammar-notes {
     scroll-margin-top: 20px;
   }
 

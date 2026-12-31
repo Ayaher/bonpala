@@ -829,13 +829,13 @@
     }).join("") + '</div>';
   }
 
-  function grammarTable(table) {
+  function grammarTable(table, id) {
     var head = "<tr>" + table.head.map(function (cell) { return "<th>" + inlineFormat(cell) + "</th>"; }).join("") + "</tr>";
     var rows = table.rows.map(function (row) {
       return "<tr>" + row.map(function (cell) { return "<td>" + inlineFormat(cell) + "</td>"; }).join("") + "</tr>";
     }).join("");
     return (
-      '<div class="grammar-table-block">' +
+      '<div class="grammar-table-block"' + (id ? ' id="' + esc(id) + '"' : "") + '>' +
         (table.title ? '<h3>' + inlineFormat(table.title) + '</h3>' : "") +
         '<div class="grammar-table-wrap"><table class="grammar-table"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div>' +
         (table.note ? '<p class="grammar-table-note">' + inlineFormat(table.note) + '</p>' : "") +
@@ -846,7 +846,7 @@
   function grammarCoreBlock(G) {
     var core = G.coreRules.map(function (rule, index) {
       return (
-        '<article class="grammar-core-card">' +
+        '<article class="grammar-core-card" id="g-core-' + (index + 1) + '">' +
           '<span class="grammar-core-num">' + String(index + 1).padStart(2, "0") + '</span>' +
           '<h3>' + inlineFormat(rule.title) + '</h3>' +
           '<p>' + inlineFormat(rule.text) + '</p>' +
@@ -862,9 +862,9 @@
   }
 
   function grammarSectionBlock(section) {
-    var ruleItems = (section.rules || []).map(function (rule) {
+    var ruleItems = (section.rules || []).map(function (rule, index) {
       return (
-        '<article class="grammar-rule">' +
+        '<article class="grammar-rule" id="g-' + esc(section.id) + '-rule-' + index + '">' +
           '<h3>' + inlineFormat(rule.title) + '</h3>' +
           '<p>' + inlineFormat(rule.text) + '</p>' +
           grammarExamples(rule.examples) +
@@ -872,9 +872,11 @@
       );
     }).join("");
     var rules = ruleItems ? '<div class="grammar-rules-grid">' + ruleItems + '</div>' : "";
-    var tables = (section.tables || []).map(grammarTable).join("");
+    var tables = (section.tables || []).map(function (table, index) {
+      return grammarTable(table, "g-" + section.id + "-table-" + index);
+    }).join("");
     var notes = section.notes && section.notes.length ?
-      '<ul class="grammar-notes">' + section.notes.map(function (note) { return '<li>' + inlineFormat(note) + '</li>'; }).join("") + '</ul>' : "";
+      '<ul class="grammar-notes" id="g-' + esc(section.id) + '-notes">' + section.notes.map(function (note) { return '<li>' + inlineFormat(note) + '</li>'; }).join("") + '</ul>' : "";
     var links = section.links && section.links.length ?
       '<div class="grammar-section-links">' + section.links.map(function (link) {
         return '<a class="secondary" href="' + esc(link.href) + '"' + (link.scroll ? ' data-scroll="' + esc(link.scroll) + '"' : "") + '>' + esc(link.label) + '</a>';
@@ -884,6 +886,27 @@
         rules + tables + notes + links +
       '</section>'
     );
+  }
+
+  function grammarCoreToc(G) {
+    return (G.coreRules || []).map(function (rule, index) {
+      return '<a href="#/grammar/core" data-scroll="g-core-' + (index + 1) + '">' + inlineFormat(rule.title) + '</a>';
+    }).join("");
+  }
+
+  function grammarSectionToc(section) {
+    var href = "#/grammar/" + section.id;
+    var items = [];
+    (section.rules || []).forEach(function (rule, index) {
+      items.push('<a href="' + esc(href) + '" data-scroll="g-' + esc(section.id) + '-rule-' + index + '">' + inlineFormat(rule.title) + '</a>');
+    });
+    (section.tables || []).forEach(function (table, index) {
+      items.push('<a href="' + esc(href) + '" data-scroll="g-' + esc(section.id) + '-table-' + index + '">' + inlineFormat(table.title || "Reference table") + '</a>');
+    });
+    if (section.notes && section.notes.length) {
+      items.push('<a href="' + esc(href) + '" data-scroll="g-' + esc(section.id) + '-notes">Notes</a>');
+    }
+    return items.join("");
   }
 
   function grammarChapters(G) {
@@ -909,7 +932,7 @@
       chapters.push({
         id: "tenses",
         kind: "tenses",
-        title: "Verb tenses, without conjugation",
+        title: T.title || "Verb tenses",
         lead: T.subtitle,
         href: "#/grammar/tenses"
       });
@@ -960,10 +983,14 @@
 
     var nav = chapters.map(function (item) {
       var current = item.id === chapter.id;
-      return '<a href="' + esc(item.href) + '"' + (current ? ' class="is-active" aria-current="page"' : "") + '>' + inlineFormat(item.title) + '</a>';
+      return '<a href="' + esc(item.href) + '" data-scroll="g-chapter-top"' + (current ? ' class="is-active" aria-current="page"' : "") + '>' + inlineFormat(item.title) + '</a>';
     }).join("");
-    var localToc = tense ?
-      '<h2 class="grammar-toc-sub">On this page</h2><nav>' + tense.toc + '</nav>' : "";
+    var localTocLinks = "";
+    if (chapter.kind === "core") localTocLinks = grammarCoreToc(G);
+    else if (chapter.kind === "section") localTocLinks = grammarSectionToc(chapter.section);
+    else if (chapter.kind === "tenses" && tense) localTocLinks = tense.toc;
+    var localToc = localTocLinks ?
+      '<h2 class="grammar-toc-sub">On this page</h2><nav>' + localTocLinks + '</nav>' : "";
     var index = chapters.indexOf(chapter);
     var previous = chapters[index - 1];
     var next = chapters[index + 1];
