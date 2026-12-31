@@ -204,7 +204,7 @@
       curriculum: null,
       grammar: null,
       tenses: null,
-      syntax: null
+      syntax: window.BaseyuSyntax || null
     }
   });
 })();

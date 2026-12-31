@@ -162,6 +162,7 @@ js/app.js
 | `window.GlobasaSyntax` | `js/syntax.js` | Shared ES5 Globasa syntax & spelling validator (21 rules, line/col offsets, Rust-style snippets) for `#/reader` Check mode and Node tools |
 | `window.AppLanguages` | `js/languages.js` | Multi-language pack registry, active language, capabilities, and route/nav gating |
 | `window.BASEYU_WORDS` | `data/baseyu/words.js` | Generated Baseyu dictionary payload (11,276 entries) |
+| `window.BaseyuSyntax` | `data/baseyu/syntax.js` | Shared ES5 Baseyu syntax, phonotactics, and spelling validator (17 rules, line/col offsets, Rust-style snippets) for Baseyu CLI tools and future `#/reader` Check mode |
 | `window.GlobasaWordClasses` | `js/word-classes.js` | Pack-aware dictionary word-class metadata, guide helpers, and custom `#class-tooltip` controller |
 
 Avoid adding more globals unless necessary. A new module can attach one namespaced object, like the existing modules do.
@@ -202,6 +203,7 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [js/languages.js](./js/languages.js) | Multi-language pack registry (`window.AppLanguages`), capabilities, route/nav gating | Yes, with `tools/test_languages.mjs` updated |
 | [data/globasa/pack.js](./data/globasa/pack.js) | Globasa language pack manifest and attribution | Yes |
 | [data/baseyu/words.js](./data/baseyu/words.js) | Generated Baseyu dictionary (11,276 entries) | **No** — regenerate via `tools/baseyu/build_words.py` |
+| [data/baseyu/syntax.js](./data/baseyu/syntax.js) | Shared ES5 Baseyu syntax, phonotactics, and spelling validator (17 rules) | Yes, with `tools/baseyu/test_syntax.mjs` updated |
 | [data/baseyu/pack.js](./data/baseyu/pack.js) | Baseyu language pack manifest, attribution, and word-class definitions | Yes, with `tools/baseyu/test_words.mjs` updated |
 | [tools/globasa/build_words.py](./tools/globasa/build_words.py) | Globasa CSV → `data/globasa/words.js` | Yes |
 | [tools/globasa/validate_curriculum.mjs](./tools/globasa/validate_curriculum.mjs) | Globasa content/schema validator | Yes |
@@ -216,6 +218,12 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [tools/baseyu/convert_pdfs.py](./tools/baseyu/convert_pdfs.py) | Converts official Baseyu PDFs (including 2-column `Baseyu phrases.pdf`) and copies CSV into `resources/baseyu/` | Yes |
 | [tools/baseyu/build_words.py](./tools/baseyu/build_words.py) | Baseyu CSV → `data/baseyu/words.js` | Yes |
 | [tools/baseyu/test_words.mjs](./tools/baseyu/test_words.mjs) | Baseyu dictionary integrity, normalization, and 100% word-class coverage tests | Yes |
+| [tools/baseyu/lexicon-lib.mjs](./tools/baseyu/lexicon-lib.mjs) | Shared Baseyu CSV loader, homonym lookup, English search, affix expansion, and corpus extractor | Yes |
+| [tools/baseyu/lookup_words.mjs](./tools/baseyu/lookup_words.mjs) | Baseyu word/homonym/derivation lookup and `--eng` English-to-Baseyu search CLI | Yes |
+| [tools/baseyu/syntax-lib.mjs](./tools/baseyu/syntax-lib.mjs) | Node ESM wrapper loading `data/baseyu/words.js` + `data/baseyu/syntax.js` (single source of truth for Baseyu syntax rules) | Yes, with `tools/baseyu/test_syntax.mjs` updated |
+| [tools/baseyu/check_lexicon.mjs](./tools/baseyu/check_lexicon.mjs) | Token-level Baseyu lexicon, derivation, compound, and corpus checker CLI | Yes |
+| [tools/baseyu/check_syntax.mjs](./tools/baseyu/check_syntax.mjs) | Standalone CLI for validating Baseyu sentences, files, and corpora (17 rules, Rust-style snippets) | Yes |
+| [tools/baseyu/test_syntax.mjs](./tools/baseyu/test_syntax.mjs) | Baseyu syntax rule unit tests, morphology/POS inference, corpus calibration, UI helper, and CLI smoke tests | Yes |
 | [tools/test_languages.mjs](./tools/test_languages.mjs) | Multi-language registry, v1→v2 migration, view switching, and standalone Baseyu extraction tests | Yes |
 | [tools/test_normalize.mjs](./tools/test_normalize.mjs) | Normalization tests | Yes |
 | [tools/test_review.mjs](./tools/test_review.mjs) | Scheduler tests | Yes |

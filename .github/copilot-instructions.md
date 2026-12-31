@@ -21,6 +21,7 @@ Load order in `index.html` matters — each layer assumes earlier globals exist:
 | `data/globasa/grammar.js` | `window.GLOBASA_GRAMMAR` | Standalone Globasa grammar chapters and core rules |
 | `data/globasa/tenses.js` | `window.GLOBASA_TENSES` | 15 Globasa verb-tense cards, tables, and traps |
 | `data/baseyu/words.js` | `window.BASEYU_WORDS` | Generated Baseyu dictionary (`[word, class, gloss, category]` arrays, 11,276 entries) |
+| `data/baseyu/syntax.js` | `window.BaseyuSyntax` | Shared ES5 Baseyu syntax, phonotactics, and spelling validator (17 rules) powering Baseyu CLI tools and future `#/reader` Check mode |
 | Firebase 10.14.1 compat | `firebase` | Auth + Firestore SDK |
 | `js/firebase-config.js` | `window.FirebaseService` | Firebase config placeholders and auth/doc helpers |
 | `js/languages.js` | `window.AppLanguages` | Multi-language pack registry, active language, capabilities, route/nav gating |
@@ -103,6 +104,7 @@ node tools/globasa/validate_curriculum.mjs
 node tools/globasa/check_lexicon.mjs
 node tools/globasa/test_syntax.mjs
 node tools/baseyu/test_words.mjs
+node tools/baseyu/test_syntax.mjs
 node tools/test_languages.mjs
 node tools/test_normalize.mjs
 node tools/test_review.mjs

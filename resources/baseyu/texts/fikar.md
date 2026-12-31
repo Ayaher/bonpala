@@ -56,7 +56,7 @@ Mi yau fikar. Miama, miyo menta na zai lasen mi
 fa dis. Ito es konani men un alerta. Ki mi zai fa?
 Ki mi zai fa ko miyo zinda? Ki mi yau fa ko miyo
 zinda?
-Mi na jana. Duran did sis tahun kako, mi ja baca
+Mi na jana. Duran dis sis tahun kako, mi ja baca
 anik kitab de aide-se, dan mi ja baca hum beza fa
 sahimo ayi kitu. I mi ja mira anik fim, dan mi na
 fa na kitu.

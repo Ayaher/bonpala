@@ -58,6 +58,20 @@ Local, git-ignored reference corpus consolidated for LLM agents working on Basey
 | `texts/twinkle-twinkle-little-star.md` | `twinkle twinkle little star in Baseyu.pdf` | 2 |
 | `texts/yala-moto.md` | `Yala Moto.pdf` | 2 |
 
+## Authoring & verification tools (`tools/baseyu/`)
+
+```bash
+node tools/baseyu/lookup_words.mjs dosta maf pagufikar   # look up words, homonyms, and derivations
+node tools/baseyu/lookup_words.mjs --eng friend          # search English glosses -> Baseyu words
+node tools/baseyu/check_lexicon.mjs "Mi da baca kitab."  # verify tokens against CSV + affixes + compounds
+node tools/baseyu/check_syntax.mjs --rules               # list all 17 syntax/phonotactics rules
+node tools/baseyu/check_syntax.mjs "Mi na da kula."      # validate syntax, phonotactics, and spelling
+node tools/baseyu/check_syntax.mjs --phrases             # calibrate against grammar/baseyu-phrases.md
+node tools/baseyu/check_syntax.mjs --texts               # calibrate against texts/*.md reference corpus
+node tools/baseyu/test_syntax.mjs                        # run unit, morphology, corpus, and CLI tests
+node tools/baseyu/test_words.mjs                         # validate data/baseyu/words.js and class coverage
+```
+
 ## Re-running conversion
 
 ```bash
