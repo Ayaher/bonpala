@@ -20,10 +20,23 @@ Local, git-ignored reference corpus consolidated for LLM agents working on Basey
 
 ## Grammar & phrases (`grammar/`)
 
-| File | Source PDF | Pages | Notes |
-|---|---|---|---|
-| `grammar/baseyu-grammar.md` | `Baseyu Grammar.pdf` | 20 | Alphabet, phonotactics, morphology, syntax, pronouns, adverbs, verb particles, numbers, 35+ productive affixes, capitalization, references, flag |
-| `grammar/baseyu-phrases.md` | `Baseyu phrases.pdf` | 5 | Conversational phrases extracted column-by-column from 2-column layout |
+| File | Chapter title | Source |
+|---|---|---|
+| `grammar/01-spelling-and-pronunciation.md` | Spelling and Pronunciation | `Baseyu Grammar.pdf` |
+| `grammar/02-morphology-and-nouns.md` | Morphology: Nouns | `Baseyu Grammar.pdf` |
+| `grammar/03-syntax.md` | Syntax | `Baseyu Grammar.pdf` |
+| `grammar/04-pronouns.md` | Pronouns | `Baseyu Grammar.pdf` |
+| `grammar/05-adverbs.md` | Adverbs | `Baseyu Grammar.pdf` |
+| `grammar/06-verbs.md` | Verbs | `Baseyu Grammar.pdf` |
+| `grammar/07-adjectives.md` | Adjectives | `Baseyu Grammar.pdf` |
+| `grammar/08-prepositions.md` | Prepositions | `Baseyu Grammar.pdf` |
+| `grammar/09-conjunctions.md` | Conjunctions | `Baseyu Grammar.pdf` |
+| `grammar/10-questions.md` | Questions | `Baseyu Grammar.pdf` |
+| `grammar/11-numbers.md` | Numbers | `Baseyu Grammar.pdf` |
+| `grammar/12-affixes.md` | Affixes | `Baseyu Grammar.pdf` |
+| `grammar/13-capitalization.md` | Capitalization | `Baseyu Grammar.pdf` |
+| `grammar/14-references-and-flag.md` | References and Flag | `Baseyu Grammar.pdf` |
+| `grammar/baseyu-phrases.md` | Baseyu Common Phrases | `Baseyu phrases.pdf` (5p, 2-column extraction) |
 
 ## Texts (`texts/`)
 
