@@ -30,6 +30,18 @@
     return window.GLOBASA_CURRICULUM || { areas: [], concepts: [], byId: {}, totals: { concepts: 0, exercises: 0 } };
   }
 
+  function activeGrammar() {
+    var pack = activeLang();
+    if (pack && pack.data && pack.data.grammar) return pack.data.grammar;
+    return window.GLOBASA_GRAMMAR || null;
+  }
+
+  function activeTenses() {
+    var pack = activeLang();
+    if (pack && pack.data && pack.data.tenses) return pack.data.tenses;
+    return window.GLOBASA_TENSES || null;
+  }
+
   function activeWordClassesConfig() {
     var pack = activeLang();
     return (pack && pack.wordClasses) ? pack.wordClasses : null;
@@ -446,7 +458,7 @@
     return (
       '<header class="page-header hero">' +
         '<div class="hero-copy">' +
-          '<h1>Practise Globasa</h1>' +
+          '<h1>Practise ' + esc(activeLangName()) + '</h1>' +
           '<p class="lead">Ten-question lessons in grammar, vocabulary, and short stories. Read passages, translate both ways, and complete sentences.</p>' +
         '</div>' +
         '<div class="hero-side">' +
@@ -548,7 +560,7 @@
       : '<h1>' + esc(item.title) + '</h1>';
     var lookupOn = window.GlobasaStorage.getWordLookup();
     var hint = lookupOn
-      ? "Read the complete text before starting the questions. Hover or tap any Globasa word for its definition."
+      ? "Read the complete text before starting the questions. Hover or tap any " + activeLangName() + " word for its definition."
       : "Read the complete text before starting the questions.";
     var body = paragraphs.map(function (paragraph) {
       return "<p>" + esc(paragraph) + "</p>";
@@ -649,8 +661,11 @@
       }).join("");
       body = '<fieldset class="options" ' + (submitted ? "disabled" : "") + '><legend class="sr-only">Choose one answer</legend>' + options + "</fieldset>";
     } else if (current.type === "translate") {
-      var direction = current.direction === "en-gl" ? "English → Globasa" : "Globasa → English";
-      var isGlobasaWrite = current.direction === "en-gl";
+      var pack = activeLang();
+      var langName = activeLangName();
+      var toTarget = (pack && pack.exerciseDirections && pack.exerciseDirections.toTarget) || "en-gl";
+      var isGlobasaWrite = current.direction === toTarget || current.direction === "en-gl" || current.direction === "en-target";
+      var direction = isGlobasaWrite ? ("English → " + langName) : (langName + " → English");
       var value = submitted && typeof response === "string" ? response : "";
       var glAttrs = isGlobasaWrite ? ' data-globasa-input="true" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"' : "";
       body =
@@ -687,7 +702,7 @@
     }
 
     var promptLookup = (challenge && current.type === "mcq") || (current.type === "fill" && Boolean(current.gloss)) ? "all" : "inline";
-    var passageLookupAttr = current.id === "bas-alphabet-6" ? "" : ' data-gl-lookup="all"';
+    var passageLookupAttr = (current.id === "bas-alphabet-6" || current.noLookup) ? "" : ' data-gl-lookup="all"';
     var passage = current.passage ? '<div class="passage"' + passageLookupAttr + '><span class="passage-label">Read the passage</span>' + prose(current.passage) + '</div>' : "";
     var backLink = item.review
       ? '<a class="ghost btn-back" href="#/">' + BACK_ICON + 'Back to home</a>'
@@ -965,13 +980,13 @@
   }
 
   function grammarChapters(G) {
-    var T = window.GLOBASA_TENSES;
+    var T = activeTenses();
     var tenseInserted = false;
     var chapters = [{
       id: "core",
       kind: "core",
       title: "Core rules",
-      lead: "Ten key rules that cover most everyday Globasa sentences.",
+      lead: (G && G.coreLead) || ("Ten key rules that cover most everyday " + activeLangName() + " sentences."),
       href: "#/grammar/core"
     }];
     G.sections.forEach(function (section) {
@@ -1007,7 +1022,7 @@
   }
 
   function grammarChapterTitle(chapterId) {
-    var G = window.GLOBASA_GRAMMAR;
+    var G = activeGrammar();
     if (!G || !chapterId) return null;
     var chapter = grammarChapters(G).filter(function (item) { return item.id === chapterId; })[0];
     return chapter ? chapter.title : null;
@@ -1023,10 +1038,13 @@
         '</a>'
       );
     }).join("");
+    var sourceTail = G.sourceText
+      ? " " + esc(G.sourceText)
+      : ' Summarised from the <a href="https://xwexi.globasa.net/eng/gramati" target="_blank" rel="noopener noreferrer">Complete Globasa Grammar</a>.';
     return (
       '<header class="page-header grammar-hero" id="g-grammar-top">' +
         '<h1>Grammar</h1>' +
-        '<p class="lead">' + esc(G.subtitle) + ' Summarised from the <a href="https://xwexi.globasa.net/eng/gramati" target="_blank" rel="noopener noreferrer">Complete Globasa Grammar</a>.</p>' +
+        '<p class="lead">' + esc(G.subtitle) + sourceTail + '</p>' +
         '<div class="button-row">' +
           '<a class="secondary" href="#/reference">Quick reference tables</a>' +
         '</div>' +
@@ -1080,7 +1098,7 @@
 
   function grammar(chapterId) {
     navFor("grammar");
-    var G = window.GLOBASA_GRAMMAR;
+    var G = activeGrammar();
     if (!G) return notFound("The grammar summary data is missing.");
     var chapters = grammarChapters(G);
     if (!chapterId) return grammarIndex(G, chapters);
@@ -1107,7 +1125,7 @@
 
   /* Tense reference content lives inside the grammar page; #/tenses redirects here. */
   function tenseStudy() {
-    var T = window.GLOBASA_TENSES;
+    var T = activeTenses();
     if (!T) return null;
 
     var toc =
@@ -1145,7 +1163,7 @@
       '</section>' +
       '<section class="grammar-section" id="tense-overview">' +
         '<h2>How tense works</h2>' +
-        '<p class="grammar-lead">Globasa marks tense with particles and prefixes around an unchanging verb. Learn these three principles before memorising the cards below.</p>' +
+        '<p class="grammar-lead">' + inlineFormat(T.principlesLead || (activeLangName() + " marks tense with particles and prefixes around an unchanging verb. Learn these three principles before memorising the cards below.")) + '</p>' +
         '<div class="grammar-core-grid">' + principles + '</div>' +
       '</section>' +
       groups +
@@ -1493,6 +1511,41 @@
 
   function reference() {
     navFor("grammar");
+    var G = activeGrammar();
+    if (G && G.quickReference) {
+      var qr = G.quickReference;
+      var qrTables = (qr.tables || []).map(function (table) {
+        return (
+          '<h2 style="font-size:25px;margin:22px 0 10px">' + inlineFormat(table.title || "Reference table") + '</h2>' +
+          grammarTable({ head: table.head, rows: table.rows, note: table.note })
+        );
+      }).join("");
+      var qrPanels = (qr.panels || []).map(function (panel) {
+        var inner = "";
+        if (panel.examples && panel.examples.length) {
+          inner += '<div class="examples">' + panel.examples.map(function (pair) {
+            return '<div class="example"><span class="gl">' + esc(pair[0]) + '</span><span class="en">' + inlineFormat(pair[1]) + '</span></div>';
+          }).join("") + '</div>';
+        }
+        if (panel.notes && panel.notes.length) {
+          inner += '<ul class="notes">' + panel.notes.map(function (note) {
+            return '<li>' + inlineFormat(note) + '</li>';
+          }).join("") + '</ul>';
+        }
+        return '<section class="panel"><h2>' + inlineFormat(panel.title || "") + '</h2>' + inner + '</section>';
+      }).join("");
+      return (
+        '<div class="crumbs"><a href="#/grammar">Grammar</a><span class="sep">/</span><span>Quick reference</span></div>' +
+        '<header class="page-header reference-header">' +
+          '<h1>Quick reference</h1>' +
+          '<p class="lead">' + inlineFormat(qr.subtitle || "") + '</p>' +
+          '<div class="button-row"><a class="secondary btn-back" href="#/grammar">' + BACK_ICON + 'Back to Grammar</a></div>' +
+        '</header>' +
+        qrTables +
+        (qrPanels ? '<div class="reference-grid">' + qrPanels + '</div>' : "")
+      );
+    }
+
     var head = "<tr><th>Row / suffix</th>" + corrColumns.map(function (col) { return "<th>" + esc(col.label) + "</th>"; }).join("") + "</tr>";
     var body = corrRows.map(function (row) {
       var cells = row[1].map(function (cell) {

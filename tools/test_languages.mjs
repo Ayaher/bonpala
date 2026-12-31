@@ -57,6 +57,9 @@ const FULL_FILES = [
   "data/globasa/grammar.js",
   "data/globasa/tenses.js",
   "data/baseyu/words.js",
+  "data/baseyu/curriculum.js",
+  "data/baseyu/grammar.js",
+  "data/baseyu/tenses.js",
   "js/languages.js",
   "js/normalize.js",
   "js/diff.js",
@@ -94,17 +97,40 @@ const FULL_FILES = [
     ["home", "grammar", "dictionary", "reader", "settings"].map((k) => L.navVisible(k, "globasa")),
     [true, true, true, true, true]
   );
-  check("baseyu nav hides home/grammar, shows dictionary/reader/settings",
+  check("baseyu nav shows home/grammar/dictionary/reader/settings",
     ["home", "grammar", "dictionary", "reader", "settings"].map((k) => L.navVisible(k, "baseyu")),
-    [false, false, true, true, true]
+    [true, true, true, true, true]
   );
-  check("baseyu routeAllowed dashboard is false", L.routeAllowed("dashboard", "baseyu"), false);
-  check("baseyu routeAllowed grammar is false", L.routeAllowed("grammar", "baseyu"), false);
+  check("baseyu routeAllowed dashboard is true", L.routeAllowed("dashboard", "baseyu"), true);
+  check("baseyu routeAllowed grammar is true", L.routeAllowed("grammar", "baseyu"), true);
+  check("baseyu routeAllowed reference is true", L.routeAllowed("reference", "baseyu"), true);
   check("baseyu routeAllowed reader is true", L.routeAllowed("reader", "baseyu"), true);
   check("baseyu routeAllowed dictionary is true", L.routeAllowed("dictionary", "baseyu"), true);
   check("baseyu routeAllowed dictionary-classes is true", L.routeAllowed("dictionary-classes", "baseyu"), true);
   check("baseyu routeAllowed settings is true", L.routeAllowed("settings", "baseyu"), true);
-  check("baseyu defaultRoute is #/dictionary", L.defaultRouteFor("baseyu"), "#/dictionary");
+  check("baseyu defaultRoute is #/", L.defaultRouteFor("baseyu"), "#/");
+
+  /* Verify capability gating still works for a dictionary-only pack */
+  L.register({
+    id: "mini",
+    name: "Mini",
+    defaultRoute: "#/dictionary",
+    capabilities: { home: false, grammar: false, dictionary: true, reader: false, syntaxCheck: false },
+    data: { words: win.BASEYU_WORDS }
+  });
+  check("mini pack nav hides home/grammar/reader",
+    ["home", "grammar", "dictionary", "reader", "settings"].map((k) => L.navVisible(k, "mini")),
+    [false, false, true, false, true]
+  );
+  check("mini pack routeAllowed dashboard is false", L.routeAllowed("dashboard", "mini"), false);
+  check("mini pack routeAllowed grammar is false", L.routeAllowed("grammar", "mini"), false);
+  check("mini pack defaultRoute is #/dictionary", L.defaultRouteFor("mini"), "#/dictionary");
+  L.setActive("mini");
+  const miniSettings = Views.settings();
+  check("mini pack settings hides Practice panel when home=false", miniSettings.includes("Dynamic questions"), false);
+  check("mini pack settings hides Progress panel when home=false", miniSettings.includes('data-action="reset-progress"'), false);
+  check("mini pack notFound points back to #/dictionary", Views.notFound("Missing").includes('href="#/dictionary"'), true);
+  L.setActive("globasa");
 
   /* Storage language switch + progress isolation */
   Storage.finishLesson("syn-svo", 9, 10);
@@ -153,13 +179,23 @@ const FULL_FILES = [
   check("baseyu widget finds dosta", byWidget.includes("dosta"), true);
   const bySettings = Views.settings();
   check("baseyu settings has Language panel", bySettings.includes('id="settings-language"'), true);
-  check("baseyu settings hides Practice panel while home=false", bySettings.includes("Dynamic questions"), false);
-  check("baseyu settings hides Progress panel while home=false", bySettings.includes("data-action=\"reset-progress\""), false);
+  check("baseyu settings shows Practice panel now that home=true", bySettings.includes("Dynamic questions"), true);
+  check("baseyu settings shows Reset Baseyu progress", bySettings.includes("Reset Baseyu progress"), true);
+  const byDash = Views.dashboard({});
+  check("baseyu dashboard says Practise Baseyu", byDash.includes("Practise Baseyu"), true);
+  check("baseyu dashboard lists Foundations & Sounds", byDash.includes("Foundations &amp; Sounds"), true);
+  const byGrammar = Views.grammar();
+  check("baseyu grammar mentions Baseyu Grammar", byGrammar.includes("Baseyu Grammar"), true);
+  const byTenses = Views.grammar("tenses");
+  check("baseyu tenses renders particle cards", byTenses.includes("tense-card-"), true);
+  const byRef = Views.reference();
+  check("baseyu reference renders Baseyu quick reference", byRef.includes("Pre-verbal") || byRef.includes("Baseyu"), true);
+  check("baseyu reference omits Globasa correlatives", byRef.includes("hinloka"), false);
   const byFooter = Views.footerNote();
   check("baseyu footer credits Baseyu", byFooter.includes("Baseyu"), true);
   check("baseyu footer omits Globasa Menalari", byFooter.includes("Menalari"), false);
   const byNotFound = Views.notFound("Missing");
-  check("baseyu notFound points back to #/dictionary", byNotFound.includes('href="#/dictionary"'), true);
+  check("baseyu notFound points back to #/", byNotFound.includes('href="#/"'), true);
   const byReaderEdit = Views.reader({ reader: { text: "", mode: "edit", checkLexicon: true, poetry: false } });
   check("baseyu reader edit placeholder uses Baseyu", byReaderEdit.includes("Paste or type Baseyu text here"), true);
   const byReaderRead = Views.reader({ reader: { text: "Mi suki pagufikar.", mode: "read", checkLexicon: true, poetry: false } });
@@ -196,11 +232,18 @@ const FULL_FILES = [
 {
   const STANDALONE_BASEYU_FILES = [
     "data/baseyu/words.js",
+    "data/baseyu/curriculum.js",
+    "data/baseyu/grammar.js",
+    "data/baseyu/tenses.js",
     "js/languages.js",
+    "js/normalize.js",
+    "js/diff.js",
     "js/storage.js",
     "js/themes.js",
     "js/fonts.js",
     "js/backgrounds.js",
+    "js/exercise-engine.js",
+    "js/review.js",
     "js/word-lookup.js",
     "js/text-reader.js",
     "data/baseyu/syntax.js",
@@ -217,14 +260,16 @@ const FULL_FILES = [
   check("standalone hasMultiple is false", L.hasMultiple(), false);
   check("standalone active language is baseyu", L.getActiveId(), "baseyu");
   check("standalone storage defaults to baseyu", Storage.getLanguage(), "baseyu");
-  check("standalone defaultRoute is #/dictionary", L.defaultRouteFor(), "#/dictionary");
+  check("standalone defaultRoute is #/", L.defaultRouteFor(), "#/");
+  check("standalone dashboard renders Baseyu curriculum", Views.dashboard({}).includes("Practise Baseyu"), true);
+  check("standalone grammar renders Baseyu chapters", Views.grammar().includes("Baseyu Grammar"), true);
   check("standalone dictionary renders Baseyu words", Views.dictionary(dictState).includes("11,276 results"), true);
   check("standalone word classes renders cleanly", Views.dictionaryClasses(dictState).includes("Modal verb"), true);
   check("standalone reader edit renders cleanly", Views.reader({ reader: { text: "", mode: "edit" } }).includes("Paste or type Baseyu text here"), true);
   check("standalone reader read annotates pagufikar", Views.reader({ reader: { text: "Mi suki pagufikar.", mode: "read" } }).includes('data-lookup-derived="pagufikar"'), true);
   check("standalone reader check catches vp-na-after-tense", Views.reader({ reader: { text: "Mi da na kula.", mode: "check", checkLexicon: true } }).includes("vp-na-after-tense"), true);
   check("standalone settings omits Language switcher panel", Views.settings().includes('id="settings-language"'), false);
-  check("standalone notFound links to #/dictionary", Views.notFound("Nope").includes('href="#/dictionary"'), true);
+  check("standalone notFound links to #/", Views.notFound("Nope").includes('href="#/"'), true);
 }
 
 if (failed > 0) {

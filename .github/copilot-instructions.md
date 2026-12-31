@@ -1,6 +1,6 @@
 # GitHub Copilot Instructions — Bonpala
 
-Bonpala is an offline-first, zero-build web app for practising constructed languages via modular Language Packs: **Globasa** (86 concepts × 10 exercises = 860 total across 9 areas; 9,527 dictionary entries) and **Baseyu** (initial release: 11,276 dictionary entries + word-class guide; optional Firebase Auth + Firestore cloud sync).
+Bonpala is an offline-first, zero-build web app for practising constructed languages via modular Language Packs: **Globasa** (86 concepts × 10 exercises = 860 total across 9 areas; 9,527 dictionary entries) and **Baseyu** (53 concepts × 10 exercises = 530 total across 7 areas; 11,276 dictionary entries + grammar, verb-tense lab, word-class guide, and reader; optional Firebase Auth + Firestore cloud sync).
 
 ## Hard Runtime Constraints
 
@@ -21,7 +21,10 @@ Load order in `index.html` matters — each layer assumes earlier globals exist:
 | `data/globasa/grammar.js` | `window.GLOBASA_GRAMMAR` | Standalone Globasa grammar chapters and core rules |
 | `data/globasa/tenses.js` | `window.GLOBASA_TENSES` | 15 Globasa verb-tense cards, tables, and traps |
 | `data/baseyu/words.js` | `window.BASEYU_WORDS` | Generated Baseyu dictionary (`[word, class, gloss, category]` arrays, 11,276 entries) |
-| `data/baseyu/syntax.js` | `window.BaseyuSyntax` | Shared ES5 Baseyu syntax, phonotactics, and spelling validator (17 rules) powering Baseyu CLI tools and future `#/reader` Check mode |
+| `data/baseyu/curriculum.js` | `window.BASEYU_CURRICULUM` | 53 Baseyu concepts × 10 exercises across 7 areas; `byId` and `totals` rebuilt at load time |
+| `data/baseyu/grammar.js` | `window.BASEYU_GRAMMAR` | Standalone Baseyu grammar chapters, core rules, and quick reference |
+| `data/baseyu/tenses.js` | `window.BASEYU_TENSES` | 14 Baseyu verb-particle cards, tables, and traps |
+| `data/baseyu/syntax.js` | `window.BaseyuSyntax` | Shared ES5 Baseyu syntax, phonotactics, and spelling validator (17 rules) powering Baseyu CLI tools and `#/reader` Check mode |
 | Firebase 10.14.1 compat | `firebase` | Auth + Firestore SDK |
 | `js/firebase-config.js` | `window.FirebaseService` | Firebase config placeholders and auth/doc helpers |
 | `js/languages.js` | `window.AppLanguages` | Multi-language pack registry, active language, capabilities, route/nav gating |
@@ -39,7 +42,7 @@ Load order in `index.html` matters — each layer assumes earlier globals exist:
 | `js/syntax.js` | `window.GlobasaSyntax` | Shared ES5 Globasa syntax & spelling validator (21 rules) powering `#/reader` Check mode and Node CLI tools |
 | `js/word-classes.js` | `window.GlobasaWordClasses` | Pack-aware dictionary word-class metadata, guide helpers, and `#class-tooltip` controller |
 | `data/globasa/pack.js` | *(registers in `AppLanguages`)* | Globasa language pack manifest, attribution, capabilities, and data bindings |
-| `data/baseyu/pack.js` | *(registers in `AppLanguages`)* | Baseyu language pack manifest, attribution, capabilities (`dictionary: true, reader: true, syntaxCheck: true`), `readerConfig`, and word-class definitions |
+| `data/baseyu/pack.js` | *(registers in `AppLanguages`)* | Baseyu language pack manifest, attribution, capabilities (`home: true, grammar: true, dictionary: true, reader: true, syntaxCheck: true`), `readerConfig`, and word-class definitions |
 | `js/views.js` | `window.GlobasaViews` | HTML string renderers for every screen (reads active pack via `AppLanguages`) |
 | `js/widget-keyboard.js` | `window.GlobasaWidgetKeyboard` | Mobile touch-only compact keyboard for `#dict-widget` and target-language writing exercises (`#exercise-kb-dock`) |
 | `js/app.js` | *(IIFE)* | Hash router, language switcher/gating, auth/loading gate, event delegation, theme, chrome |
@@ -66,7 +69,7 @@ Elements outside `#view` in `index.html` survive route changes:
 - **Multi-theme & font picker (`#theme-picker` & `#settings-appearance`):** 12 theme presets (6 light: `light`/Parchment, `paper`, `rose-dawn`, `solarized-light`, `matcha`, `gruvbox-light`; 6 dark: `dark`/Forest, `nord`, `gruvbox`, `catppuccin`, `midnight`, `bouquet`), registered in `js/themes.js` (`window.GlobasaThemes`), and 14 offline system font presets (`default`/Editorial, `sans`, `modern-sans`, `classic-sans`, `humanist`, `reading-sans`, `rounded`, `geometric`, `book`, `reading-serif`, `old-style`, `slab`, `mono`, `typewriter`) plus sanitized custom local font input, registered in `js/fonts.js` (`window.GlobasaFonts`). `"auto"` is used only implicitly on first access (light OS → `light`/Parchment, dark OS → `dark`/Forest) with no **System (Auto)** button in the UI. Clicking `#theme-toggle` opens the persistent `#theme-picker` popover (`Themes` / `Font` / `Background` tabs, outside `#topbar` so mobile bottom bar `transform`/`backdrop-filter` does not clip `position: fixed`). Both `#theme-picker` and **Settings → Appearance** render through `Views.themeGrid()`, `Views.fontGrid()`, and `Views.backgroundGrid()`. `applyTheme()` sets `data-theme="<id>"` and `data-color-scheme="light"|"dark"` on `<html>` plus `#theme-color-meta`; `applyFont()` sets `data-font="<id>"` (and sanitized inline `--sans`/`--serif` only for `"custom"`); `applyBackground()` sets `data-bg="<id>"` (`body::after` renders the SVG mask tinted with a neutral `--ink`/`--accent` mix). Never write structural `[data-theme="dark"] .some-class` rules — use `[data-color-scheme="dark"]`.
 - **Quick reference (`#/reference`):** Accessible only from **Grammar** (`#/grammar` hero button and chapter sidebar), not the topbar. Uses `navFor("grammar")`.
 - **Dictionary word-class tooltips & guide (`#class-tooltip` & `#/dictionary/classes`):** `tools/globasa/build_words.py` and `tools/baseyu/build_words.py` map raw CSV class codes into consistent labels and record raw codes in `classCodes`. Dictionary rows render `.dict-class-trigger[data-word-class]` buttons managed by `js/word-classes.js` (`window.GlobasaWordClasses.attachTooltip()`), reading definitions from the active language pack and showing `#class-tooltip` on desktop hover (`110 ms` intent delay), keyboard focus, or tap/click. The **Word classes** subpage (`#/dictionary/classes`) lists every class grouped with its dictionary label, raw CSV code(s), word count (clicking filters `#/dictionary`), full name, and meaning.
-- **Multi-language packs & switcher (`#lang-toggle`, `#mobile-lang-bar`, `#lang-picker`):** Brand name stays **Bonpala** across languages. When multiple packs register in `window.AppLanguages`, desktop shows `#lang-toggle` beside the brand and mobile shows `.mobile-lang-bar` above `#view`; Settings also shows a **Language** panel. Unimplemented nav tabs are hidden via `AppLanguages.navVisible()` (Baseyu currently shows **Dictionary**, **Reader**, and **Settings**, and sets `--nav-count` on `#topbar`). Routes stay unprefixed with `settings.language` persisted and optional `?lang=<id>` override. Removing Globasa `<script>` tags leaves a standalone Baseyu app with no switcher shown.
+- **Multi-language packs & switcher (`#lang-toggle`, `#mobile-lang-bar`, `#lang-picker`):** Brand name stays **Bonpala** across languages. When multiple packs register in `window.AppLanguages`, desktop shows `#lang-toggle` beside the brand and mobile shows `.mobile-lang-bar` above `#view`; Settings also shows a **Language** panel. Unimplemented nav tabs are hidden via `AppLanguages.navVisible()` (setting `--nav-count` on `#topbar`). Both Globasa and Baseyu expose all 5 tabs (**Home**, **Grammar**, **Dictionary**, **Reader**, **Settings**). Routes stay unprefixed with `settings.language` persisted and optional `?lang=<id>` override. Removing Globasa `<script>` tags leaves a standalone Baseyu app with no switcher shown.
 - **Startup loading state:** `<main id="view">` starts with `.app-loading` spinner markup; `js/app.js` keeps it visible across `State.authReady` and `State.cloudReady` so signed-in users never see a blank dashboard before Firestore hydrates.
 - **Cloud sync errors:** There is no spinning sync indicator in the header. Sync runs silently and shows the dismissible `#sync-error-popup` only on `status === "error"` (auto-hidden on `status === "synced"`, close button, `Escape`, or sign-out).
 - **Floating dictionary widget (`#dict-widget`):** Visible only on `lesson`, `reading`, and `exercise` routes (`Ctrl`/`⌘` + `/`). Always opens empty (query and search input reset on open and close, both desktop and mobile). On `(pointer: coarse) and (hover: none)` devices when `settings.customKeyboard !== false`, `js/widget-keyboard.js` docks it as a bottom sheet with a compact `a–z`, `-`, `space`, `⌫`, `Clear` keyboard (`inputmode="none"`), a **Device**/**Compact** fallback toggle, hardware-keyboard auto-fallback, and `visualViewport` sizing (`--vv-bottom`/`--vv-height`).
@@ -103,6 +106,8 @@ for f in js/*.js data/*/*.js; do node --check "$f" || exit 1; done
 node tools/globasa/validate_curriculum.mjs
 node tools/globasa/check_lexicon.mjs
 node tools/globasa/test_syntax.mjs
+node tools/baseyu/validate_curriculum.mjs
+node tools/baseyu/review_challenges.mjs --strict
 node tools/baseyu/test_words.mjs
 node tools/baseyu/test_syntax.mjs
 node tools/test_languages.mjs
@@ -127,5 +132,5 @@ Also smoke-test both light/dark themes and desktop (`> 700px`) / mobile (`<= 700
 - [ARCHITECTURE.md](../ARCHITECTURE.md) — full data schemas, extension recipes, and checklists.
 - [resources/globasa/bonpala_agent_specification_advanced_globasa_exercise_generation.md](../resources/globasa/bonpala_agent_specification_advanced_globasa_exercise_generation.md) — authoring spec for Challenge concepts.
 - [resources/globasa/index.md](../resources/globasa/index.md) — local (git-ignored) Globasa references: live-synced Complete Globasa Grammar Markdown (update via `python3 tools/globasa/sync_grammar.py`), author notes, stories, lexicon.
-- [resources/baseyu/index.md](../resources/baseyu/index.md) — local (git-ignored) Baseyu references: Word List CSV and Markdown conversions of official PDFs (update via `python3 tools/baseyu/convert_pdfs.py`). **TODO:** implement `tools/baseyu/validate_curriculum.mjs` and `tools/baseyu/review_challenges.mjs` once `data/baseyu/curriculum.js` is created.
+- [resources/baseyu/index.md](../resources/baseyu/index.md) — local (git-ignored) Baseyu references: Word List CSV and Markdown conversions of official PDFs (update via `python3 tools/baseyu/convert_pdfs.py`). Validate curriculum/grammar/tenses via `node tools/baseyu/validate_curriculum.mjs` and audit challenges via `node tools/baseyu/review_challenges.mjs --strict`.
 - Keep `.github/copilot-instructions.md`, `AGENTS.md`, and `ARCHITECTURE.md` in sync when changing architecture, globals, routes, or invariants.

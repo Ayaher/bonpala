@@ -75,12 +75,9 @@ node tools/baseyu/check_syntax.mjs --phrases             # calibrate against gra
 node tools/baseyu/check_syntax.mjs --texts               # calibrate against texts/*.md reference corpus
 node tools/baseyu/test_syntax.mjs                        # run unit, morphology, corpus, and CLI tests
 node tools/baseyu/test_words.mjs                         # validate data/baseyu/words.js and class coverage
+node tools/baseyu/validate_curriculum.mjs                # validate curriculum, grammar, tenses, syntax & lexicon
+node tools/baseyu/review_challenges.mjs --strict         # strict S1/S2 quality audit on chal-* exercises
 ```
-
-## TODO
-
-- Implement `tools/baseyu/validate_curriculum.mjs` once `data/baseyu/curriculum.js` is authored.
-- Implement `tools/baseyu/review_challenges.mjs` once Baseyu Challenge concepts exist.
 
 ## Re-running conversion
 

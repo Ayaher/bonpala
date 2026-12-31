@@ -1,4 +1,4 @@
-/* Baseyu language pack registration (initial release: Dictionary & Word classes). */
+/* Baseyu language pack registration. */
 (function () {
   "use strict";
 
@@ -170,12 +170,12 @@
   window.AppLanguages.register({
     id: "baseyu",
     name: "Baseyu",
-    tagline: "Baseyu dictionary & reader",
-    summary: "Dictionary · Reader",
-    defaultRoute: "#/dictionary",
+    tagline: "Baseyu practice",
+    summary: "Course · Grammar · Dictionary · Reader",
+    defaultRoute: "#/",
     capabilities: {
-      home: false,
-      grammar: false,
+      home: true,
+      grammar: true,
       dictionary: true,
       reader: true,
       syntaxCheck: true
@@ -212,9 +212,9 @@
     },
     data: {
       words: window.BASEYU_WORDS || null,
-      curriculum: null,
-      grammar: null,
-      tenses: null,
+      curriculum: window.BASEYU_CURRICULUM || null,
+      grammar: window.BASEYU_GRAMMAR || null,
+      tenses: window.BASEYU_TENSES || null,
       syntax: window.BaseyuSyntax || null
     }
   });

@@ -713,10 +713,91 @@ if (statusConcepts.length >= 4) {
 }
 sandbox.window.GlobasaStorage.reset();
 
+/* Baseyu full-pack render sweep: verifies zero marker leaks and pack-aware labels across every Baseyu screen. */
+{
+  const byStore = {};
+  const byLocalStorage = {
+    getItem: (key) => (key in byStore ? byStore[key] : null),
+    setItem: (key, value) => { byStore[key] = String(value); },
+    removeItem: (key) => { delete byStore[key]; }
+  };
+  const bySandbox = {
+    window: { localStorage: byLocalStorage },
+    document: { title: "", querySelectorAll: () => [] },
+    navigator: { platform: "Linux", userAgent: "Mozilla/5.0" },
+    localStorage: byLocalStorage,
+    console
+  };
+  const byCtx = vm.createContext(bySandbox);
+  for (const file of [
+    "data/baseyu/words.js",
+    "data/baseyu/curriculum.js",
+    "data/baseyu/grammar.js",
+    "data/baseyu/tenses.js",
+    "js/languages.js",
+    "js/normalize.js",
+    "js/diff.js",
+    "js/storage.js",
+    "js/themes.js",
+    "js/fonts.js",
+    "js/backgrounds.js",
+    "js/exercise-engine.js",
+    "js/review.js",
+    "js/word-lookup.js",
+    "js/text-reader.js",
+    "data/baseyu/syntax.js",
+    "js/word-classes.js",
+    "data/baseyu/pack.js",
+    "js/views.js"
+  ]) {
+    vm.runInContext(fs.readFileSync(file, "utf8"), byCtx, { filename: file });
+  }
+  const byC = bySandbox.window.BASEYU_CURRICULUM;
+  const byG = bySandbox.window.BASEYU_GRAMMAR;
+  const byViews = bySandbox.window.GlobasaViews;
+  const byEngine = bySandbox.window.GlobasaEngine;
+
+  check("baseyu/dashboard", byViews.dashboard({}));
+  check("baseyu/grammar", byViews.grammar());
+  check("baseyu/grammar/core", byViews.grammar("core"));
+  check("baseyu/grammar/tenses", byViews.grammar("tenses"));
+  for (const sec of byG.sections) check(`baseyu/grammar/${sec.id}`, byViews.grammar(sec.id));
+  check("baseyu/reference", byViews.reference());
+  for (const area of byC.areas) check(`baseyu/area/${area.id}`, byViews.areaPage(area.id));
+  for (const concept of byC.concepts) {
+    check(`baseyu/lesson/${concept.id}`, byViews.lesson(concept.id));
+    if (concept.area === "reading") {
+      const readHtml = byViews.reading(concept.id);
+      check(`baseyu/reading/${concept.id}`, readHtml);
+      if (!readHtml.includes("Hover or tap any Baseyu word for its definition.")) {
+        failures.push(`baseyu/reading/${concept.id}: missing Baseyu word-lookup hint`);
+      }
+    }
+    const item = byC.byId[concept.id];
+    concept.exercises.forEach((exercise, index) => {
+      const exHtml = byViews.exercise(concept.id, index, byEngine.createSession(item, index));
+      check(`baseyu/exercise/${exercise.id}`, exHtml);
+      if (exercise.type === "translate") {
+        const expectedDir = exercise.direction === "en-by" ? "English → Baseyu" : "Baseyu → English";
+        if (!exHtml.includes(expectedDir)) {
+          failures.push(`baseyu/exercise/${exercise.id}: missing direction label "${expectedDir}"`);
+        }
+      }
+      const session = byEngine.createSession(item, index);
+      const rendered = byEngine.instance(session, exercise);
+      session.response = rendered.type === "mcq" ? (rendered.correct + 1) % rendered.options.length : "definitely wrong";
+      session.feedback = byEngine.evaluate(rendered, session.response);
+      session.submitted = true;
+      session.results[rendered.id] = session.feedback.correct;
+      check(`baseyu/feedback/${exercise.id}`, byViews.exercise(concept.id, index, session));
+    });
+  }
+}
+
 if (failures.length) {
   console.error(`Render tests failed (${failures.length}):`);
   failures.slice(0, 25).forEach((line) => console.error("  " + line));
   process.exit(1);
 }
 
-console.log(`Render tests passed (${screens * 2 - readingScreens + 5 + curriculum.areas.length + grammarChapterIds.length} screens, ${curriculum.concepts.length} lessons, ${readingScreens} reading views, ${curriculum.areas.length} areas, ${grammarChapterIds.length} grammar chapters).`);
+console.log(`Render tests passed (${screens * 2 - readingScreens + 5 + curriculum.areas.length + grammarChapterIds.length} Globasa screens + full Baseyu pack sweep: ${curriculum.concepts.length} Globasa lessons, 53 Baseyu lessons).`);

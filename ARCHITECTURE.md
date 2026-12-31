@@ -162,7 +162,10 @@ js/app.js
 | `window.GlobasaSyntax` | `js/syntax.js` | Shared ES5 Globasa syntax & spelling validator (21 rules, line/col offsets, Rust-style snippets) for `#/reader` Check mode and Node tools |
 | `window.AppLanguages` | `js/languages.js` | Multi-language pack registry, active language, capabilities, and route/nav gating |
 | `window.BASEYU_WORDS` | `data/baseyu/words.js` | Generated Baseyu dictionary payload (11,276 entries) |
-| `window.BaseyuSyntax` | `data/baseyu/syntax.js` | Shared ES5 Baseyu syntax, phonotactics, and spelling validator (17 rules, line/col offsets, Rust-style snippets) for Baseyu CLI tools and future `#/reader` Check mode |
+| `window.BASEYU_CURRICULUM` | `data/baseyu/curriculum.js` | Authored Baseyu curriculum (7 areas, 53 concepts × 10 exercises = 530), `byId`, computed totals |
+| `window.BASEYU_GRAMMAR` | `data/baseyu/grammar.js` | Standalone Baseyu grammar chapters, core rules, and quick reference |
+| `window.BASEYU_TENSES` | `data/baseyu/tenses.js` | Standalone Baseyu verb-particle cards (14 cards), slot-order table, and traps |
+| `window.BaseyuSyntax` | `data/baseyu/syntax.js` | Shared ES5 Baseyu syntax, phonotactics, and spelling validator (17 rules, line/col offsets, Rust-style snippets) for Baseyu CLI tools and `#/reader` Check mode |
 | `window.GlobasaWordClasses` | `js/word-classes.js` | Pack-aware dictionary word-class metadata, guide helpers, and custom `#class-tooltip` controller |
 
 Avoid adding more globals unless necessary. A new module can attach one namespaced object, like the existing modules do.
@@ -203,8 +206,11 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [js/languages.js](./js/languages.js) | Multi-language pack registry (`window.AppLanguages`), capabilities, route/nav gating | Yes, with `tools/test_languages.mjs` updated |
 | [data/globasa/pack.js](./data/globasa/pack.js) | Globasa language pack manifest and attribution | Yes |
 | [data/baseyu/words.js](./data/baseyu/words.js) | Generated Baseyu dictionary (11,276 entries) | **No** — regenerate via `tools/baseyu/build_words.py` |
+| [data/baseyu/curriculum.js](./data/baseyu/curriculum.js) | Authored Baseyu curriculum (7 areas, 53 concepts × 10 exercises = 530) | **Yes** — source of truth |
+| [data/baseyu/grammar.js](./data/baseyu/grammar.js) | Standalone Baseyu grammar chapters, core rules, and quick reference | **Yes** |
+| [data/baseyu/tenses.js](./data/baseyu/tenses.js) | Standalone Baseyu verb-particle reference cards, tables, and traps | **Yes** |
 | [data/baseyu/syntax.js](./data/baseyu/syntax.js) | Shared ES5 Baseyu syntax, phonotactics, and spelling validator (17 rules) | Yes, with `tools/baseyu/test_syntax.mjs` updated |
-| [data/baseyu/pack.js](./data/baseyu/pack.js) | Baseyu language pack manifest, attribution, and word-class definitions | Yes, with `tools/baseyu/test_words.mjs` updated |
+| [data/baseyu/pack.js](./data/baseyu/pack.js) | Baseyu language pack manifest, attribution, capabilities, and word-class definitions | Yes, with `tools/baseyu/test_words.mjs` updated |
 | [tools/globasa/build_words.py](./tools/globasa/build_words.py) | Globasa CSV → `data/globasa/words.js` | Yes |
 | [tools/globasa/validate_curriculum.mjs](./tools/globasa/validate_curriculum.mjs) | Globasa content/schema validator | Yes |
 | [tools/globasa/check_lexicon.mjs](./tools/globasa/check_lexicon.mjs) | Token-level Globasa lexicon/derivation check for Challenge content | Yes |
@@ -224,8 +230,8 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [tools/baseyu/check_lexicon.mjs](./tools/baseyu/check_lexicon.mjs) | Token-level Baseyu lexicon, derivation, compound, and corpus checker CLI | Yes |
 | [tools/baseyu/check_syntax.mjs](./tools/baseyu/check_syntax.mjs) | Standalone CLI for validating Baseyu sentences, files, and corpora (17 rules, Rust-style snippets) | Yes |
 | [tools/baseyu/test_syntax.mjs](./tools/baseyu/test_syntax.mjs) | Baseyu syntax rule unit tests, morphology/POS inference, corpus calibration, 17-rule baseline passage, UI helper, and CLI smoke tests | Yes |
-
-> **TODO (Baseyu curriculum tools):** `tools/baseyu/validate_curriculum.mjs` and `tools/baseyu/review_challenges.mjs` are intentionally not implemented yet — add them once `data/baseyu/curriculum.js` is authored.
+| [tools/baseyu/validate_curriculum.mjs](./tools/baseyu/validate_curriculum.mjs) | Baseyu curriculum, grammar, tenses, reading-story, syntax, and lexicon validator | Yes |
+| [tools/baseyu/review_challenges.mjs](./tools/baseyu/review_challenges.mjs) | Baseyu exercise audit and quality triage CLI (S1/S2/S3 checks, option balance, syntax, lexicon) | Yes |
 | [tools/test_languages.mjs](./tools/test_languages.mjs) | Multi-language registry, v1→v2 migration, view switching, and standalone Baseyu extraction tests | Yes |
 | [tools/test_normalize.mjs](./tools/test_normalize.mjs) | Normalization tests | Yes |
 | [tools/test_review.mjs](./tools/test_review.mjs) | Scheduler tests | Yes |

@@ -1537,8 +1537,17 @@ h3 {
   --area-accent: var(--rose);
 }
 
-.area-tenses {
+.area-tenses,
+.area-verbs {
   --area-accent: #2e6f9e;
+}
+
+.area-clauses {
+  --area-accent: var(--gold);
+}
+
+.area-affixes {
+  --area-accent: var(--indigo);
 }
 
 .area-foundations {
@@ -1557,7 +1566,8 @@ h3 {
   --area-accent: #a35a2a;
 }
 
-[data-color-scheme="dark"] .area-tenses {
+[data-color-scheme="dark"] .area-tenses,
+[data-color-scheme="dark"] .area-verbs {
   --area-accent: #7cb6dd;
 }
 
