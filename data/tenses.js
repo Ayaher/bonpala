@@ -32,12 +32,24 @@ window.GLOBASA_TENSES = {
           "detail": "The dictionary verb form is the default present. Adding `nun` makes the present viewpoint explicit, especially when contrasting with another time.",
           "examples": [
             [
-              "Mi (nun) doxo gazeta.",
-              "I read the newspaper. / I am reading the newspaper."
+              "Mi yam pingo.",
+              "I eat an apple. / I am eating an apple."
             ],
             [
               "Te (nun) yam pingo.",
               "He or she eats the apple. / He or she is eating the apple."
+            ],
+            [
+              "Mi (nun) doxo gazeta.",
+              "I read the newspaper. / I am reading the newspaper."
+            ],
+            [
+              "Imi glu kafe in kokikamer fe soba.",
+              "We drink coffee in the kitchen in the morning."
+            ],
+            [
+              "Misu doste nun ergo in kitabudom, mas te pimpan xwexi in baytu.",
+              "My friend is working in the library now, but he often studies at home."
             ]
           ],
           "watch": "Do not add a present-tense ending. `Nun` is optional when the context is already clear."
@@ -57,6 +69,18 @@ window.GLOBASA_TENSES = {
             [
               "Imi dudanse fe soba.",
               "We dance in the morning. (habitually)"
+            ],
+            [
+              "Te duglu kafe moydin.",
+              "She drinks coffee every day."
+            ],
+            [
+              "Misu sodar dudoxo gazeta fe soba in baytu.",
+              "My sibling regularly reads the newspaper in the morning at home."
+            ],
+            [
+              "Imi dusuki na dulala tongo koski to sengi imi hox xafe ergo.",
+              "We like to sing together because it makes us happy after work."
             ]
           ],
           "watch": "`du-` is a prefix, not a separate word: `duyam`, not `du yam`. As a noun, a `du-` word forms a gerund: `dudanse` = (the act of) dancing."
@@ -70,12 +94,24 @@ window.GLOBASA_TENSES = {
           "detail": "Place `le` before the verb. The verb itself stays in dictionary form, and `le` is the same for every person.",
           "examples": [
             [
+              "Te le fini ergo.",
+              "He or she finished work."
+            ],
+            [
               "Mi le doxo gazeta.",
               "I read the newspaper."
             ],
             [
-              "Te le fini ergo.",
-              "He or she finished work."
+              "Imi le idi cel parke jaledin.",
+              "We went to the park yesterday."
+            ],
+            [
+              "Misu doste le koki supa tas famil fe axam.",
+              "My friend cooked soup for the family in the evening."
+            ],
+            [
+              "Mi le no kari den kitabu koski mi le uje doxo to in kitabudom.",
+              "I did not buy that book because I had already read it in the library."
             ]
           ],
           "watch": "The past marker comes before negation: `Mi le no yam`, not `Mi no le yam`."
@@ -95,6 +131,18 @@ window.GLOBASA_TENSES = {
             [
               "Imi le dudanse fe soba.",
               "We used to dance in the morning."
+            ],
+            [
+              "Te le duogar in lil xaher.",
+              "She used to live in a small city."
+            ],
+            [
+              "Misu patre le duergo in neo restoran lefe multi nyan.",
+              "My father used to work in the new restaurant many years ago."
+            ],
+            [
+              "Imi le dusuki na duanda in parke denwatu hu imi le sen juni.",
+              "We used to like to walk in the park when we were young."
             ]
           ],
           "watch": "Keep the order: tense first, then the prefixed verb. `Le dudoxo`, not `du le doxo`."
@@ -114,6 +162,18 @@ window.GLOBASA_TENSES = {
             [
               "Te xa ata jaxadin.",
               "He or she will come tomorrow."
+            ],
+            [
+              "Imi xa idi cel baytu fe axam.",
+              "We will go home in the evening."
+            ],
+            [
+              "Misu doste xa gibe neo kalamu tas mi fe lunadin.",
+              "My friend will give a new pen to me on Monday."
+            ],
+            [
+              "Eger barix no okur jaxadin, imi xa yuxi in day parke ton nini.",
+              "If it does not rain tomorrow, we will play in the big park with the children."
             ]
           ],
           "watch": "`Xa` is a particle before the verb, not a suffix. Time words such as `jaxadin` can appear in the same sentence."
@@ -133,6 +193,18 @@ window.GLOBASA_TENSES = {
             [
               "Imi xa dudanse fe soba.",
               "We will dance in the morning regularly."
+            ],
+            [
+              "Te xa duxwexi Globasa moydin.",
+              "She will study Globasa regularly every day."
+            ],
+            [
+              "Mi xa duglu cay fe soba xafe ki mi awidi cel neo xaher.",
+              "I will regularly drink tea in the morning after I move to the new city."
+            ],
+            [
+              "Misu famil xa duogar in hin day baytu koski imi lubi hin loka.",
+              "My family will keep living in this big house because we love this place."
             ]
           ],
           "watch": "For one future event, use plain `xa`: `Mi xa doxo gazeta`. Add `du-` only for habit or duration."
@@ -153,12 +225,24 @@ window.GLOBASA_TENSES = {
           "detail": "`Jale` is the immediate-past marker. It is more precise than plain `le` when the action happened moments ago.",
           "examples": [
             [
+              "Te jale ata.",
+              "He or she just arrived."
+            ],
+            [
               "Mi jale fini ergo.",
               "I just finished work."
             ],
             [
-              "Te jale ata.",
-              "He or she just arrived."
+              "Imi jale glu bardi sui.",
+              "We just drank cold water."
+            ],
+            [
+              "Misu doste jale eskri mesaje tas mi.",
+              "My friend just wrote a message to me."
+            ],
+            [
+              "Bebe jale xorsomno in somnokamer, mas bwaw jale xoru na yuxi.",
+              "The baby just fell asleep in the bedroom, but the dog just started to play."
             ]
           ],
           "watch": "Write `jale` as one word. It is not `ja le`."
@@ -172,12 +256,24 @@ window.GLOBASA_TENSES = {
           "detail": "`Jaxa` is the immediate-future marker. It signals that the action is on the edge of happening now.",
           "examples": [
             [
+              "Te jaxa ata.",
+              "He or she is about to arrive."
+            ],
+            [
               "Mi jaxa fini ergo.",
               "I am about to finish work."
             ],
             [
-              "Te jaxa ata.",
-              "He or she is about to arrive."
+              "Imi jaxa koki risi ji supa.",
+              "We are about to cook rice and soup."
+            ],
+            [
+              "Misu sodar jaxa awidi cel eskol fe hin momento.",
+              "My sibling is about to leave for school right now."
+            ],
+            [
+              "Tren jaxa preata, mas misu doste haji no sen in hin loka.",
+              "The train is about to arrive, but my friend is still not here."
             ]
           ],
           "watch": "`Jaxa` is not a general future. For a later event, use `xa`."
@@ -198,12 +294,24 @@ window.GLOBASA_TENSES = {
           "detail": "The second `nun` marks progressive aspect. The first is optional and may be omitted when the present is already clear.",
           "examples": [
             [
+              "Imi nun danse.",
+              "We are dancing."
+            ],
+            [
               "Mi nun doxo gazeta.",
               "I am reading the newspaper."
             ],
             [
-              "Imi nun danse.",
-              "We are dancing."
+              "Te nun koki yam in kokikamer.",
+              "She is cooking a meal in the kitchen."
+            ],
+            [
+              "Nini nun yuxi ton lil bwaw in parke.",
+              "The children are playing with the small dog in the park."
+            ],
+            [
+              "Mi nun nun eskri mesaje tas misu alimyen durki misu sodar lala.",
+              "I am writing a message to my teacher right now while my sibling sings."
             ]
           ],
           "watch": "The dictionary form can also translate \"I am reading\"; the explicit progressive stresses that the action is ongoing."
@@ -223,6 +331,18 @@ window.GLOBASA_TENSES = {
             [
               "Te nun le yam pingo.",
               "He or she has eaten the apple."
+            ],
+            [
+              "Imi nun le kari neo mobil.",
+              "We have bought a new car."
+            ],
+            [
+              "Misu doste nun le doxo hin lungo kitabu.",
+              "My friend has read this long book."
+            ],
+            [
+              "Mi nun le xuli janela in somnokamer, mas dwer haji no klosi.",
+              "I have fixed the window in the bedroom, but the door still does not close."
             ]
           ],
           "watch": "Do not reverse the markers. `Nun le` = have done; `le nun` = was doing."
@@ -236,12 +356,24 @@ window.GLOBASA_TENSES = {
           "detail": "Past viewpoint plus progressive aspect. It commonly sets the background for another past event.",
           "examples": [
             [
+              "Imi le nun danse.",
+              "We were dancing."
+            ],
+            [
               "Mi le nun doxo gazeta.",
               "I was reading the newspaper."
             ],
             [
-              "Imi le nun danse.",
-              "We were dancing."
+              "Te le nun somno fe midinuru.",
+              "She was sleeping at noon."
+            ],
+            [
+              "Misu patre le nun koki supa in kokikamer.",
+              "My father was cooking soup in the kitchen."
+            ],
+            [
+              "Mi le nun eskri poema denwatu hu misu doste le preata cel baytu.",
+              "I was writing a poem when my friend arrived at the house."
             ]
           ],
           "watch": "`Le nun` is one verb phrase, not two separate actions. The order carries the progressive meaning."
@@ -261,6 +393,18 @@ window.GLOBASA_TENSES = {
             [
               "Te le le yam pingo.",
               "He or she had eaten the apple."
+            ],
+            [
+              "Imi le le awidi lefe barix.",
+              "We had left before the rain."
+            ],
+            [
+              "Misu sodar le le klosi janela lefe ki te le xorsomno.",
+              "My sibling had closed the window before she fell asleep."
+            ],
+            [
+              "Denwatu hu mi le preata cel restoran, misu doste le le fini yam.",
+              "When I arrived at the restaurant, my friend had already finished eating."
             ]
           ],
           "watch": "`Le le` is not a typo. The first `le` is the viewpoint; the second marks completion."
@@ -274,12 +418,24 @@ window.GLOBASA_TENSES = {
           "detail": "Future viewpoint plus progressive aspect. Use it for an ongoing action seen from the future.",
           "examples": [
             [
+              "Imi xa nun danse.",
+              "We will be dancing."
+            ],
+            [
               "Mi xa nun doxo gazeta.",
               "I will be reading the newspaper."
             ],
             [
-              "Imi xa nun danse.",
-              "We will be dancing."
+              "Te xa nun ergo fe soba jaxadin.",
+              "She will be working tomorrow morning."
+            ],
+            [
+              "Misu doste xa nun xwexi Globasa in kitabudom fe axam.",
+              "My friend will be studying Globasa in the library in the evening."
+            ],
+            [
+              "Denwatu hu yu ruata cel baytu, imi xa nun yam supa ji roti.",
+              "When you return home, we will be eating soup and bread."
             ]
           ],
           "watch": "`Xa nun` is \"will be doing\"; `xa le` is \"will have done\"."
@@ -299,6 +455,18 @@ window.GLOBASA_TENSES = {
             [
               "Te xa le yam pingo.",
               "He or she will have eaten the apple."
+            ],
+            [
+              "Imi xa le doxo hin kitabu jaxadin.",
+              "We will have read this book by tomorrow."
+            ],
+            [
+              "Misu alimyen xa le eskri neo darsu lefe lunadin.",
+              "My teacher will have written the new lesson before Monday."
+            ],
+            [
+              "Denwatu hu yu preata cel xaher, mi xa le kari moy xey fe yam.",
+              "When you arrive in the city, I will have bought everything for the meal."
             ]
           ],
           "watch": "Do not use `xa le` for a simple future. `Mi xa fini` = I will finish; `Mi xa le fini` = I will have finished."
@@ -312,12 +480,24 @@ window.GLOBASA_TENSES = {
           "detail": "Past viewpoint plus prospective aspect: from a past moment, the action was going to happen. It does not guarantee that it happened.",
           "examples": [
             [
+              "Te le xa ata.",
+              "He or she was going to come."
+            ],
+            [
               "Mi le xa fini ergo.",
               "I was going to finish work."
             ],
             [
-              "Te le xa ata.",
-              "He or she was going to come."
+              "Imi le xa idi cel parke jaledin.",
+              "We were going to go to the park yesterday."
+            ],
+            [
+              "Mi le xa kari neo kamisa, mas to le sen godomo kimapul.",
+              "I was going to buy a new shirt, but it was too expensive."
+            ],
+            [
+              "Misu doste le xa koki risi tas imi, mas te le wanji na kari risi.",
+              "My friend was going to cook rice for us, but she forgot to buy rice."
             ]
           ],
           "watch": "`Le xa` is about a plan from the past. If the action actually happened, use a past tense instead."
@@ -404,57 +584,57 @@ window.GLOBASA_TENSES = {
       [
         "Future event",
         "`xa`",
-        "`Mi xa doxo kitabu`."
+        "`Mi xa doxo kitabu.`"
       ],
       [
         "Future habit",
         "`xa du-`",
-        "`Mi xa dudoxo gazeta`."
+        "`Mi xa dudoxo gazeta.`"
       ],
       [
         "Just happened",
         "`jale`",
-        "`Mi jale fini ergo`."
+        "`Mi jale fini ergo.`"
       ],
       [
         "About to happen",
         "`jaxa`",
-        "`Mi jaxa fini ergo`."
+        "`Mi jaxa fini ergo.`"
       ],
       [
         "Explicitly happening now",
         "`(nun) nun`",
-        "`Mi nun doxo gazeta`."
+        "`Mi nun doxo gazeta.`"
       ],
       [
         "Have or has done",
         "`nun le`",
-        "`Mi nun le fini ergo`."
+        "`Mi nun le fini ergo.`"
       ],
       [
         "Was doing",
         "`le nun`",
-        "`Mi le nun doxo gazeta`."
+        "`Mi le nun doxo gazeta.`"
       ],
       [
         "Had done",
         "`le le`",
-        "`Mi le le fini ergo`."
+        "`Mi le le fini ergo.`"
       ],
       [
         "Will be doing",
         "`xa nun`",
-        "`Mi xa nun doxo gazeta`."
+        "`Mi xa nun doxo gazeta.`"
       ],
       [
         "Will have done",
         "`xa le`",
-        "`Mi xa le fini ergo`."
+        "`Mi xa le fini ergo.`"
       ],
       [
         "Was going to do",
         "`le xa`",
-        "`Mi le xa fini ergo`."
+        "`Mi le xa fini ergo.`"
       ]
     ]
   },

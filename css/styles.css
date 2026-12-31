@@ -4989,8 +4989,10 @@ body.has-exercise-kb .footer {
 
 .grammar-examples {
   display: grid;
-  gap: 6px;
-  margin-top: 9px;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
 }
 
 .grammar-example {
@@ -5064,13 +5066,13 @@ body.has-exercise-kb .footer {
   color: var(--ink);
 }
 
-.grammar-table code {
+.grammar-section .grammar-table code {
   font-family: var(--serif);
   font-style: italic;
-  font-size: 12.5px;
-  background: var(--bg-elevated);
-  padding: 1px 4px;
-  border-radius: 4px;
+  font-size: 1em;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
 }
 
 .grammar-table-note {

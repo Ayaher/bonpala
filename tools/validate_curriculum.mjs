@@ -429,7 +429,13 @@ else {
   if (G.coreRules.length < 5) fail("grammar summary: needs at least five core rules");
   for (const rule of G.coreRules) {
     if (!rule.title || !rule.text) fail("grammar summary: core rule missing title/text");
-    if (!Array.isArray(rule.example) || rule.example.length !== 2) fail(`grammar summary core rule "${rule.title}": example must be a pair`);
+    if (rule.example) fail(`grammar summary core rule "${rule.title}": use examples array instead of singular example`);
+    if (!Array.isArray(rule.examples) || rule.examples.length !== 5) fail(`grammar summary core rule "${rule.title}": must have exactly 5 examples`);
+    for (const example of rule.examples || []) {
+      if (!Array.isArray(example) || example.length !== 2 || typeof example[0] !== "string" || typeof example[1] !== "string") {
+        fail(`grammar summary core rule "${rule.title}": example must be a string pair`);
+      }
+    }
   }
   const sectionIds = new Set();
   for (const section of G.sections) {
@@ -441,8 +447,11 @@ else {
     if (!Array.isArray(section.rules) || !Array.isArray(section.tables)) fail(`grammar summary ${section.id}: rules/tables must be arrays`);
     for (const rule of section.rules || []) {
       if (!rule.title || !rule.text) fail(`grammar summary ${section.id}: rule missing title/text`);
+      if (!Array.isArray(rule.examples) || rule.examples.length !== 5) fail(`grammar summary ${section.id}: rule "${rule.title}" must have exactly 5 examples`);
       for (const example of rule.examples || []) {
-        if (!Array.isArray(example) || example.length !== 2) fail(`grammar summary ${section.id}: example must be a pair`);
+        if (!Array.isArray(example) || example.length !== 2 || typeof example[0] !== "string" || typeof example[1] !== "string") {
+          fail(`grammar summary ${section.id}: example must be a string pair`);
+        }
       }
     }
     for (const table of section.tables || []) {
@@ -480,9 +489,11 @@ else {
       for (const field of ["name", "marker", "formula", "summary", "detail", "watch"]) {
         if (!card[field] || typeof card[field] !== "string") fail(`tense reference ${card.id}: missing ${field}`);
       }
-      if (!Array.isArray(card.examples) || card.examples.length < 2) fail(`tense reference ${card.id}: needs at least two examples`);
+      if (!Array.isArray(card.examples) || card.examples.length !== 5) fail(`tense reference ${card.id}: must have exactly 5 examples`);
       for (const example of card.examples || []) {
-        if (!Array.isArray(example) || example.length !== 2) fail(`tense reference ${card.id}: example must be a pair`);
+        if (!Array.isArray(example) || example.length !== 2 || typeof example[0] !== "string" || typeof example[1] !== "string") {
+          fail(`tense reference ${card.id}: example must be a string pair`);
+        }
       }
       if (card.practice) fail(`tense reference ${card.id}: practice links must not be present`);
     }

@@ -479,7 +479,7 @@ window.GLOBASA_GRAMMAR = {
   subtitle: "...",
   intro: "...",
   coreRules: [
-    { title: "...", text: "...", example: ["Globasa example.", "English."] }
+    { title: "...", text: "...", examples: [["Globasa example.", "English."]] }
   ],
   sections: [
     {

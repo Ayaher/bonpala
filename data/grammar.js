@@ -8,81 +8,261 @@ window.GLOBASA_GRAMMAR = {
     {
       "title": "Words never change form",
       "text": "Globasa has no articles, no plural suffix, and no verb conjugation. One form covers singular and plural, present and habitual, and every subject.",
-      "example": [
-        "Bwaw sen lil. Mi hare dua bwaw.",
-        "The dog is small. I have two dogs."
+      "examples": [
+        [
+          "Bwaw sen lil.",
+          "The dog is small."
+        ],
+        [
+          "Mi hare dua bwaw.",
+          "I have two dogs."
+        ],
+        [
+          "Te yam pingo, ji imi yam pingo.",
+          "She eats an apple, and we eat apples."
+        ],
+        [
+          "Multi nini le idi cel eskol fe soba.",
+          "Many children went to school in the morning."
+        ],
+        [
+          "Misu doste doxo kitabu moydin, mas mi xa doxo gazeta fe axam.",
+          "My friend reads books every day, but I will read the newspaper in the evening."
+        ]
       ]
     },
     {
       "title": "Default order is SVO",
       "text": "Subject → Verb → Object. The object follows the verb with no preposition. Use `el` only for the marked S-O-V and O-S-V orders.",
-      "example": [
-        "Patre mwa matre.",
-        "The father kisses the mother."
+      "examples": [
+        [
+          "Patre mwa matre.",
+          "The father kisses the mother."
+        ],
+        [
+          "Mi yam pingo.",
+          "I eat an apple."
+        ],
+        [
+          "Bwaw le bujo lil myaw.",
+          "The dog caught the small cat."
+        ],
+        [
+          "Misu doste xa kari neo kitabu fe kitabudukan.",
+          "My friend will buy a new book at the bookstore."
+        ],
+        [
+          "Te le gibe day kitabu tas misu sodar koski te lubi na doxo.",
+          "She gave a big book to my sibling because he loves to read."
+        ]
       ]
     },
     {
       "title": "Adjectives before nouns",
       "text": "Adjectives precede the noun they modify. Complex adjective phrases follow the noun. Adverbs normally precede the verb, or follow the verb and any objects.",
-      "example": [
-        "Meli kamisa sen per lil kursi.",
-        "The beautiful shirt is on the small chair."
+      "examples": [
+        [
+          "Lil kursi",
+          "A small chair"
+        ],
+        [
+          "Meli kamisa sen neo.",
+          "The beautiful shirt is new."
+        ],
+        [
+          "Meli kamisa sen per lil kursi.",
+          "The beautiful shirt is on the small chair."
+        ],
+        [
+          "Uma pawbu velosi, mas bebe somno bon.",
+          "The horse runs fast, but the baby sleeps well."
+        ],
+        [
+          "Mi le doxo lama kitabu eskrido fal misu alimyen fe axam.",
+          "I read an old book written by my teacher in the evening."
+        ]
       ]
     },
     {
       "title": "`sen` links non-verbal predicates",
       "text": "Use the copula `sen` before a noun phrase, adjective phrase, prepositional phrase, or clause. Without a lexical verb, the predicate needs `sen`.",
-      "example": [
-        "Uma sen perfetomo syahe.",
-        "The horse is perfectly black."
+      "examples": [
+        [
+          "Mi sen hox.",
+          "I am happy."
+        ],
+        [
+          "Myaw sen in sanduku.",
+          "The cat is in the box."
+        ],
+        [
+          "Uma sen perfetomo syahe.",
+          "The horse is perfectly black."
+        ],
+        [
+          "Misu patre sen bon medisyen in day xaher.",
+          "My father is a good doctor in the big city."
+        ],
+        [
+          "Yusu problema sen ki yu no xwexi kufimo lefe eksame.",
+          "Your problem is that you do not study enough before the exam."
+        ]
       ]
     },
     {
       "title": "Tense comes before negation",
       "text": "The verb phrase opens with tense/mood markers (`nun, le, xa, ger, am, na`). Negation `no` follows the tense marker and precedes the verb and its adverbs.",
-      "example": [
-        "Mi le no yam pingo.",
-        "I did not eat the apple."
+      "examples": [
+        [
+          "Mi no yam.",
+          "I do not eat."
+        ],
+        [
+          "Mi le no yam pingo.",
+          "I did not eat the apple."
+        ],
+        [
+          "Te xa no idi cel eskol jaxadin.",
+          "She will not go to school tomorrow."
+        ],
+        [
+          "Imi le no velosi fini ergo fe axam.",
+          "We did not finish work quickly in the evening."
+        ],
+        [
+          "Mi ger no kari den mobil eger mi no haja to cel misu ergo.",
+          "I would not buy that car if I did not need it for my work."
+        ]
       ]
     },
     {
       "title": "Relative clauses recycle the gap",
       "text": "Use `hu` to introduce a relative clause. The resumptive `da` is obligatory when the antecedent is the subject or object inside the clause; `dasu` marks possession.",
-      "example": [
-        "Te sen femixu hu da lubi mi.",
-        "She is the woman who loves me."
+      "examples": [
+        [
+          "Femixu hu da lubi mi",
+          "The woman who loves me"
+        ],
+        [
+          "Te sen femixu hu da lubi mi.",
+          "She is the woman who loves me."
+        ],
+        [
+          "Kitabu hu mi le kari da sen neo.",
+          "The book that I bought is new."
+        ],
+        [
+          "Te sen manixu hu dasu sodar kone misu alimyen.",
+          "He is the man whose brother knows my teacher."
+        ],
+        [
+          "Kitabudom hu mi le doxo denloka jaledin sen klosido fe nundin.",
+          "The library where I read yesterday is closed today."
+        ]
       ]
     },
     {
       "title": "Correlatives are stem + suffix",
       "text": "The eight stems (`ke, hin, den, ban, moy, nil, alo, sama`) combine with suffixes such as `-to, -te, -loka, -watu`, and `-maner`. Determiners must be followed by a noun or pronoun.",
-      "example": [
-        "Moy nini doxo, ji moyte sen hox.",
-        "Every child reads, and everyone is happy."
+      "examples": [
+        [
+          "Kete ata?",
+          "Who is coming?"
+        ],
+        [
+          "Moyte sen hox.",
+          "Everyone is happy."
+        ],
+        [
+          "Moy nini doxo, ji moyte sen hox.",
+          "Every child reads, and everyone is happy."
+        ],
+        [
+          "Te nilwatu idi cel denloka koski to sen daymo bardi.",
+          "She never goes there because it is very cold."
+        ],
+        [
+          "Mi jixi ku keseba yu le no ata denwatu hu imi le yuxi in parke.",
+          "I know why you did not come when we were playing in the park."
+        ]
       ]
     },
     {
       "title": "Transitivity controls the object pattern",
       "text": "Transitive verbs take a direct object; intransitive verbs use prepositions for destination or location; ambitransitive verbs can do both. Learn each verb's class with the word.",
-      "example": [
-        "Mi bujo myaw. Mi idi cel eskol.",
-        "I catch the cat. I go to school."
+      "examples": [
+        [
+          "Mi bujo myaw.",
+          "I catch the cat."
+        ],
+        [
+          "Mi idi cel eskol.",
+          "I go to school."
+        ],
+        [
+          "Dwer le buka(cu).",
+          "The door opened."
+        ],
+        [
+          "Te le gibe kitabu tas misu doste in kitabudom.",
+          "She gave a book to my friend in the library."
+        ],
+        [
+          "Femnini le buka janela fe soba, mas dwer le klosicu kos day hawa.",
+          "The girl opened the window in the morning, but the door closed because of the strong wind."
+        ]
       ]
     },
     {
       "title": "Pronouns take `-su`; `se` is reflexive",
       "text": "Add `-su` to a pronoun for a possessive adjective. Add `te/to` for a possessive pronoun. `Se` refers back to the subject.",
-      "example": [
-        "Mi oko se in ayna. Misu kitabu sen neo.",
-        "I see myself in the mirror. My book is new."
+      "examples": [
+        [
+          "Misu kitabu sen neo.",
+          "My book is new."
+        ],
+        [
+          "Mi oko se in ayna.",
+          "I see myself in the mirror."
+        ],
+        [
+          "Yusu baytu sen day, mas misu to sen lil.",
+          "Your house is big, but mine is small."
+        ],
+        [
+          "Te le gibe sesu kalamu tas misu sodar fe darsukamer.",
+          "She gave her own pen to my sibling in the classroom."
+        ],
+        [
+          "Nini le xuli sesu yuxitul koski etesu patre le no hare watu na sahay ete.",
+          "The children fixed their own toys because their father did not have time to help them."
+        ]
       ]
     },
     {
       "title": "Derivation is regular",
       "text": "Affixes are productive. `-gi` makes a causative/transitive verb, `-cu` marks change, `-ne` describes an active state, and `-do` an inactive state.",
-      "example": [
-        "Mi le hahagi nini.",
-        "I made the child laugh."
+      "examples": [
+        [
+          "Mi le hahagi nini.",
+          "I made the child laugh."
+        ],
+        [
+          "Dwer sen klosido.",
+          "The door is closed."
+        ],
+        [
+          "Sui le boylecu in kokikamer.",
+          "The water boiled in the kitchen."
+        ],
+        [
+          "Somnone nini le xorsomno per day kursi fe axam.",
+          "The sleeping child fell asleep on the big chair in the evening."
+        ],
+        [
+          "Alimyen le balagi dosteya in darsukamer xafe ki nini le xoraham neo lexi.",
+          "The teacher strengthened friendship in the classroom after the children understood the new words."
+        ]
       ]
     }
   ],
@@ -98,12 +278,24 @@ window.GLOBASA_GRAMMAR = {
           "text": "c = /tʃ/ as in chair; x = /ʃ/ as in shop; j = /dʒ/ as in jazz; g is always hard /g/; s is always voiceless /s/; h is /x/ (or a permissible [h]); r is a single tap/flap.",
           "examples": [
             [
-              "cay, cokolate, cudu",
-              "tea, chocolate, get"
+              "Cay, cokolate, cudu",
+              "Tea, chocolate, get"
             ],
             [
-              "xanti, xwexi, broxa",
-              "peace, learn, brush"
+              "Xanti, xwexi, broxa",
+              "Peace, learn, brush"
+            ],
+            [
+              "Juni, risi, hawa",
+              "Young, rice, air"
+            ],
+            [
+              "Mi glu cay ji yam cokolate.",
+              "I drink tea and eat chocolate."
+            ],
+            [
+              "Juni xwexiyen juioko globa harita fe axam koski te xwexi Globasa.",
+              "The young student studies the world map in the evening because she is learning Globasa."
             ]
           ]
         },
@@ -112,12 +304,24 @@ window.GLOBASA_GRAMMAR = {
           "text": "Every monosyllabic content word is stressed. In polysyllabic words: if the word ends in a consonant, stress the last vowel; if it ends in a vowel, stress the second-to-last vowel.",
           "examples": [
             [
-              "barix, kitabudom",
+              "Piu, harita",
+              "PI-u, ha-RI-ta"
+            ],
+            [
+              "Barix, kitabudom",
               "ba-RIX, ki-ta-bu-DOM"
             ],
             [
-              "piu, harita",
-              "PI-u, ha-RI-ta"
+              "Espanisa, pantalun",
+              "es-pa-NI-sa, pan-ta-LUN"
+            ],
+            [
+              "Misu doste idi cel kitabudom.",
+              "My friend goes to the library. (ki-ta-bu-DOM)"
+            ],
+            [
+              "Te xwexi Espanisa in day kitabudom durki barix okur ex baytu.",
+              "She studies Spanish in the big library while rain falls outside the house."
             ]
           ]
         },
@@ -126,8 +330,24 @@ window.GLOBASA_GRAMMAR = {
           "text": "Every written vowel is pronounced. Double vowels and consonants are held longer; w and y may be pronounced as unstressed u and i.",
           "examples": [
             [
+              "Poema, maux",
+              "Poem (po-E-ma), mouse (ma-UX)"
+            ],
+            [
               "Ewropa, pyano",
               "Europe, piano"
+            ],
+            [
+              "Beeskri, aselli",
+              "Be written, original (double vowel/consonant held longer)"
+            ],
+            [
+              "Maria sotigi pyano in day baytu.",
+              "Maria plays the piano in the big house."
+            ],
+            [
+              "Poema hu te le doxo da tem Ewropa sen aselli ji daymo meli.",
+              "The poem that she read about Europe is original and very beautiful."
             ]
           ]
         }
@@ -203,12 +423,24 @@ window.GLOBASA_GRAMMAR = {
           "text": "Many words can be either a noun or a verb without changing form. Context and the object decide the role. `Doxo` can mean 'reading' or 'read'; `lala` can mean 'song' or 'sing'.",
           "examples": [
             [
+              "Doxo sen bon.",
+              "Reading is good."
+            ],
+            [
               "Mi le doxo lungo kitabu.",
               "I read a long book."
             ],
             [
-              "Doxo sen bon.",
-              "Reading is good."
+              "Te suki na lala meli lala.",
+              "She likes to sing a beautiful song."
+            ],
+            [
+              "Imi le yam bon yam in neo restoran fe midinuru.",
+              "We ate a good meal in the new restaurant at noon."
+            ],
+            [
+              "Misu ergo sen nenasan, mas mi lubi na ergo ton misu doste.",
+              "My job is difficult, but I love to work with my friends."
             ]
           ]
         },
@@ -217,12 +449,24 @@ window.GLOBASA_GRAMMAR = {
           "text": "`Kitabu` means 'a book', 'the book', or 'the books'. Use `hin` or `den` to emphasize definiteness, `un` to emphasize one, and `plu` to emphasize several. `Fem-` and `man-` emphasize gender: `femnini` (girl), `mannini` (boy), `femgami` (wife), `mangami` (husband).",
           "examples": [
             [
+              "Femnini lala.",
+              "The girl sings."
+            ],
+            [
               "Mi hare un kitabu, no dua.",
               "I have one book, not two."
             ],
             [
-              "Femnini lala.",
-              "The girl sings."
+              "Hin plu pingo sen daymo meli.",
+              "These apples are very nice."
+            ],
+            [
+              "Mannini ji femnini yuxi ton bwaw in day parke.",
+              "The boy and the girl play with the dog in the big park."
+            ],
+            [
+              "Misu femgami le kari den plu flura koski ete sen daymo bon nasacu.",
+              "My wife bought those flowers because they smell very good."
             ]
           ]
         },
@@ -231,16 +475,24 @@ window.GLOBASA_GRAMMAR = {
           "text": "Adjectives precede nouns. Adverbs normally precede verbs, or follow the verb and any objects (or open the sentence followed by a comma). `-mo` turns an adjective/adverb into an adj/adv-modifying adverb (`daymo` = very), `-li` derives an adjective from a noun, and `-ya` derives an abstract noun.",
           "examples": [
             [
-              "daymo lama kitabu",
-              "a very old book"
+              "Englili cay",
+              "English tea"
+            ],
+            [
+              "Daymo lama kitabu",
+              "A very old book"
             ],
             [
               "Te danse bon.",
               "She dances well."
             ],
             [
-              "Englili cay",
-              "English tea"
+              "Velosi, bwaw glu bardi sui ex sanduku.",
+              "Quickly, the dog drinks the cold water outside the box."
+            ],
+            [
+              "Misu doste hare naturalimo syahe tofa ji te pala Franseli basa daymo bon.",
+              "My friend has naturally black hair and she speaks French very well."
             ]
           ]
         },
@@ -259,6 +511,14 @@ window.GLOBASA_GRAMMAR = {
             [
               "Hin baytu sen denmo day kom misu to.",
               "This house is as big as mine."
+            ],
+            [
+              "Misu sodar sen maxim juni te of misu patre su bete.",
+              "My sibling is the youngest of my father's children."
+            ],
+            [
+              "Folki mi max doxo, mi max jixi tem Globasa ji to sencu maxmo asan.",
+              "The more I read, the more I know about Globasa and it becomes easier."
             ]
           ]
         }
@@ -373,6 +633,18 @@ window.GLOBASA_GRAMMAR = {
             [
               "Mi no abil na danse.",
               "I cannot dance."
+            ],
+            [
+              "Yu ingay na xwexi moydin.",
+              "You should study every day."
+            ],
+            [
+              "Imi musi na preata cel eskol lefe satu oco.",
+              "We must arrive at school before eight o'clock."
+            ],
+            [
+              "Misu doste abil na sotigi gitara, mas te ingay na abyasa maxmo pimpan.",
+              "My friend can play the guitar, but he should practice more often."
             ]
           ]
         },
@@ -387,6 +659,18 @@ window.GLOBASA_GRAMMAR = {
             [
               "Te kwasisen pilodo.",
               "She seems tired."
+            ],
+            [
+              "Hin flura nasacu daymo meli.",
+              "This flower smells very nice."
+            ],
+            [
+              "Nini le sencu hox xafe ki te le oko sesu doste.",
+              "The child became happy after she saw her friend."
+            ],
+            [
+              "Musika orecu hazuni, mas to hisicu daymo bon tas mi fe axam.",
+              "The music sounds sad, but it feels very good to me in the evening."
             ]
           ]
         },
@@ -405,6 +689,14 @@ window.GLOBASA_GRAMMAR = {
             [
               "Dwer le buka(cu).",
               "The door opened."
+            ],
+            [
+              "Navikef le garaku(gi) lama navi in day bahari.",
+              "The captain sank the old ship in the big sea."
+            ],
+            [
+              "Te le kasiru janela durki nini le yuxi, mas imi le xuli to fe sama din.",
+              "She broke the window while the children were playing, but we fixed it on the same day."
             ]
           ]
         },
@@ -413,16 +705,24 @@ window.GLOBASA_GRAMMAR = {
           "text": "Echo-object verbs may repeat their own noun as an optional object: `Mi le somno lungo somno`. `-gi` makes a causative/transitive verb; `-cu` marks an intransitive change of state.",
           "examples": [
             [
-              "Mi le somno lungo somno.",
-              "I slept a long sleep."
+              "Dwer le bukacu.",
+              "The door opened."
             ],
             [
               "Mi fleygi hawanavi.",
               "I fly an aircraft."
             ],
             [
-              "Dwer le bukacu.",
-              "The door opened."
+              "Mi le somno lungo somno.",
+              "I slept a long sleep."
+            ],
+            [
+              "Mi xa sampogi bwaw in parke fe axam.",
+              "I will walk the dog in the park in the evening."
+            ],
+            [
+              "Payaco le hahagi moy nini, ji ete le haha daymo sotipul haha.",
+              "The clown made every child laugh, and they laughed a very loud laugh."
             ]
           ]
         }
@@ -439,22 +739,22 @@ window.GLOBASA_GRAMMAR = {
             [
               "Auxiliary",
               "auxiliary + (`na`) + verb",
-              "`Mi musi na ergo`."
+              "`Mi musi na ergo.`"
             ],
             [
               "Copula",
               "subject + copula + complement",
-              "`Uma sen syahe`."
+              "`Uma sen syahe.`"
             ],
             [
               "Transitive",
               "subject + verb + direct object",
-              "`Mi bujo myaw`."
+              "`Mi bujo myaw.`"
             ],
             [
               "Intransitive",
               "subject + verb (+ prepositional phrase)",
-              "`Mi idi cel eskol`."
+              "`Mi idi cel eskol.`"
             ],
             [
               "Ambitransitive",
@@ -464,7 +764,7 @@ window.GLOBASA_GRAMMAR = {
             [
               "Echo-object",
               "optional object repeats verb noun",
-              "`Mi le somno lungo somno`."
+              "`Mi le somno lungo somno.`"
             ]
           ]
         }
@@ -472,7 +772,7 @@ window.GLOBASA_GRAMMAR = {
     },
     {
       "id": "function",
-      "title": "Function words: conjunctions and prepositions",
+      "title": "Conjunctions and prepositions",
       "source": "Grammar pp. 30–35",
       "lead": "Function words do the grammatical work. Prepositions introduce phrases; conjunctions join words or clauses; particles mark tense, mood, possession, and emphasis; function adverbs mark negation, time, and focus.",
       "rules": [
@@ -485,8 +785,20 @@ window.GLOBASA_GRAMMAR = {
               "I like coffee and tea."
             ],
             [
+              "Kam yu vole kafe or cay?",
+              "Do you want coffee or tea?"
+            ],
+            [
               "Mi no vole kafe, mas mi vole cay.",
               "I don't want coffee, but I want tea."
+            ],
+            [
+              "Mi jixi ki te le no ata koski te sen bimar.",
+              "I know that she did not come because she is sick."
+            ],
+            [
+              "Eger yu xwexi moydin, yu xa aham ku keseba Globasa sen asan na xwexi.",
+              "If you study every day, you will understand why Globasa is easy to learn."
             ]
           ]
         },
@@ -495,12 +807,24 @@ window.GLOBASA_GRAMMAR = {
           "text": "Use `de` for possession by a noun (`Baytu de Maria`), the separate particle `su` after a noun (`Maria su baytu`), or the suffix `-su` on pronouns (`misu kitabu`).",
           "examples": [
             [
-              "Baytu de Maria sen day.",
-              "Mary's house is big."
+              "Misu kitabu sen neo.",
+              "My book is new."
             ],
             [
               "Maria su to sen day.",
               "Mary's is big."
+            ],
+            [
+              "Baytu de Maria sen day.",
+              "Mary's house is big."
+            ],
+            [
+              "To de misu doste sen per mesa in kokikamer.",
+              "My friend's is on the table in the kitchen."
+            ],
+            [
+              "Misu alimyen su mobil sen lama, mas mobil de tesu sodar sen daymo neo.",
+              "My teacher's car is old, but his sibling's car is very new."
             ]
           ]
         },
@@ -515,6 +839,18 @@ window.GLOBASA_GRAMMAR = {
             [
               "Mi haji ergo.",
               "I am still working."
+            ],
+            [
+              "Te no uje fini yam.",
+              "She has not finished eating yet."
+            ],
+            [
+              "Misu gami glu sol kafe hata fe axam.",
+              "My spouse drinks only coffee even in the evening."
+            ],
+            [
+              "He mi le nilwatu loga ki te le cori yusu pesa.",
+              "I myself never said that she stole your money."
             ]
           ]
         }
@@ -648,12 +984,24 @@ window.GLOBASA_GRAMMAR = {
           "text": "`Se` refers back to the subject for all persons: `Mi oko se`. `Ren` is the impersonal 'one/you' pronoun. `Da` is the relative pronoun used inside `hu` clauses.",
           "examples": [
             [
+              "Mi oko se.",
+              "I see myself."
+            ],
+            [
               "Mi oko se in ayna.",
               "I see myself in the mirror."
             ],
             [
               "Ren no abil na fale moy xey.",
               "One cannot do everything."
+            ],
+            [
+              "Nini le xuli sesu yuxitul in somnokamer.",
+              "The child fixed his own toy in the bedroom."
+            ],
+            [
+              "Te sen doste hu mi lubi da koski ren abil na xinloy te moywatu.",
+              "She is the friend whom I love because one can always trust her."
             ]
           ]
         },
@@ -662,12 +1010,24 @@ window.GLOBASA_GRAMMAR = {
           "text": "Add `-su` to a pronoun for a possessive adjective. Add `(e)te` or `(o)to` (matching whether the possessed noun is animate or inanimate) for the independent possessive pronoun. For nouns, use `su` as a separate word or `de` as a preposition.",
           "examples": [
             [
-              "Misu kitabu sen neo; yusu to sen lama.",
-              "My book is new; yours is old."
+              "Misu kitabu sen neo.",
+              "My book is new."
             ],
             [
               "Maria su baytu sen day.",
               "Mary's house is big."
+            ],
+            [
+              "Misu kitabu sen neo; yusu to sen lama.",
+              "My book is new; yours is old."
+            ],
+            [
+              "Misu myaw sen lil, mas etesu te sen daymo day.",
+              "My cat is small, but theirs is very big."
+            ],
+            [
+              "Imisu doste le gibe imisu kitabu tas uyu, ji uyusu to sen per mesa.",
+              "Our friend gave our books to you all, and yours are on the table."
             ]
           ]
         }
@@ -786,12 +1146,24 @@ window.GLOBASA_GRAMMAR = {
           "text": "Stems: `ke-` (which), `hin-` (this), `den-` (that), `ban-` (some), `moy-` (every), `nil-` (no), `alo-` (other), `sama-` (same). Rows add `-to` (thing), `-oto` (plural things), `-te` (animate), `-ete` (plural animate), `-su` (possession), `-pul` (kind), `-mo` (degree), `-kwanti` (amount), `-numer` (number), `-loka` (place), `-watu` (time), `-seba` (reason), `-maner` (manner).",
           "examples": [
             [
-              "keto, kete, keloka, kewatu",
-              "what, who, where, when"
+              "Keto, kete, keloka, kewatu",
+              "What, who, where, when"
             ],
             [
-              "moyto, moyte, moyloka, moywatu",
-              "everything, everyone, everywhere, always"
+              "Moyto, moyte, moyloka, moywatu",
+              "Everything, everyone, everywhere, always"
+            ],
+            [
+              "Nilto, nilte, nilloka, nilwatu",
+              "Nothing, nobody, nowhere, never"
+            ],
+            [
+              "Banete ata cel hinloka fe axam.",
+              "Some of them are coming here in the evening."
+            ],
+            [
+              "Mi le xerca moyloka, mas mi le no oko nilto in den kamer.",
+              "I searched everywhere, but I saw nothing in that room."
             ]
           ]
         },
@@ -806,6 +1178,18 @@ window.GLOBASA_GRAMMAR = {
             [
               "Moyte doxo.",
               "Everyone reads."
+            ],
+            [
+              "Hinto sen bon, mas dento sen bur.",
+              "This one is good, but that one is bad."
+            ],
+            [
+              "Yu le kari kenumer to in kitabudukan?",
+              "How many (of them) did you buy at the bookstore?"
+            ],
+            [
+              "Banete ergo velosi, mas aloete vole na fini ergo xafe midinuru.",
+              "Some work quickly, but others want to finish work after noon."
             ]
           ]
         },
@@ -814,12 +1198,24 @@ window.GLOBASA_GRAMMAR = {
           "text": "Use `kom` after `-pul, -mo, -kwanti`, and `-numer` forms: `denpul kom mi` (like me), `denmo day kom misu to` (as big as mine), `denkwanti risi kom yu` (as much rice as you).",
           "examples": [
             [
+              "Mi sen denpul kom yu.",
+              "I am like you."
+            ],
+            [
               "Hin baytu sen denmo day kom misu to.",
               "This house is as big as mine."
             ],
             [
               "Mi hare dennumer kitabu kom yu.",
               "I have as many books as you."
+            ],
+            [
+              "Te yam denkwanti risi kom misu sodar moydin.",
+              "She eats as much rice as my sibling every day."
+            ],
+            [
+              "Denpul kom misu patre, mi xa ergo daymo bon celki misu famil sen hox.",
+              "Like my father, I will work very well so that my family is happy."
             ]
           ]
         }
@@ -1003,12 +1399,24 @@ window.GLOBASA_GRAMMAR = {
           "text": "Teens combine `des` + digit: `des un` (11), `des dua` (12). Tens add `-des`: `duades` (20), `tigades` (30). Hundreds add `-cen`: `duacen` (200). Thousands use `kilo`: `dua kilo` (2,000). Larger powers are `mega` (million), `giga` (billion), and `tera` (trillion). Combine place values in order: `caredes sabe` = 47.",
           "examples": [
             [
-              "caredes sabe kitabu",
-              "forty-seven books"
+              "Des tiga pingo",
+              "Thirteen apples"
             ],
             [
-              "dua kilo duades sisa",
+              "Caredes sabe kitabu",
+              "Forty-seven books"
+            ],
+            [
+              "Dua kilo duades sisa",
               "2,026"
+            ],
+            [
+              "Hin xaher hare tigacen limades nini.",
+              "This city has three hundred fifty children."
+            ],
+            [
+              "In den kitabudom hay max kom dua kilo kitabu fe multi basa.",
+              "In that library there are more than two thousand books in many languages."
             ]
           ]
         },
@@ -1017,12 +1425,24 @@ window.GLOBASA_GRAMMAR = {
           "text": "Ordinals add `-yum`: `unyum` (first), `tigayum` (third), `desunyum` (eleventh). Fractions use the numerator plus `of-` + denominator: `un ofcare` = one fourth, `un ofdesun` = one eleventh. Use `fe` for the whole being measured.",
           "examples": [
             [
-              "limayum din",
-              "the fifth day"
+              "Limayum din",
+              "The fifth day"
             ],
             [
-              "un ofcare fe pingo",
-              "a quarter of an apple"
+              "Un ofcare fe pingo",
+              "A quarter of an apple"
+            ],
+            [
+              "Te ogar in tigayum baytu.",
+              "She lives in the third house."
+            ],
+            [
+              "Mi le yam un ofdua fe roti fe soba.",
+              "I ate half of the bread in the morning."
+            ],
+            [
+              "Fe desunyum din de mesi, imi xa fini duayum bage fe projeto.",
+              "On the eleventh day of the month, we will finish the second part of the project."
             ]
           ]
         },
@@ -1031,8 +1451,24 @@ window.GLOBASA_GRAMMAR = {
           "text": "Months are `mesi` + number: `mesi un` = January, `mesi lima` = May, `mesi des dua` = December.",
           "examples": [
             [
+              "Fe mesi un",
+              "In January"
+            ],
+            [
               "Misu xencudin sen fe mesi lima.",
               "My birthday is in May."
+            ],
+            [
+              "Barix pimpan okur fe mesi des un.",
+              "Rain often occurs in November."
+            ],
+            [
+              "Imi xa turi cel Itali fe mesi sabe.",
+              "We will travel to Italy in July."
+            ],
+            [
+              "Eskol xoru fe mesi nue, mas to fini fe mesi sisa xafe multi safta.",
+              "School begins in September, but it ends in June after many weeks."
             ]
           ]
         }
@@ -1110,6 +1546,14 @@ window.GLOBASA_GRAMMAR = {
             [
               "Mi xa yam pingo.",
               "I will eat the apple."
+            ],
+            [
+              "Te jale preata, ji imi jaxa xoru yam.",
+              "She just arrived, and we are about to start eating."
+            ],
+            [
+              "Mi dupul ogar in hin xaher dur des nyan, ji mi xa duogar hinloka.",
+              "I have lived in this city for ten years, and I will keep living here."
             ]
           ]
         },
@@ -1122,8 +1566,20 @@ window.GLOBASA_GRAMMAR = {
               "I was reading."
             ],
             [
+              "Te nun le yam pingo.",
+              "She has eaten the apple."
+            ],
+            [
               "Mi xa le fini ergo.",
               "I will have finished the work."
+            ],
+            [
+              "Imi le xa idi cel parke, mas barix le xoru.",
+              "We were going to go to the park, but it started raining."
+            ],
+            [
+              "Denwatu hu yu preata jaxadin, mi xa nun koki yam in kokikamer.",
+              "When you arrive tomorrow, I will be cooking a meal in the kitchen."
             ]
           ]
         },
@@ -1132,16 +1588,24 @@ window.GLOBASA_GRAMMAR = {
           "text": "`No` follows the tense/mood marker and precedes the verb and its adverbs. `Kam` opens a yes/no question. `Am no` gives a negative command.",
           "examples": [
             [
-              "Mi le no yam pingo.",
-              "I did not eat the apple."
-            ],
-            [
               "Kam yu suki kafe?",
               "Do you like coffee?"
             ],
             [
               "Am no yam pingo!",
               "Don't eat the apple!"
+            ],
+            [
+              "Mi le no yam pingo.",
+              "I did not eat the apple."
+            ],
+            [
+              "Kam te xa no idi cel eskol fe lunadin?",
+              "Will she not go to school on Monday?"
+            ],
+            [
+              "Yu le no ata cel parti keseba, ji kam yu xa ata jaxali safta?",
+              "Why didn't you come to the party, and will you come next week?"
             ]
           ]
         },
@@ -1149,6 +1613,14 @@ window.GLOBASA_GRAMMAR = {
           "title": "Passive, conditional, imperative, infinitive",
           "text": "`Be-` marks passive voice; the agent is expressed as a direct object without a preposition. `Ger` marks conditional (`ger le` for conditional past). `Am` marks imperative/jussive. `Na` marks the infinitive.",
           "examples": [
+            [
+              "Am klosi janela.",
+              "Close the window."
+            ],
+            [
+              "Mi suki na lala.",
+              "I like to sing."
+            ],
             [
               "Pingo le beyam mi.",
               "The apple was eaten by me."
@@ -1158,12 +1630,8 @@ window.GLOBASA_GRAMMAR = {
               "I would eat the apple if I were hungry."
             ],
             [
-              "Am klosi janela.",
-              "Close the window."
-            ],
-            [
-              "Mi suki na lala.",
-              "I like to sing."
+              "Eger mi le jixi, mi ger le sahay yu, mas misu doste le no loga tas mi.",
+              "If I had known, I would have helped you, but my friend did not tell me."
             ]
           ]
         }
@@ -1180,57 +1648,57 @@ window.GLOBASA_GRAMMAR = {
             [
               "General present",
               "(`nun`)",
-              "`Mi` (`nun`) `yam pingo`."
+              "`Mi (nun) yam pingo.`"
             ],
             [
               "Past",
               "`le`",
-              "`Mi le yam pingo`."
+              "`Mi le yam pingo.`"
             ],
             [
               "Future",
               "`xa`",
-              "`Mi xa yam pingo`."
+              "`Mi xa yam pingo.`"
             ],
             [
               "Immediate past",
               "`jale`",
-              "`Mi jale yam pingo`."
+              "`Mi jale yam pingo.`"
             ],
             [
               "Immediate future",
               "`jaxa`",
-              "`Mi jaxa yam pingo`."
+              "`Mi jaxa yam pingo.`"
             ],
             [
               "Present progressive",
               "(`nun`) `nun`",
-              "`Mi nun yam pingo`."
+              "`Mi nun yam pingo.`"
             ],
             [
               "Present perfect",
               "`nun le`",
-              "`Mi nun le yam pingo`."
+              "`Mi nun le yam pingo.`"
             ],
             [
               "Past progressive",
               "`le nun`",
-              "`Mi le nun yam pingo`."
+              "`Mi le nun yam pingo.`"
             ],
             [
               "Past perfect",
               "`le le`",
-              "`Mi le le yam pingo`."
+              "`Mi le le yam pingo.`"
             ],
             [
               "Future progressive",
               "`xa nun`",
-              "`Mi xa nun yam pingo`."
+              "`Mi xa nun yam pingo.`"
             ],
             [
               "Future perfect",
               "`xa le`",
-              "`Mi xa le yam pingo`."
+              "`Mi xa le yam pingo.`"
             ],
             [
               "Habitual/durative",
@@ -1294,12 +1762,24 @@ window.GLOBASA_GRAMMAR = {
           "text": "Determiner + possessive + quantifier + adj/adv-modifying adverb + adjective(s) + noun or pronoun. Noun phrases must end in a noun or pronoun (`(e)te`/`(o)to` when the noun is omitted). Complex or comparative adjective phrases follow the noun.",
           "examples": [
             [
-              "hin misu care daymo lama kitabu",
-              "these four very old books of mine"
+              "Daymo lama kitabu",
+              "A very old book"
             ],
             [
-              "kitabu eskrido fal misu doste",
-              "the book written by my friend"
+              "Hin misu care daymo lama kitabu",
+              "These four very old books of mine"
+            ],
+            [
+              "Kitabu eskrido fal misu doste",
+              "The book written by my friend"
+            ],
+            [
+              "Nini maxmo lao kom misu sodar",
+              "The child older than my sibling"
+            ],
+            [
+              "Mi suki den dua neo blue kamisa per mesa in somnokamer.",
+              "I like those two new blue shirts on the table in the bedroom."
             ]
           ]
         },
@@ -1308,12 +1788,24 @@ window.GLOBASA_GRAMMAR = {
           "text": "Tense/mood marker + affirmation/negation + modifying adverb + adverb + passive + durative + verb. Adverbs normally precede the verb; alternatively, they may follow the verb and any direct/indirect objects, or open the sentence with a comma.",
           "examples": [
             [
+              "Bebe bon yam.",
+              "The baby eats well."
+            ],
+            [
               "Mi le no velosi yam pingo.",
               "I did not eat the apple quickly."
             ],
             [
+              "Femyen danse meli fe axam.",
+              "The lady dances beautifully in the evening."
+            ],
+            [
               "Mi le gibe kitabu tas te voluntirli.",
               "I gave the book to him willingly."
+            ],
+            [
+              "Te le no daymo pimpan dudanse in neo restoran koski te le ergo multi.",
+              "She did not very often dance in the new restaurant because she worked a lot."
             ]
           ]
         },
@@ -1326,12 +1818,20 @@ window.GLOBASA_GRAMMAR = {
               "The father kisses the mother."
             ],
             [
+              "Mi gibe tas nini kitabu.",
+              "I give the child a book."
+            ],
+            [
               "Patre el matre mwa.",
               "The father kisses the mother. (S-O-V)"
             ],
             [
               "El matre patre mwa.",
               "The father kisses the mother. (O-S-V)"
+            ],
+            [
+              "In parke, mi le gibe neo kitabu tas misu doste fe soba.",
+              "In the park, I gave a new book to my friend in the morning."
             ]
           ]
         },
@@ -1340,16 +1840,24 @@ window.GLOBASA_GRAMMAR = {
           "text": "`Sen` links subjects to noun, adjective, prepositional, or clausal complements. `Na` + verb forms infinitive complements after verbs and auxiliaries.",
           "examples": [
             [
-              "Myaw sen in sanduku.",
-              "The cat is in the box."
-            ],
-            [
               "Mi suki na lala.",
               "I like to sing."
             ],
             [
+              "Myaw sen in sanduku.",
+              "The cat is in the box."
+            ],
+            [
               "Imi musi na idi cel eskol.",
               "We must go to school."
+            ],
+            [
+              "To sen asan na sotigi gitara ton doste.",
+              "It is easy to play the guitar with friends."
+            ],
+            [
+              "Misu cele sen na fini hin darsu xafe ki mi ruata cel baytu.",
+              "My goal is to finish this lesson after I return home."
             ]
           ]
         },
@@ -1368,6 +1876,14 @@ window.GLOBASA_GRAMMAR = {
             [
               "Yu suki keto: kafe or cay?",
               "Do you like coffee or tea?"
+            ],
+            [
+              "Te xa preata cel hin xaher kewatu?",
+              "When will she arrive in this city?"
+            ],
+            [
+              "Yu le idi cel restoran keseba: koski yu sen yamkal or koski yu vole na oko misu doste?",
+              "Why did you go to the restaurant: because you are hungry or because you want to see my friend?"
             ]
           ]
         }
@@ -1426,6 +1942,18 @@ window.GLOBASA_GRAMMAR = {
             [
               "Te sen femixu hu mi lubi da.",
               "She is the woman whom I love."
+            ],
+            [
+              "Bwaw hu da pawbu in parke sen lil.",
+              "The dog that runs in the park is small."
+            ],
+            [
+              "Kamisa hu mi le kari da jaledin sen blue.",
+              "The shirt that I bought yesterday is blue."
+            ],
+            [
+              "Mi le oko alimyen hu da le gibe neo kitabu tas xwexiyen hu da xwexi Globasa.",
+              "I saw the teacher who gave new books to the students who study Globasa."
             ]
           ]
         },
@@ -1434,8 +1962,24 @@ window.GLOBASA_GRAMMAR = {
           "text": "Use `dasu` for the possessor inside the clause: `manixu hu dasu sodar kone mi` = the man whose brother knows me. `Tesu` is not used in this position.",
           "examples": [
             [
+              "Manixu hu dasu sodar kone mi",
+              "The man whose brother knows me"
+            ],
+            [
               "Te sen manixu hu dasu sodar kone mi.",
               "He is the man whose brother knows me."
+            ],
+            [
+              "Te sen femixu hu dasu bwaw sen day.",
+              "She is the woman whose dog is big."
+            ],
+            [
+              "Mi kone nini hu dasu patre ergo in neo restoran.",
+              "I know the child whose father works in the new restaurant."
+            ],
+            [
+              "Te sen misu doste, manyen hu dasu gami pala Globasa ji xwexi Espanisa.",
+              "He is my friend, the guy whose spouse speaks Globasa and studies Spanish."
             ]
           ]
         },
@@ -1448,8 +1992,20 @@ window.GLOBASA_GRAMMAR = {
               "The library where I work is big."
             ],
             [
+              "Kitabudom hu mi ergo in da sen day.",
+              "The library in which I work is big."
+            ],
+            [
               "Din hu mi xa preata denwatu sen lunadin.",
               "The day when I will arrive is Monday."
+            ],
+            [
+              "Mi suki maner hu yu koki risi denmaner.",
+              "I like the way that you cook rice."
+            ],
+            [
+              "Seba hu te le no ata denseba sen ki tesu mobil le kasirucu fe soba.",
+              "The reason why she did not come is that her car broke in the morning."
             ]
           ]
         },
@@ -1462,8 +2018,20 @@ window.GLOBASA_GRAMMAR = {
               "Give me what I want."
             ],
             [
+              "Mi no suki te hu yu le seleti da.",
+              "I don't like the one whom you chose."
+            ],
+            [
               "Mi no suki restoran feki imi le yam.",
               "I don't like the restaurant where we ate."
+            ],
+            [
+              "Mi suki maner feki yu sotigi gitara fe axam.",
+              "I like the way you play the guitar in the evening."
+            ],
+            [
+              "Seba feki yu no xwexi sen koski yu no abyasa moydin.",
+              "The reason you don't learn is because you don't practice every day."
             ]
           ]
         }
@@ -1541,16 +2109,20 @@ window.GLOBASA_GRAMMAR = {
               "English tea"
             ],
             [
-              "daymo day",
-              "very big"
-            ],
-            [
-              "Mi le hahagi nini.",
-              "I made the child laugh."
+              "Daymo day",
+              "Very big"
             ],
             [
               "Dwer le bukacu.",
               "The door opened."
+            ],
+            [
+              "Mi le hahagi nini in baytu.",
+              "I made the child laugh in the house."
+            ],
+            [
+              "Imisu dosteya le sencu daymo bala xafe ki imi le ergo tongo.",
+              "Our friendship became very strong after we worked together."
             ]
           ]
         },
@@ -1559,12 +2131,24 @@ window.GLOBASA_GRAMMAR = {
           "text": "`-ne` and `-do` derive adjectives only — never progressive, perfect, or passive verb forms. `-ne` describes an active process (`buka(cu)ne dwer` = the opening door); `-do` describes an inactive state (`klosido dwer` = the closed door). Add `be-` before a `-ne` adjective for a passive adjective (`belubine doste` = beloved friend).",
           "examples": [
             [
-              "dansene uma",
-              "the dancing horse"
+              "Dansene uma",
+              "The dancing horse"
             ],
             [
-              "klosido dwer",
-              "the closed door"
+              "Klosido dwer",
+              "The closed door"
+            ],
+            [
+              "Kasirudo janela",
+              "The broken window"
+            ],
+            [
+              "Somnone nini side per lil kursi.",
+              "The sleeping child sits on the small chair."
+            ],
+            [
+              "Te le gibe interesne kitabu tas sesu belubine doste lefe na awidi.",
+              "She gave an interesting book to her beloved friend before leaving."
             ]
           ]
         },
@@ -1573,20 +2157,24 @@ window.GLOBASA_GRAMMAR = {
           "text": "True prefixes include `xor-` (begin/come to), `nen-` (not/un-), `ri-` (again), `ru-` (back), `aw-` (away), `pre-` (arrival/here), `pos-` (opposite), `fin-` (end), `fron-` (forward), and `ja-` (immediate). High-frequency compound quasi-prefixes include `day-` (big), `lil-` (small), `fem-` (female), and `man-` (male).",
           "examples": [
             [
-              "xorsomno",
-              "fall asleep"
+              "Xorsomno",
+              "Fall asleep"
             ],
             [
-              "nenmuhim",
-              "unimportant"
+              "Nenmuhim",
+              "Unimportant"
             ],
             [
-              "ridoxo",
-              "reread"
+              "Ridoxo, daybaytu",
+              "Reread, mansion"
             ],
             [
-              "daybaytu",
-              "mansion"
+              "Mi xa ruata cel baytu fe axam.",
+              "I will return home in the evening."
+            ],
+            [
+              "Te le ridoxo kitabu xafe ki te le preata cel lilbaytu ex xaher.",
+              "She reread the book after she arrived at the cottage outside the city."
             ]
           ]
         }
@@ -1709,53 +2297,53 @@ window.GLOBASA_GRAMMAR = {
           ],
           "rows": [
             [
-              "the dog / dogs",
-              "`bwaw`",
+              "The dog / dogs",
+              "Bwaw",
               "No articles and no plural suffix."
             ],
             [
-              "`Mi hox`.",
-              "`Mi sen hox`.",
+              "Mi hox.",
+              "Mi sen hox.",
               "Use `sen` before an adjective predicate."
             ],
             [
-              "`Mi idi eskol`.",
-              "`Mi idi cel eskol`.",
+              "Mi idi eskol.",
+              "Mi idi cel eskol.",
               "`Idi` is intransitive; `cel` marks destination."
             ],
             [
-              "`Mi le gibe kitabu te`.",
-              "`Mi le gibe kitabu tas te`.",
+              "Mi le gibe kitabu te.",
+              "Mi le gibe kitabu tas te.",
               "`Tas` marks the recipient."
             ],
             [
-              "`Bwaw le bujo tas myaw`.",
-              "`Bwaw le bujo myaw`.",
+              "Bwaw le bujo tas myaw.",
+              "Bwaw le bujo myaw.",
               "A direct object takes no preposition."
             ],
             [
-              "`femixu hu lubi mi`",
-              "`femixu hu da lubi mi`",
+              "Femixu hu lubi mi",
+              "Femixu hu da lubi mi",
               "The subject gap needs resumptive `da`."
             ],
             [
-              "`Kitabu hu mi le kari sen neo`.",
-              "`Kitabu hu mi le kari da sen neo`.",
+              "Kitabu hu mi le kari sen neo.",
+              "Kitabu hu mi le kari da sen neo.",
               "The object gap needs resumptive `da`."
             ],
             [
-              "`Moy doxo`.",
-              "`Moy nini doxo`. / `Moyte doxo`.",
+              "Moy doxo.",
+              "Moy nini doxo. / Moyte doxo.",
               "Determiners need a noun; use a pronoun form to stand alone."
             ],
             [
-              "`Mi no le yam pingo.`",
-              "`Mi le no yam pingo.`",
+              "Mi no le yam pingo.",
+              "Mi le no yam pingo.",
               "Tense marker precedes negation."
             ],
             [
-              "`Yu suki kafe?`",
-              "`Kam yu suki kafe?`",
+              "Yu suki kafe?",
+              "Kam yu suki kafe?",
               "Yes/no questions need `kam` at the start (word order does not change)."
             ]
           ]

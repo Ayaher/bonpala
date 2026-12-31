@@ -850,7 +850,7 @@
           '<span class="grammar-core-num">' + String(index + 1).padStart(2, "0") + '</span>' +
           '<h3>' + inlineFormat(rule.title) + '</h3>' +
           '<p>' + inlineFormat(rule.text) + '</p>' +
-          grammarExamples(rule.example ? [rule.example] : []) +
+          grammarExamples(rule.examples || (rule.example ? [rule.example] : [])) +
         '</article>'
       );
     }).join("");
