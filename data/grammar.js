@@ -23,7 +23,7 @@ window.GLOBASA_GRAMMAR = {
     },
     {
       "title": "Adjectives before nouns",
-      "text": "Adjectives precede the noun they modify. Complex adjective phrases follow the noun. Adverbs normally precede the verb, or follow the verb when there is no object.",
+      "text": "Adjectives precede the noun they modify. Complex adjective phrases follow the noun. Adverbs normally precede the verb, or follow the verb and any objects.",
       "example": [
         "Meli kamisa sen per lil kursi.",
         "The beautiful shirt is on the small chair."
@@ -55,7 +55,7 @@ window.GLOBASA_GRAMMAR = {
     },
     {
       "title": "Correlatives are stem + suffix",
-      "text": "The eight stems (`ke, hin, den, ban, moy, nil, alo, sama`) combine with suffixes such as `-to, -te, -loka, -watu`, and `-maner`. Determiners must be followed by a noun.",
+      "text": "The eight stems (`ke, hin, den, ban, moy, nil, alo, sama`) combine with suffixes such as `-to, -te, -loka, -watu`, and `-maner`. Determiners must be followed by a noun or pronoun.",
       "example": [
         "Moy nini doxo, ji moyte sen hox.",
         "Every child reads, and everyone is happy."
@@ -91,7 +91,7 @@ window.GLOBASA_GRAMMAR = {
       "id": "sounds",
       "title": "Sounds, spelling, and stress",
       "source": "Grammar pp. 2–11",
-      "lead": "The alphabet has 24 letters and no q. Vowels are pronounced as in Spanish or Italian. Most letters have one stable value, so spelling is predictable once the values are learned.",
+      "lead": "The alphabet has 25 letters and no q. Vowels are pronounced as in Spanish or Italian. Most letters have one stable value, so spelling is predictable once the values are learned.",
       "rules": [
         {
           "title": "Key consonant values",
@@ -188,7 +188,8 @@ window.GLOBASA_GRAMMAR = {
       "notes": [
         "The vowels are a, e, i, o, u. There are no true diphthongs, though `aw, ew, ow, ay, ey, oy` are allowed.",
         "The letter z is a single voiced [z], never [ts] as in pizza.",
-        "Globasa does not use upper-case letters to mark grammar; capitalization is a style choice."
+        "Globasa does not use upper-case letters to mark grammar; capitalization is a style choice.",
+        "The consonants `c, k, p, t` are ideally aspirated. Because `w` and `y` act as consonants, they are never stressed (`Maryo` = `MA-ryo`)."
       ]
     },
     {
@@ -202,7 +203,7 @@ window.GLOBASA_GRAMMAR = {
           "text": "Many words can be either a noun or a verb without changing form. Context and the object decide the role. `Doxo` can mean 'reading' or 'read'; `lala` can mean 'song' or 'sing'.",
           "examples": [
             [
-              "Mi le doxo longo kitabu.",
+              "Mi le doxo lungo kitabu.",
               "I read a long book."
             ],
             [
@@ -213,7 +214,7 @@ window.GLOBASA_GRAMMAR = {
         },
         {
           "title": "No articles and no plural suffix",
-          "text": "`Kitabu` means 'a book', 'the book', or 'the books'. Use `un` to emphasize one and `plu` to emphasize several. `Fem-` and `man-` emphasize gender: `femnini` (girl), `mannini` (boy), `femgami` (wife), `mangami` (husband).",
+          "text": "`Kitabu` means 'a book', 'the book', or 'the books'. Use `hin` or `den` to emphasize definiteness, `un` to emphasize one, and `plu` to emphasize several. `Fem-` and `man-` emphasize gender: `femnini` (girl), `mannini` (boy), `femgami` (wife), `mangami` (husband).",
           "examples": [
             [
               "Mi hare un kitabu, no dua.",
@@ -227,7 +228,7 @@ window.GLOBASA_GRAMMAR = {
         },
         {
           "title": "Adjectives and adverbs",
-          "text": "Adjectives precede nouns. Adverbs normally precede verbs; with no object they may follow the verb. `-mo` turns an adjective into an adverb modifier (`daymo` = very), `-li` derives an adjective from a noun, and `-ya` derives an abstract noun.",
+          "text": "Adjectives precede nouns. Adverbs normally precede verbs, or follow the verb and any objects (or open the sentence followed by a comma). `-mo` turns an adjective/adverb into an adj/adv-modifying adverb (`daymo` = very), `-li` derives an adjective from a noun, and `-ya` derives an abstract noun.",
           "examples": [
             [
               "daymo lama kitabu",
@@ -245,7 +246,7 @@ window.GLOBASA_GRAMMAR = {
         },
         {
           "title": "Comparison",
-          "text": "`Max` and `min` precede nouns or verbs for 'more/fewer'. `Maxmo` and `minmo` precede adjectives or adverbs. `Kom` introduces the standard of comparison.",
+          "text": "`Max` and `min` precede nouns or verbs for 'more/fewer'. `Maxmo` and `minmo` precede adjectives or adverbs. `Kom` introduces the standard of comparison. For superlatives ('the most/least'), use `maxim ... te/to` and `minim ... te/to`.",
           "examples": [
             [
               "Mi hare max kitabu kom yu.",
@@ -280,6 +281,11 @@ window.GLOBASA_GRAMMAR = {
               "b.oj",
               "transitive verb",
               "`gibe` (give)"
+            ],
+            [
+              "b.oj.ru",
+              "echo-object transitive verb",
+              "`somno` (sleep)"
             ],
             [
               "b.nenoj",
@@ -323,8 +329,8 @@ window.GLOBASA_GRAMMAR = {
             ],
             [
               "p",
-              "preposition",
-              "in (in)"
+              "adposition / preposition",
+              "`in` (in)"
             ],
             [
               "l",
@@ -358,7 +364,7 @@ window.GLOBASA_GRAMMAR = {
       "rules": [
         {
           "title": "Auxiliaries",
-          "text": "There are three auxiliaries: `abil` (can), `ingay` (should), and `musi` (must). They are followed by `na` + verb; `na` may be omitted after the first auxiliary.",
+          "text": "There are three auxiliaries: `abil` (can), `ingay` (should), and `musi` (must). They are followed by `na` + verb; `na` may be omitted. These three words also function as adjectives/adverbs.",
           "examples": [
             [
               "Mi musi na ergo.",
@@ -372,7 +378,7 @@ window.GLOBASA_GRAMMAR = {
         },
         {
           "title": "Copulas",
-          "text": "Copulas link a subject to a complement. `Sen` = be; `xorsen/sencu` = become; `sengi` = cause to be/become; `kwasisen` = seem; `okocu` = look; `orecu` = sound; `nasacu` = smell; `xetocu` = taste; `pifucu` = feel by touch; `hisi`(`cu`)/`ganjon`(`cu`) = feel.",
+          "text": "Copulas link a subject to a complement. `Sen` = be; `xorsen/sencu` = become; `sengi` = cause to be/become; `kwasisen` = seem; `okocu` = look; `orecu` = sound; `nasacu` = smell; `xetocu` = taste; `pifucu` = feel by touch; `hisi(cu)` / `ganjon(cu)` = feel.",
           "examples": [
             [
               "Supa xetocu bon.",
@@ -386,7 +392,7 @@ window.GLOBASA_GRAMMAR = {
         },
         {
           "title": "Transitive, intransitive, ambitransitive",
-          "text": "Transitive verbs take a direct object. Intransitive verbs do not; use prepositions for destination or location. Ambitransitive verbs can be used with or without an object, often with a change of perspective.",
+          "text": "Transitive verbs take a direct object. Intransitive verbs do not; use prepositions for destination or location, or optional `-gi` when used transitively (`Navikef le garaku(gi) navi.`). Ambitransitive verbs can be used with or without an object, often with a change of perspective.",
           "examples": [
             [
               "Mi bujo myaw.",
@@ -397,7 +403,7 @@ window.GLOBASA_GRAMMAR = {
               "I go to school."
             ],
             [
-              "Dwer le bukacu.",
+              "Dwer le buka(cu).",
               "The door opened."
             ]
           ]
@@ -453,7 +459,7 @@ window.GLOBASA_GRAMMAR = {
             [
               "Ambitransitive",
               "direct object or no object",
-              "`Femyen buka janela / Dwer bukacu`."
+              "`Mi buka dwer / Dwer buka(cu).`"
             ],
             [
               "Echo-object",
@@ -468,11 +474,11 @@ window.GLOBASA_GRAMMAR = {
       "id": "function",
       "title": "Function words: conjunctions and prepositions",
       "source": "Grammar pp. 30–35",
-      "lead": "Function words do the grammatical work. Prepositions introduce phrases; conjunctions join words or clauses; particles mark tense, mood, questions, and negation.",
+      "lead": "Function words do the grammatical work. Prepositions introduce phrases; conjunctions join words or clauses; particles mark tense, mood, possession, and emphasis; function adverbs mark negation, time, and focus.",
       "rules": [
         {
           "title": "Conjunctions",
-          "text": "`ji` = and; `or` = or; `nor` = `nor`; `mas` = but; `eger` = if; `koski` = because; `kam` = yes/no question particle; `ki` = clause 'that'; `feki` = noun-modifying 'that'; `hu` = relative 'who/which/that'; `kom` = as/than.",
+          "text": "`ji` = and; `or` = or; `nor` = nor; `mas` = but; `eger` = if; `koski` = because; `kwas` = as if; `kam` = yes/no question particle; `ku` = embedded-question marker; `ki` = clause 'that'; `feki` = noun-modifying 'that'; `hu` = relative 'who/which/that'; `kom` = as/than.",
           "examples": [
             [
               "Mi suki kafe ji cay.",
@@ -486,7 +492,7 @@ window.GLOBASA_GRAMMAR = {
         },
         {
           "title": "Possession",
-          "text": "Use `de` for possession by a noun (`Baytu de` Maria), the separate particle `su` after a noun (Maria `su baytu`), or the suffix `-su` on pronouns (`misu kitabu`).",
+          "text": "Use `de` for possession by a noun (`Baytu de Maria`), the separate particle `su` after a noun (`Maria su baytu`), or the suffix `-su` on pronouns (`misu kitabu`).",
           "examples": [
             [
               "Baytu de Maria sen day.",
@@ -499,8 +505,8 @@ window.GLOBASA_GRAMMAR = {
           ]
         },
         {
-          "title": "Function adverbs",
-          "text": "`No` negates; `si` affirms; `pia` = also; `sol` = only; `hata` = even; `uje` = already; `haji` = still; `kriban` = almost; `pimpan` = often; `nadir` = rarely.",
+          "title": "Function adverbs and emphasis",
+          "text": "`No` negates; `si` affirms; `pia` = also; `sol` = only; `hata` = even; `uje` = already (`no uje` = not yet); `haji` = still (`no haji` = no longer); `kriban` = almost; `pimpan` = often; `nadir` = rarely. The particle `he` precedes a word for contrastive emphasis.",
           "examples": [
             [
               "Mi no sen lao.",
@@ -523,13 +529,13 @@ window.GLOBASA_GRAMMAR = {
           ],
           "rows": [
             [
-              "in",
+              "`in`",
               "in, inside of",
-              "in `kokikamer` (in the kitchen)"
+              "`in kokikamer` (in the kitchen)"
             ],
             [
               "`ex`",
-              "out of, outside",
+              "outside (of), out",
               "`ex baytu` (out of the house)"
             ],
             [
@@ -543,8 +549,13 @@ window.GLOBASA_GRAMMAR = {
               "`bax drevo` (under the tree)"
             ],
             [
+              "`of`",
+              "off (of), out of, from",
+              "`of mesa` (off the table)"
+            ],
+            [
               "`cel`",
-              "to, toward (destination)",
+              "to (destination / movement)",
               "`cel eskol` (to school)"
             ],
             [
@@ -568,6 +579,11 @@ window.GLOBASA_GRAMMAR = {
               "`yon kalamu` (with a pen)"
             ],
             [
+              "`wal`",
+              "without",
+              "`wal pesa` (without money)"
+            ],
+            [
               "`tas`",
               "to (recipient), for",
               "`tas mi` (to me)"
@@ -575,7 +591,22 @@ window.GLOBASA_GRAMMAR = {
             [
               "`de`",
               "of, belonging to",
-              "`baytu de` Maria (Mary's house)"
+              "`baytu de Maria` (Mary's house)"
+            ],
+            [
+              "`dur`",
+              "during, for",
+              "`dur un satu` (for one hour)"
+            ],
+            [
+              "`lefe`",
+              "before, ago",
+              "`lefe yam` (before the meal)"
+            ],
+            [
+              "`xafe`",
+              "after, in",
+              "`xafe yam` (after the meal)"
             ],
             [
               "`kos`",
@@ -590,7 +621,7 @@ window.GLOBASA_GRAMMAR = {
             [
               "`tem`",
               "about, regarding",
-              "`tem` Globasa (about Globasa)"
+              "`tem Globasa` (about Globasa)"
             ],
             [
               "`el`",
@@ -602,7 +633,7 @@ window.GLOBASA_GRAMMAR = {
         }
       ],
       "notes": [
-        "Prepositions are followed by a noun phrase, not by a clause. Use `ki/feki` constructions for clauses.",
+        "Prepositions are followed by a noun phrase or `na` + infinitive verb phrase. To introduce a full clause, combine with `ki` (for example `koski`, `durki`, `lefe ki`, `xafe ki`).",
         "`Fe` is a general-purpose preposition; it is optional with many time expressions: (`fe`) `lunadin` = on Monday."
       ]
     },
@@ -628,7 +659,7 @@ window.GLOBASA_GRAMMAR = {
         },
         {
           "title": "Possessive adjectives and pronouns",
-          "text": "Add `-su` to a pronoun for a possessive adjective. Add `te` or to for the independent possessive pronoun. For nouns, use `su` as a separate word or `de` as a preposition.",
+          "text": "Add `-su` to a pronoun for a possessive adjective. Add `(e)te` or `(o)to` (matching whether the possessed noun is animate or inanimate) for the independent possessive pronoun. For nouns, use `su` as a separate word or `de` as a preposition.",
           "examples": [
             [
               "Misu kitabu sen neo; yusu to sen lama.",
@@ -667,7 +698,7 @@ window.GLOBASA_GRAMMAR = {
             ],
             [
               "3rd inanimate",
-              "to (it)",
+              "`to` (it)",
               "`oto` (they)"
             ],
             [
@@ -701,39 +732,46 @@ window.GLOBASA_GRAMMAR = {
               "1st",
               "`misu`",
               "`imisu`",
-              "`misu` to",
-              "`imisu` to"
+              "`misu te/to`",
+              "`imisu te/to`"
             ],
             [
               "2nd",
               "`yusu`",
               "`uyusu`",
-              "`yusu` to",
-              "`uyusu` to"
+              "`yusu te/to`",
+              "`uyusu te/to`"
             ],
             [
               "3rd animate",
               "`tesu`",
               "`etesu`",
-              "`tesu te`",
-              "`etesu te`"
+              "`tesu te/to`",
+              "`etesu te/to`"
             ],
             [
               "3rd inanimate",
               "`tosu`",
               "`otosu`",
-              "`tosu` to",
-              "`otosu` to"
+              "`tosu te/to`",
+              "`otosu te/to`"
+            ],
+            [
+              "Impersonal",
+              "`rensu`",
+              "`rensu`",
+              "`rensu te/to`",
+              "`rensu te/to`"
             ],
             [
               "Reflexive",
               "`sesu`",
               "`sesu`",
-              "`sesu te`/to",
-              "`sesu te`/to"
+              "`sesu te/to`",
+              "`sesu te/to`"
             ]
           ],
-          "note": "In a relative clause, use `dasu` instead of `tesu/etesu`: `manixu hu dasu sodar kone mi` = the `man` whose brother knows me."
+          "note": "Use `te`/`to` to match the possessed item (plural: `ete`/`oto`), and prefix `fem-`/`man-` to emphasize gender (`femte`, `mante`). In a relative clause, use `dasu` instead of `tesu/etesu`: `manixu hu dasu sodar kone mi` = the man whose brother knows me."
         }
       ]
     },
@@ -741,11 +779,11 @@ window.GLOBASA_GRAMMAR = {
       "id": "correlatives",
       "title": "The correlative system",
       "source": "Grammar pp. 42–50",
-      "lead": "Correlatives are a regular grid: eight stems for the kind of reference, plus suffixes for the row. Learn the stems and suffixes, not forty-eight unrelated words.",
+      "lead": "Correlatives are a regular grid: eight stems for the kind of reference, plus suffixes for the row. Learn the stems and suffixes, not dozens of unrelated words.",
       "rules": [
         {
           "title": "Stems and suffixes",
-          "text": "Stems: `ke-` (which), `hin-` (this), `den-` (that), `ban-` (some), `moy-` (every), `nil-` (no), `alo-` (other), `sama-` (same). Rows add -to (thing), `-te` (animate), `-su` (possession), `-pul` (kind), `-mo` (degree), `-kwanti` (amount), `-numer` (number), `-loka` (place), `-watu` (time), `-seba` (reason), `-maner` (manner).",
+          "text": "Stems: `ke-` (which), `hin-` (this), `den-` (that), `ban-` (some), `moy-` (every), `nil-` (no), `alo-` (other), `sama-` (same). Rows add `-to` (thing), `-oto` (plural things), `-te` (animate), `-ete` (plural animate), `-su` (possession), `-pul` (kind), `-mo` (degree), `-kwanti` (amount), `-numer` (number), `-loka` (place), `-watu` (time), `-seba` (reason), `-maner` (manner).",
           "examples": [
             [
               "keto, kete, keloka, kewatu",
@@ -758,8 +796,8 @@ window.GLOBASA_GRAMMAR = {
           ]
         },
         {
-          "title": "Determiners need a noun",
-          "text": "`Ke, hin, den, ban, moy, nil, alo`, and `sama` are determiners and must be followed by a noun. Use the `-to/-te` pronoun forms when standing alone.",
+          "title": "Determiners need a noun or pronoun",
+          "text": "`Ke, hin, den, ban, moy, nil, alo`, and `sama` are determiners and must always be followed by a noun or pronoun. Use the `-to/-te` forms (or `-oto/-ete`) when standing alone. `Kekwanti` and `kenumer` also take `te`/`to` when no noun follows.",
           "examples": [
             [
               "Moy nini doxo.",
@@ -773,7 +811,7 @@ window.GLOBASA_GRAMMAR = {
         },
         {
           "title": "Comparison",
-          "text": "Use `kom` after `-pul, -mo, -kwanti`, and `-numer` forms: `denpul kom mi` (like me), `denmo` day `kom misu` to (as big as mine), `denkwanti risi kom yu` (as much rice as you).",
+          "text": "Use `kom` after `-pul, -mo, -kwanti`, and `-numer` forms: `denpul kom mi` (like me), `denmo day kom misu to` (as big as mine), `denkwanti risi kom yu` (as much rice as you).",
           "examples": [
             [
               "Hin baytu sen denmo day kom misu to.",
@@ -802,7 +840,7 @@ window.GLOBASA_GRAMMAR = {
           ],
           "rows": [
             [
-              "thing (-to)",
+              "thing (`-to`)",
               "`keto`",
               "`hinto`",
               "`dento`",
@@ -811,6 +849,17 @@ window.GLOBASA_GRAMMAR = {
               "`nilto`",
               "`aloto`",
               "`samato`"
+            ],
+            [
+              "plural thing (`-oto`)",
+              "`keoto`",
+              "`hinoto`",
+              "`denoto`",
+              "`banoto`",
+              "`moyoto`",
+              "`niloto`",
+              "`alooto`",
+              "`samaoto`"
             ],
             [
               "animate (`-te`)",
@@ -822,6 +871,17 @@ window.GLOBASA_GRAMMAR = {
               "`nilte`",
               "`alote`",
               "`samate`"
+            ],
+            [
+              "plural animate (`-ete`)",
+              "`keete`",
+              "`hinete`",
+              "`denete`",
+              "`banete`",
+              "`moyete`",
+              "`nilete`",
+              "`aloete`",
+              "`samaete`"
             ],
             [
               "possession (`-su`)",
@@ -925,6 +985,11 @@ window.GLOBASA_GRAMMAR = {
           ],
           "note": "Determiners: `ke, hin, den, ban, moy, nil, alo, sama` + noun. Full English glosses are in Quick reference."
         }
+      ],
+      "notes": [
+        "The particle `he` adds contrastive emphasis (`he keto` = whatever, `he banto` = anything, `he nilto` = not a single one).",
+        "Use `cel` with `-loka` correlatives for movement (`cel keloka` = where to, `cel hinloka` = here/hither).",
+        "Embedded questions inside statements use `ku` while keeping question word order: `Mi jixi ku kete lubi yu.`"
       ]
     },
     {
@@ -935,7 +1000,7 @@ window.GLOBASA_GRAMMAR = {
       "rules": [
         {
           "title": "Building numbers",
-          "text": "Tens add `-des`: `duades` (20), `tigades` (30). Hundreds add `-cen`: `duacen` (200). Thousands use `kilo`: `dua kilo` (2,000). Combine place values in order: `caredes sabe` = 47.",
+          "text": "Teens combine `des` + digit: `des un` (11), `des dua` (12). Tens add `-des`: `duades` (20), `tigades` (30). Hundreds add `-cen`: `duacen` (200). Thousands use `kilo`: `dua kilo` (2,000). Larger powers are `mega` (million), `giga` (billion), and `tera` (trillion). Combine place values in order: `caredes sabe` = 47.",
           "examples": [
             [
               "caredes sabe kitabu",
@@ -949,14 +1014,14 @@ window.GLOBASA_GRAMMAR = {
         },
         {
           "title": "Ordinals and fractions",
-          "text": "Ordinals add `-yum`: `unyum` (first), `tigayum` (third). Fractions use the numerator plus `of-` + denominator: `un ofcare` = one fourth.",
+          "text": "Ordinals add `-yum`: `unyum` (first), `tigayum` (third), `desunyum` (eleventh). Fractions use the numerator plus `of-` + denominator: `un ofcare` = one fourth, `un ofdesun` = one eleventh. Use `fe` for the whole being measured.",
           "examples": [
             [
               "limayum din",
               "the fifth day"
             ],
             [
-              "un ofcare de pingo",
+              "un ofcare fe pingo",
               "a quarter of an apple"
             ]
           ]
@@ -985,6 +1050,10 @@ window.GLOBASA_GRAMMAR = {
               "`nil, un, dua, tiga, care, lima, sisa, sabe, oco, nue, des`"
             ],
             [
+              "11–19",
+              "`des un, des dua, des tiga, des care, des lima, des sisa, des sabe, des oco, des nue`"
+            ],
+            [
               "Tens",
               "`duades` 20, `tigades` 30, `caredes` 40, `limades` 50, `sisades` 60, `sabedes` 70, `ocodes` 80, `nuedes` 90"
             ],
@@ -993,20 +1062,28 @@ window.GLOBASA_GRAMMAR = {
               "`cen` 100, `duacen` 200, `tigacen` 300, `carecen` 400, `limacen` 500"
             ],
             [
-              "Thousands",
-              "`kilo` 1,000; `dua kilo` 2,000; `tiga kilo` 3,000"
+              "Large numbers",
+              "`kilo` 1,000; `dua kilo` 2,000; `mega` 10^6; `giga` 10^9; `tera` 10^12"
             ],
             [
               "Ordinals",
-              "`unyum, duayum, tigayum, careyum, limayum, sisayum, sabeyum, ocoyum, nueyum, desyum`"
+              "`unyum, duayum, tigayum, careyum, limayum, sisayum, sabeyum, ocoyum, nueyum, desyum, desunyum`"
+            ],
+            [
+              "Multiples",
+              "`unple` (single), `duaple` (double), `tigaple` (triple), `careple` (quadruple)"
+            ],
+            [
+              "Collectives",
+              "`unyen/unxey` (solo), `duayen/duaxey` (pair/duo), `tigayen/tigaxey` (trio)"
             ],
             [
               "Fractions",
-              "`un ofdua, un oftiga, un ofcare, un oflima, un ofsisa, un ofsabe, un ofoco, un ofnue, un ofdes`"
+              "`un ofdua, un oftiga, un ofcare, un oflima, un ofsisa, un ofsabe, un ofoco, un ofnue, un ofdes, un ofdesun`"
             ],
             [
               "Months",
-              "`mesi un` (Jan), `mesi dua` (Feb), `mesi tiga` (Mar), `mesi care` (Apr), `mesi lima` (May), `mesi sisa` (Jun), `mesi sabe` (`Jul`), `mesi oco` (Aug), `mesi nue` (Sep), `mesi des` (Oct), `mesi des un` (Nov), `mesi des dua` (Dec)"
+              "`mesi un` (Jan), `mesi dua` (Feb), `mesi tiga` (Mar), `mesi care` (Apr), `mesi lima` (May), `mesi sisa` (Jun), `mesi sabe` (Jul), `mesi oco` (Aug), `mesi nue` (Sep), `mesi des` (Oct), `mesi des un` (Nov), `mesi des dua` (Dec)"
             ]
           ]
         }
@@ -1019,8 +1096,8 @@ window.GLOBASA_GRAMMAR = {
       "lead": "Tense and mood markers open the verb phrase. Compound tenses combine two markers; aspect prefixes add duration or habit. Negation follows the tense marker.",
       "rules": [
         {
-          "title": "Simple tenses",
-          "text": "The dictionary verb form can express the general present. `Le` marks past, `xa` marks future, and `nun` may explicitly mark present. `Jale` and `jaxa` mark immediate past and future.",
+          "title": "Simple tenses and aspect",
+          "text": "The dictionary verb form can express the general present. `Le` marks past, `xa` marks future, and `nun` may explicitly mark present. `Jale` and `jaxa` mark immediate past and future. Prefix `du-` marks durative/habitual aspect; adverb `dupul` marks an action or state continuing from the past into the present.",
           "examples": [
             [
               "Mi (nun) yam pingo.",
@@ -1052,7 +1129,7 @@ window.GLOBASA_GRAMMAR = {
         },
         {
           "title": "Negation and questions",
-          "text": "No follows the tense/mood marker and precedes the verb and its adverbs. `Kam` opens a yes/no question. `Am` no gives a negative command.",
+          "text": "`No` follows the tense/mood marker and precedes the verb and its adverbs. `Kam` opens a yes/no question. `Am no` gives a negative command.",
           "examples": [
             [
               "Mi le no yam pingo.",
@@ -1070,7 +1147,7 @@ window.GLOBASA_GRAMMAR = {
         },
         {
           "title": "Passive, conditional, imperative, infinitive",
-          "text": "`Be-` marks passive voice; the agent is expressed as a direct object without a preposition. `Ger` marks conditional. `Am` marks imperative/jussive. `Na` marks the infinitive.",
+          "text": "`Be-` marks passive voice; the agent is expressed as a direct object without a preposition. `Ger` marks conditional (`ger le` for conditional past). `Am` marks imperative/jussive. `Na` marks the infinitive.",
           "examples": [
             [
               "Pingo le beyam mi.",
@@ -1158,27 +1235,37 @@ window.GLOBASA_GRAMMAR = {
             [
               "Habitual/durative",
               "`du-`",
-              "`Mi le` duyam `pingo`."
+              "`Mi le duyam pingo.`"
+            ],
+            [
+              "Continuative",
+              "`dupul`",
+              "`Mi dupul ogar denloka dur des nyan.`"
             ],
             [
               "Conditional",
               "`ger`",
-              "`Mi ger yam pingo`."
+              "`Mi ger yam pingo.`"
+            ],
+            [
+              "Conditional past",
+              "`ger le`",
+              "`Mi ger le yam pingo.`"
             ],
             [
               "Passive",
               "`be-`",
-              "`Pingo` beyam `mi`."
+              "`Pingo beyam mi.`"
             ],
             [
               "Imperative/jussive",
               "`am`",
-              "`Am yam`! / `Te am yam`."
+              "`Am yam!` / `Te am yam.`"
             ],
             [
               "Infinitive",
               "`na`",
-              "`Mi suki na lala`."
+              "`Mi suki na lala.`"
             ]
           ],
           "note": "The particle order is tense/mood → negation → modifying adverb → adverb → passive `be-` → durative `du-` → verb."
@@ -1186,7 +1273,8 @@ window.GLOBASA_GRAMMAR = {
       ],
       "notes": [
         "Tense may be established once and omitted on later verbs in the same clause.",
-        "In conditional sentences, the if-clause uses the dictionary verb form; other subordinate clauses keep obligatory tense marking."
+        "In conditional sentences, the `eger` clause uses the dictionary verb form; non-conditional `eger` clauses and other subordinate clauses keep obligatory tense marking.",
+        "In formal texts, `u` can mark a general-present predicate with no other tense marker; in storytelling, the dictionary verb form is often used throughout in the present tense."
       ],
       "links": [
         {
@@ -1203,7 +1291,7 @@ window.GLOBASA_GRAMMAR = {
       "rules": [
         {
           "title": "Noun phrase order",
-          "text": "Determiner / possessive / quantifier + adverb + adjective(s) + noun. A complex adjective phrase with a preposition follows the noun.",
+          "text": "Determiner + possessive + quantifier + adj/adv-modifying adverb + adjective(s) + noun or pronoun. Noun phrases must end in a noun or pronoun (`(e)te`/`(o)to` when the noun is omitted). Complex or comparative adjective phrases follow the noun.",
           "examples": [
             [
               "hin misu care daymo lama kitabu",
@@ -1217,7 +1305,7 @@ window.GLOBASA_GRAMMAR = {
         },
         {
           "title": "Verb phrase order",
-          "text": "Tense/mood marker + affirmation/negation + modifying adverb + adverb + passive + durative + verb. Adverbs normally precede the verb; with an object they follow the object.",
+          "text": "Tense/mood marker + affirmation/negation + modifying adverb + adverb + passive + durative + verb. Adverbs normally precede the verb; alternatively, they may follow the verb and any direct/indirect objects, or open the sentence with a comma.",
           "examples": [
             [
               "Mi le no velosi yam pingo.",
@@ -1231,7 +1319,7 @@ window.GLOBASA_GRAMMAR = {
         },
         {
           "title": "SVO and marked orders",
-          "text": "Default: Subject + Verb + Object. S-O-V and O-S-V are possible with `el` before the object, but are marked/poetic. Prepositional phrases follow the object.",
+          "text": "Default: Subject + Verb + Object. S-O-V and O-S-V are possible with `el` before the object, but are marked/poetic. Prepositional phrases modifying a noun follow that noun; those modifying a verb are flexible (with commas before the verb). Indirect objects marked with `tas` may precede or follow the direct object without commas.",
           "examples": [
             [
               "Patre mwa matre.",
@@ -1294,7 +1382,7 @@ window.GLOBASA_GRAMMAR = {
           "rows": [
             [
               "Noun phrase",
-              "determiner / possessive / quantifier + adverb + adjective(s) + noun"
+              "determiner + possessive + quantifier + modifying adverb + adjective(s) + noun/pronoun"
             ],
             [
               "Verb phrase",
@@ -1306,7 +1394,7 @@ window.GLOBASA_GRAMMAR = {
             ],
             [
               "Complex adjective",
-              "noun + adjective phrase (+ prepositional phrase)"
+              "noun + adjective phrase (+ prepositional or comparative phrase)"
             ],
             [
               "Core sentence",
@@ -1314,6 +1402,11 @@ window.GLOBASA_GRAMMAR = {
             ]
           ]
         }
+      ],
+      "notes": [
+        "`Hay` ('there is/are') is the only verb whose subject may follow it: `Hay multi kitabu in kitabudom.`",
+        "Prepositions take `-ya` to form prepositional verbs as an alternative to `sen` + prepositional phrase: `Myaw inya sanduku.`",
+        "Focus adverbs (`sol`, `pia`, `hata`) immediately precede the word or phrase they modify."
       ]
     },
     {
@@ -1338,7 +1431,7 @@ window.GLOBASA_GRAMMAR = {
         },
         {
           "title": "Possessive relatives",
-          "text": "Use `dasu` for the possessor inside the clause: `manixu hu dasu sodar kone mi` = the `man` whose brother knows me. `Tesu` is not used in this position.",
+          "text": "Use `dasu` for the possessor inside the clause: `manixu hu dasu sodar kone mi` = the man whose brother knows me. `Tesu` is not used in this position.",
           "examples": [
             [
               "Te sen manixu hu dasu sodar kone mi.",
@@ -1348,7 +1441,7 @@ window.GLOBASA_GRAMMAR = {
         },
         {
           "title": "Place, time, manner, reason",
-          "text": "Use `denloka, denwatu, denmaner`, or `denseba` as the resumptive adverb. A prepositional alternative uses `da`: `hu mi ergo` in `da`.",
+          "text": "Use `denloka, denwatu, denmaner`, or `denseba` as the resumptive adverb. A prepositional alternative uses `da`: `hu mi ergo in da`. The resumptive element may also sit right after `hu`: `Kitabudom hu denloka mi ergo sen day.`",
           "examples": [
             [
               "Kitabudom hu mi ergo denloka sen day.",
@@ -1362,7 +1455,7 @@ window.GLOBASA_GRAMMAR = {
         },
         {
           "title": "Non-specific and `feki` clauses",
-          "text": "To/`te` + `hu` handles non-specific antecedents: to `hu mi vole da` = what I want. `Feki` introduces a shorter noun-modifying clause and can replace `hu` plus a resumptive adverb.",
+          "text": "`To`/`te` + `hu` handles non-specific antecedents: `to hu mi vole da` = what I want. `Feki` introduces a shorter noun-modifying clause — either replacing `hu` plus a resumptive adverb, or attaching a non-relative content clause without a resumptive element (`idey feki ...`).",
           "examples": [
             [
               "Am gibe tas mi to hu mi vole da.",
@@ -1401,7 +1494,7 @@ window.GLOBASA_GRAMMAR = {
             ],
             [
               "Place",
-              "`hu` + clause + `denloka / hu` + in `da`",
+              "`hu` + clause + `denloka` / `hu` + `in da`",
               "`kitabudom hu mi ergo denloka`"
             ],
             [
@@ -1417,12 +1510,12 @@ window.GLOBASA_GRAMMAR = {
             [
               "Reason",
               "`hu` + clause + `denseba`",
-              "`seba hu yu` no `xwexi denseba`"
+              "`seba hu yu no xwexi denseba`"
             ],
             [
               "Non-specific",
-              "to/`te` + `hu` + clause + `da`",
-              "to `hu mi vole da`"
+              "`to`/`te` + `hu` + clause + `da`",
+              "`to hu mi vole da`"
             ],
             [
               "Short modifier",
@@ -1463,11 +1556,11 @@ window.GLOBASA_GRAMMAR = {
         },
         {
           "title": "Active vs. inactive state",
-          "text": "`-ne` describes the active process or state: `bukane dwer` = the opening door. `-do` describes an inactive state: `klosido dwer` = the closed door.",
+          "text": "`-ne` and `-do` derive adjectives only — never progressive, perfect, or passive verb forms. `-ne` describes an active process (`buka(cu)ne dwer` = the opening door); `-do` describes an inactive state (`klosido dwer` = the closed door). Add `be-` before a `-ne` adjective for a passive adjective (`belubine doste` = beloved friend).",
           "examples": [
             [
-              "bukane dwer",
-              "the opening door"
+              "dansene uma",
+              "the dancing horse"
             ],
             [
               "klosido dwer",
@@ -1477,7 +1570,7 @@ window.GLOBASA_GRAMMAR = {
         },
         {
           "title": "Useful prefixes",
-          "text": "`xor-` = begin/come to; `nen-` = not/`un-`; `ri-` = again; `ru-` = back; `aw-` = away; `pre-` = here/there, arrival; `pos-` = opposite; `day-` = big; `lil-` = small; `ja-` = immediate.",
+          "text": "True prefixes include `xor-` (begin/come to), `nen-` (not/un-), `ri-` (again), `ru-` (back), `aw-` (away), `pre-` (arrival/here), `pos-` (opposite), `fin-` (end), `fron-` (forward), and `ja-` (immediate). High-frequency compound quasi-prefixes include `day-` (big), `lil-` (small), `fem-` (female), and `man-` (male).",
           "examples": [
             [
               "xorsomno",
@@ -1515,7 +1608,7 @@ window.GLOBASA_GRAMMAR = {
             [
               "`-li`",
               "of, relating to",
-              "Englili (English)"
+              "`Englili` (English)"
             ],
             [
               "`-mo`",
@@ -1550,12 +1643,12 @@ window.GLOBASA_GRAMMAR = {
             [
               "`be-`",
               "passive voice",
-              "beyam (be eaten)"
+              "`beyam` (be eaten)"
             ],
             [
               "`du-`",
               "habitual/durative; gerund",
-              "duyam (eating habitually)"
+              "`dudanse` (dancing), `duyam` (eat habitually)"
             ],
             [
               "`xor-`",
@@ -1564,7 +1657,7 @@ window.GLOBASA_GRAMMAR = {
             ],
             [
               "`nen-`",
-              "not, `un-`",
+              "not, un-",
               "`nenmuhim` (unimportant)"
             ],
             [
@@ -1594,6 +1687,10 @@ window.GLOBASA_GRAMMAR = {
             ]
           ]
         }
+      ],
+      "notes": [
+        "True affixes cannot stand alone; quasi-affixes are ordinary words reused in compounds (`daybaytu`, `kitabudom`, `alimyen`).",
+        "Many short function words and affixes are truncated morphemes linked to longer content words: `cel` (`cele`), `du-` (`dure`), `-gi` (`gibe`), `-cu` (`cudu`)."
       ]
     },
     {
@@ -1652,88 +1749,18 @@ window.GLOBASA_GRAMMAR = {
               "Determiners need a noun; use a pronoun form to stand alone."
             ],
             [
-              "`Mi` no `le yam pingo`.",
-              "`Mi le` no `yam pingo`.",
+              "`Mi no le yam pingo.`",
+              "`Mi le no yam pingo.`",
               "Tense marker precedes negation."
             ],
             [
-              "`Mi sen samaloka`?",
-              "`Mi sen samaloka`.",
-              "`Samaloka` is a place adverb; questions need `kam` or a question word."
+              "`Yu suki kafe?`",
+              "`Kam yu suki kafe?`",
+              "Yes/no questions need `kam` at the start (word order does not change)."
             ]
           ]
         }
       ]
     }
-  ],
-  "studyPlan": {
-    "title": "A seven-step study path",
-    "intro": "Read the summary in this order. After each step, practise the linked concepts from Home; the grammar is small enough to cycle through in a week.",
-    "steps": [
-      {
-        "title": "1. Sounds and stress",
-        "text": "Read the alphabet and stress rules aloud. Practise the words with c, x, j, and h until the values are automatic.",
-        "concepts": [
-          "bas-alphabet"
-        ]
-      },
-      {
-        "title": "2. Words and phrase order",
-        "text": "Learn noun/verb words, adjectives vs. adverbs, and the noun-phrase order.",
-        "concepts": [
-          "wc-noun-verb",
-          "wc-adjective-adverb",
-          "syn-adjective"
-        ]
-      },
-      {
-        "title": "3. The verb phrase",
-        "text": "Learn tense markers, negation, transitivity, and copulas. Say one sentence in the present, past, and future.",
-        "concepts": [
-          "syn-tense",
-          "syn-negation",
-          "wc-transitive",
-          "wc-intransitive"
-        ]
-      },
-      {
-        "title": "4. The sentence core",
-        "text": "Drill strict SVO, mandatory `sen`, and the copula verbs until the patterns are automatic.",
-        "concepts": [
-          "syn-svo",
-          "syn-copula",
-          "syn-copula-verbs"
-        ]
-      },
-      {
-        "title": "5. Pronouns and correlatives",
-        "text": "Learn the pronoun table and the correlative grid. Use the full table in Quick reference while memorizing.",
-        "concepts": [
-          "bas-pronouns",
-          "cor-ke",
-          "cor-hin-den",
-          "cor-ban-moy-nil"
-        ]
-      },
-      {
-        "title": "6. Relative clauses",
-        "text": "Practise `hu` + `da, dasu`, and the adverbial relatives. These are the most distinctive Globasa structures.",
-        "concepts": [
-          "rel-subject",
-          "rel-object",
-          "rel-possessive",
-          "rel-adjunct"
-        ]
-      },
-      {
-        "title": "7. Derivation and review",
-        "text": "Learn the high-value affixes, then return to Home and mix concepts. Read the common-traps table before each translation session.",
-        "concepts": [
-          "bas-word-formation",
-          "bas-infinitive",
-          "bas-imperative"
-        ]
-      }
-    ]
-  }
+  ]
 };

@@ -862,7 +862,7 @@
   }
 
   function grammarSectionBlock(section) {
-    var rules = (section.rules || []).map(function (rule) {
+    var ruleItems = (section.rules || []).map(function (rule) {
       return (
         '<article class="grammar-rule">' +
           '<h3>' + inlineFormat(rule.title) + '</h3>' +
@@ -871,6 +871,7 @@
         '</article>'
       );
     }).join("");
+    var rules = ruleItems ? '<div class="grammar-rules-grid">' + ruleItems + '</div>' : "";
     var tables = (section.tables || []).map(grammarTable).join("");
     var notes = section.notes && section.notes.length ?
       '<ul class="grammar-notes">' + section.notes.map(function (note) { return '<li>' + inlineFormat(note) + '</li>'; }).join("") + '</ul>' : "";
@@ -881,23 +882,6 @@
     return (
       '<section class="grammar-section" id="g-' + esc(section.id) + '">' +
         rules + tables + notes + links +
-      '</section>'
-    );
-  }
-
-  function grammarStudyBlock(G) {
-    if (!G.studyPlan) return "";
-    var steps = G.studyPlan.steps.map(function (step) {
-      var links = (step.concepts || []).map(function (id) {
-        var item = concept(id);
-        return item ? '<a href="#/lesson/' + esc(id) + '">' + esc(item.title) + '</a>' : "";
-      }).join("");
-      return '<li><h3>' + inlineFormat(step.title) + '</h3><p>' + inlineFormat(step.text) + '</p><div class="study-links">' + links + '</div></li>';
-    }).join("");
-    return (
-      '<section class="grammar-section" id="g-study-plan">' +
-        '<ol class="study-steps">' + steps + '</ol>' +
-        '<div class="grammar-backtop"><a href="#/grammar/study" data-scroll="g-chapter-top">Back to top ↑</a></div>' +
       '</section>'
     );
   }
@@ -928,15 +912,6 @@
         title: "Verb tenses, without conjugation",
         lead: T.subtitle,
         href: "#/grammar/tenses"
-      });
-    }
-    if (G.studyPlan) {
-      chapters.push({
-        id: "study",
-        kind: "study",
-        title: G.studyPlan.title,
-        lead: G.studyPlan.intro,
-        href: "#/grammar/study"
       });
     }
     return chapters;
@@ -982,7 +957,6 @@
     if (chapter.kind === "core") content = grammarCoreBlock(G);
     else if (chapter.kind === "section") content = grammarSectionBlock(chapter.section);
     else if (chapter.kind === "tenses" && tense) content = tense.content;
-    else if (chapter.kind === "study") content = grammarStudyBlock(G);
 
     var nav = chapters.map(function (item) {
       var current = item.id === chapter.id;
@@ -1025,7 +999,6 @@
   }
 
   function tenseCard(card) {
-    var practiceConcept = concept(card.practice);
     return (
       '<article class="tense-card" id="tense-card-' + esc(card.id) + '">' +
         '<div class="tense-card-top">' +
@@ -1037,7 +1010,6 @@
         '<p class="tense-detail">' + inlineFormat(card.detail) + '</p>' +
         grammarExamples(card.examples) +
         '<p class="tense-watch"><strong>Watch:</strong> ' + inlineFormat(card.watch) + '</p>' +
-        (practiceConcept ? '<a class="tense-practice-link" href="#/lesson/' + esc(card.practice) + '">Practise this pattern →</a>' : "") +
       '</article>'
     );
   }
@@ -1055,8 +1027,7 @@
       }).join("") +
       '<a href="#/grammar/tenses" data-scroll="tense-order">Tense word order</a>' +
       '<a href="#/grammar/tenses" data-scroll="tense-choosing">Choosing a tense</a>' +
-      '<a href="#/grammar/tenses" data-scroll="tense-traps">Tense traps</a>' +
-      '<a href="#/grammar/tenses" data-scroll="tense-practice">Tense practice</a>';
+      '<a href="#/grammar/tenses" data-scroll="tense-traps">Tense traps</a>';
 
     var principles = T.principles.map(function (principle, index) {
       return (
@@ -1077,26 +1048,6 @@
           '<p class="grammar-lead">' + inlineFormat(group.lead) + '</p>' +
           '<div class="tense-grid">' + group.cards.map(tenseCard).join("") + '</div>' +
         '</section>'
-      );
-    }).join("");
-    var practiceCards = T.practice.conceptIds.map(function (id) {
-      var item = concept(id);
-      if (!item) return "";
-      var record = recordFor(id);
-      var count = answeredCount(record);
-      var pct = Math.round((count / item.exercises.length) * 100);
-      var action = count >= item.exercises.length ? "Review lesson" : count ? "Continue lesson" : "Start lesson";
-      return (
-        '<article class="tense-practice-card">' +
-          '<div class="tense-practice-head"><h3>' + esc(item.title) + '</h3><span class="status-pill">' + count + '/' + item.exercises.length + ' answered</span></div>' +
-          '<p>' + prose(item.blurb) + '</p>' +
-          '<div class="progress" style="margin-top:11px"><div class="progress-track"><div class="progress-bar" style="width:' + pct + '%"></div></div></div>' +
-          '<div class="tense-practice-actions">' +
-            '<button class="primary" type="button" data-action="start-lesson" data-concept="' + esc(item.id) + '">' + action + '</button>' +
-            '<a class="ghost" href="#/lesson/' + esc(item.id) + '">Review notes</a>' +
-            '<span class="small muted">Best ' + esc(bestLabel(record)) + '</span>' +
-          '</div>' +
-        '</article>'
       );
     }).join("");
 
@@ -1123,11 +1074,6 @@
       '<section class="grammar-section" id="tense-traps">' +
         '<div class="grammar-section-head"><div><span class="grammar-source">Avoid these</span><h2>Tense traps</h2></div><a class="grammar-mini-link" href="#/grammar/tenses" data-scroll="g-tenses">Top ↑</a></div>' +
         '<ul class="grammar-notes">' + T.traps.map(function (trap) { return '<li>' + inlineFormat(trap) + '</li>'; }).join("") + '</ul>' +
-      '</section>' +
-      '<section class="grammar-section" id="tense-practice">' +
-        '<div class="grammar-section-head"><div><span class="grammar-source">Apply the patterns</span><h2>' + inlineFormat(T.practice.title) + '</h2></div><a class="grammar-mini-link" href="#/grammar/tenses" data-scroll="g-tenses">Top ↑</a></div>' +
-        '<p class="grammar-lead">' + inlineFormat(T.practice.lead) + '</p>' +
-        '<div class="tense-practice-grid">' + practiceCards + '</div>' +
       '</section>';
 
     return { toc: toc, content: content };
@@ -1441,6 +1387,7 @@
     var classes = [
       ["b", "noun/verb — the same form can name a thing or an action"],
       ["b.oj", "transitive verb — takes a direct object"],
+      ["b.oj.ru", "echo-object transitive verb — optional object repeats verb"],
       ["b.nenoj", "intransitive verb — no direct object"],
       ["b.oro", "patientive ambitransitive — transitive or intransitive"],
       ["b.lin", "copula — links a subject to a complement"],
@@ -1452,7 +1399,7 @@
       ["p", "adposition / preposition"],
       ["l", "conjunction"],
       ["num", "numeral"],
-      ["par", "particle — le, xa, na, am, no"]
+      ["par", "particle — le, xa, ger, am, na"]
     ].map(function (row) {
       return '<div class="class-row"><span class="class-code">' + esc(row[0]) + '</span><span>' + prose(row[1]) + '</span></div>';
     }).join("");
@@ -1481,7 +1428,7 @@
           '<li>Subject + Verb + Object, with the object immediately after the verb.</li>' +
           '<li>Adjectives precede nouns; complex adjective phrases follow them.</li>' +
           '<li>Use sen before any non-verbal predicate: noun, adjective, prepositional phrase, or clause.</li>' +
-          '<li>Determiners (ke, hin, den, ban, moy, nil, alo, sama) always need a following noun.</li>' +
+          '<li>Determiners (ke, hin, den, ban, moy, nil, alo, sama) always need a following noun or pronoun.</li>' +
           '<li>Relative clauses keep normal order and use resumptive da, dasu, or a correlative adverb.</li>' +
         '</ul></section>' +
       '</div>'

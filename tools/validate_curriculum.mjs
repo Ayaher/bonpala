@@ -458,16 +458,7 @@ else {
     }
   }
   if (sectionIds.size < 5) fail("grammar summary: too few sections");
-  if (!G.studyPlan || !Array.isArray(G.studyPlan.steps)) fail("grammar summary: missing study plan");
-  else {
-    for (const step of G.studyPlan.steps) {
-      if (!step.title || !step.text) fail("grammar summary: study step missing title/text");
-      if (!Array.isArray(step.concepts)) fail(`grammar summary study step "${step.title}": concepts must be an array`);
-      for (const id of step.concepts || []) {
-        if (!C.byId[id]) fail(`grammar summary study step "${step.title}": unknown concept ${id}`);
-      }
-    }
-  }
+  if (G.studyPlan) fail("grammar summary: studyPlan must not be present");
 }
 
 if (!T || !Array.isArray(T.groups) || !Array.isArray(T.principles)) fail("tense reference did not load");
@@ -493,8 +484,7 @@ else {
       for (const example of card.examples || []) {
         if (!Array.isArray(example) || example.length !== 2) fail(`tense reference ${card.id}: example must be a pair`);
       }
-      if (!C.byId[card.practice]) fail(`tense reference ${card.id}: unknown practice concept ${card.practice}`);
-      else if (C.byId[card.practice].area !== "tenses") fail(`tense reference ${card.id}: practice concept ${card.practice} is not in the tenses area`);
+      if (card.practice) fail(`tense reference ${card.id}: practice links must not be present`);
     }
   }
   if (cardTotal < 10) fail(`tense reference: expected at least ten tense cards, found ${cardTotal}`);
@@ -508,11 +498,7 @@ else {
     }
   }
   if (!Array.isArray(T.traps) || T.traps.length < 3) fail("tense reference: needs at least three traps");
-  if (!T.practice || !T.practice.title || !T.practice.lead || !Array.isArray(T.practice.conceptIds) || T.practice.conceptIds.length < 1) fail("tense reference: missing practice title/lead/conceptIds");
-  for (const id of (T.practice && T.practice.conceptIds) || []) {
-    if (!C.byId[id]) fail(`tense reference practice: unknown concept ${id}`);
-    else if (C.byId[id].area !== "tenses") fail(`tense reference practice: ${id} is not in the tenses area`);
-  }
+  if (T.practice) fail("tense reference: practice section must not be present");
 }
 
 // Normalization contract.

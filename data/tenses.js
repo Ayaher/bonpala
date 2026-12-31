@@ -2,7 +2,7 @@
 window.GLOBASA_TENSES = {
   "title": "Verb tenses",
   "subtitle": "One verb form, a handful of particles, and a clear timeline.",
-  "intro": "Globasa does not conjugate verbs. The dictionary form handles the general present, while particles such as `le` and `xa` place an action in time. This section gives every common tense its own card, then points you to mixed drills in the curriculum.",
+  "intro": "Globasa does not conjugate verbs. The dictionary form handles the general present, while particles such as `le` and `xa` place an action in time. Each card below summarizes one tense pattern with its formula, usage, and examples.",
   "principles": [
     {
       "title": "The verb never changes",
@@ -14,7 +14,7 @@ window.GLOBASA_TENSES = {
     },
     {
       "title": "Order creates meaning",
-      "text": "Compound tenses combine two markers. `Nun le` is present perfective (`have done`), while `le nun` is past progressive (`was doing`)."
+      "text": "Compound tenses combine two markers. `Nun le` is present perfective (\"have done\"), while `le nun` is past progressive (\"was doing\")."
     }
   ],
   "groups": [
@@ -40,8 +40,7 @@ window.GLOBASA_TENSES = {
               "He or she eats the apple. / He or she is eating the apple."
             ]
           ],
-          "watch": "Do not add a present-tense ending. `Nun` is optional when the context is already clear.",
-          "practice": "tense-simple"
+          "watch": "Do not add a present-tense ending. `Nun` is optional when the context is already clear."
         },
         {
           "id": "habitual-present",
@@ -60,8 +59,7 @@ window.GLOBASA_TENSES = {
               "We dance in the morning. (habitually)"
             ]
           ],
-          "watch": "`du-` is a prefix, not a separate word: `duyam`, not `du yam`. It makes the gerund when attached to a noun: `dudanse` = dancing.",
-          "practice": "tense-aspect"
+          "watch": "`du-` is a prefix, not a separate word: `duyam`, not `du yam`. As a noun, a `du-` word forms a gerund: `dudanse` = (the act of) dancing."
         },
         {
           "id": "general-past",
@@ -80,8 +78,7 @@ window.GLOBASA_TENSES = {
               "He or she finished work."
             ]
           ],
-          "watch": "The past marker comes before negation: `Mi le no yam`, not `Mi no le yam`.",
-          "practice": "tense-simple"
+          "watch": "The past marker comes before negation: `Mi le no yam`, not `Mi no le yam`."
         },
         {
           "id": "habitual-past",
@@ -89,7 +86,7 @@ window.GLOBASA_TENSES = {
           "marker": "`le du-`",
           "formula": "S + le + du-V + O",
           "summary": "A past habit or a state that lasted through a past period.",
-          "detail": "Combine the past viewpoint `le` with the durative/habitual prefix `du-`. This is the natural way to say `used to` without a separate verb.",
+          "detail": "Combine the past viewpoint `le` with the durative/habitual prefix `du-`. This is the natural way to say \"used to\" without a separate verb.",
           "examples": [
             [
               "Mi le dudoxo gazeta.",
@@ -100,8 +97,7 @@ window.GLOBASA_TENSES = {
               "We used to dance in the morning."
             ]
           ],
-          "watch": "Keep the order: tense first, then the prefixed verb. `Le dudoxo`, not `du le doxo`.",
-          "practice": "tense-aspect"
+          "watch": "Keep the order: tense first, then the prefixed verb. `Le dudoxo`, not `du le doxo`."
         },
         {
           "id": "general-future",
@@ -120,8 +116,7 @@ window.GLOBASA_TENSES = {
               "He or she will come tomorrow."
             ]
           ],
-          "watch": "`Xa` is a particle before the verb, not a suffix. Time words such as `jaxadin` can appear in the same sentence.",
-          "practice": "tense-simple"
+          "watch": "`Xa` is a particle before the verb, not a suffix. Time words such as `jaxadin` can appear in the same sentence."
         },
         {
           "id": "habitual-future",
@@ -140,15 +135,14 @@ window.GLOBASA_TENSES = {
               "We will dance in the morning regularly."
             ]
           ],
-          "watch": "For one future event, use plain `xa`: `Mi xa doxo gazeta`. Add `du-` only for habit or duration.",
-          "practice": "tense-aspect"
+          "watch": "For one future event, use plain `xa`: `Mi xa doxo gazeta`. Add `du-` only for habit or duration."
         }
       ]
     },
     {
       "id": "immediate",
       "title": "Immediate tenses",
-      "lead": "`Jale` and `jaxa` put an action right next to the present moment. They are single particles, not combinations of `ja` plus another marker.",
+      "lead": "`Jale` and `jaxa` combine the prefix `ja-` (immediately adjacent) with `le` and `xa` to place an action right next to the present moment. Write each as a single word, not two separate particles.",
       "cards": [
         {
           "id": "immediate-past",
@@ -167,8 +161,7 @@ window.GLOBASA_TENSES = {
               "He or she just arrived."
             ]
           ],
-          "watch": "Write `jale` as one word. It is not `ja le`.",
-          "practice": "tense-aspect"
+          "watch": "Write `jale` as one word. It is not `ja le`."
         },
         {
           "id": "immediate-future",
@@ -187,8 +180,7 @@ window.GLOBASA_TENSES = {
               "He or she is about to arrive."
             ]
           ],
-          "watch": "`Jaxa` is not a general future. For a later event, use `xa`.",
-          "practice": "tense-aspect"
+          "watch": "`Jaxa` is not a general future. For a later event, use `xa`."
         }
       ]
     },
@@ -214,8 +206,7 @@ window.GLOBASA_TENSES = {
               "We are dancing."
             ]
           ],
-          "watch": "The dictionary form can also translate `I am reading`; the explicit progressive stresses that the action is ongoing.",
-          "practice": "tense-aspect"
+          "watch": "The dictionary form can also translate \"I am reading\"; the explicit progressive stresses that the action is ongoing."
         },
         {
           "id": "present-perfective",
@@ -223,7 +214,7 @@ window.GLOBASA_TENSES = {
           "marker": "`nun le`",
           "formula": "S + nun le + V + O",
           "summary": "A completed action with present relevance.",
-          "detail": "Present viewpoint plus perfective aspect: the action is finished, but the result matters now. English often uses `have` or `has`.",
+          "detail": "Present viewpoint plus perfective aspect: the action is finished, but the result matters now. English often uses \"have\" or \"has\".",
           "examples": [
             [
               "Mi nun le fini ergo.",
@@ -234,8 +225,7 @@ window.GLOBASA_TENSES = {
               "He or she has eaten the apple."
             ]
           ],
-          "watch": "Do not reverse the markers. `Nun le` = have done; `le nun` = was doing.",
-          "practice": "tense-aspect"
+          "watch": "Do not reverse the markers. `Nun le` = have done; `le nun` = was doing."
         },
         {
           "id": "past-progressive",
@@ -254,8 +244,7 @@ window.GLOBASA_TENSES = {
               "We were dancing."
             ]
           ],
-          "watch": "`Le nun` is one verb phrase, not two separate actions. The order carries the progressive meaning.",
-          "practice": "tense-compound"
+          "watch": "`Le nun` is one verb phrase, not two separate actions. The order carries the progressive meaning."
         },
         {
           "id": "past-perfective",
@@ -263,7 +252,7 @@ window.GLOBASA_TENSES = {
           "marker": "`le le`",
           "formula": "S + le le + V + O",
           "summary": "An action completed before another past moment.",
-          "detail": "Past viewpoint plus perfective aspect: the action was already finished at the reference point in the past. English often uses `had`.",
+          "detail": "Past viewpoint plus perfective aspect: the action was already finished at the reference point in the past. English often uses \"had\".",
           "examples": [
             [
               "Mi le le fini ergo.",
@@ -274,8 +263,7 @@ window.GLOBASA_TENSES = {
               "He or she had eaten the apple."
             ]
           ],
-          "watch": "`Le le` is not a typo. The first `le` is the viewpoint; the second marks completion.",
-          "practice": "tense-compound"
+          "watch": "`Le le` is not a typo. The first `le` is the viewpoint; the second marks completion."
         },
         {
           "id": "future-progressive",
@@ -294,8 +282,7 @@ window.GLOBASA_TENSES = {
               "We will be dancing."
             ]
           ],
-          "watch": "`Xa nun` is `will be doing`; `xa le` is `will have done`.",
-          "practice": "tense-compound"
+          "watch": "`Xa nun` is \"will be doing\"; `xa le` is \"will have done\"."
         },
         {
           "id": "future-perfective",
@@ -303,7 +290,7 @@ window.GLOBASA_TENSES = {
           "marker": "`xa le`",
           "formula": "S + xa le + V + O",
           "summary": "An action that will be completed before a future moment.",
-          "detail": "Future viewpoint plus perfective aspect. English usually says `will have` plus a past participle.",
+          "detail": "Future viewpoint plus perfective aspect. English usually says \"will have\" plus a past participle.",
           "examples": [
             [
               "Mi xa le fini ergo.",
@@ -314,8 +301,7 @@ window.GLOBASA_TENSES = {
               "He or she will have eaten the apple."
             ]
           ],
-          "watch": "Do not use `xa le` for a simple future. `Mi xa fini` = I will finish; `Mi xa le fini` = I will have finished.",
-          "practice": "tense-compound"
+          "watch": "Do not use `xa le` for a simple future. `Mi xa fini` = I will finish; `Mi xa le fini` = I will have finished."
         },
         {
           "id": "past-prospective",
@@ -334,8 +320,7 @@ window.GLOBASA_TENSES = {
               "He or she was going to come."
             ]
           ],
-          "watch": "`Le xa` is about a plan from the past. If the action actually happened, use a past tense instead.",
-          "practice": "tense-compound"
+          "watch": "`Le xa` is about a plan from the past. If the action actually happened, use a past tense instead."
         }
       ]
     }
@@ -352,32 +337,32 @@ window.GLOBASA_TENSES = {
       [
         "1",
         "Tense or mood marker",
-        "`Mi` **`le`** ... / `Mi` **`xa`** ..."
+        "`Mi` **`le`** `...` / `Mi` **`xa`** `...`"
       ],
       [
         "2",
-        "Negation",
-        "`Mi le` **no** ..."
+        "Affirmation or negation",
+        "`Mi le` **`no`** `...` / `Mi le` **`si`** `...`"
       ],
       [
         "3",
         "Modifying adverb and adverb",
-        "`Mi le` no **`pimpan`** ..."
+        "`Mi le no` **`pimpan`** `...`"
       ],
       [
         "4",
         "Passive prefix `be-`",
-        "... **beyam** ..."
+        "`...` **`beyam`** `...`"
       ],
       [
         "5",
         "Durative prefix `du-`",
-        "... **duyam** ..."
+        "`...` **`duyam`** `...`"
       ],
       [
         "6",
         "Verb",
-        "... **`yam`** `pingo`."
+        "`...` **`yam`** `pingo.`"
       ]
     ],
     "note": "A full example is `Mi le no pimpan dudanse.` = I did not often dance. The passive slot is empty there; the pattern still runs tense → negation → adverb → verb."
@@ -394,22 +379,27 @@ window.GLOBASA_TENSES = {
       [
         "General truth or current action",
         "dictionary form or `(nun)`",
-        "`Mi` (`nun`) `doxo gazeta`."
+        "`Mi (nun) doxo gazeta.`"
       ],
       [
         "Habit or state over time",
         "`(nun) du-`",
-        "`Mi` duyam `pingo`."
+        "`Mi duyam pingo.`"
       ],
       [
         "Finished past event",
         "`le`",
-        "`Mi le fini ergo`."
+        "`Mi le fini ergo.`"
       ],
       [
-        "Past habit or `used to`",
+        "Past habit or \"used to\"",
         "`le du-`",
-        "`Mi le dudoxo gazeta`."
+        "`Mi le dudoxo gazeta.`"
+      ],
+      [
+        "Have lived / have been doing (continuing now)",
+        "`dupul`",
+        "`Mi dupul ogar denloka dur des nyan.`"
       ],
       [
         "Future event",
@@ -471,18 +461,10 @@ window.GLOBASA_TENSES = {
   "traps": [
     "Do not conjugate the verb: say `mi le yam`, `yu le yam`, and `te le yam`, never a person-specific ending.",
     "Negation follows the tense marker: `Mi le no yam`, not `Mi no le yam`.",
-    "Compound order is meaningful: `nun le` is `have done`, while `le nun` is `was doing`.",
+    "Compound order is meaningful: `nun le` is \"have done\", while `le nun` is \"was doing\".",
     "`Jale` and `jaxa` are single particles, not `ja le` and `ja xa`.",
     "Do not use `du-` for a single event. Use it for a habit, repeated action, or lasting state.",
-    "A time word does not replace the tense marker. `Xadin` can appear with `xa`, and `jaledin` can appear with `le`."
-  ],
-  "practice": {
-    "title": "Practise the tenses",
-    "lead": "The curriculum drills these patterns with mixed multiple-choice, translation, and fill-in items. Start with the simple timeline, then add aspect and compound forms.",
-    "conceptIds": [
-      "tense-simple",
-      "tense-aspect",
-      "tense-compound"
-    ]
-  }
+    "Use the continuative adverb `dupul` — not `nun le` — for an action or state that began in the past and still continues now: `Mi dupul ogar denloka dur des nyan.`",
+    "A time word does not replace the tense marker. `Jaxadin` can appear with `xa`, and `jaledin` can appear with `le`."
+  ]
 };

@@ -257,7 +257,7 @@ if (!reviewExpiredHtml.includes('class="ghost btn-back" href="#/"') || !reviewEx
 }
 
 const grammarData = sandbox.window.GLOBASA_GRAMMAR;
-const grammarChapterIds = ["core"].concat(grammarData.sections.map((section) => section.id)).concat(["tenses", "study"]);
+const grammarChapterIds = ["core"].concat(grammarData.sections.map((section) => section.id)).concat(["tenses"]);
 for (const chapterId of grammarChapterIds) {
   const chHtml = views.grammar(chapterId);
   check(`grammar/${chapterId}`, chHtml);
@@ -273,12 +273,25 @@ for (const chapterId of grammarChapterIds) {
 if (!grammarHtml.includes('href="#/grammar/core"') || !grammarHtml.includes('href="#/grammar/tenses"')) {
   failures.push("grammar: chapter index links are missing");
 }
+if (grammarHtml.includes('href="#/grammar/study"') || grammarHtml.toLowerCase().includes("seven-step")) {
+  failures.push("grammar: redundant seven-step study path should be removed");
+}
+if (!views.grammar("study").includes("That grammar chapter does not exist.")) {
+  failures.push("grammar/study: removed study chapter should render not found");
+}
+const soundsHtml = views.grammar("sounds");
+if (!soundsHtml.includes('class="grammar-rules-grid"') || !soundsHtml.includes('class="grammar-rule"')) {
+  failures.push("grammar/sounds: rules should render inside .grammar-rules-grid cards");
+}
 if (grammarHtml.includes('id="g-sounds"')) {
   failures.push("grammar: chapter content should not be inlined on the index");
 }
 const tenseHtml = views.grammar("tenses");
 if (!tenseHtml.includes('id="g-tenses"') || !tenseHtml.includes('id="tense-group-simple"')) {
   failures.push("grammar/tenses: tense chapter content is missing");
+}
+if (tenseHtml.includes("tense-practice") || tenseHtml.includes("Practise this pattern") || tenseHtml.includes('href="#/lesson/')) {
+  failures.push("grammar/tenses: practice shortcuts and lesson links should be removed");
 }
 if (views.grammarChapterTitle("tenses") !== "Verb tenses, without conjugation") {
   failures.push("grammarChapterTitle: tense chapter title is missing");

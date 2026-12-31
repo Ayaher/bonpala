@@ -143,8 +143,8 @@ js/app.js
 |---|---|---|
 | `window.GLOBASA_WORDS` | `data/words.js` | Compact dictionary payload |
 | `window.GLOBASA_CURRICULUM` | `data/curriculum.js` | Concepts, areas, exercises, `byId`, computed totals |
-| `window.GLOBASA_GRAMMAR` | `data/grammar.js` | Standalone grammar summary sections, core rules, and study path |
-| `window.GLOBASA_TENSES` | `data/tenses.js` | Standalone verb-tense cards, tables, traps, and practice links |
+| `window.GLOBASA_GRAMMAR` | `data/grammar.js` | Standalone grammar summary sections and core rules |
+| `window.GLOBASA_TENSES` | `data/tenses.js` | Standalone verb-tense cards, tables, and traps |
 | `window.FirebaseService` | `js/firebase-config.js` | Firebase auth + Firestore helpers |
 | `window.GlobasaNormalize` | `js/normalize.js` | Lowercase/punctuation/space normalization |
 | `window.GlobasaDiff` | `js/diff.js` | Word/character diff and closest-answer selection |
@@ -179,7 +179,7 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [data/words.js](./data/words.js) | Generated dictionary | **No** — regenerate |
 | [data/curriculum.js](./data/curriculum.js) | Authored concepts and exercises | **Yes** — source of truth |
 | [data/grammar.js](./data/grammar.js) | Authored standalone grammar summary | **Yes** |
-| [data/tenses.js](./data/tenses.js) | Authored verb-tense reference and practice links | **Yes** |
+| [data/tenses.js](./data/tenses.js) | Authored verb-tense reference | **Yes** |
 | [js/normalize.js](./js/normalize.js) | Exact answer normalization | Only with tests updated |
 | [js/diff.js](./js/diff.js) | Diff for wrong translations | Yes, with `tools/test_diff.mjs` updated |
 | [js/firebase-config.js](./js/firebase-config.js) | Firebase placeholders and service wrapper | Yes |
@@ -496,22 +496,15 @@ window.GLOBASA_GRAMMAR = {
       notes: ["Optional bullet."],
       links: [{ label: "Open another study page", href: "#/grammar" }]
     }
-  ],
-  studyPlan: {
-    title: "A seven-step study path",
-    intro: "...",
-    steps: [
-      { title: "1. ...", text: "...", concepts: ["bas-alphabet"] }
-    ]
-  }
+  ]
 };
 ```
 
-Renderer: `Views.grammar(chapterId)` in [js/views.js](./js/views.js). With no id it generates the index: the hero plus one `.grammar-chapter-card` per chapter (core rules, every authored section, the tense lab, and the study path). With a chapter id it generates a dedicated page:
+Renderer: `Views.grammar(chapterId)` in [js/views.js](./js/views.js). With no id it generates the index: the hero plus one `.grammar-chapter-card` per chapter (core rules, every authored section, and the tense lab). With a chapter id it generates a dedicated page:
 
 - a chapter header and “All chapters” link,
 - a sticky chapter sidebar, with the active chapter marked `aria-current="page"`,
-- that chapter's core cards, rules, tables, notes, optional study-page links, or study plan,
+- that chapter's core cards, rules, tables, notes, or optional study-page links,
 - previous/next chapter links at the bottom.
 
 The tense chapter also gets an “On this page” sidebar group using `data-scroll` links (not `#id` links, because those would collide with hash routing).
@@ -521,7 +514,6 @@ Editing rules:
 - Use `**bold**` and `` `code` `` for inline emphasis; `inlineFormat()` escapes the text first, then applies those two patterns. Do not inject raw HTML.
 - Table cells are strings; the renderer escapes and formats them the same way.
 - `source` should cite the supplied grammar page range or lesson.
-- `studyPlan.steps[].concepts` must contain valid concept ids; the validator rejects unknown ids, and the renderer omits them defensively.
 - The page is not scored and has no localStorage state.
 - The page exposes no print/PDF action. Print styles remain for users who invoke the browser print command directly; keep navigation and the TOC hidden if you edit them.
 
@@ -553,16 +545,14 @@ window.GLOBASA_TENSES = {
           summary: "...",
           detail: "...",
           examples: [["Mi le doxo gazeta.", "I read the newspaper."]],
-          watch: "...",
-          practice: "tense-simple"
+          watch: "..."
         }
       ]
     }
   ],
   order: { title: "...", lead: "...", head: ["Position", "Element", "Example"], rows: [["1", "...", "..."]], note: "..." },
   choosing: { title: "...", lead: "...", head: ["English cue", "Globasa pattern", "Example"], rows: [["...", "...", "..."]] },
-  traps: ["..."],
-  practice: { title: "...", lead: "...", conceptIds: ["tense-simple", "tense-aspect", "tense-compound"] }
+  traps: ["..."]
 };
 ```
 
@@ -573,15 +563,12 @@ Renderer: `tenseStudy()` inside `Views.grammar("tenses")` in [js/views.js](./js/
 - the three principle cards,
 - one card per tense under the `groups`,
 - word-order and tense-choice tables,
-- common traps,
-- practice cards whose counts and best scores come from `Storage`.
+- common traps.
 
 Editing rules:
 
 - Each card represents **one tense**. Keep `marker`, `formula`, `summary`, `detail`, `examples`, and `watch` populated; the validator rejects incomplete cards.
-- `practice` must be a valid concept id. The card's "Practise this pattern" link points to that lesson; it does not run a separate engine.
-- `practice.conceptIds` must all belong to the `tenses` area. The practice cards are rendered from those concepts, so adding a fourth tense lesson automatically adds a practice card.
-- The page is not separately scored. Scores shown on the practice cards are the ordinary concept records in `localStorage`.
+- The page is purely a grammar reference with no exercise cross-links or scoring.
 - Use the same inline formatting as `data/grammar.js`: `**bold**` and backtick code only. Do not inject raw HTML.
 - Print styles hide the topbar, TOC, buttons, and footer. Keep `.tense-card` in the print rules when changing the layout, even though the page has no print/PDF button.
 
@@ -1391,7 +1378,7 @@ All styling is in [css/styles.css](./css/styles.css). There are no external font
 - Concept cards (area pages) show `N of 10 answered` plus `scoreLabel(record)`, which prints `best 8/10`, `no score yet`, or `all answers correct` for a mastered lesson (the numbers are dropped because 10/10 is implied). Keep that helper as the single source of score wording.
 - Challenge styling is driven by `isChallenge()` in [js/views.js](./js/views.js), which checks the `chal-` id prefix rather than the title (some reading stories mention “challenge”). The `is-challenge` class is applied to the dashboard slot, concept card, lesson header, exercise wrap/card, and results card. Challenge chips were intentionally removed: the gold treatment and the “Challenge” title carry the meaning. CSS uses `--gold`/`--gold-soft`, so dark mode follows automatically.
 - The Settings page (`Views.settings()`) owns app-wide controls: the `#dynamic-toggle` switch, the `#word-lookup-toggle` switch, the `#settings-appearance` theme picker, the reset-progress button, and the sign-out button. Sign-out uses the delegated `data-action="sign-out"` handler in `app.js`; the topbar keeps navigation and the `#theme-toggle` quick-picker trigger.
-- Grammar and tense components: `.grammar-hero`, `.grammar-layout`, `.grammar-toc`, `.grammar-section`, `.grammar-core-card`, `.grammar-rule`, `.grammar-table`, `.study-steps`, `.tense-grid`, `.tense-card`, `.tense-marker`, `.tense-practice-card`. The print block hides navigation and the TOC.
+- Grammar and tense components: `.grammar-hero`, `.grammar-layout`, `.grammar-toc`, `.grammar-section`, `.grammar-core-card`, `.grammar-rules-grid`, `.grammar-rule`, `.grammar-table`, `.tense-grid`, `.tense-card`, `.tense-marker`. The print block hides navigation and the TOC.
 - Each area defines one `--area-accent` token (`.area-word-classes`, `.area-syntax`, …). It tints the concept-card background gradient, the card border (stronger on hover), and the `.area-dot`. Dark-theme overrides exist for the four areas whose accent is a dark hex (`tenses`, `foundations`, `vocabulary`, `nuances`). Without a custom rule the `--accent` fallback applies.
 - Concept-card titles are centred (`.concept-card h3 { flex: 1; text-align: center }`) so single-line and wrapped titles share one alignment; the area dot sits at the far left and the status pill at the far right.
 - The responsive design favours readable serif headings, system sans body text, and high-contrast feedback.
@@ -1544,7 +1531,7 @@ node tools/test_backgrounds.mjs
 node tools/test_dialog.mjs
 ```
 
-`validate_curriculum.mjs` is the gate for content changes. It loads the data with Node's `vm`, checks every curriculum invariant, validates the grammar summary sections/tables/study links, validates the tense cards/tables/practice links, and exits non-zero on failure. Do not merge content changes that skip it.
+`validate_curriculum.mjs` is the gate for content changes. It loads the data with Node's `vm`, checks every curriculum invariant, validates the grammar summary sections/tables, validates the tense cards/tables, and exits non-zero on failure. Do not merge content changes that skip it.
 
 `check_lexicon.mjs` is the token-level Globasa gate for the Challenge concepts. It reads `resources/word-list.csv` and rejects any passage, option, answer, fill prompt, blank answer, or `{{…}}` span whose tokens are not exact word-list entries, hyphenated compounds of valid parts, or official affix derivations. Run it with no arguments (checks the `chal-*` concepts in `data/curriculum.js`) or with one or more concept JSON files. `lookup_words.mjs <word…>` prints the word class and gloss for vocabulary auditing.
 
@@ -1623,7 +1610,7 @@ Avayar kam vole termodoo fruta or nentermodo fruta? Te haha ji loga, "Kemaner to
 10. Search the dictionary by English and Globasa; filter by word class and category; load more.
 11. Check the correlative Quick reference table for horizontal scroll on mobile.
 12. Open **Grammar**; verify the chapter index links to dedicated pages, the chapter sidebar marks the active page, and previous/next navigation works. Open a chapter and confirm its rules/tables render.
-13. Open the tenses chapter; verify the tense cards render, the local TOC jumps without changing the hash, and the practice cards show real progress. Open **Settings** and confirm the dynamic toggle, reset, and sign-out controls are present.
+13. Open the tenses chapter; verify the tense cards render without exercise links and the local TOC jumps without changing the hash. Open **Settings** and confirm the dynamic toggle, reset, and sign-out controls are present.
 14. Toggle theme and reload; confirm the choice persists.
 15. Repeat a few routes from `file://` and from `python3 -m http.server`.
 

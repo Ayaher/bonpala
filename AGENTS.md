@@ -18,8 +18,8 @@ Load order in `index.html` matters — each layer assumes earlier globals exist:
 |---|---|---|
 | `data/words.js` | `window.GLOBASA_WORDS` | Generated dictionary (`[word, class, gloss, category]` arrays) |
 | `data/curriculum.js` | `window.GLOBASA_CURRICULUM` | 86 concepts × 10 exercises; `byId` and `totals` rebuilt at load time |
-| `data/grammar.js` | `window.GLOBASA_GRAMMAR` | Standalone grammar chapters, core rules, and study plan |
-| `data/tenses.js` | `window.GLOBASA_TENSES` | 15 verb-tense cards, tables, traps, and practice links |
+| `data/grammar.js` | `window.GLOBASA_GRAMMAR` | Standalone grammar chapters and core rules |
+| `data/tenses.js` | `window.GLOBASA_TENSES` | 15 verb-tense cards, tables, and traps |
 | Firebase 10.14.1 compat | `firebase` | Auth + Firestore SDK |
 | `js/firebase-config.js` | `window.FirebaseService` | Firebase config placeholders and auth/doc helpers |
 | `js/normalize.js` | `window.GlobasaNormalize` | Strict and tolerant answer normalization contract |

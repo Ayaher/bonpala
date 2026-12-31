@@ -4927,14 +4927,17 @@ body.has-exercise-kb .footer {
   margin: 6px 0 15px;
 }
 
-.grammar-core-grid {
+.grammar-core-grid,
+.grammar-rules-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
 }
 
-.grammar-core-card {
-  padding: 14px 16px;
+.grammar-core-card,
+.grammar-rule {
+  min-width: 0;
+  padding: 16px 18px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--card);
@@ -4959,23 +4962,15 @@ body.has-exercise-kb .footer {
   font-size: 13.5px;
 }
 
-.grammar-rule {
-  margin-top: 12px;
-  padding: 14px 16px;
-  border-left: 3px solid var(--accent);
-  border-radius: 0 12px 12px 0;
-  background: var(--bg-elevated);
-}
-
 .grammar-rule h3 {
   font-family: var(--serif);
   font-size: 18px;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 
 .grammar-rule p {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
 .grammar-examples {
@@ -5001,7 +4996,11 @@ body.has-exercise-kb .footer {
 }
 
 .grammar-table-block {
-  margin-top: 16px;
+  margin-top: 20px;
+}
+
+.grammar-table-block:first-child {
+  margin-top: 0;
 }
 
 .grammar-table-block h3 {
@@ -5075,14 +5074,22 @@ body.has-exercise-kb .footer {
 }
 
 .grammar-notes {
-  margin: 12px 0 0;
-  padding-left: 18px;
+  margin: 16px 0 0;
+  padding: 14px 18px 14px 34px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: var(--shadow);
   color: var(--muted);
   font-size: 13.5px;
 }
 
 .grammar-notes li {
   margin-bottom: 6px;
+}
+
+.grammar-notes li:last-child {
+  margin-bottom: 0;
 }
 
 .grammar-notes li::marker {
@@ -5122,67 +5129,15 @@ code .gl {
   color: var(--ink);
 }
 
-.study-steps {
-  list-style: none;
-  padding: 0;
-  margin: 14px 0 0;
-  display: grid;
-  gap: 10px;
-}
-
-.study-steps li {
-  padding: 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--card);
-  box-shadow: var(--shadow);
-}
-
-.study-steps h3 {
-  font-family: var(--serif);
-  font-size: 18px;
-  margin-bottom: 4px;
-}
-
-.study-steps p {
-  color: var(--muted);
-  font-size: 13.5px;
-}
-
-.study-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  margin-top: 8px;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.study-links a {
-  color: var(--accent-strong);
-}
-
-.grammar-backtop {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 12px;
-}
-
-.grammar-backtop a {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-}
-
 .tense-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 
 .tense-card {
   min-width: 0;
-  padding: 16px;
+  padding: 16px 18px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--card);
@@ -5250,56 +5205,6 @@ code .gl {
   color: var(--gold);
 }
 
-.tense-practice-link {
-  display: inline-block;
-  margin-top: 10px;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.tense-practice-grid {
-  display: grid;
-  gap: 10px;
-}
-
-.tense-practice-card {
-  padding: 15px 16px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--card);
-  box-shadow: var(--shadow);
-}
-
-.tense-practice-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.tense-practice-head h3 {
-  font-family: var(--serif);
-  font-size: 19px;
-}
-
-.tense-practice-card>p {
-  margin-top: 5px;
-  color: var(--muted);
-  font-size: 13.5px;
-}
-
-.tense-practice-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 12px;
-}
-
-.tense-practice-actions .small {
-  margin-left: auto;
-}
-
 @media (max-width: 980px) {
   .grammar-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -5319,14 +5224,6 @@ code .gl {
 
   .grammar-toc a {
     padding: 5px 9px;
-  }
-
-  .grammar-core-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .tense-grid {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -6126,8 +6023,7 @@ body.is-dialog-open {
   .grammar-section-links,
   .grammar-chapter-nav,
   .toast,
-  .sync-error-popup,
-  .grammar-backtop {
+  .sync-error-popup {
     display: none !important;
   }
 
@@ -6166,25 +6062,23 @@ body.is-dialog-open {
 
   .grammar-core-card,
   .grammar-rule,
+  .grammar-notes,
   .grammar-table-wrap,
-  .study-steps li,
-  .tense-card,
-  .tense-practice-card {
+  .tense-card {
     box-shadow: none;
     background: #fff;
   }
 
-  .tense-card,
-  .tense-practice-card {
+  .grammar-core-card,
+  .grammar-rule,
+  .tense-card {
     break-inside: avoid;
   }
 
+  .grammar-core-grid,
+  .grammar-rules-grid,
   .tense-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .tense-practice-actions {
-    display: none;
+    grid-template-columns: 1fr;
   }
 
   .tense-marker {
@@ -6219,7 +6113,6 @@ body.is-dialog-open {
   .grammar-rule p,
   .grammar-table-note,
   .grammar-core-card p,
-  .study-steps p,
   .grammar-notes,
   .grammar-core-num {
     color: #333 !important;
