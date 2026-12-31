@@ -22,7 +22,7 @@ import re
 import sys
 import urllib.request
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 DST = ROOT / "resources" / "grammar"
 
 INDEX_URL = "https://xwexi.globasa.net/eng/gramati.md"

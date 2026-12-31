@@ -1,0 +1,52 @@
+---
+title: Baseyu language resources
+---
+
+# Baseyu language resources
+
+Local, git-ignored reference corpus consolidated for LLM agents working on Baseyu support in Bonpala.
+
+## Authority order
+
+1. `word-list.csv` — authority for exact spelling, word class, English glosses, and root-word tags (`Tags: Root Word`).
+2. `grammar/baseyu-grammar.md` — primary grammar reference (converted from `Baseyu Grammar.pdf`, co-written by Andrew Meyer and Vicente Costalago).
+3. `grammar/baseyu-phrases.md` — common conversational phrases (converted from `Baseyu phrases.pdf`, 2-column extraction).
+4. `texts/` — official stories, fables, Tao Te Ching translation, and songs used as reading material and syntax calibration references.
+
+## Lexicon (`word-list.csv`)
+
+- `word-list.csv` — copied from `Baseyu Word List with root words marked - Word List.csv` (11,282 rows); source for `data/baseyu/words.js` via `python3 tools/baseyu/build_words.py`.
+- Columns used by `build_words.py`: `Word`, `Class`, `TranslationEng`, `Category`, `Tags`. (The CSV also carries `TranslationJap`, `Translation Spanish`, and `Translation Mandarin Chinese Simplified` for potential future localization.)
+
+## Grammar & phrases (`grammar/`)
+
+| File | Source PDF | Pages | Notes |
+|---|---|---|---|
+| `grammar/baseyu-grammar.md` | `Baseyu Grammar.pdf` | 20 | Alphabet, phonotactics, morphology, syntax, pronouns, adverbs, verb particles, numbers, 35+ productive affixes, capitalization, references, flag |
+| `grammar/baseyu-phrases.md` | `Baseyu phrases.pdf` | 5 | Conversational phrases extracted column-by-column from 2-column layout |
+
+## Texts (`texts/`)
+
+| File | Source PDF | Pages |
+|---|---|---|
+| `texts/kitab-de-dau-maha.md` | `Kitab de Dau Maha.pdf` | 111 |
+| `texts/ni-fabula.md` | `Ni fabula - Baseyu Only.pdf` | 12 |
+| `texts/fikar.md` | `Fikar.pdf` | 13 |
+| `texts/north-wind-and-the-sun.md` | `North Wind and The Sun in Baseyu.pdf` | 1 |
+| `texts/schleichers-fable.md` | `Schleicher's fable.pdf` | 1 |
+| `texts/lords-prayer.md` | `Lord's Prayer in Baseyu.pdf` | 2 |
+| `texts/abito.md` | `Abito.pdf` | 2 |
+| `texts/europapa.md` | `Europapa in Baseyu.pdf` | 2 |
+| `texts/hudini.md` | `Hudini.pdf` | 3 |
+| `texts/kahan-bilu-ju.md` | `Kahan Bilu ju.pdf` | 4 |
+| `texts/mas-lau.md` | `Mas Lau.pdf` | 2 |
+| `texts/ona-din.md` | `Ona DIn.pdf` | 3 |
+| `texts/oruyi.md` | `Oruyi.pdf` | 3 |
+| `texts/twinkle-twinkle-little-star.md` | `twinkle twinkle little star in Baseyu.pdf` | 2 |
+| `texts/yala-moto.md` | `Yala Moto.pdf` | 2 |
+
+## Re-running conversion
+
+```bash
+python3 tools/baseyu/convert_pdfs.py "/home/afonso/Downloads/Baseyu"
+```

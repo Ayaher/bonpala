@@ -18,10 +18,15 @@
   <header class="topbar is-nav-hidden" id="topbar">
     <div class="shell topbar-inner">
       <div class="topbar-head">
-        <a class="brand" href="#/" aria-label="Bonpala home">
+        <a class="brand" id="brand-link" href="#/" aria-label="Bonpala home">
           <span class="brand-mark" aria-hidden="true"><img src="globasa.svg" alt=""></span>
           <span class="brand-text">Bon<em>pala</em></span>
         </a>
+        <button class="lang-indicator" id="lang-toggle" type="button" aria-label="Learning language: Globasa" title="Switch language" aria-expanded="false" aria-controls="lang-picker" aria-haspopup="dialog" hidden>
+          <span class="lang-indicator-dot" aria-hidden="true"></span>
+          <span class="lang-indicator-name" id="lang-toggle-label">Globasa</span>
+          <svg class="lang-indicator-caret" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg>
+        </button>
       </div>
       <nav class="main-nav" id="main-nav" aria-label="Main navigation" hidden>
         <a href="#/" data-nav="home" aria-label="Home" title="Home">
@@ -54,6 +59,19 @@
   </header>
 
   <aside class="theme-picker" id="theme-picker" role="dialog" aria-modal="false" aria-labelledby="theme-picker-title" hidden></aside>
+  <aside class="lang-picker" id="lang-picker" role="dialog" aria-modal="false" aria-labelledby="lang-picker-title" hidden></aside>
+
+  <div class="shell mobile-lang-bar" id="mobile-lang-bar" hidden>
+    <a class="mobile-brand" id="mobile-brand-link" href="#/" aria-label="Bonpala home">
+      <span class="brand-mark" aria-hidden="true"><img src="globasa.svg" alt=""></span>
+      <span class="brand-text">Bon<em>pala</em></span>
+    </a>
+    <button class="lang-indicator" id="mobile-lang-toggle" type="button" aria-label="Learning language: Globasa" title="Switch language" aria-expanded="false" aria-controls="lang-picker" aria-haspopup="dialog">
+      <span class="lang-indicator-dot" aria-hidden="true"></span>
+      <span class="lang-indicator-name" id="mobile-lang-toggle-label">Globasa</span>
+      <svg class="lang-indicator-caret" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg>
+    </button>
+  </div>
 
   <main class="shell view" id="view" tabindex="-1">
     <div class="app-loading" role="status" aria-live="polite">
@@ -64,7 +82,7 @@
 
   <footer class="shell footer">
     <p>Bonpala</p>
-    <p class="footer-note">
+    <p class="footer-note" id="footer-note">
       An unofficial practice companion for
       <a href="https://globasa.net" target="_blank" rel="noopener noreferrer">Globasa</a>.
       Grammar summarized from the
@@ -144,10 +162,12 @@
   <script src="data/curriculum.js"></script>
   <script src="data/grammar.js"></script>
   <script src="data/tenses.js"></script>
+  <script src="data/baseyu/words.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="js/firebase-config.js"></script>
+  <script src="js/languages.js"></script>
   <script src="js/normalize.js"></script>
   <script src="js/diff.js"></script>
   <script src="js/storage.js"></script>
@@ -161,6 +181,8 @@
   <script src="js/text-reader.js"></script>
   <script src="js/syntax.js"></script>
   <script src="js/word-classes.js"></script>
+  <script src="data/globasa/pack.js"></script>
+  <script src="data/baseyu/pack.js"></script>
   <script src="js/views.js"></script>
   <script src="js/widget-keyboard.js"></script>
   <script src="js/app.js"></script>

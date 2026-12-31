@@ -370,12 +370,39 @@
 
   var CANONICAL_ORDER = Object.keys(DEFINITIONS);
 
-  function categoryLabel(category) {
+  function resolveConfig(explicitConfig) {
+    if (explicitConfig && typeof explicitConfig === "object") return explicitConfig;
+    if (typeof window !== "undefined" && window.AppLanguages && typeof window.AppLanguages.active === "function") {
+      var pack = window.AppLanguages.active();
+      if (pack && pack.wordClasses && typeof pack.wordClasses === "object") {
+        return pack.wordClasses;
+      }
+    }
+    return {
+      languageName: "Globasa",
+      groups: GROUPS,
+      definitions: DEFINITIONS,
+      categoryLabels: CATEGORY_LABELS
+    };
+  }
+
+  function activeWords(wordsPayload) {
+    if (wordsPayload) return wordsPayload;
+    if (typeof window !== "undefined" && window.AppLanguages && typeof window.AppLanguages.active === "function") {
+      var pack = window.AppLanguages.active();
+      if (pack && pack.data && pack.data.words) return pack.data.words;
+    }
+    return typeof window !== "undefined" ? window.GLOBASA_WORDS : null;
+  }
+
+  function categoryLabel(category, config) {
+    var cfg = resolveConfig(config);
+    var labels = cfg.categoryLabels || CATEGORY_LABELS;
     var key = String(category == null ? "" : category).trim();
     if (!key) return "";
     var low = key.toLowerCase();
-    if (Object.prototype.hasOwnProperty.call(CATEGORY_LABELS, low)) {
-      return CATEGORY_LABELS[low];
+    if (Object.prototype.hasOwnProperty.call(labels, low)) {
+      return labels[low];
     }
     return key.charAt(0).toUpperCase() + key.slice(1);
   }
@@ -391,14 +418,17 @@
     return esc(value).replace(/\*([^*]+)\*/g, "<em>$1</em>");
   }
 
-  function resolvePart(part) {
+  function resolvePart(part, config) {
+    var cfg = resolveConfig(config);
+    var defs = cfg.definitions || DEFINITIONS;
+    var langName = cfg.languageName || "Globasa";
     var key = String(part || "").trim();
     if (!key) return null;
-    if (DEFINITIONS[key]) {
+    if (defs[key]) {
       return {
-        name: DEFINITIONS[key].name,
-        meaning: DEFINITIONS[key].meaning,
-        group: DEFINITIONS[key].group
+        name: defs[key].name,
+        meaning: defs[key].meaning,
+        group: defs[key].group
       };
     }
 
@@ -418,8 +448,8 @@
       suffixNote = " phrase";
     }
 
-    if (base !== key && DEFINITIONS[base]) {
-      var baseDef = DEFINITIONS[base];
+    if (base !== key && defs[base]) {
+      var baseDef = defs[base];
       return {
         name: baseDef.name + suffixNote,
         meaning: baseDef.name + suffixNote + " — based on: " + baseDef.meaning,
@@ -429,14 +459,17 @@
 
     return {
       name: key,
-      meaning: "Word-class label from the Globasa dictionary.",
+      meaning: "Word-class label from the " + langName + " dictionary.",
       group: "content"
     };
   }
 
-  function describe(label, wordsPayload) {
+  function describe(label, wordsPayload, config) {
+    var cfg = resolveConfig(config);
+    var defs = cfg.definitions || DEFINITIONS;
+    var langName = cfg.languageName || "Globasa";
     var code = String(label == null ? "" : label).trim();
-    var payload = wordsPayload || (typeof window !== "undefined" ? window.GLOBASA_WORDS : null);
+    var payload = activeWords(wordsPayload);
     var csvCodes = payload && payload.classCodes && Array.isArray(payload.classCodes[code])
       ? payload.classCodes[code].slice()
       : [];
@@ -444,12 +477,12 @@
       ? payload.classes[code]
       : 0;
 
-    if (DEFINITIONS[code]) {
+    if (defs[code]) {
       return {
         code: code,
-        name: DEFINITIONS[code].name,
-        meaning: DEFINITIONS[code].meaning,
-        group: DEFINITIONS[code].group,
+        name: defs[code].name,
+        meaning: defs[code].meaning,
+        group: defs[code].group,
         csvCodes: csvCodes,
         count: count
       };
@@ -457,7 +490,7 @@
 
     var parts = code.split(";").map(function (p) { return p.trim(); }).filter(Boolean);
     if (parts.length > 1) {
-      var resolved = parts.map(resolvePart).filter(Boolean);
+      var resolved = parts.map(function (p) { return resolvePart(p, cfg); }).filter(Boolean);
       return {
         code: code,
         name: resolved.map(function (r) { return r.name; }).join("; "),
@@ -468,27 +501,30 @@
       };
     }
 
-    var single = resolvePart(code);
+    var single = resolvePart(code, cfg);
     return {
       code: code,
       name: single ? single.name : code,
-      meaning: single ? single.meaning : "Word-class label from the Globasa dictionary.",
+      meaning: single ? single.meaning : "Word-class label from the " + langName + " dictionary.",
       group: single ? single.group : "content",
       csvCodes: csvCodes,
       count: count
     };
   }
 
-  function list(wordsPayload) {
-    var payload = wordsPayload || (typeof window !== "undefined" ? window.GLOBASA_WORDS : null);
-    var keys = payload && payload.classes ? Object.keys(payload.classes) : CANONICAL_ORDER.slice();
+  function list(wordsPayload, config) {
+    var cfg = resolveConfig(config);
+    var defs = cfg.definitions || DEFINITIONS;
+    var order = Object.keys(defs);
+    var payload = activeWords(wordsPayload);
+    var keys = payload && payload.classes ? Object.keys(payload.classes) : order.slice();
     var orderIndex = Object.create(null);
-    for (var i = 0; i < CANONICAL_ORDER.length; i += 1) {
-      orderIndex[CANONICAL_ORDER[i]] = i;
+    for (var i = 0; i < order.length; i += 1) {
+      orderIndex[order[i]] = i;
     }
 
     var items = keys.map(function (key) {
-      return describe(key, payload);
+      return describe(key, payload, cfg);
     });
 
     items.sort(function (a, b) {
@@ -501,21 +537,23 @@
     return items;
   }
 
-  function grouped(wordsPayload) {
-    var items = list(wordsPayload);
+  function grouped(wordsPayload, config) {
+    var cfg = resolveConfig(config);
+    var groups = cfg.groups || GROUPS;
+    var items = list(wordsPayload, cfg);
     var buckets = Object.create(null);
-    for (var i = 0; i < GROUPS.length; i += 1) {
-      buckets[GROUPS[i].id] = [];
+    for (var i = 0; i < groups.length; i += 1) {
+      buckets[groups[i].id] = [];
     }
     for (var j = 0; j < items.length; j += 1) {
       var item = items[j];
-      var target = buckets[item.group] ? item.group : "content";
+      var target = buckets[item.group] ? item.group : groups[0].id;
       buckets[target].push(item);
     }
 
     var result = [];
-    for (var k = 0; k < GROUPS.length; k += 1) {
-      var g = GROUPS[k];
+    for (var k = 0; k < groups.length; k += 1) {
+      var g = groups[k];
       if (!buckets[g.id].length) continue;
       result.push({
         id: g.id,
@@ -532,7 +570,10 @@
     var view = opts.view;
     var tooltip = opts.tooltip;
     var escapeHtml = typeof opts.escapeHtml === "function" ? opts.escapeHtml : defaultEscape;
-    var wordsPayload = opts.words || (typeof window !== "undefined" ? window.GLOBASA_WORDS : null);
+    var wordsPayload = opts.words || activeWords(null);
+    var classConfig = opts.config || null;
+    var getWordsFn = typeof opts.getWords === "function" ? opts.getWords : null;
+    var getConfigFn = typeof opts.getConfig === "function" ? opts.getConfig : null;
     var triggerSelector = ".dict-class-trigger[data-word-class], .col-tip-trigger[data-tip-title]";
 
     var activeEl = null;
@@ -624,7 +665,9 @@
       var code = el.getAttribute("data-word-class");
       var html = "";
       if (code) {
-        var info = describe(code, wordsPayload);
+        var currentWords = getWordsFn ? getWordsFn() : wordsPayload;
+        var currentConfig = getConfigFn ? getConfigFn() : classConfig;
+        var info = describe(code, currentWords, currentConfig);
         html =
           '<div class="ct-head">' +
             '<strong class="ct-name">' + escapeHtml(info.name) + '</strong>' +
@@ -742,7 +785,12 @@
 
     return {
       close: close,
-      isOpen: isOpen
+      isOpen: isOpen,
+      setWords: function (nextWords, nextConfig) {
+        wordsPayload = nextWords || null;
+        if (nextConfig !== undefined) classConfig = nextConfig || null;
+        close();
+      }
     };
   }
 

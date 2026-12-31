@@ -2,7 +2,6 @@
 (function () {
   "use strict";
 
-  var C = window.GLOBASA_CURRICULUM;
   var Views = window.GlobasaViews;
   var Storage = window.GlobasaStorage;
   var Engine = window.GlobasaEngine;
@@ -11,9 +10,54 @@
   var Fonts = window.GlobasaFonts;
   var Backgrounds = window.GlobasaBackgrounds;
   var TextReader = window.GlobasaTextReader;
+  var Languages = window.AppLanguages;
   var Firebase = window.FirebaseService;
 
-  var initialReaderDraft = TextReader ? TextReader.loadDraft() : "";
+  function activeLang() {
+    return Languages && typeof Languages.active === "function" ? Languages.active() : null;
+  }
+
+  function activeLangId() {
+    return Languages && typeof Languages.getActiveId === "function" ? Languages.getActiveId() : "globasa";
+  }
+
+  function activeLangName() {
+    var pack = activeLang();
+    return (pack && pack.name) ? pack.name : "Globasa";
+  }
+
+  function activeWords() {
+    var pack = activeLang();
+    if (pack && pack.data && pack.data.words) return pack.data.words;
+    return window.GLOBASA_WORDS || { count: 0, classes: {}, classCodes: {}, categories: {}, entries: [] };
+  }
+
+  function activeCurriculum() {
+    var pack = activeLang();
+    if (pack && pack.data && pack.data.curriculum) return pack.data.curriculum;
+    return window.GLOBASA_CURRICULUM || { areas: [], concepts: [], byId: {}, totals: { concepts: 0, exercises: 0 } };
+  }
+
+  function readQueryLang() {
+    try {
+      var search = window.location && window.location.search ? window.location.search : "";
+      if (!search) return null;
+      var match = /[?&]lang=([^&#]+)/.exec(search);
+      return match ? decodeURIComponent(match[1]).trim().toLowerCase() : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  var initialQueryLang = readQueryLang();
+  if (Languages && initialQueryLang && Languages.isValid(initialQueryLang)) {
+    Storage.setLanguage(initialQueryLang);
+  }
+  if (Languages) {
+    Languages.setActive(Storage.getLanguage());
+  }
+
+  var initialReaderDraft = TextReader ? TextReader.loadDraft(activeLangId()) : "";
 
   var State = {
     session: null,
@@ -22,6 +66,7 @@
     widget: { open: false, query: "" },
     themePickerOpen: false,
     themePickerTab: "theme",
+    langPickerOpen: false,
     authReady: false,
     cloudReady: false,
     user: null,
@@ -34,6 +79,15 @@
   var view = document.getElementById("view");
   var themeButton = document.getElementById("theme-toggle");
   var themePickerEl = document.getElementById("theme-picker");
+  var langToggleEl = document.getElementById("lang-toggle");
+  var langToggleLabelEl = document.getElementById("lang-toggle-label");
+  var mobileLangBarEl = document.getElementById("mobile-lang-bar");
+  var mobileLangToggleEl = document.getElementById("mobile-lang-toggle");
+  var mobileLangToggleLabelEl = document.getElementById("mobile-lang-toggle-label");
+  var langPickerEl = document.getElementById("lang-picker");
+  var brandLinkEl = document.getElementById("brand-link");
+  var mobileBrandLinkEl = document.getElementById("mobile-brand-link");
+  var footerNoteEl = document.getElementById("footer-note");
   var themeColorMeta = document.getElementById("theme-color-meta");
   var toastEl = document.getElementById("toast");
   var toastTimer = null;
@@ -60,14 +114,16 @@
   var syncErrorClose = document.getElementById("sync-error-close");
   var topbarEl = document.getElementById("topbar");
 
-  var wordLookup = window.GlobasaWordLookup && wordLookupPopup && window.GLOBASA_WORDS ?
+  var initialWords = activeWords();
+  var wordLookup = window.GlobasaWordLookup && wordLookupPopup ?
     window.GlobasaWordLookup.attach({
       view: view,
       popup: wordLookupPopup,
-      entries: window.GLOBASA_WORDS.entries,
+      entries: initialWords.entries,
       formatGloss: Views.gloss,
       formatClass: window.GlobasaWordClasses ? function (code) {
-        return window.GlobasaWordClasses.describe(code, window.GLOBASA_WORDS).name;
+        var pack = activeLang();
+        return window.GlobasaWordClasses.describe(code, activeWords(), pack && pack.wordClasses).name;
       } : null,
       escapeHtml: Views.esc,
       isEnabled: function () { return Storage.getWordLookup(); },
@@ -76,11 +132,17 @@
       } : null
     }) : null;
 
-  var classTooltip = window.GlobasaWordClasses && classTooltipEl && window.GLOBASA_WORDS ?
+  var classTooltip = window.GlobasaWordClasses && classTooltipEl ?
     window.GlobasaWordClasses.attachTooltip({
       view: view,
       tooltip: classTooltipEl,
-      words: window.GLOBASA_WORDS,
+      words: initialWords,
+      config: activeLang() && activeLang().wordClasses,
+      getWords: activeWords,
+      getConfig: function () {
+        var pack = activeLang();
+        return pack && pack.wordClasses ? pack.wordClasses : null;
+      },
       escapeHtml: Views.esc
     }) : null;
 
@@ -124,7 +186,7 @@
 
   function syncExerciseKbSuspension() {
     if (!exerciseKb) return;
-    exerciseKb.setSuspended(Boolean(State.widget.open || State.themePickerOpen));
+    exerciseKb.setSuspended(Boolean(State.widget.open || State.themePickerOpen || State.langPickerOpen));
   }
 
   function syncExerciseKeyboard(route) {
@@ -211,6 +273,7 @@
     if (State.widget.open) {
       if (wordLookup) wordLookup.close();
       if (State.themePickerOpen) setThemePickerOpen(false);
+      if (State.langPickerOpen) setLangPickerOpen(false);
       if (!wasOpen) {
         var active = document.activeElement;
         State.widget.returnFocus = active && active !== document.body && active !== widgetToggle && !widgetPanel.contains(active) ? active : null;
@@ -421,26 +484,24 @@
   }
 
   function confirmResetProgress() {
+    var langId = activeLangId();
+    var langName = activeLangName();
     var runReset = function () {
-      Storage.reset();
+      Storage.resetLanguage(langId);
       State.session = null;
-      applyTheme();
-      applyFont();
-      applyBackground();
-      applyCustomKeyboardSetting();
       renderRoute();
-      toast("Progress reset.");
+      toast(langName + " progress reset.");
     };
     if (!confirmDialog) {
-      if (window.confirm("Reset every lesson score and completed exercise? This cannot be undone.")) runReset();
+      if (window.confirm("Reset every " + langName + " lesson score and completed exercise? This cannot be undone.")) runReset();
       return;
     }
     confirmDialog.confirm({
       tone: "danger",
-      title: "Reset all progress?",
-      message: "This permanently clears every lesson score, completed exercise, and review schedule. This cannot be undone.",
-      requireText: "globasa",
-      confirmLabel: "Reset all progress",
+      title: "Reset " + langName + " progress?",
+      message: "This permanently clears every " + langName + " lesson score, completed exercise, and review schedule. Other languages and app settings are kept.",
+      requireText: langId,
+      confirmLabel: "Reset " + langName + " progress",
       cancelLabel: "Cancel",
       onConfirm: runReset
     });
@@ -582,6 +643,7 @@
     if (themeButton) themeButton.setAttribute("aria-expanded", State.themePickerOpen ? "true" : "false");
     syncExerciseKbSuspension();
     if (State.themePickerOpen) {
+      if (State.langPickerOpen) setLangPickerOpen(false);
       if (wordLookup) wordLookup.close();
       if (State.widget.open) setWidgetOpen(false);
       renderThemePicker();
@@ -595,6 +657,135 @@
     } else if (restoreFocus && themeButton && themeButton.offsetParent !== null) {
       try { themeButton.focus({ preventScroll: true }); } catch (error) { themeButton.focus(); }
     }
+  }
+
+  function renderLangPicker() {
+    if (!langPickerEl || typeof Views.languagePicker !== "function") return;
+    langPickerEl.innerHTML = Views.languagePicker();
+  }
+
+  function setLangPickerOpen(open, restoreFocus) {
+    if (!langPickerEl) return;
+    var allow = Boolean(open && Languages && Languages.hasMultiple());
+    State.langPickerOpen = allow;
+    langPickerEl.hidden = !allow;
+    if (langToggleEl) langToggleEl.setAttribute("aria-expanded", allow ? "true" : "false");
+    if (mobileLangToggleEl) mobileLangToggleEl.setAttribute("aria-expanded", allow ? "true" : "false");
+    syncExerciseKbSuspension();
+    if (allow) {
+      if (State.themePickerOpen) setThemePickerOpen(false);
+      if (wordLookup) wordLookup.close();
+      if (State.widget.open) setWidgetOpen(false);
+      renderLangPicker();
+      var target = langPickerEl.querySelector('[data-action="select-language"].is-active') ||
+        langPickerEl.querySelector("#lang-picker-close");
+      if (target) {
+        try { target.focus({ preventScroll: true }); } catch (error) { target.focus(); }
+      }
+    } else if (restoreFocus) {
+      var trigger = (langToggleEl && langToggleEl.offsetParent !== null) ? langToggleEl : mobileLangToggleEl;
+      if (trigger && trigger.offsetParent !== null) {
+        try { trigger.focus({ preventScroll: true }); } catch (error) { trigger.focus(); }
+      }
+    }
+  }
+
+  function syncLanguageChrome() {
+    var pack = activeLang();
+    var langId = activeLangId();
+    var langName = activeLangName();
+    var multi = Boolean(Languages && Languages.hasMultiple());
+    var signedIn = Boolean(State.user);
+    var defaultHref = (pack && pack.defaultRoute) ? pack.defaultRoute : "#/";
+    var words = activeWords();
+
+    document.documentElement.setAttribute("data-lang", langId);
+
+    if (brandLinkEl) {
+      brandLinkEl.setAttribute("href", defaultHref);
+      brandLinkEl.setAttribute("aria-label", "Bonpala — " + langName);
+    }
+    if (mobileBrandLinkEl) {
+      mobileBrandLinkEl.setAttribute("href", defaultHref);
+      mobileBrandLinkEl.setAttribute("aria-label", "Bonpala — " + langName);
+    }
+
+    if (langToggleEl) langToggleEl.hidden = !(multi && signedIn);
+    if (langToggleLabelEl) langToggleLabelEl.textContent = langName;
+    if (langToggleEl) langToggleEl.setAttribute("aria-label", "Learning language: " + langName);
+
+    if (mobileLangBarEl) mobileLangBarEl.hidden = !(multi && signedIn);
+    if (mobileLangToggleLabelEl) mobileLangToggleLabelEl.textContent = langName;
+    if (mobileLangToggleEl) mobileLangToggleEl.setAttribute("aria-label", "Learning language: " + langName);
+    document.body.classList.toggle("has-mobile-lang-bar", Boolean(multi && signedIn));
+
+    if (mainNav) {
+      var navLinks = mainNav.querySelectorAll("a[data-nav]");
+      var visibleCount = 0;
+      for (var i = 0; i < navLinks.length; i += 1) {
+        var link = navLinks[i];
+        var key = link.getAttribute("data-nav");
+        var show = Languages ? Languages.navVisible(key, langId) : true;
+        link.hidden = !show;
+        if (show) visibleCount += 1;
+      }
+      if (topbarEl && topbarEl.style && topbarEl.style.setProperty) {
+        topbarEl.style.setProperty("--nav-count", String(Math.max(1, visibleCount)));
+      }
+    }
+
+    if (footerNoteEl && typeof Views.footerNote === "function") {
+      footerNoteEl.innerHTML = Views.footerNote();
+    }
+    if (widgetSearch) {
+      widgetSearch.setAttribute("placeholder", "Search " + langName + " or English…");
+    }
+    if (exerciseKbLabel) {
+      exerciseKbLabel.textContent = langName;
+    }
+
+    if (wordLookup && typeof wordLookup.setEntries === "function") {
+      wordLookup.setEntries(words.entries || []);
+    }
+    if (classTooltip && typeof classTooltip.setWords === "function") {
+      classTooltip.setWords(words, pack && pack.wordClasses ? pack.wordClasses : null);
+    }
+    if (State.langPickerOpen) renderLangPicker();
+  }
+
+  function selectLanguage(langId) {
+    if (!Languages || !Languages.isValid(langId)) return;
+    if (langId === activeLangId()) {
+      setLangPickerOpen(false, true);
+      return;
+    }
+    if (activeRun() && !confirmLeaveRun()) return;
+
+    Storage.setLanguage(langId);
+    Languages.setActive(langId);
+    State.session = null;
+    State.dict = { query: "", classFilter: "all", categoryFilter: "all", limit: 80, classesQuery: "" };
+    if (TextReader) {
+      var draft = TextReader.loadDraft(langId);
+      State.reader.text = draft;
+      State.reader.mode = draft.trim() ? "read" : "edit";
+      State.reader.activeDiagId = null;
+    }
+    if (State.widget.open) setWidgetOpen(false);
+    if (classTooltip) classTooltip.close();
+    if (wordLookup) wordLookup.close();
+    setLangPickerOpen(false);
+    syncLanguageChrome();
+
+    var currentRoute = parseRoute();
+    var targetRoute = Languages.defaultRouteFor(langId);
+    if (!Languages.routeAllowed(currentRoute.view, langId) && window.location.hash !== targetRoute) {
+      State.skipLeaveGuard = true;
+      window.location.hash = targetRoute;
+    } else {
+      renderRoute();
+    }
+    toast("Switched to " + activeLangName() + ".");
   }
 
   function authEnabled() {
@@ -670,6 +861,7 @@
     if (mainNav) mainNav.hidden = !signedIn;
     if (topbarEl) topbarEl.classList.toggle("is-nav-hidden", !signedIn);
     document.body.classList.toggle("has-bottom-nav", signedIn);
+    syncLanguageChrome();
     syncKeyboardVisibility();
   }
 
@@ -685,6 +877,7 @@
   function renderLogin() {
     if (confirmDialog && confirmDialog.isOpen()) confirmDialog.close(false);
     if (State.themePickerOpen) setThemePickerOpen(false);
+    if (State.langPickerOpen) setLangPickerOpen(false);
     if (widgetToggle) widgetToggle.hidden = true;
     if (State.widget.open) setWidgetOpen(false);
     if (exerciseKb) exerciseKb.deactivate();
@@ -737,17 +930,21 @@
     renderLoading("Loading your progress…");
     Storage.initCloudSync(State.user.uid).then(function () {
       State.cloudReady = true;
+      if (Languages) Languages.setActive(Storage.getLanguage());
       applyTheme();
       applyFont();
       applyBackground();
       applyCustomKeyboardSetting();
+      syncLanguageChrome();
       renderRoute();
     }).catch(function (error) {
       State.cloudReady = true;
+      if (Languages) Languages.setActive(Storage.getLanguage());
       applyTheme();
       applyFont();
       applyBackground();
       applyCustomKeyboardSetting();
+      syncLanguageChrome();
       showSyncError(error && error.message ? error.message : "Could not load cloud progress.");
       renderRoute();
     });
@@ -777,8 +974,9 @@
     State.login.errorCode = "";
     renderLogin();
     Firebase.signIn(email, password).then(function () {
-      /* A fresh sign-in starts at the dashboard, whatever hash the login screen was on. */
-      if (window.location.hash !== "#/") window.location.hash = "#/";
+      /* A fresh sign-in starts at the active language's home route. */
+      var homeHash = Languages ? Languages.defaultRouteFor() : "#/";
+      if (window.location.hash !== homeHash) window.location.hash = homeHash;
     }).catch(function (error) {
       State.login.loading = false;
       State.login.errorCode = error && error.code ? error.code : "";
@@ -791,7 +989,7 @@
   function conceptFor(conceptId) {
     var session = State.session;
     if (session && session.concept && session.concept.id === conceptId) return session.concept;
-    return C.byId[conceptId] || null;
+    return activeCurriculum().byId[conceptId] || null;
   }
 
   function reviewOrder(concept) {
@@ -841,18 +1039,32 @@
     }
 
     var route = parseRoute();
+    if (Languages && !Languages.routeAllowed(route.view)) {
+      var fallbackHash = Languages.defaultRouteFor();
+      if (window.location.hash !== fallbackHash) {
+        State.skipLeaveGuard = true;
+        window.location.hash = fallbackHash;
+        return;
+      }
+      route = { view: "dictionary" };
+    }
+    var C = activeCurriculum();
+    var pack = activeLang();
+    var langName = activeLangName();
+    var multiLang = Boolean(Languages && Languages.hasMultiple());
+    var langSuffix = multiLang ? " · " + langName : "";
     var html = "";
-    var title = "Bonpala — Globasa practice";
+    var title = "Bonpala — " + ((pack && pack.tagline) || (langName + " practice"));
 
     if (route.view === "dashboard") {
       html = Views.dashboard();
     } else if (route.view === "area") {
       var areaMeta = C.areas.filter(function (item) { return item.id === route.id; })[0];
-      if (areaMeta) title = areaMeta.title + " · Bonpala";
+      if (areaMeta) title = areaMeta.title + langSuffix + " · Bonpala";
       html = Views.areaPage(route.id);
     } else if (route.view === "lesson") {
       var concept = C.byId[route.id];
-      if (concept) title = concept.title + " · Bonpala";
+      if (concept) title = concept.title + langSuffix + " · Bonpala";
       html = Views.lesson(route.id);
     } else if (route.view === "reading") {
       var readConcept = C.byId[route.id];
@@ -908,10 +1120,10 @@
       title = chapterTitle ? chapterTitle + " · Grammar · Bonpala" : (route.chapter ? "Not found · Bonpala" : "Grammar · Bonpala");
     } else if (route.view === "dictionary") {
       html = Views.dictionary(State);
-      title = "Dictionary · Bonpala";
+      title = "Dictionary" + langSuffix + " · Bonpala";
     } else if (route.view === "dictionary-classes") {
       html = Views.dictionaryClasses(State);
-      title = "Word classes · Dictionary · Bonpala";
+      title = "Word classes · Dictionary" + langSuffix + " · Bonpala";
     } else if (route.view === "reader") {
       html = Views.reader(State);
       title = "Reader · Bonpala";
@@ -956,7 +1168,7 @@
   /* A run opens at the first exercise of its own order, not at a caller-supplied index. */
   function startQuestions(conceptId) {
     if (!State.user) return;
-    var concept = C.byId[conceptId];
+    var concept = activeCurriculum().byId[conceptId];
     if (!concept) return;
     var session = Engine.createSession(concept, 0);
     session.order = Views.lessonOrder(concept);
@@ -969,7 +1181,7 @@
 
   function startLesson(conceptId) {
     if (!State.user) return;
-    var concept = C.byId[conceptId];
+    var concept = activeCurriculum().byId[conceptId];
     if (!concept) return;
     if (Views.hasReadingText(concept)) {
       State.session = null;
@@ -982,7 +1194,7 @@
   /* Build a mixed run from every started lesson and let the normal pipeline ask it. */
   function startReview() {
     if (!State.user) return;
-    var queue = Review.buildQueue(C.concepts);
+    var queue = Review.buildQueue(activeCurriculum().concepts);
     if (!queue.length) {
       toast("Start a lesson first — review draws from lessons you have already practised.");
       return;
@@ -1503,7 +1715,7 @@
     State.reader.text = "";
     State.reader.mode = "edit";
     State.reader.activeDiagId = null;
-    if (TextReader) TextReader.clearDraft();
+    if (TextReader) TextReader.clearDraft(activeLangId());
     renderRoute();
     focusReaderInput();
   }
@@ -1616,6 +1828,8 @@
       clearCustomFont(document.getElementById("settings-font-host"));
     } else if (action === "select-bg") {
       selectBackground(button.getAttribute("data-bg-id"), document.getElementById("settings-bg-host"));
+    } else if (action === "select-language") {
+      selectLanguage(button.getAttribute("data-lang-id"));
     } else if (action === "reset-appearance") {
       confirmResetAppearance(false);
     } else if (action === "reset-progress") {
@@ -1637,7 +1851,7 @@
       updateDictionaryClasses();
     } else if (event.target && event.target.id === "reader-input") {
       State.reader.text = event.target.value;
-      if (TextReader) TextReader.saveDraft(State.reader.text);
+      if (TextReader) TextReader.saveDraft(State.reader.text, activeLangId());
       updateReaderMeta();
       syncReaderGutter();
     } else if (event.target && event.target.classList && event.target.classList.contains("font-custom-input")) {
@@ -1775,6 +1989,11 @@
       return;
     }
 
+    if (event.key === "Escape" && State.langPickerOpen) {
+      setLangPickerOpen(false, true);
+      return;
+    }
+
     if (event.key === "Escape" && wordLookup && wordLookup.isOpen()) {
       wordLookup.close();
       return;
@@ -1897,6 +2116,30 @@
     setThemePickerOpen(!State.themePickerOpen);
   });
 
+  if (langToggleEl) {
+    langToggleEl.addEventListener("click", function () {
+      setLangPickerOpen(!State.langPickerOpen);
+    });
+  }
+  if (mobileLangToggleEl) {
+    mobileLangToggleEl.addEventListener("click", function () {
+      setLangPickerOpen(!State.langPickerOpen);
+    });
+  }
+  if (langPickerEl) {
+    langPickerEl.addEventListener("click", function (event) {
+      event.stopPropagation();
+      if (event.target.closest("#lang-picker-close")) {
+        setLangPickerOpen(false, true);
+        return;
+      }
+      var option = event.target.closest('[data-action="select-language"]');
+      if (option) {
+        selectLanguage(option.getAttribute("data-lang-id"));
+      }
+    });
+  }
+
   if (themePickerEl) {
     themePickerEl.addEventListener("click", function (event) {
       event.stopPropagation();
@@ -1954,11 +2197,18 @@
   }
 
   document.addEventListener("click", function (event) {
-    if (!State.themePickerOpen || !themePickerEl) return;
     var path = typeof event.composedPath === "function" ? event.composedPath() : null;
-    if (themePickerEl.contains(event.target) || (path && path.indexOf(themePickerEl) !== -1)) return;
-    if (themeButton && (themeButton.contains(event.target) || (path && path.indexOf(themeButton) !== -1))) return;
-    setThemePickerOpen(false);
+    if (State.themePickerOpen && themePickerEl) {
+      var inThemePicker = themePickerEl.contains(event.target) || (path && path.indexOf(themePickerEl) !== -1);
+      var inThemeBtn = themeButton && (themeButton.contains(event.target) || (path && path.indexOf(themeButton) !== -1));
+      if (!inThemePicker && !inThemeBtn) setThemePickerOpen(false);
+    }
+    if (State.langPickerOpen && langPickerEl) {
+      var inLangPicker = langPickerEl.contains(event.target) || (path && path.indexOf(langPickerEl) !== -1);
+      var inDesktopBtn = langToggleEl && (langToggleEl.contains(event.target) || (path && path.indexOf(langToggleEl) !== -1));
+      var inMobileBtn = mobileLangToggleEl && (mobileLangToggleEl.contains(event.target) || (path && path.indexOf(mobileLangToggleEl) !== -1));
+      if (!inLangPicker && !inDesktopBtn && !inMobileBtn) setLangPickerOpen(false);
+    }
   });
 
   function noteVirtualInputPointer(event) {
@@ -2027,6 +2277,7 @@
   window.addEventListener("hashchange", function () {
     if (confirmDialog && confirmDialog.isOpen()) confirmDialog.close(false);
     if (State.themePickerOpen) setThemePickerOpen(false);
+    if (State.langPickerOpen) setLangPickerOpen(false);
     if (State.skipLeaveGuard) {
       State.skipLeaveGuard = false;
       renderRoute();

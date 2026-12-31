@@ -3,7 +3,7 @@
   "use strict";
 
   var KEY = "globasa.progress.v1";
-  var VERSION = 1;
+  var VERSION = 2;
   var SCHEMA_VERSION = 1;
   var SYNC_DEBOUNCE_MS = 1500;
 
@@ -25,12 +25,59 @@
     return window.localStorage;
   }
 
+  function defaultLangId() {
+    if (canUseWindow() && window.AppLanguages && typeof window.AppLanguages.defaultId === "function") {
+      return window.AppLanguages.defaultId();
+    }
+    return "globasa";
+  }
+
+  function resolveLangId(raw) {
+    var candidate = typeof raw === "string" ? raw.trim().toLowerCase() : "";
+    if (canUseWindow() && window.AppLanguages && typeof window.AppLanguages.list === "function" && window.AppLanguages.list().length > 0) {
+      if (candidate && window.AppLanguages.isValid(candidate)) return candidate;
+      return window.AppLanguages.defaultId();
+    }
+    return candidate || defaultLangId();
+  }
+
+  function emptyBucket() {
+    return {
+      concepts: {},
+      lastConcept: null
+    };
+  }
+
+  function ensureBucket(state, langId) {
+    if (!state.languages || typeof state.languages !== "object") {
+      state.languages = {};
+    }
+    var id = langId || resolveLangId(state.settings && state.settings.language);
+    if (!state.languages[id] || typeof state.languages[id] !== "object") {
+      state.languages[id] = emptyBucket();
+    }
+    var bucket = state.languages[id];
+    if (!bucket.concepts || typeof bucket.concepts !== "object") bucket.concepts = {};
+    if (typeof bucket.lastConcept !== "string") bucket.lastConcept = null;
+    return bucket;
+  }
+
+  function syncActiveBucketPointers(state) {
+    var bucket = ensureBucket(state, resolveLangId(state.settings && state.settings.language));
+    state.concepts = bucket.concepts;
+    state.lastConcept = bucket.lastConcept;
+  }
+
   function emptyState() {
+    var langId = defaultLangId();
+    var languages = {};
+    languages[langId] = emptyBucket();
     return {
       version: VERSION,
-      concepts: {},
+      concepts: languages[langId].concepts,
       lastConcept: null,
-      settings: { theme: "auto", font: "default", customFont: "", background: "empty", wordLookup: true, customKeyboard: true }
+      languages: languages,
+      settings: { language: langId, theme: "auto", font: "default", customFont: "", background: "empty", wordLookup: true, customKeyboard: true }
     };
   }
 
@@ -60,9 +107,41 @@
   function migrate(value) {
     if (!value || typeof value !== "object") return emptyState();
     var state = emptyState();
-    state.concepts = value.concepts && typeof value.concepts === "object" ? value.concepts : {};
-    state.lastConcept = typeof value.lastConcept === "string" ? value.lastConcept : null;
     state.settings = Object.assign(state.settings, value.settings || {});
+    if (typeof state.settings.language !== "string" || !state.settings.language.trim()) {
+      state.settings.language = defaultLangId();
+    }
+    state.languages = {};
+    if (value.languages && typeof value.languages === "object") {
+      var langKeys = Object.keys(value.languages);
+      for (var i = 0; i < langKeys.length; i += 1) {
+        var lk = langKeys[i];
+        var rawBucket = value.languages[lk];
+        if (rawBucket && typeof rawBucket === "object") {
+          state.languages[lk] = {
+            concepts: rawBucket.concepts && typeof rawBucket.concepts === "object" ? rawBucket.concepts : {},
+            lastConcept: typeof rawBucket.lastConcept === "string" ? rawBucket.lastConcept : null
+          };
+        }
+      }
+    }
+    var hasLegacyConcepts = value.concepts && typeof value.concepts === "object" && Object.keys(value.concepts).length > 0;
+    var hasLegacyLast = typeof value.lastConcept === "string" && value.lastConcept.length > 0;
+    if (!state.languages.globasa && (hasLegacyConcepts || hasLegacyLast)) {
+      state.languages.globasa = {
+        concepts: value.concepts && typeof value.concepts === "object" ? value.concepts : {},
+        lastConcept: typeof value.lastConcept === "string" ? value.lastConcept : null
+      };
+    } else if (state.languages.globasa && (hasLegacyConcepts || hasLegacyLast)) {
+      /* If legacy top-level fields exist without being empty, keep bucket as authoritative when non-empty. */
+      if (!Object.keys(state.languages.globasa.concepts).length && hasLegacyConcepts) {
+        state.languages.globasa.concepts = value.concepts;
+      }
+      if (!state.languages.globasa.lastConcept && hasLegacyLast) {
+        state.languages.globasa.lastConcept = value.lastConcept;
+      }
+    }
+    syncActiveBucketPointers(state);
     state.version = VERSION;
     return state;
   }
@@ -85,9 +164,17 @@
     }
   }
 
+  function activeBucket(state) {
+    var bucket = ensureBucket(state, resolveLangId(state.settings && state.settings.language));
+    state.concepts = bucket.concepts;
+    state.lastConcept = bucket.lastConcept;
+    return bucket;
+  }
+
   function conceptRecord(state, conceptId) {
-    if (!state.concepts[conceptId]) {
-      state.concepts[conceptId] = {
+    var bucket = activeBucket(state);
+    if (!bucket.concepts[conceptId]) {
+      bucket.concepts[conceptId] = {
         answers: {},
         bestScore: null,
         lastScore: null,
@@ -95,14 +182,15 @@
         lastRunAt: null
       };
     }
-    var record = state.concepts[conceptId];
+    var record = bucket.concepts[conceptId];
     record.answers = record.answers || {};
     return record;
   }
 
   function getConcept(conceptId) {
     var state = read();
-    var record = state.concepts[conceptId];
+    var bucket = activeBucket(state);
+    var record = bucket.concepts[conceptId];
     if (!record) return null;
     record.answers = record.answers || {};
     record.bestScore = typeof record.bestScore === "number" ? record.bestScore : null;
@@ -114,6 +202,7 @@
 
   function recordAnswer(conceptId, exerciseId, correct) {
     var state = read();
+    var bucket = activeBucket(state);
     var record = conceptRecord(state, conceptId);
     var previous = record.answers[exerciseId] || { attempts: 0 };
     record.answers[exerciseId] = {
@@ -121,6 +210,7 @@
       attempts: previous.attempts + 1,
       updatedAt: new Date().toISOString()
     };
+    bucket.lastConcept = conceptId;
     state.lastConcept = conceptId;
     write(state);
     return record.answers[exerciseId];
@@ -128,12 +218,14 @@
 
   function finishLesson(conceptId, score, total) {
     var state = read();
+    var bucket = activeBucket(state);
     var record = conceptRecord(state, conceptId);
     var normalizedScore = Math.max(0, Math.min(total, Number(score) || 0));
     record.lastScore = normalizedScore;
     record.bestScore = record.bestScore == null ? normalizedScore : Math.max(record.bestScore, normalizedScore);
     record.runs = (record.runs || 0) + 1;
     record.lastRunAt = new Date().toISOString();
+    bucket.lastConcept = conceptId;
     state.lastConcept = conceptId;
     write(state);
     return record;
@@ -141,7 +233,37 @@
 
   function setLastConcept(conceptId) {
     var state = read();
+    var bucket = activeBucket(state);
+    bucket.lastConcept = conceptId;
     state.lastConcept = conceptId;
+    write(state);
+  }
+
+  function getLastConcept() {
+    var state = read();
+    return activeBucket(state).lastConcept;
+  }
+
+  function getLanguage() {
+    var state = read();
+    return resolveLangId(state.settings && state.settings.language);
+  }
+
+  function setLanguage(langId) {
+    var state = read();
+    var resolved = resolveLangId(langId);
+    state.settings.language = resolved;
+    syncActiveBucketPointers(state);
+    write(state);
+    return resolved;
+  }
+
+  function resetLanguage(langId) {
+    var state = read();
+    var target = langId ? resolveLangId(langId) : resolveLangId(state.settings && state.settings.language);
+    if (!state.languages || typeof state.languages !== "object") state.languages = {};
+    state.languages[target] = emptyBucket();
+    syncActiveBucketPointers(state);
     write(state);
   }
 
@@ -408,6 +530,10 @@
     recordAnswer: recordAnswer,
     finishLesson: finishLesson,
     setLastConcept: setLastConcept,
+    getLastConcept: getLastConcept,
+    getLanguage: getLanguage,
+    setLanguage: setLanguage,
+    resetLanguage: resetLanguage,
     setReview: setReview,
     getTheme: getTheme,
     setTheme: setTheme,

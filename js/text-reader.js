@@ -86,8 +86,14 @@
   }
 
   function defaultIndex() {
-    var entries = window.GLOBASA_WORDS && Array.isArray(window.GLOBASA_WORDS.entries)
-      ? window.GLOBASA_WORDS.entries
+    var wordsPayload = null;
+    if (typeof window !== "undefined" && window.AppLanguages && typeof window.AppLanguages.active === "function") {
+      var pack = window.AppLanguages.active();
+      if (pack && pack.data && pack.data.words) wordsPayload = pack.data.words;
+    }
+    if (!wordsPayload && typeof window !== "undefined") wordsPayload = window.GLOBASA_WORDS;
+    var entries = wordsPayload && Array.isArray(wordsPayload.entries)
+      ? wordsPayload.entries
       : [];
     if (!cachedDefaultIndex || cachedDefaultEntries !== entries) {
       cachedDefaultEntries = entries;
@@ -324,32 +330,38 @@
     }
   }
 
-  function loadDraft() {
+  function draftKeyFor(langId) {
+    var id = typeof langId === "string" ? langId.trim().toLowerCase() : "";
+    if (!id || id === "globasa") return DRAFT_KEY;
+    return "bonpala.reader.draft." + id + ".v1";
+  }
+
+  function loadDraft(langId) {
     try {
       var ls = getLocalStorage();
       if (!ls) return "";
-      var raw = ls.getItem(DRAFT_KEY);
+      var raw = ls.getItem(draftKeyFor(langId));
       return typeof raw === "string" ? raw : "";
     } catch (error) {
       return "";
     }
   }
 
-  function saveDraft(text) {
+  function saveDraft(text, langId) {
     try {
       var ls = getLocalStorage();
       if (!ls) return;
-      ls.setItem(DRAFT_KEY, String(text == null ? "" : text));
+      ls.setItem(draftKeyFor(langId), String(text == null ? "" : text));
     } catch (error) {
       /* ignore quota or privacy-mode storage errors */
     }
   }
 
-  function clearDraft() {
+  function clearDraft(langId) {
     try {
       var ls = getLocalStorage();
       if (!ls) return;
-      ls.removeItem(DRAFT_KEY);
+      ls.removeItem(draftKeyFor(langId));
     } catch (error) {
       /* ignore */
     }

@@ -66,7 +66,16 @@
   function isGlobasaTextExercise(exercise) {
     if (!exercise) return false;
     if (exercise.type === "fill") return true;
-    if (exercise.type === "translate") return exercise.direction === "en-gl";
+    if (exercise.type === "translate") {
+      if (exercise.direction === "en-gl" || exercise.direction === "en-target") return true;
+      if (typeof window !== "undefined" && window.AppLanguages && typeof window.AppLanguages.active === "function") {
+        var pack = window.AppLanguages.active();
+        if (pack && pack.exerciseDirections && exercise.direction === pack.exerciseDirections.toTarget) {
+          return true;
+        }
+      }
+      return false;
+    }
     return false;
   }
 

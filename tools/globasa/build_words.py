@@ -11,7 +11,7 @@ import csv
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 SOURCE = ROOT / "resources" / "word-list.csv"
 TARGET = ROOT / "data" / "words.js"
 

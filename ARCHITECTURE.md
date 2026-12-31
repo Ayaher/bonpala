@@ -160,7 +160,9 @@ js/app.js
 | `window.GlobasaWordLookup` | `js/word-lookup.js` | Inline Globasa word lookup popup (and forced/derived lookup) |
 | `window.GlobasaTextReader` | `js/text-reader.js` | Pure tokenizer, affix-decomposition fallback, and HTML annotator for `#/reader` |
 | `window.GlobasaSyntax` | `js/syntax.js` | Shared ES5 Globasa syntax & spelling validator (21 rules, line/col offsets, Rust-style snippets) for `#/reader` Check mode and Node tools |
-| `window.GlobasaWordClasses` | `js/word-classes.js` | Dictionary word-class metadata, guide helpers, and custom `#class-tooltip` controller |
+| `window.AppLanguages` | `js/languages.js` | Multi-language pack registry, active language, capabilities, and route/nav gating |
+| `window.BASEYU_WORDS` | `data/baseyu/words.js` | Generated Baseyu dictionary payload (11,276 entries) |
+| `window.GlobasaWordClasses` | `js/word-classes.js` | Pack-aware dictionary word-class metadata, guide helpers, and custom `#class-tooltip` controller |
 
 Avoid adding more globals unless necessary. A new module can attach one namespaced object, like the existing modules do.
 
@@ -197,16 +199,24 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [js/syntax.js](./js/syntax.js) | Shared ES5 Globasa syntax & spelling validation engine (21 rules) used by `#/reader` Check mode and `tools/syntax-lib.mjs` | Yes, with `tools/test_syntax.mjs` updated |
 | [js/word-classes.js](./js/word-classes.js) | Dictionary word-class metadata, guide helpers, and custom `#class-tooltip` controller | Yes, with `tools/test_word_classes.mjs` updated |
 | [js/app.js](./js/app.js) | Router, state, event delegation, theme | Yes |
-| [tools/build_words.py](./tools/build_words.py) | CSV → `data/words.js` | Yes |
-| [tools/validate_curriculum.mjs](./tools/validate_curriculum.mjs) | Content/schema validator | Yes |
-| [tools/check_lexicon.mjs](./tools/check_lexicon.mjs) | Token-level Globasa lexicon/derivation check for Challenge content | Yes |
-| [tools/syntax-lib.mjs](./tools/syntax-lib.mjs) | Node ESM wrapper loading `data/words.js` + `js/syntax.js` (single source of truth for syntax rules) | Yes, with `tools/test_syntax.mjs` updated |
-| [tools/check_syntax.mjs](./tools/check_syntax.mjs) | Standalone CLI for validating Globasa sentences, JSON drafts, curriculum concepts, and reference corpora | Yes |
-| [tools/review_challenges.mjs](./tools/review_challenges.mjs) | Exercise review worksheet and mechanical flag triage (delegates grammar checks to `tools/syntax-lib.mjs`) | Yes |
-| [tools/lexicon-lib.mjs](./tools/lexicon-lib.mjs) | Shared lexicon loader, closed-class sets, and morphological POS inference (`inferWordInfo`) for Node tools | Yes |
-| [tools/lookup_words.mjs](./tools/lookup_words.mjs) | Word-class/gloss lookup against `resources/word-list.csv` | Yes |
-| [tools/sync_grammar.py](./tools/sync_grammar.py) | Syncs `resources/grammar/` from live `xwexi.globasa.net` Markdown | Yes |
-| [tools/test_syntax.mjs](./tools/test_syntax.mjs) | Syntax engine unit, POS inference, Doxo/canonical regression, and CLI smoke tests | Yes |
+| [js/languages.js](./js/languages.js) | Multi-language pack registry (`window.AppLanguages`), capabilities, route/nav gating | Yes, with `tools/test_languages.mjs` updated |
+| [data/globasa/pack.js](./data/globasa/pack.js) | Globasa language pack manifest and attribution | Yes |
+| [data/baseyu/words.js](./data/baseyu/words.js) | Generated Baseyu dictionary (11,276 entries) | **No** — regenerate via `tools/baseyu/build_words.py` |
+| [data/baseyu/pack.js](./data/baseyu/pack.js) | Baseyu language pack manifest, attribution, and word-class definitions | Yes, with `tools/baseyu/test_words.mjs` updated |
+| [tools/globasa/build_words.py](./tools/globasa/build_words.py) | Globasa CSV → `data/words.js` | Yes |
+| [tools/globasa/validate_curriculum.mjs](./tools/globasa/validate_curriculum.mjs) | Globasa content/schema validator | Yes |
+| [tools/globasa/check_lexicon.mjs](./tools/globasa/check_lexicon.mjs) | Token-level Globasa lexicon/derivation check for Challenge content | Yes |
+| [tools/globasa/syntax-lib.mjs](./tools/globasa/syntax-lib.mjs) | Node ESM wrapper loading `data/words.js` + `js/syntax.js` (single source of truth for Globasa syntax rules) | Yes, with `tools/globasa/test_syntax.mjs` updated |
+| [tools/globasa/check_syntax.mjs](./tools/globasa/check_syntax.mjs) | Standalone CLI for validating Globasa sentences, JSON drafts, curriculum concepts, and reference corpora | Yes |
+| [tools/globasa/review_challenges.mjs](./tools/globasa/review_challenges.mjs) | Exercise review worksheet and mechanical flag triage (delegates grammar checks to `tools/globasa/syntax-lib.mjs`) | Yes |
+| [tools/globasa/lexicon-lib.mjs](./tools/globasa/lexicon-lib.mjs) | Shared Globasa lexicon loader, closed-class sets, and morphological POS inference (`inferWordInfo`) for Node tools | Yes |
+| [tools/globasa/lookup_words.mjs](./tools/globasa/lookup_words.mjs) | Word-class/gloss lookup against `resources/word-list.csv` | Yes |
+| [tools/globasa/sync_grammar.py](./tools/globasa/sync_grammar.py) | Syncs `resources/grammar/` from live `xwexi.globasa.net` Markdown | Yes |
+| [tools/globasa/test_syntax.mjs](./tools/globasa/test_syntax.mjs) | Syntax engine unit, POS inference, Doxo/canonical regression, and CLI smoke tests | Yes |
+| [tools/baseyu/convert_pdfs.py](./tools/baseyu/convert_pdfs.py) | Converts official Baseyu PDFs (including 2-column `Baseyu phrases.pdf`) and copies CSV into `resources/baseyu/` | Yes |
+| [tools/baseyu/build_words.py](./tools/baseyu/build_words.py) | Baseyu CSV → `data/baseyu/words.js` | Yes |
+| [tools/baseyu/test_words.mjs](./tools/baseyu/test_words.mjs) | Baseyu dictionary integrity, normalization, and 100% word-class coverage tests | Yes |
+| [tools/test_languages.mjs](./tools/test_languages.mjs) | Multi-language registry, v1→v2 migration, view switching, and standalone Baseyu extraction tests | Yes |
 | [tools/test_normalize.mjs](./tools/test_normalize.mjs) | Normalization tests | Yes |
 | [tools/test_review.mjs](./tools/test_review.mjs) | Scheduler tests | Yes |
 | [tools/test_diff.mjs](./tools/test_diff.mjs) | Diff tests | Yes |

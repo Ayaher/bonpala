@@ -8,7 +8,7 @@ import { execFileSync } from "node:child_process";
 import { root, CSV_DETERMINER_TYPOS, inferWordInfo } from "./lexicon-lib.mjs";
 import { RULES, cleanDoxoMarkdown, extractCanonicalSentences, validateSentence, validateText, buildRustSnippet, renderCheckedLinesHtml } from "./syntax-lib.mjs";
 
-const CLI = path.join(root, "tools/check_syntax.mjs");
+const CLI = path.join(root, "tools/globasa/check_syntax.mjs");
 
 function ruleHits(text, ruleId, opts = {}) {
   return validateText(text, opts).diagnostics.filter((d) => d.rule === ruleId);

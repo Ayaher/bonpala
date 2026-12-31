@@ -2,11 +2,56 @@
 (function () {
   "use strict";
 
-  var C = window.GLOBASA_CURRICULUM;
-  var W = window.GLOBASA_WORDS;
   var WC = window.GlobasaWordClasses;
   var BACK_ICON = '<svg class="btn-back-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>';
   var KEYBOARD_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"></rect><path d="M6.5 9.5h.01M10 9.5h.01M13.5 9.5h.01M17 9.5h.01M7 13h.01M10.5 13h.01M14 13h.01M17.5 13h.01M8 16h8"></path></svg>';
+
+  function activeLang() {
+    if (window.AppLanguages && typeof window.AppLanguages.active === "function") {
+      return window.AppLanguages.active();
+    }
+    return null;
+  }
+
+  function activeLangName() {
+    var pack = activeLang();
+    return (pack && pack.name) ? pack.name : "Globasa";
+  }
+
+  function activeWords() {
+    var pack = activeLang();
+    if (pack && pack.data && pack.data.words) return pack.data.words;
+    return window.GLOBASA_WORDS || { count: 0, classes: {}, classCodes: {}, categories: {}, entries: [] };
+  }
+
+  function activeCurriculum() {
+    var pack = activeLang();
+    if (pack && pack.data && pack.data.curriculum) return pack.data.curriculum;
+    return window.GLOBASA_CURRICULUM || { areas: [], concepts: [], byId: {}, totals: { concepts: 0, exercises: 0 } };
+  }
+
+  function activeWordClassesConfig() {
+    var pack = activeLang();
+    return (pack && pack.wordClasses) ? pack.wordClasses : null;
+  }
+
+  function hasCapability(cap) {
+    if (window.AppLanguages && typeof window.AppLanguages.hasCapability === "function") {
+      return window.AppLanguages.hasCapability(cap);
+    }
+    return true;
+  }
+
+  function defaultRoute() {
+    if (window.AppLanguages && typeof window.AppLanguages.defaultRouteFor === "function") {
+      return window.AppLanguages.defaultRouteFor();
+    }
+    return "#/";
+  }
+
+  function hasMultipleLanguages() {
+    return Boolean(window.AppLanguages && typeof window.AppLanguages.hasMultiple === "function" && window.AppLanguages.hasMultiple());
+  }
 
   function exerciseKbInlineToggleHtml(extraClass) {
     return (
@@ -35,12 +80,13 @@
   }
 
   function area(areaId) {
+    var C = activeCurriculum();
     return C.areas.filter(function (item) { return item.id === areaId; })[0] || { title: areaId, blurb: "" };
   }
 
   function concept(conceptId, session) {
     if (session && session.concept && session.concept.id === conceptId) return session.concept;
-    return C.byId[conceptId] || null;
+    return activeCurriculum().byId[conceptId] || null;
   }
 
   function recordFor(conceptId) {
@@ -64,6 +110,7 @@
   }
 
   function nextConcept(conceptId) {
+    var C = activeCurriculum();
     var index = C.concepts.findIndex(function (item) { return item.id === conceptId; });
     return index >= 0 && index < C.concepts.length - 1 ? C.concepts[index + 1] : null;
   }
@@ -268,6 +315,7 @@
 
   function areaPage(areaId) {
     navFor("home");
+    var C = activeCurriculum();
     var areaItem = C.areas.filter(function (item) { return item.id === areaId; })[0];
     if (!areaItem) return notFound("That area does not exist.");
     var items = C.concepts.filter(function (item) { return item.area === areaItem.id; });
@@ -295,6 +343,7 @@
 
   function dashboard() {
     navFor("home");
+    var C = activeCurriculum();
     var concepts = C.concepts;
     var allRecords = concepts.map(function (item) { return recordFor(item.id); });
     var answered = concepts.reduce(function (sum, item, index) {
@@ -1125,12 +1174,27 @@
     );
   }
 
+  function dictionarySourceHtml(pack) {
+    var src = pack && pack.dictionarySource;
+    if (src && src.href) {
+      return '<a href="' + esc(src.href) + '" target="_blank" rel="noopener noreferrer"><code>' + esc(src.label) + '</code></a>';
+    }
+    if (src && src.label) {
+      return 'the official <strong>' + esc(src.label) + '</strong>';
+    }
+    return '<a href="https://github.com/Globasa-Team/cdn-files/blob/main/api2/word-list.csv" target="_blank" rel="noopener noreferrer"><code>word-list.csv</code></a>';
+  }
+
   function dictionary(state) {
     navFor("dictionary");
+    var pack = activeLang();
+    var langName = activeLangName();
+    var W = activeWords();
+    var wcCfg = activeWordClassesConfig();
     var classes = Object.keys(W.classes).map(function (item) {
       return {
         value: item,
-        label: WC && typeof WC.describe === "function" ? WC.describe(item, W).name : item
+        label: WC && typeof WC.describe === "function" ? WC.describe(item, W, wcCfg).name : item
       };
     }).sort(function (a, b) {
       return a.label.localeCompare(b.label);
@@ -1138,7 +1202,7 @@
     var categories = Object.keys(W.categories).map(function (item) {
       return {
         value: item,
-        label: WC && typeof WC.categoryLabel === "function" ? WC.categoryLabel(item) : item
+        label: WC && typeof WC.categoryLabel === "function" ? WC.categoryLabel(item, wcCfg) : item
       };
     }).sort(function (a, b) {
       return a.label.localeCompare(b.label);
@@ -1149,17 +1213,20 @@
     var categoryOptions = '<option value="all">All categories</option>' + categories.map(function (item) {
       return '<option value="' + esc(item.value) + '"' + (state.dict.categoryFilter === item.value ? " selected" : "") + '>' + esc(item.label) + '</option>';
     }).join("");
+    var sourceDesc = pack && pack.dictionarySource && !pack.dictionarySource.href
+      ? 'Entries come from ' + dictionarySourceHtml(pack) + '.'
+      : 'Entries come from the official ' + dictionarySourceHtml(pack) + '.';
 
     return (
       '<header class="page-header dictionary-header">' +
         '<h1>Dictionary</h1>' +
-        '<p class="lead">Search in Globasa or English. Entries come from the official <a href="https://github.com/Globasa-Team/cdn-files/blob/main/api2/word-list.csv" target="_blank" rel="noopener noreferrer"><code>word-list.csv</code></a>.</p>' +
+        '<p class="lead">Search in ' + esc(langName) + ' or English. ' + sourceDesc + '</p>' +
         '<div class="button-row">' +
           '<a class="secondary" href="#/dictionary/classes">Word classes guide</a>' +
         '</div>' +
       '</header>' +
       '<div class="dictionary-toolbar">' +
-        clearableSearch("dict-search", "Search dictionary", "Search in Globasa or English…", state.dict.query) +
+        clearableSearch("dict-search", "Search dictionary", "Search in " + langName + " or English…", state.dict.query) +
         '<label class="sr-only" for="dict-class">Word class</label>' +
         '<select class="select" id="dict-class">' + classOptions + '</select>' +
         '<label class="sr-only" for="dict-category">Category</label>' +
@@ -1170,11 +1237,14 @@
   }
 
   function classNameFor(code) {
-    return WC && typeof WC.describe === "function" ? WC.describe(code, W).name : code;
+    var W = activeWords();
+    var wcCfg = activeWordClassesConfig();
+    return WC && typeof WC.describe === "function" ? WC.describe(code, W, wcCfg).name : code;
   }
 
   function categoryNameFor(cat) {
-    return WC && typeof WC.categoryLabel === "function" ? WC.categoryLabel(cat) : cat;
+    var wcCfg = activeWordClassesConfig();
+    return WC && typeof WC.categoryLabel === "function" ? WC.categoryLabel(cat, wcCfg) : cat;
   }
 
   function colTipHeader(label, body) {
@@ -1192,6 +1262,7 @@
   }
 
   function dictionaryResults(state) {
+    var W = activeWords();
     var q = state.dict.query.trim().toLowerCase();
     var filtered = W.entries.filter(function (entry) {
       if (state.dict.classFilter !== "all" && entry[1] !== state.dict.classFilter) return false;
@@ -1229,12 +1300,14 @@
 
   function dictionaryClasses(state) {
     navFor("dictionary");
+    var pack = activeLang();
+    var langName = activeLangName();
     var q = state && state.dict ? (state.dict.classesQuery || "") : "";
     return (
       '<div class="crumbs"><a href="#/dictionary">Dictionary</a><span class="sep">/</span><span>Word classes</span></div>' +
       '<header class="page-header dictionary-classes-header">' +
         '<h1>Word classes</h1>' +
-        '<p class="lead">Bonpala maps the raw class codes from <a href="https://github.com/Globasa-Team/cdn-files/blob/main/api2/word-list.csv" target="_blank" rel="noopener noreferrer"><code>word-list.csv</code></a> into clear dictionary labels and full grammatical names. Each row below shows the short class code (with its raw CSV code), its full name, and how it works in Globasa.</p>' +
+        '<p class="lead">Bonpala maps the raw class codes from ' + dictionarySourceHtml(pack) + ' into clear dictionary labels and full grammatical names. Each row below shows the short class code (with its raw CSV code), its full name, and how it works in ' + esc(langName) + '.</p>' +
         '<div class="button-row">' +
           '<a class="secondary btn-back" href="#/dictionary">' + BACK_ICON + 'Back to Dictionary</a>' +
         '</div>' +
@@ -1250,9 +1323,13 @@
     if (!WC || typeof WC.grouped !== "function") {
       return '<div class="empty"><h2>Unavailable</h2><p>Word-class definitions did not load.</p></div>';
     }
+    var W = activeWords();
+    var wcCfg = activeWordClassesConfig();
+    var langName = activeLangName();
+    var srcLabel = (wcCfg && wcCfg.sourceLabel) || "word-list.csv";
     var rawQuery = state && state.dict ? (state.dict.classesQuery || "") : "";
     var q = rawQuery.trim().toLowerCase();
-    var groups = WC.grouped(W);
+    var groups = WC.grouped(W, wcCfg);
     var totalMatched = 0;
 
     var sections = groups.map(function (group) {
@@ -1296,9 +1373,9 @@
           '<div class="table-wrap">' +
             '<table class="dict-table class-guide-table">' +
               '<thead><tr>' +
-                colTipHeader("Class", "The short dictionary class label, its raw *word-list.csv* code, and the number of matching entries — click the count to filter the Dictionary.") +
+                colTipHeader("Class", "The short dictionary class label, its raw *" + srcLabel + "* code, and the number of matching entries — click the count to filter the Dictionary.") +
                 colTipHeader("Full name", "The full grammatical name displayed in the Dictionary table and word-class filter menu.") +
-                colTipHeader("Meaning", "A plain-English explanation of the grammatical concept and how words in this class work in Globasa.") +
+                colTipHeader("Meaning", "A plain-English explanation of the grammatical concept and how words in this class work in " + langName + ".") +
               '</tr></thead>' +
               '<tbody>' + rows + '</tbody>' +
             '</table>' +
@@ -1346,9 +1423,11 @@
   }
 
   function dictionaryWidget(query) {
+    var W = activeWords();
+    var langName = activeLangName();
     var q = String(query || "").trim().toLowerCase();
     if (!q) {
-      return '<p class="dw-empty"><strong>Look up a word</strong> while you answer. Search in Globasa or English; results show the word, its class, and its gloss.<span class="dw-empty-kbd"> Press <kbd>' + shortcutLabel() + '</kbd> to reopen this panel, and <kbd>Esc</kbd> to close it.</span></p>';
+      return '<p class="dw-empty"><strong>Look up a word</strong> while you answer. Search in ' + esc(langName) + ' or English; results show the word, its class, and its gloss.<span class="dw-empty-kbd"> Press <kbd>' + shortcutLabel() + '</kbd> to reopen this panel, and <kbd>Esc</kbd> to close it.</span></p>';
     }
     var matches = W.entries.filter(function (entry) {
       return entry[0].toLowerCase().indexOf(q) !== -1 ||
@@ -1816,8 +1895,59 @@
     );
   }
 
+  function languageOptionsHtml(activeId, compact) {
+    if (!window.AppLanguages || typeof window.AppLanguages.list !== "function") return "";
+    var packs = window.AppLanguages.list();
+    return packs.map(function (pack) {
+      var isSelected = pack.id === activeId;
+      var checkIcon = '<svg class="lang-option-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"></path></svg>';
+      return (
+        '<button class="lang-option' + (compact ? " is-compact" : "") + (isSelected ? " is-active" : "") + '" type="button" data-action="select-language" data-lang-id="' + esc(pack.id) + '" aria-pressed="' + (isSelected ? "true" : "false") + '">' +
+          '<span class="lang-option-body">' +
+            '<span class="lang-option-name">' + esc(pack.name) + '</span>' +
+            (pack.summary ? '<span class="lang-option-summary">' + esc(pack.summary) + '</span>' : "") +
+          '</span>' +
+          (isSelected ? checkIcon : "") +
+        '</button>'
+      );
+    }).join("");
+  }
+
+  function languagePicker() {
+    var activeId = window.AppLanguages ? window.AppLanguages.getActiveId() : "globasa";
+    return (
+      '<div class="theme-picker-head">' +
+        '<h2 id="lang-picker-title">Learning language</h2>' +
+        '<div class="theme-picker-head-actions">' +
+          '<button class="theme-picker-close" id="lang-picker-close" type="button" aria-label="Close language picker" title="Close">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>' +
+          '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="lang-picker-list">' + languageOptionsHtml(activeId, true) + '</div>'
+    );
+  }
+
+  function footerNote() {
+    var pack = activeLang();
+    var parts = pack && Array.isArray(pack.footerAttribution) ? pack.footerAttribution : null;
+    if (!parts || !parts.length) {
+      return 'An unofficial practice companion for <a href="https://globasa.net" target="_blank" rel="noopener noreferrer">Globasa</a>.';
+    }
+    return parts.map(function (part) {
+      if (part && part.href) {
+        return '<a href="' + esc(part.href) + '" target="_blank" rel="noopener noreferrer">' + esc(part.label || part.href) + '</a>';
+      }
+      return esc(part && part.text != null ? part.text : "");
+    }).join("");
+  }
+
   function settings() {
     navFor("settings");
+    var langName = activeLangName();
+    var hasHome = hasCapability("home");
+    var multiLang = hasMultipleLanguages();
+    var activeLangId = window.AppLanguages ? window.AppLanguages.getActiveId() : "globasa";
     var dynamicOn = window.GlobasaStorage.getDynamic();
     var lookupOn = window.GlobasaStorage.getWordLookup();
     var customKbOn = window.GlobasaStorage.getCustomKeyboard ? window.GlobasaStorage.getCustomKeyboard() : true;
@@ -1828,37 +1958,60 @@
     var customFont = window.GlobasaStorage.getCustomFont ? window.GlobasaStorage.getCustomFont() : "";
     var activeBg = window.GlobasaStorage.getBackground ? window.GlobasaStorage.getBackground() : "empty";
     var appearanceDefault = isDefaultAppearance(activeThemeSetting, activeFont, customFont, activeBg);
+    var leadText = hasHome
+      ? "Customise how you practise, personalise the look of the app, and manage your account."
+      : "Choose your learning language, personalise the look of the app, and manage your account.";
+    var languagePanel = multiLang ? (
+      '<section class="panel" id="settings-language">' +
+        '<h2>Language</h2>' +
+        '<p>Switch the active language at any time. Your progress is stored separately for each language.</p>' +
+        '<div class="lang-options-grid">' + languageOptionsHtml(activeLangId, false) + '</div>' +
+      '</section>'
+    ) : "";
+    var practicePanel = hasHome ? (
+      '<section class="panel">' +
+        '<h2>Practice</h2>' +
+        '<p>Choose how exercises behave while you study.</p>' +
+        '<div class="setting-row">' +
+          '<label class="switch" for="dynamic-toggle">' +
+            '<input type="checkbox" id="dynamic-toggle"' + (dynamicOn ? " checked" : "") + '>' +
+            '<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>' +
+            '<span class="switch-text"><strong>Dynamic questions</strong><span>Vary numbers, subjects, and wording on each try. Applies from your next run.</span></span>' +
+          '</label>' +
+        '</div>' +
+        '<div class="setting-row">' +
+          '<label class="switch" for="word-lookup-toggle">' +
+            '<input type="checkbox" id="word-lookup-toggle"' + (lookupOn ? " checked" : "") + '>' +
+            '<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>' +
+            '<span class="switch-text"><strong>Inline word lookup</strong><span>Hover or tap ' + esc(langName) + ' words in prompts and passages to see their meaning.</span></span>' +
+          '</label>' +
+        '</div>' +
+        '<div class="setting-row">' +
+          '<label class="switch" for="custom-keyboard-toggle">' +
+            '<input type="checkbox" id="custom-keyboard-toggle"' + (customKbOn ? " checked" : "") + '>' +
+            '<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>' +
+            '<span class="switch-text"><strong>Custom keyboard</strong><span>On touch devices, use the compact on-screen keyboard for ' + esc(langName) + ' writing exercises and the dictionary widget. English exercises always use your device keyboard.</span></span>' +
+          '</label>' +
+        '</div>' +
+      '</section>'
+    ) : "";
+    var progressPanel = hasHome ? (
+      '<section class="panel">' +
+        '<h2>Progress</h2>' +
+        '<p>Your ' + esc(langName) + ' scores, completed exercises, and review schedule are saved to your account. Resetting clears only ' + esc(langName) + ' progress.</p>' +
+        '<div class="settings-actions">' +
+          '<button class="secondary danger-outline" type="button" data-action="reset-progress">Reset ' + esc(langName) + ' progress</button>' +
+        '</div>' +
+      '</section>'
+    ) : "";
     return (
       '<header class="page-header settings-header">' +
         '<h1>Settings</h1>' +
-        '<p class="lead">Customise how you practise, personalise the look of the app, and manage your account.</p>' +
+        '<p class="lead">' + esc(leadText) + '</p>' +
       '</header>' +
       '<div class="settings-grid">' +
-        '<section class="panel">' +
-          '<h2>Practice</h2>' +
-          '<p>Choose how exercises behave while you study.</p>' +
-          '<div class="setting-row">' +
-            '<label class="switch" for="dynamic-toggle">' +
-              '<input type="checkbox" id="dynamic-toggle"' + (dynamicOn ? " checked" : "") + '>' +
-              '<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>' +
-              '<span class="switch-text"><strong>Dynamic questions</strong><span>Vary numbers, subjects, and wording on each try. Applies from your next run.</span></span>' +
-            '</label>' +
-          '</div>' +
-          '<div class="setting-row">' +
-            '<label class="switch" for="word-lookup-toggle">' +
-              '<input type="checkbox" id="word-lookup-toggle"' + (lookupOn ? " checked" : "") + '>' +
-              '<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>' +
-              '<span class="switch-text"><strong>Inline word lookup</strong><span>Hover or tap Globasa words in prompts and passages to see their meaning.</span></span>' +
-            '</label>' +
-          '</div>' +
-          '<div class="setting-row">' +
-            '<label class="switch" for="custom-keyboard-toggle">' +
-              '<input type="checkbox" id="custom-keyboard-toggle"' + (customKbOn ? " checked" : "") + '>' +
-              '<span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>' +
-              '<span class="switch-text"><strong>Custom keyboard</strong><span>On touch devices, use the compact on-screen keyboard for Globasa writing exercises and the dictionary widget. English exercises always use your device keyboard.</span></span>' +
-            '</label>' +
-          '</div>' +
-        '</section>' +
+        languagePanel +
+        practicePanel +
         '<section class="panel" id="settings-appearance">' +
           '<h2>Appearance</h2>' +
           '<div class="settings-subsection">' +
@@ -1879,13 +2032,7 @@
             '</div>' +
           '</div>' +
         '</section>' +
-        '<section class="panel">' +
-          '<h2>Progress</h2>' +
-          '<p>Your scores, completed exercises, and review schedule are saved to your account. Resetting starts everything over from scratch.</p>' +
-          '<div class="settings-actions">' +
-            '<button class="secondary danger-outline" type="button" data-action="reset-progress">Reset all progress</button>' +
-          '</div>' +
-        '</section>' +
+        progressPanel +
         '<section class="panel">' +
           '<h2>Account</h2>' +
           '<p>You are signed in and your progress is saved automatically to your account.</p>' +
@@ -1940,7 +2087,9 @@
 
   function notFound(message) {
     navFor("");
-    return '<div class="empty"><h1 style="margin:0 0 8px">Page not found</h1><p>' + esc(message || "Check the address or return to the home page.") + '</p><div class="button-row" style="justify-content:center;margin-top:16px"><a class="primary" href="#/">Back to home</a></div></div>';
+    var homeHref = defaultRoute();
+    var homeLabel = homeHref === "#/dictionary" ? "Back to Dictionary" : "Back to home";
+    return '<div class="empty"><h1 style="margin:0 0 8px">Page not found</h1><p>' + esc(message || "Check the address or return to the home page.") + '</p><div class="button-row" style="justify-content:center;margin-top:16px"><a class="primary" href="' + esc(homeHref) + '">' + esc(homeLabel) + '</a></div></div>';
   }
 
   window.GlobasaViews = {
@@ -1968,6 +2117,8 @@
     fontGrid: fontGrid,
     backgroundGrid: backgroundGrid,
     themePicker: themePicker,
+    languagePicker: languagePicker,
+    footerNote: footerNote,
     settings: settings,
     reviewExpired: reviewExpired,
     notFound: notFound,

@@ -489,6 +489,10 @@
     }
 
     return {
+      setEntries: function (nextEntries) {
+        index = buildIndex(nextEntries);
+        close();
+      },
       refresh: function () {
         applyEnabledState(isEnabledFn());
       },
