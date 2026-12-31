@@ -1019,7 +1019,7 @@
         '<div class="button-row"><a class="secondary btn-back" href="#/grammar">' + BACK_ICON + 'All chapters</a></div>' +
       '</header>' +
       '<div class="grammar-layout">' +
-        '<aside class="grammar-toc"><h2>Chapters</h2><nav>' + nav + '</nav><h2 class="grammar-toc-sub">Tables</h2><nav><a href="#/reference">Quick reference</a></nav>' + localToc + '</aside>' +
+        '<aside class="grammar-toc"><h2>Chapters</h2><nav>' + nav + '<a href="#/reference">Quick reference</a></nav>' + localToc + '</aside>' +
         '<div class="grammar-content" id="g-chapter-top">' + content + chapterNav + '</div>' +
       '</div>'
     );
@@ -1040,8 +1040,8 @@
     return (
       '<article class="tense-card" id="tense-card-' + esc(card.id) + '">' +
         '<div class="tense-card-top">' +
-          '<span class="tense-marker">' + inlineFormat(card.marker) + '</span>' +
           '<h3>' + inlineFormat(card.name) + '</h3>' +
+          '<span class="tense-marker">' + inlineFormat(card.marker) + '</span>' +
         '</div>' +
         '<p class="tense-formula"><code>' + esc(card.formula) + '</code></p>' +
         '<p class="tense-summary">' + inlineFormat(card.summary) + '</p>' +
@@ -1079,10 +1079,7 @@
     var groups = T.groups.map(function (group) {
       return (
         '<section class="grammar-section" id="tense-group-' + esc(group.id) + '">' +
-          '<div class="grammar-section-head">' +
-            '<div><span class="grammar-source">Tense group</span><h2>' + inlineFormat(group.title) + '</h2></div>' +
-            '<a class="grammar-mini-link" href="#/grammar/tenses" data-scroll="g-tenses">Top ↑</a>' +
-          '</div>' +
+          '<h2>' + inlineFormat(group.title) + '</h2>' +
           '<p class="grammar-lead">' + inlineFormat(group.lead) + '</p>' +
           '<div class="tense-grid">' + group.cards.map(tenseCard).join("") + '</div>' +
         '</section>'
@@ -1091,26 +1088,26 @@
 
     var content =
       '<section class="grammar-section" id="g-tenses">' +
-        '<p class="grammar-intro">' + inlineFormat(T.intro) + '</p>' +
+        '<article class="grammar-rule"><h3>Overview</h3><p>' + inlineFormat(T.intro) + '</p></article>' +
       '</section>' +
       '<section class="grammar-section" id="tense-overview">' +
-        '<div class="grammar-section-head"><div><span class="grammar-source">The short version</span><h2>How tense works</h2></div></div>' +
+        '<h2>How tense works</h2>' +
         '<p class="grammar-lead">Globasa marks tense with particles and prefixes around an unchanging verb. Learn these three principles before memorising the cards below.</p>' +
         '<div class="grammar-core-grid">' + principles + '</div>' +
       '</section>' +
       groups +
       '<section class="grammar-section" id="tense-order">' +
-        '<div class="grammar-section-head"><div><span class="grammar-source">Structure</span><h2>' + inlineFormat(T.order.title) + '</h2></div><a class="grammar-mini-link" href="#/grammar/tenses" data-scroll="g-tenses">Top ↑</a></div>' +
+        '<h2>' + inlineFormat(T.order.title) + '</h2>' +
         '<p class="grammar-lead">' + inlineFormat(T.order.lead) + '</p>' +
         grammarTable({ head: T.order.head, rows: T.order.rows, note: T.order.note }) +
       '</section>' +
       '<section class="grammar-section" id="tense-choosing">' +
-        '<div class="grammar-section-head"><div><span class="grammar-source">Decision guide</span><h2>' + inlineFormat(T.choosing.title) + '</h2></div><a class="grammar-mini-link" href="#/grammar/tenses" data-scroll="g-tenses">Top ↑</a></div>' +
+        '<h2>' + inlineFormat(T.choosing.title) + '</h2>' +
         '<p class="grammar-lead">' + inlineFormat(T.choosing.lead) + '</p>' +
         grammarTable({ head: T.choosing.head, rows: T.choosing.rows }) +
       '</section>' +
       '<section class="grammar-section" id="tense-traps">' +
-        '<div class="grammar-section-head"><div><span class="grammar-source">Avoid these</span><h2>Tense traps</h2></div><a class="grammar-mini-link" href="#/grammar/tenses" data-scroll="g-tenses">Top ↑</a></div>' +
+        '<h2>Tense traps</h2>' +
         '<ul class="grammar-notes">' + T.traps.map(function (trap) { return '<li>' + inlineFormat(trap) + '</li>'; }).join("") + '</ul>' +
       '</section>';
 

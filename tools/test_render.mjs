@@ -305,6 +305,12 @@ if (!tenseHtml.includes('id="g-tenses"') || !tenseHtml.includes('id="tense-group
 if (tenseHtml.includes("tense-practice") || tenseHtml.includes("Practise this pattern") || tenseHtml.includes('href="#/lesson/')) {
   failures.push("grammar/tenses: practice shortcuts and lesson links should be removed");
 }
+if (tenseHtml.includes('class="grammar-source"') || tenseHtml.includes('class="grammar-mini-link"')) {
+  failures.push("grammar/tenses: kicker labels and mini Top links should be removed");
+}
+if (tenseHtml.includes('<h2 class="grammar-toc-sub">Tables</h2>') || !tenseHtml.includes('<a href="#/reference">Quick reference</a></nav>')) {
+  failures.push("grammar/tenses: Quick reference should be the last item under Chapters without a Tables heading");
+}
 if (views.grammarChapterTitle("tenses") !== "Verb tenses") {
   failures.push("grammarChapterTitle: tense chapter title is missing or outdated");
 }
