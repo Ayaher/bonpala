@@ -149,13 +149,7 @@ check("CSV override: anik has det role", Boolean(inferWordInfo("anik", idx).role
 for (const rel of REFERENCE_TEXT_FILES) {
   const text = cleanTextMarkdown(extractCorpusText(rel));
   const res = validateText(text, { checkLexicon: false });
-  if (rel.endsWith("fikar.md")) {
-    // fikar.md contains 1 known author typo: "Duran did sis tahun kako" (did -> dis)
-    check(`${rel} has only the 1 known source typo (did)`, res.summary.S1, 1);
-    check(`${rel} known typo is 'did'`, res.diagnostics[0] && res.diagnostics[0].span, "did");
-  } else {
-    check(`${rel} has 0 S1 diagnostics`, res.summary.S1, 0);
-  }
+  check(`${rel} has 0 S1 diagnostics`, res.summary.S1, 0);
 }
 
 const phrasesRaw = fs.readFileSync(path.join(root, "resources/baseyu/grammar/baseyu-phrases.md"), "utf8");
@@ -213,8 +207,40 @@ check("CLI check_lexicon valid sentence exits 0", rLexOk.status, 0);
 const rLexBad = runNode("tools/baseyu/check_lexicon.mjs", ["Mi da viza blorpo."]);
 check("CLI check_lexicon unknown word exits 1", rLexBad.status, 1);
 
+/* 7. All-17-rules baseline passage regression */
+{
+  const baselinePassage = [
+    "Un tem, Simba da na lala en guba ko Mausa quere i café.",
+    "Mausa strona balox da va talubo, i ta da da kula.",
+    "Simba no faham: E na pau! Ta ne kiku, i ta da.",
+    "Mausa ave ni dua doma, i miyo ala dosta viza ni.",
+    "Dis es kitab di bon, i Anderokeles da anda ko.",
+    "Simba le viza Mausa, i tu faham Baseyu ma."
+  ].join("\n");
+
+  const fullRes = validateText(baselinePassage, { checkLexicon: true });
+  const hitRules = new Set(fullRes.diagnostics.map((d) => d.rule));
+  const missing = RULES.map((r) => r.id).filter((id) => !hitRules.has(id));
+  check("baseline passage covers all 17 rules", missing, []);
+  check("baseline passage total diagnostics", fullRes.diagnostics.length, 19);
+  check("baseline passage S1 count", fullRes.summary.S1, 15);
+  check("baseline passage S2 count", fullRes.summary.S2, 4);
+
+  const noLexRes = validateText(baselinePassage, { checkLexicon: false });
+  check("baseline checkLexicon:false clears lex-unknown-word",
+    noLexRes.diagnostics.some((d) => d.rule === "lex-unknown-word"),
+    false
+  );
+
+  const poetryRes = validateText(baselinePassage, { checkLexicon: true, mode: "poetry" });
+  check("baseline mode:poetry clears clause-question-particle-punct",
+    poetryRes.diagnostics.some((d) => d.rule === "clause-question-particle-punct"),
+    false
+  );
+}
+
 if (failed > 0) {
   console.error(`\nBaseyu syntax tests FAILED: ${failed}/${total} checks failed.`);
   process.exit(1);
 }
-console.log(`Baseyu syntax tests passed (${total} checks: ${RULES.length} rules, morphology, 6 official corpora, UI helpers, CLI smoke tests).`);
+console.log(`Baseyu syntax tests passed (${total} checks: ${RULES.length} rules, morphology, 6 official corpora, baseline passage, UI helpers, CLI smoke tests).`);

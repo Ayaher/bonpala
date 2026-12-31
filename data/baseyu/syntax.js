@@ -183,14 +183,14 @@
     {
       id: "lex-globasa-interference",
       severity: "S1",
-      category: "lex",
+      category: "ortho",
       description: "Non-Baseyu Globasa or English function word used instead of its Baseyu equivalent.",
       source: "Grammar Ch. 3-10 & resources/baseyu/word-list.csv"
     },
     {
       id: "lex-unknown-word",
       severity: "S2",
-      category: "lex",
+      category: "lexicon",
       description: "Token not recognized in resources/baseyu/word-list.csv, productive affixes, or compounds (only when checkLexicon is enabled).",
       source: "resources/baseyu/word-list.csv & Grammar Ch. 12 (Affixes)"
     }
@@ -1041,7 +1041,7 @@
           diags.push(makeDiag("clause-question-particle-punct", cur,
             "Yes/no question particle 'ma' belongs at the end of a question.",
             "Move 'ma' to the end of the sentence before '?'.", sentenceText, lineStarts, fullText));
-        } else if (isFinalWord && !hasQuestionMark && !opts.poetry) {
+        } else if (isFinalWord && !hasQuestionMark && !opts.poetry && opts.mode !== "poetry") {
           diags.push(makeDiag("clause-question-particle-punct", cur,
             "Question ending with 'ma' is missing a trailing '?'.",
             "End yes/no questions with '?'.", sentenceText, lineStarts, fullText));

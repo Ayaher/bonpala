@@ -170,15 +170,26 @@
   window.AppLanguages.register({
     id: "baseyu",
     name: "Baseyu",
-    tagline: "Baseyu dictionary",
-    summary: "Dictionary · Word classes",
+    tagline: "Baseyu dictionary & reader",
+    summary: "Dictionary · Reader",
     defaultRoute: "#/dictionary",
     capabilities: {
       home: false,
       grammar: false,
       dictionary: true,
-      reader: false,
-      syntaxCheck: false
+      reader: true,
+      syntaxCheck: true
+    },
+    readerConfig: {
+      scopes: [
+        { label: "Orthography & interference", categories: ["ortho"], enabled: true },
+        { label: "Verb phrases", categories: ["vp"], enabled: true },
+        { label: "Noun phrases", categories: ["np"], enabled: true },
+        { label: "Clauses & punctuation", categories: ["clause"], enabled: true },
+        { label: "Spelling", categories: ["lexicon"], enabledKey: "checkLexicon" }
+      ],
+      spellingTip: "Flags words that aren't in the Baseyu dictionary or productive derivations (proper names are ignored).",
+      poetryTip: "Relaxes the trailing '?' requirement after sentence-final 'ma' for poetic or verse lines."
     },
     dictionarySource: {
       label: "Baseyu Word List",

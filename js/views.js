@@ -35,6 +35,12 @@
     return (pack && pack.wordClasses) ? pack.wordClasses : null;
   }
 
+  function activeSyntax() {
+    var pack = activeLang();
+    if (pack && pack.data && pack.data.syntax) return pack.data.syntax;
+    return window.GlobasaSyntax || null;
+  }
+
   function hasCapability(cap) {
     if (window.AppLanguages && typeof window.AppLanguages.hasCapability === "function") {
       return window.AppLanguages.hasCapability(cap);
@@ -1528,6 +1534,9 @@
 
   function reader(state) {
     navFor("reader");
+    var pack = activeLang();
+    var langName = activeLangName();
+    var readerCfg = (pack && pack.readerConfig) ? pack.readerConfig : null;
     var readerState = state && state.reader ? state.reader : { text: "", mode: "edit", checkLexicon: true, poetry: false };
     var text = typeof readerState.text === "string" ? readerState.text : "";
     var hasText = Boolean(text.trim());
@@ -1536,19 +1545,19 @@
     var checkLexicon = readerState.checkLexicon !== false;
     var poetry = Boolean(readerState.poetry);
     var TR = window.GlobasaTextReader;
-    var Syntax = window.GlobasaSyntax;
+    var Syntax = activeSyntax();
     var wordCount = TR ? TR.countWords(text) : 0;
     var countLabel = wordCount ? plural(wordCount, "word") : "No text yet";
     var bodyHtml;
 
     if (mode === "edit") {
       bodyHtml =
-        '<label class="sr-only" for="reader-input">Globasa text</label>' +
+        '<label class="sr-only" for="reader-input">' + esc(langName) + ' text</label>' +
         '<div class="reader-editor-shell">' +
           '<div class="reader-editor-gutter" id="reader-editor-gutter" aria-hidden="true"><div class="reader-gutter-row">1</div></div>' +
           '<div class="reader-editor-input-wrap">' +
             '<div class="reader-editor-mirror" id="reader-editor-mirror" aria-hidden="true"></div>' +
-            '<textarea class="reader-textarea" id="reader-input" placeholder="Paste or type Globasa text here\u2026" spellcheck="false">' + esc(text) + '</textarea>' +
+            '<textarea class="reader-textarea" id="reader-input" placeholder="Paste or type ' + esc(langName) + ' text here\u2026" spellcheck="false">' + esc(text) + '</textarea>' +
           '</div>' +
         '</div>' +
         '<div class="actions">' +
@@ -1584,13 +1593,26 @@
         ? Syntax.renderCheckedLinesHtml(text, diags, esc)
         : '<div class="reader-check-line" data-line="1" id="reader-check-line-1"><span class="reader-gutter" aria-hidden="true">1</span><span class="reader-line-content">' + esc(text) + '</span></div>';
 
-      var scopes = [
+      var rawScopes = (readerCfg && Array.isArray(readerCfg.scopes)) ? readerCfg.scopes : [
         { label: "Verb phrases", categories: ["vp"], enabled: true },
         { label: "Noun phrases", categories: ["np"], enabled: true },
         { label: "Clauses & word order", categories: ["clause"], enabled: true },
         { label: "Punctuation & repetition", categories: ["punctuation", "lexical-order"], enabled: true },
-        { label: "Spelling", categories: ["lexicon"], enabled: checkLexicon }
+        { label: "Spelling", categories: ["lexicon"], enabledKey: "checkLexicon" }
       ];
+      var scopes = rawScopes.map(function (scope) {
+        return {
+          label: scope.label,
+          categories: scope.categories,
+          enabled: scope.enabledKey === "checkLexicon" ? checkLexicon : (scope.enabled !== false)
+        };
+      });
+      var spellingTip = (readerCfg && readerCfg.spellingTip)
+        ? readerCfg.spellingTip
+        : "Flags words that aren't in the " + langName + " dictionary (proper names are ignored).";
+      var poetryTip = (readerCfg && readerCfg.poetryTip)
+        ? readerCfg.poetryTip
+        : "Allows poetic word order using 'el' (SOV/OSV) without flagging it as an error.";
       var scopeIcons = {
         ok: '<svg class="reader-scope-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8.4 6.4 11.6 12.8 4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
         error: '<svg class="reader-scope-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 4.2 11.8 11.8M11.8 4.2 4.2 11.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -1677,17 +1699,17 @@
               '<input type="checkbox" id="reader-check-lexicon" aria-describedby="reader-tip-spelling"' + (checkLexicon ? " checked" : "") + '>' +
               '<span>Spelling</span>' +
               '<span class="reader-opt-info" aria-hidden="true">?</span>' +
-              '<span class="reader-opt-tip" role="tooltip" id="reader-tip-spelling">Flags words that aren\'t in the Globasa dictionary (proper names are ignored).</span>' +
+              '<span class="reader-opt-tip" role="tooltip" id="reader-tip-spelling">' + esc(spellingTip) + '</span>' +
             '</label>' +
             '<label class="reader-check-opt">' +
               '<input type="checkbox" id="reader-check-poetry" aria-describedby="reader-tip-poetry"' + (poetry ? " checked" : "") + '>' +
               '<span>Poetry mode</span>' +
               '<span class="reader-opt-info" aria-hidden="true">?</span>' +
-              '<span class="reader-opt-tip" role="tooltip" id="reader-tip-poetry">Allows poetic word order using \'el\' (SOV/OSV) without flagging it as an error.</span>' +
+              '<span class="reader-opt-tip" role="tooltip" id="reader-tip-poetry">' + esc(poetryTip) + '</span>' +
             '</label>' +
           '</div>' +
         '</div>' +
-        '<div class="reading-text reader-check-box" id="reader-check-box" role="region" aria-label="Checked Globasa text">' + checkedHtml + '</div>' +
+        '<div class="reading-text reader-check-box" id="reader-check-box" role="region" aria-label="Checked ' + esc(langName) + ' text">' + checkedHtml + '</div>' +
         '<section class="reader-diag-panel" id="reader-diag-panel" aria-label="Validation diagnostics">' + panelHtml + '</section>' +
         '<div class="actions">' +
           '<button class="secondary" type="button" data-action="reader-mode" data-mode="edit">Edit text</button>' +
@@ -1699,7 +1721,7 @@
     return (
       '<header class="page-header reader-header">' +
         '<h1>Reader</h1>' +
-        '<p class="lead">Paste or write Globasa text to look up words as you read, or check grammar and spelling.</p>' +
+        '<p class="lead">Paste or write ' + esc(langName) + ' text to look up words as you read, or check grammar and spelling.</p>' +
       '</header>' +
       '<section class="exercise-card reader-card">' +
         '<div class="reader-toolbar">' +

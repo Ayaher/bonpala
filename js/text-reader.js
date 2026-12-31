@@ -8,8 +8,19 @@
   var WORD_COUNT_RE = /[A-Za-z]+(?:-[A-Za-z]+)*/g;
   var SAME_LINE_SPACE_RE = /^[ \t]+$/;
   var PAREN_PREFIX_RE = /^\(([^)]+)\)\s+(.+)$/;
+  var PAREN_PREFIX_AFFIX_RE = /^([a-z]+)\(([a-z]+)\)$/;
+  var PAREN_SUFFIX_AFFIX_RE = /^\(([a-z]+)\)([a-z]+)$/;
   var MIN_ROOT_LEN = 3;
   var MAX_DECOMPOSE_DEPTH = 3;
+
+  function expandAffixVariants(rawHead, isPrefix) {
+    var body = isPrefix ? rawHead.slice(0, -1) : rawHead.slice(1);
+    var match = isPrefix ? PAREN_PREFIX_AFFIX_RE.exec(body) : PAREN_SUFFIX_AFFIX_RE.exec(body);
+    if (match) {
+      return isPrefix ? [match[1] + match[2], match[1]] : [match[1] + match[2], match[2]];
+    }
+    return [body];
+  }
 
   var cachedDefaultIndex = null;
   var cachedDefaultEntries = null;
@@ -61,14 +72,22 @@
       var head = String(entry[0]).trim().toLowerCase();
       if (!head || head.indexOf(" ") !== -1) continue;
       if (head.charAt(head.length - 1) === "-" && head.length > 1) {
-        if (!seenPrefixes[head]) {
-          seenPrefixes[head] = true;
-          prefixes.push({ raw: head, text: head.slice(0, -1), entry: entry });
+        var pVariants = expandAffixVariants(head, true);
+        for (var pv = 0; pv < pVariants.length; pv += 1) {
+          var pKey = head + "\0" + pVariants[pv];
+          if (pVariants[pv] && !seenPrefixes[pKey]) {
+            seenPrefixes[pKey] = true;
+            prefixes.push({ raw: head, text: pVariants[pv], entry: entry });
+          }
         }
       } else if (head.charAt(0) === "-" && head.length > 1) {
-        if (!seenSuffixes[head]) {
-          seenSuffixes[head] = true;
-          suffixes.push({ raw: head, text: head.slice(1), entry: entry });
+        var sVariants = expandAffixVariants(head, false);
+        for (var sv = 0; sv < sVariants.length; sv += 1) {
+          var sKey = head + "\0" + sVariants[sv];
+          if (sVariants[sv] && !seenSuffixes[sKey]) {
+            seenSuffixes[sKey] = true;
+            suffixes.push({ raw: head, text: sVariants[sv], entry: entry });
+          }
         }
       }
     }

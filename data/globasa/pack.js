@@ -19,6 +19,17 @@
       reader: true,
       syntaxCheck: true
     },
+    readerConfig: {
+      scopes: [
+        { label: "Verb phrases", categories: ["vp"], enabled: true },
+        { label: "Noun phrases", categories: ["np"], enabled: true },
+        { label: "Clauses & word order", categories: ["clause"], enabled: true },
+        { label: "Punctuation & repetition", categories: ["punctuation", "lexical-order"], enabled: true },
+        { label: "Spelling", categories: ["lexicon"], enabledKey: "checkLexicon" }
+      ],
+      spellingTip: "Flags words that aren't in the Globasa dictionary (proper names are ignored).",
+      poetryTip: "Allows poetic word order using 'el' (SOV/OSV) without flagging it as an error."
+    },
     dictionarySource: {
       label: "word-list.csv",
       href: "https://github.com/Globasa-Team/cdn-files/blob/main/api2/word-list.csv"

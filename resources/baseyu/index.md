@@ -72,6 +72,11 @@ node tools/baseyu/test_syntax.mjs                        # run unit, morphology,
 node tools/baseyu/test_words.mjs                         # validate data/baseyu/words.js and class coverage
 ```
 
+## TODO
+
+- Implement `tools/baseyu/validate_curriculum.mjs` once `data/baseyu/curriculum.js` is authored.
+- Implement `tools/baseyu/review_challenges.mjs` once Baseyu Challenge concepts exist.
+
 ## Re-running conversion
 
 ```bash

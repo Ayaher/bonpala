@@ -71,6 +71,7 @@ const FULL_FILES = [
   "js/syntax.js",
   "js/word-classes.js",
   "data/globasa/pack.js",
+  "data/baseyu/syntax.js",
   "data/baseyu/pack.js",
   "js/views.js"
 ];
@@ -93,13 +94,13 @@ const FULL_FILES = [
     ["home", "grammar", "dictionary", "reader", "settings"].map((k) => L.navVisible(k, "globasa")),
     [true, true, true, true, true]
   );
-  check("baseyu nav hides home/grammar/reader",
+  check("baseyu nav hides home/grammar, shows dictionary/reader/settings",
     ["home", "grammar", "dictionary", "reader", "settings"].map((k) => L.navVisible(k, "baseyu")),
-    [false, false, true, false, true]
+    [false, false, true, true, true]
   );
   check("baseyu routeAllowed dashboard is false", L.routeAllowed("dashboard", "baseyu"), false);
   check("baseyu routeAllowed grammar is false", L.routeAllowed("grammar", "baseyu"), false);
-  check("baseyu routeAllowed reader is false", L.routeAllowed("reader", "baseyu"), false);
+  check("baseyu routeAllowed reader is true", L.routeAllowed("reader", "baseyu"), true);
   check("baseyu routeAllowed dictionary is true", L.routeAllowed("dictionary", "baseyu"), true);
   check("baseyu routeAllowed dictionary-classes is true", L.routeAllowed("dictionary-classes", "baseyu"), true);
   check("baseyu routeAllowed settings is true", L.routeAllowed("settings", "baseyu"), true);
@@ -159,6 +160,13 @@ const FULL_FILES = [
   check("baseyu footer omits Globasa Menalari", byFooter.includes("Menalari"), false);
   const byNotFound = Views.notFound("Missing");
   check("baseyu notFound points back to #/dictionary", byNotFound.includes('href="#/dictionary"'), true);
+  const byReaderEdit = Views.reader({ reader: { text: "", mode: "edit", checkLexicon: true, poetry: false } });
+  check("baseyu reader edit placeholder uses Baseyu", byReaderEdit.includes("Paste or type Baseyu text here"), true);
+  const byReaderRead = Views.reader({ reader: { text: "Mi suki pagufikar.", mode: "read", checkLexicon: true, poetry: false } });
+  check("baseyu reader read mode marks derived pagufikar", byReaderRead.includes('data-lookup-derived="pagufikar"'), true);
+  const byReaderCheck = Views.reader({ reader: { text: "Mi da na kula.", mode: "check", checkLexicon: true, poetry: false } });
+  check("baseyu reader check mode catches vp-na-after-tense", byReaderCheck.includes("vp-na-after-tense"), true);
+  check("baseyu reader check mode shows Orthography & interference scope", byReaderCheck.includes("Orthography &amp; interference"), true);
   const pickerHtml = Views.languagePicker();
   check("languagePicker lists Globasa and Baseyu", pickerHtml.includes('data-lang-id="globasa"') && pickerHtml.includes('data-lang-id="baseyu"'), true);
 }
@@ -193,6 +201,9 @@ const FULL_FILES = [
     "js/themes.js",
     "js/fonts.js",
     "js/backgrounds.js",
+    "js/word-lookup.js",
+    "js/text-reader.js",
+    "data/baseyu/syntax.js",
     "js/word-classes.js",
     "data/baseyu/pack.js",
     "js/views.js"
@@ -209,6 +220,9 @@ const FULL_FILES = [
   check("standalone defaultRoute is #/dictionary", L.defaultRouteFor(), "#/dictionary");
   check("standalone dictionary renders Baseyu words", Views.dictionary(dictState).includes("11,276 results"), true);
   check("standalone word classes renders cleanly", Views.dictionaryClasses(dictState).includes("Modal verb"), true);
+  check("standalone reader edit renders cleanly", Views.reader({ reader: { text: "", mode: "edit" } }).includes("Paste or type Baseyu text here"), true);
+  check("standalone reader read annotates pagufikar", Views.reader({ reader: { text: "Mi suki pagufikar.", mode: "read" } }).includes('data-lookup-derived="pagufikar"'), true);
+  check("standalone reader check catches vp-na-after-tense", Views.reader({ reader: { text: "Mi da na kula.", mode: "check", checkLexicon: true } }).includes("vp-na-after-tense"), true);
   check("standalone settings omits Language switcher panel", Views.settings().includes('id="settings-language"'), false);
   check("standalone notFound links to #/dictionary", Views.notFound("Nope").includes('href="#/dictionary"'), true);
 }

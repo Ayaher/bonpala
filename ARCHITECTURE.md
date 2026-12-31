@@ -223,7 +223,9 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [tools/baseyu/syntax-lib.mjs](./tools/baseyu/syntax-lib.mjs) | Node ESM wrapper loading `data/baseyu/words.js` + `data/baseyu/syntax.js` (single source of truth for Baseyu syntax rules) | Yes, with `tools/baseyu/test_syntax.mjs` updated |
 | [tools/baseyu/check_lexicon.mjs](./tools/baseyu/check_lexicon.mjs) | Token-level Baseyu lexicon, derivation, compound, and corpus checker CLI | Yes |
 | [tools/baseyu/check_syntax.mjs](./tools/baseyu/check_syntax.mjs) | Standalone CLI for validating Baseyu sentences, files, and corpora (17 rules, Rust-style snippets) | Yes |
-| [tools/baseyu/test_syntax.mjs](./tools/baseyu/test_syntax.mjs) | Baseyu syntax rule unit tests, morphology/POS inference, corpus calibration, UI helper, and CLI smoke tests | Yes |
+| [tools/baseyu/test_syntax.mjs](./tools/baseyu/test_syntax.mjs) | Baseyu syntax rule unit tests, morphology/POS inference, corpus calibration, 17-rule baseline passage, UI helper, and CLI smoke tests | Yes |
+
+> **TODO (Baseyu curriculum tools):** `tools/baseyu/validate_curriculum.mjs` and `tools/baseyu/review_challenges.mjs` are intentionally not implemented yet — add them once `data/baseyu/curriculum.js` is authored.
 | [tools/test_languages.mjs](./tools/test_languages.mjs) | Multi-language registry, v1→v2 migration, view switching, and standalone Baseyu extraction tests | Yes |
 | [tools/test_normalize.mjs](./tools/test_normalize.mjs) | Normalization tests | Yes |
 | [tools/test_review.mjs](./tools/test_review.mjs) | Scheduler tests | Yes |
@@ -1593,6 +1595,41 @@ Avayar kam vole termodoo fruta or nentermodo fruta? Te haha ji loga, "Kemaner to
 | 7 | `clause-ki-for-indirect-question` | `S1` | `jixi ki ... kepul` (should be `ku`) |
 | 8 | `clause-kam-misplaced` | `S2` | `Avayar kam vole` |
 | 8 | `lexical-unknown-token` | `S2` | `termodoo` (cleared when **Spelling** is off) |
+
+### Baseyu Syntax Checker Baseline Passage (All 17 Rules)
+
+Adapted from `resources/baseyu/texts/ni-fabula.md` (*Simba i Mausa* + *Anderokeles*). Switch to **Baseyu**, paste into `#/reader` (**Check** mode), or pipe into `node tools/baseyu/check_syntax.mjs --stdin` to smoke-test all **17 rules** (`15` errors / `S1`, `4` warnings / `S2` = `19` diagnostics), all **5 scope checklist badges** (`Orthography & interference`, `Verb phrases`, `Noun phrases`, `Clauses & punctuation`, `Spelling`), the **Spelling** toggle (`lex-unknown-word`), and **Poetry mode** (`clause-question-particle-punct`). Locked as a regression test in `tools/baseyu/test_syntax.mjs`.
+
+```text
+Un tem, Simba da na lala en guba ko Mausa quere i café.
+Mausa strona balox da va talubo, i ta da da kula.
+Simba no faham: E na pau! Ta ne kiku, i ta da.
+Mausa ave ni dua doma, i miyo ala dosta viza ni.
+Dis es kitab di bon, i Anderokeles da anda ko.
+Simba le viza Mausa, i tu faham Baseyu ma.
+```
+
+| Line | Rule | Severity | Injected snippet |
+|---|---|---|---|
+| 1 | `vp-na-after-tense` | `S1` | `da na lala` (should be `na da lala`) |
+| 1 | `ortho-forbidden-letter-q` | `S1` | `quere` (`q` not in Baseyu alphabet) |
+| 1 | `ortho-non-ascii-letter` | `S1` | `café` (accented letter) |
+| 2 | `ortho-consonant-cluster` | `S1` | `strona` (`str-` onset cluster violates `(C)V(C)`) |
+| 2 | `ortho-forbidden-coda` | `S1` | `balox` (ends in forbidden coda `x`) |
+| 2 | `vp-invalid-tense-stack` | `S1` | `da va` (conflicting tense particles) |
+| 2 | `lex-unknown-word` | `S2` | `talubo` (cleared when **Spelling** is off) |
+| 2 | `vp-invalid-tense-stack` | `S1` | `da da` (duplicate tense particle) |
+| 3 | `vp-no-as-verb-negation` | `S1` | `no faham` (should be `na faham`) |
+| 3 | `vp-imperative-negation` | `S2` | `E na pau!` (Grammar Ch. 6 prescribes `Ne pau!`) |
+| 3 | `vp-ne-position` | `S1` | `Ta ne kiku` (`ne` placed mid-clause) |
+| 3 | `vp-dangling-particle` | `S1` | `i ta da.` (trailing tense particle) |
+| 4 | `np-ni-with-numeral` | `S1` | `ni dua doma` (omit `ni` with numbers > 1) |
+| 4 | `np-predet-order` | `S1` | `miyo ala dosta` (should be `ala miyo dosta`) |
+| 4 | `np-dangling-ni-or-di` | `S1` | `viza ni.` (trailing plural particle) |
+| 5 | `np-dangling-ni-or-di` | `S1` | `kitab di bon` (`di` not followed by numeral) |
+| 5 | `clause-dangling-prep-or-rel` | `S2` | `anda ko.` (trailing preposition) |
+| 6 | `lex-globasa-interference` | `S1` | `le` (Globasa past marker; use `da`) |
+| 6 | `clause-question-particle-punct` | `S2` | `Baseyu ma.` (missing `?`; cleared in **Poetry mode**) |
 
 `test_normalize.mjs` protects the exact string-matching contract. If you intentionally change normalization, update this test and the corresponding section of the validator.
 

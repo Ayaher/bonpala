@@ -167,6 +167,22 @@ TR.clearDraft();
 check("clearDraft removes saved draft", TR.loadDraft(), "");
 check("clearDraft deletes DRAFT_KEY", TR.DRAFT_KEY in store, false);
 
+/* 8. Baseyu parenthetical affix decomposition */
+const bySandbox = { window: {}, console };
+vm.createContext(bySandbox);
+vm.runInContext(fs.readFileSync(path.join(root, "data/baseyu/words.js"), "utf8"), bySandbox);
+vm.runInContext(fs.readFileSync(path.join(root, "js/word-lookup.js"), "utf8"), bySandbox);
+vm.runInContext(fs.readFileSync(path.join(root, "js/text-reader.js"), "utf8"), bySandbox);
+const byIndex = bySandbox.window.GlobasaTextReader.buildReaderIndex(bySandbox.window.BASEYU_WORDS.entries);
+const paguParts = bySandbox.window.GlobasaTextReader.decomposeWord("pagufikar", byIndex);
+check("Baseyu pagufikar decomposes with pag(u)- prefix", paguParts && paguParts.map((p) => p.text), ["pag(u)-", "fikar"]);
+const zaParts = bySandbox.window.GlobasaTextReader.decomposeWord("dostaza", byIndex);
+check("Baseyu dostaza decomposes with -(i)za suffix", zaParts && zaParts.map((p) => p.text), ["dosta", "-(i)za"]);
+const aneParts = bySandbox.window.GlobasaTextReader.decomposeWord("kantane", byIndex);
+check("Baseyu kantane decomposes with -(a)ne suffix", aneParts && aneParts.map((p) => p.text), ["kanta", "-(a)ne"]);
+const byHtml = bySandbox.window.GlobasaTextReader.renderAnnotatedHtml("Mi suki pagufikar.", byIndex);
+check("Baseyu annotated HTML marks pagufikar as derived", byHtml.includes('data-lookup-derived="pagufikar"'), true);
+
 if (failed) {
   console.error(`\n${failed} text reader test(s) failed.`);
   process.exit(1);

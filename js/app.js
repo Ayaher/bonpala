@@ -931,6 +931,12 @@
     Storage.initCloudSync(State.user.uid).then(function () {
       State.cloudReady = true;
       if (Languages) Languages.setActive(Storage.getLanguage());
+      if (TextReader) {
+        var syncedDraft = TextReader.loadDraft(activeLangId());
+        State.reader.text = syncedDraft;
+        State.reader.mode = syncedDraft.trim() ? "read" : "edit";
+        State.reader.activeDiagId = null;
+      }
       applyTheme();
       applyFont();
       applyBackground();
@@ -940,6 +946,12 @@
     }).catch(function (error) {
       State.cloudReady = true;
       if (Languages) Languages.setActive(Storage.getLanguage());
+      if (TextReader) {
+        var fallbackDraft = TextReader.loadDraft(activeLangId());
+        State.reader.text = fallbackDraft;
+        State.reader.mode = fallbackDraft.trim() ? "read" : "edit";
+        State.reader.activeDiagId = null;
+      }
       applyTheme();
       applyFont();
       applyBackground();
@@ -1126,7 +1138,7 @@
       title = "Word classes · Dictionary" + langSuffix + " · Bonpala";
     } else if (route.view === "reader") {
       html = Views.reader(State);
-      title = "Reader · Bonpala";
+      title = "Reader" + langSuffix + " · Bonpala";
     } else if (route.view === "reference") {
       html = Views.reference();
       title = "Quick reference · Bonpala";
@@ -1689,7 +1701,7 @@
     hideReaderDiagTooltip();
     if (mode === "read" || mode === "check") {
       if (!State.reader.text || !State.reader.text.trim()) {
-        toast("Paste or type some Globasa text first.");
+        toast("Paste or type some " + activeLangName() + " text first.");
         focusReaderInput();
         return;
       }
