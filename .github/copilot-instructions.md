@@ -7,7 +7,7 @@ Bonpala is an offline-first, zero-build web app for practising constructed langu
 - **No build step.** Do not introduce bundlers, transpilers, npm packages, TypeScript, ES module imports (`import`/`export`), local `fetch()`, external fonts, or icon packs.
 - **Classic scripts only.** Runtime files under `js/` and `data/` use ES5-style IIFEs (`"use strict"`, `var`, `function`) and attach a single `window.*` namespace so the app works from both `file://` and `python3 -m http.server 8000`.
 - **Developer tools** live in `tools/` (shared tests), `tools/globasa/` (Globasa-specific tools), and `tools/baseyu/` (Baseyu-specific tools), and may use Node ESM (`.mjs`) or Python 3 (`.py`).
-- **Never hand-edit generated dictionaries.** Regenerate `data/words.js` via `python3 tools/globasa/build_words.py` and `data/baseyu/words.js` via `python3 tools/baseyu/build_words.py`.
+- **Never hand-edit generated dictionaries.** Regenerate `data/globasa/words.js` via `python3 tools/globasa/build_words.py` and `data/baseyu/words.js` via `python3 tools/baseyu/build_words.py`.
 - **Never add `fetch()` or ES module imports** to `index.html`, `js/`, or `data/`. Only the Firebase compat CDN scripts are loaded externally.
 
 ## Repository Map & Script Load Order
@@ -16,10 +16,10 @@ Load order in `index.html` matters — each layer assumes earlier globals exist:
 
 | Script | Global | Responsibility |
 |---|---|---|
-| `data/words.js` | `window.GLOBASA_WORDS` | Generated Globasa dictionary (`[word, class, gloss, category]` arrays) |
-| `data/curriculum.js` | `window.GLOBASA_CURRICULUM` | 86 Globasa concepts × 10 exercises; `byId` and `totals` rebuilt at load time |
-| `data/grammar.js` | `window.GLOBASA_GRAMMAR` | Standalone Globasa grammar chapters and core rules |
-| `data/tenses.js` | `window.GLOBASA_TENSES` | 15 Globasa verb-tense cards, tables, and traps |
+| `data/globasa/words.js` | `window.GLOBASA_WORDS` | Generated Globasa dictionary (`[word, class, gloss, category]` arrays) |
+| `data/globasa/curriculum.js` | `window.GLOBASA_CURRICULUM` | 86 Globasa concepts × 10 exercises; `byId` and `totals` rebuilt at load time |
+| `data/globasa/grammar.js` | `window.GLOBASA_GRAMMAR` | Standalone Globasa grammar chapters and core rules |
+| `data/globasa/tenses.js` | `window.GLOBASA_TENSES` | 15 Globasa verb-tense cards, tables, and traps |
 | `data/baseyu/words.js` | `window.BASEYU_WORDS` | Generated Baseyu dictionary (`[word, class, gloss, category]` arrays, 11,276 entries) |
 | Firebase 10.14.1 compat | `firebase` | Auth + Firestore SDK |
 | `js/firebase-config.js` | `window.FirebaseService` | Firebase config placeholders and auth/doc helpers |
@@ -53,8 +53,8 @@ All styling lives in `css/styles.css` (design tokens at `:root` for default `lig
 - **Escaping (mandatory — never inject raw HTML from data):**
   - `Views.esc()` for raw text, attributes, and CSV words.
   - `Views.gloss()` for dictionary glosses (escapes first, then converts `_hint_` to `<em>`).
-  - `Views.prose()` for `data/curriculum.js` text containing `{{Globasa}}` markers (`<span class="gl">`).
-  - `Views.inlineFormat()` for `data/grammar.js` and `data/tenses.js` (`**bold**` and `` `code` ``).
+  - `Views.prose()` for `data/globasa/curriculum.js` text containing `{{Globasa}}` markers (`<span class="gl">`).
+  - `Views.inlineFormat()` for `data/globasa/grammar.js` and `data/globasa/tenses.js` (`**bold**` and `` `code` ``).
 - **Do not use `#id` links for in-page jumps** (they collide with hash routing). Use `data-scroll="target-id"`.
 
 ## Persistent Chrome & Key UI Conventions
@@ -85,12 +85,12 @@ Elements outside `#view` in `index.html` survive route changes:
 
 ## Curriculum & Content Rules
 
-- Edit only the `areas` and `concepts` arrays in `data/curriculum.js` (valid JSON syntax; do not add static `byId`/`totals`).
+- Edit only the `areas` and `concepts` arrays in `data/globasa/curriculum.js` (valid JSON syntax; do not add static `byId`/`totals`).
 - Every concept must have **exactly 10 exercises**, unique concept/exercise IDs, globally unique prompts, ≥2 notes, ≥2 examples, ≥1 ref, ≥3 MCQs, ≥3 production items (translate/fill), and ≥1 passage MCQ (`passage` > 20 chars).
 - Every MCQ has exactly **5 unique options**: full sentences with terminal punctuation for passage items; bare answer forms (no question restatement) for recall items.
 - Use `{{…}}` **only** for Globasa words inside English prose — never in `answer`, `accept`, `blanks`, `passage`, or standalone pure-Globasa lines. Keep `dyn` slot `pool[0]` reproducing the authored default byte-for-byte.
 - Challenge concepts (`chal-*`) must pass `tools/globasa/check_lexicon.mjs` against `resources/globasa/word-list.csv`.
-- **Syntax validation for authored Globasa:** Before adding or editing Globasa sentences in `data/curriculum.js`, validate candidate lines with `node tools/globasa/check_syntax.mjs "…"` (or `--stdin` / `--file draft.json`), then re-check every edited concept with `node tools/globasa/check_syntax.mjs --concept <id>` and `node tools/globasa/check_lexicon.mjs --concept <id>`. Use `tools/globasa/check_syntax.mjs --rules` to inspect all 21 rules (calibrated against `resources/globasa/doxo/*.md` and `resources/globasa/author-notes/150-canonical-sentences.md`).
+- **Syntax validation for authored Globasa:** Before adding or editing Globasa sentences in `data/globasa/curriculum.js`, validate candidate lines with `node tools/globasa/check_syntax.mjs "…"` (or `--stdin` / `--file draft.json`), then re-check every edited concept with `node tools/globasa/check_syntax.mjs --concept <id>` and `node tools/globasa/check_lexicon.mjs --concept <id>`. Use `tools/globasa/check_syntax.mjs --rules` to inspect all 21 rules (calibrated against `resources/globasa/doxo/*.md` and `resources/globasa/author-notes/150-canonical-sentences.md`).
 - Reading concepts (`read-sNN-*`) must match verbatim excerpts and sentence pairs from `resources/globasa/stories/thirty-short-stories-in-globasa.md`.
 
 ## Verification
@@ -98,7 +98,7 @@ Elements outside `#view` in `index.html` survive route changes:
 Run these checks after code, style, or content edits:
 
 ```bash
-for f in js/*.js data/*.js data/*/*.js; do node --check "$f" || exit 1; done
+for f in js/*.js data/*/*.js; do node --check "$f" || exit 1; done
 node tools/globasa/validate_curriculum.mjs
 node tools/globasa/check_lexicon.mjs
 node tools/globasa/test_syntax.mjs

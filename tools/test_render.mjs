@@ -1,6 +1,6 @@
 /* Renders every screen once and fails if an authoring marker survives into the
-   markup — `{{Globasa}}` in data/curriculum.js or `globasa` in backticks in
-   data/grammar.js / data/tenses.js. A leak means a view escaped authored text
+   markup — `{{Globasa}}` in data/globasa/curriculum.js or `globasa` in backticks in
+   data/globasa/grammar.js / data/globasa/tenses.js. A leak means a view escaped authored text
    without going through prose()/inlineFormat(). */
 import fs from "node:fs";
 import vm from "node:vm";
@@ -25,10 +25,10 @@ const sandbox = {
 const context = vm.createContext(sandbox);
 
 const FILES = [
-  "data/words.js",
-  "data/curriculum.js",
-  "data/grammar.js",
-  "data/tenses.js",
+  "data/globasa/words.js",
+  "data/globasa/curriculum.js",
+  "data/globasa/grammar.js",
+  "data/globasa/tenses.js",
   "js/normalize.js",
   "js/diff.js",
   "js/storage.js",

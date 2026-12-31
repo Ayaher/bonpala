@@ -23,10 +23,10 @@ import {
 } from "./lexicon-lib.mjs";
 import { validateText } from "./syntax-lib.mjs";
 
-const CURRICULUM = path.join(root, "data/curriculum.js");
+const CURRICULUM = path.join(root, "data/globasa/curriculum.js");
 const sandbox = { window: {} };
 vm.createContext(sandbox);
-vm.runInContext(fs.readFileSync(CURRICULUM, "utf8"), sandbox, { filename: "data/curriculum.js" });
+vm.runInContext(fs.readFileSync(CURRICULUM, "utf8"), sandbox, { filename: "data/globasa/curriculum.js" });
 const curriculum = sandbox.window.GLOBASA_CURRICULUM;
 
 const args = process.argv.slice(2);

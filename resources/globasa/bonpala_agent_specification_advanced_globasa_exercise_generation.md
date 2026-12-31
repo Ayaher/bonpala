@@ -2,7 +2,7 @@
 
 ## 1. Mission & Pedagogical Shift
 
-This document instructs an LLM agent working inside the **Bonpala** repository on how to author **grammatically valid, vocabulary-rich, high-difficulty Globasa exercises** and integrate them safely into `data/curriculum.js`.
+This document instructs an LLM agent working inside the **Bonpala** repository on how to author **grammatically valid, vocabulary-rich, high-difficulty Globasa exercises** and integrate them safely into `data/globasa/curriculum.js`.
 
 ### What We Are Fixing
 
@@ -14,7 +14,7 @@ Existing non-reading exercises rely heavily on isolated beginner sentences copie
 2. **All-Globasa Interpretive MCQs:** Multiple-choice questions must center on a **short, coherent Globasa passage** (2–4 interconnected sentences, mini-dialogue, note, or micro-narrative) followed by **five full-sentence alternatives written entirely in Globasa** (wrapped in `{{...}}` per Bonpala's markup contract).
 3. **Complex, Natural Globasa Sentences:** Default to **Complexity Level 3 or higher** (see Section 3). Do not write trivial Level 1 sentences (*"Bwaw sen lil."*) unless explicitly authoring an introductory alphabet/noun concept.
 4. **Vocabulary Growth Beyond Textbook Clichés:** Actively cycle high-frequency roots and affixes from `resources/globasa/500-maxim-pimpan-genulexi-ji-fikso.csv` and `resources/globasa/word-list.csv`. Avoid overusing the same handful of beginner nouns (`kitabu`, `pingo`, `bwaw`, `myaw`) across consecutive exercises.
-5. **Zero Hallucinated Globasa:** Every single Globasa root, affix, word class, and syntactic rule must be verified against the repository's local ground-truth files before writing to `data/curriculum.js`.
+5. **Zero Hallucinated Globasa:** Every single Globasa root, affix, word class, and syntactic rule must be verified against the repository's local ground-truth files before writing to `data/globasa/curriculum.js`.
 
 ---
 
@@ -32,7 +32,7 @@ Always consult these local files before and during authoring:
 | `resources/globasa/500-maxim-pimpan-genulexi-ji-fikso.csv` | Local high-frequency list used to prioritize vocabulary rotation. |
 | `resources/globasa/grammar/` | Live-synced Markdown of the official *Complete Globasa Grammar* from `xwexi.globasa.net` (refresh via `python3 tools/sync_grammar.py`) — authority for syntax, clause structure, tenses, correlatives, and derivation. |
 | `resources/globasa/author-notes/` | Author's follow-up nuance notes (`-ing`, `plu`/number, stative vs. passive, `-gi`/`-cu`, `(fe)ki`, `hu denloka` vs. `denloka hu`, `ji` parsing, 150 canonical sentences). |
-| `data/grammar.js` & `data/tenses.js` | Structured, machine-readable summaries of Globasa grammar and all 15 verb tenses already in the repo. |
+| `data/globasa/grammar.js` & `data/globasa/tenses.js` | Structured, machine-readable summaries of Globasa grammar and all 15 verb tenses already in the repo. |
 | `resources/globasa/stories/thirty-short-stories-in-globasa.md` | **Read-only provenance source** for the `reading` area (`read-*`). Do **not** alter `read-*` exercises with non-verbatim text; `tools/globasa/validate_curriculum.mjs` enforces strict verbatim matching on `read-*`. |
 | `ARCHITECTURE.md` | Exact app schemas, `{{...}}` marker rules, `dyn` invariants, and test commands. |
 
@@ -85,7 +85,7 @@ Before accepting any drafted Globasa sentence, verify it against the 15 most fre
 | 15 | Wrong tense in `eger` conditionals | `*Eger mi xa hare pesa, mi ger kari to.` | Counterfactual/hypothetical `eger` clause uses bare verb (or past `le`), main clause uses **`ger`** / **`ger le`**: **`Eger mi hare pesa, mi ger kari to.`** |
 
 #### Stage 4 — Automated Token-Level Lexicon Linter (Required Script Check)
-Before writing exercises to `data/curriculum.js`, run a local token checker against `resources/globasa/word-list.csv` on every Globasa string (`passage`, all-Globasa `options`, `answer`, `accept`, completed `fill` sentences).
+Before writing exercises to `data/globasa/curriculum.js`, run a local token checker against `resources/globasa/word-list.csv` on every Globasa string (`passage`, all-Globasa `options`, `answer`, `accept`, completed `fill` sentences).
 
 **Verification logic the agent should execute (Node.js or Python):**
 1. Load all `Word` entries (lowercased) from `resources/globasa/word-list.csv` into a `Set`.
@@ -247,7 +247,7 @@ To eliminate shallow "translate this sentence" MCQs and metalinguistic trivia, e
 - **`passage`** *(required, pure Globasa, NO `{{...}}` markers)*: 2–4 natural, cohesive Globasa sentences (typically 90–260 characters) containing a concrete scenario, twist, temporal sequence, or contrast.
 - **`prompt`**:
   - **Standard mode:** Concise English or Globasa question asking about meaning, inference, cause, sequence, or pragmatic fit.
-  - **Full-immersion mode (recommended for L4–L5 & advanced concepts):** Prompt written in Globasa as plain text (no `{{...}}` markers), e.g., `"Keto sen sati fol hin texto?"`, `"Keseba te le no idi cel randevu?"`, `"Ke jumle maxim bon duregi hin hikaye?"`. *(Ensure every prompt stays globally unique across `data/curriculum.js` by including a specific character name, place, or topic!)*
+  - **Full-immersion mode (recommended for L4–L5 & advanced concepts):** Prompt written in Globasa as plain text (no `{{...}}` markers), e.g., `"Keto sen sati fol hin texto?"`, `"Keseba te le no idi cel randevu?"`, `"Ke jumle maxim bon duregi hin hikaye?"`. *(Ensure every prompt stays globally unique across `data/globasa/curriculum.js` by including a specific character name, place, or topic!)*
 - **`options`** *(exactly 5 strings, each a complete Globasa sentence wrapped in `"{{...}}"`)*:
   - Per `ARCHITECTURE.md` §16.1, an option that is entirely Globasa **must** be wrapped in a single `{{...}}` pair: `"{{Te le no kari tiketo koski dukan le sen klosido.}}"`.
   - Every option must end with terminal punctuation (`.`, `!`, or `?`) and have at least two words.
@@ -474,8 +474,8 @@ While interpretive MCQs drive reading and inference, each 10-exercise concept mu
 
 Follow these hard technical constraints from `ARCHITECTURE.md` so the app never breaks:
 
-1. **Exact Exercise Count:** Every concept in `data/curriculum.js` **must have exactly 10 exercises**. Replace weak exercises in place rather than adding an 11th.
-2. **Global Prompt Uniqueness:** `tools/globasa/validate_curriculum.mjs` rejects any duplicate `prompt` string anywhere in `data/curriculum.js`. When writing Globasa prompts like `"Keto sen sati fol hin texto?"`, always anchor them to the passage topic or character (e.g., `"Keto sen sati fol hin texto tem Ana ji harita?"`).
+1. **Exact Exercise Count:** Every concept in `data/globasa/curriculum.js` **must have exactly 10 exercises**. Replace weak exercises in place rather than adding an 11th.
+2. **Global Prompt Uniqueness:** `tools/globasa/validate_curriculum.mjs` rejects any duplicate `prompt` string anywhere in `data/globasa/curriculum.js`. When writing Globasa prompts like `"Keto sen sati fol hin texto?"`, always anchor them to the passage topic or character (e.g., `"Keto sen sati fol hin texto tem Ana ji harita?"`).
 3. **Strict `{{...}}` Marker Contract (`ARCHITECTURE.md` §16.1):**
    - **Use `{{...}}` in:** `notes`, `blurb`, `explanation`, mixed-language `prompt`, and **all-Globasa `options`** (wrapped as one single pair: `"{{...}}"`).
    - **NEVER use `{{...}}` in:** `passage`, `answer`, `accept`, `blanks`, pure-Globasa `fill.prompt`, or `examples[0]`.
@@ -487,11 +487,11 @@ Follow these hard technical constraints from `ARCHITECTURE.md` so the app never 
 5. **Protecting `read-*` Provenance:**
    - Do **not** modify `read-*` concepts with original LLM sentences; the validator parses `resources/globasa/stories/thirty-short-stories-in-globasa.md` and requires verbatim matches.
    - If adding brand-new concepts or a new advanced area (e.g., `"id": "immersion"`), update:
-     - `areas` and `concepts` in `data/curriculum.js` (do NOT hand-edit static `totals` or `byId`—keep the bootstrap at the bottom),
+     - `areas` and `concepts` in `data/globasa/curriculum.js` (do NOT hand-edit static `totals` or `byId`—keep the bootstrap at the bottom),
      - optional `.area-<id>` accent color in `css/styles.css` (with `[data-theme="dark"]` override if dark),
      - the explicit concept/exercise total guard in `tools/globasa/validate_curriculum.mjs`,
      - prose counts in `README.md` and `ARCHITECTURE.md`.
-6. **Never Hand-Edit `data/words.js`:** It is generated from `resources/globasa/word-list.csv` via `python3 tools/globasa/build_words.py`.
+6. **Never Hand-Edit `data/globasa/words.js`:** It is generated from `resources/globasa/word-list.csv` via `python3 tools/globasa/build_words.py`.
 7. **Zero External Content Dependencies:** Use only bundled repository sources (`resources/`) for grammar and vocabulary content. Do not pull linguistic content from external sites, APIs, or model memory. This rule is about content provenance, not runtime implementation details.
 
 ---
@@ -501,10 +501,10 @@ Follow these hard technical constraints from `ARCHITECTURE.md` so the app never 
 When executing a batch upgrade or authoring new concepts inside this repository, run the following structured workflow per concept:
 
 ```text
-TASK: Upgrade concept "<CONCEPT_ID>" (or author new concept "<CONCEPT_ID>") in data/curriculum.js.
+TASK: Upgrade concept "<CONCEPT_ID>" (or author new concept "<CONCEPT_ID>") in data/globasa/curriculum.js.
 
 1. Read the concept's existing notes, refs, and relevant pages/files in:
-   - data/grammar.js, data/tenses.js, resources/globasa/author-notes/
+   - data/globasa/grammar.js, data/globasa/tenses.js, resources/globasa/author-notes/
    - resources/globasa/grammar/*.md (if needed for edge cases)
 2. Select complexity level from Section 3.4 (default: L3–L4; L4–L5 for relatives/vocabulary/nuances).
 3. Select 15–25 distinct target words from resources/globasa/word-list.csv (prioritizing resources/globasa/500-maxim-pimpan-genulexi-ji-fikso.csv) relevant to realistic everyday/work/travel/social scenarios.
@@ -514,14 +514,14 @@ TASK: Upgrade concept "<CONCEPT_ID>" (or author new concept "<CONCEPT_ID>") in d
    - 2 contextual multi-blank `fill` exercises with `gloss`.
 5. Run the Stage 4 token-level lexicon linter (`node tools/check_lexicon.mjs --concept <id>`) and syntax validator (`node tools/check_syntax.mjs --concept <id>` or `--file draft.json --json`) on every generated Globasa string; fix 100% of flagged `S1` syntax errors and unknown tokens.
 6. Run the Stage 5 blind back-translation & ambiguity audit on all 10 items.
-7. Update data/curriculum.js (removing obsolete `dyn` blocks on replaced items) and run the full test suite in Section 8.
+7. Update data/globasa/curriculum.js (removing obsolete `dyn` blocks on replaced items) and run the full test suite in Section 8.
 ```
 
 ---
 
 ## 8. Final Verification Gate (Must Pass 100% Before Finishing)
 
-Every change to `data/curriculum.js` must pass **both** the lexicon/syntax checks and every repository validator:
+Every change to `data/globasa/curriculum.js` must pass **both** the lexicon/syntax checks and every repository validator:
 
 ```bash
 # 1. Syntax check all JS and tool MJS files
@@ -546,7 +546,7 @@ node tools/test_review.mjs
 - [ ] Passed the 15-Point Anti-Interference Audit (tense-before-negation, resumptive `da`/`dasu`, `sen`, `sesu`/`tesu`, `hu denloka`/`denloka hu`, `sen X-do`/`be-X`, `na` vs. `du-`, `ji` NP→VP).
 - [ ] Zero metalinguistic jargon questions; all MCQs test reading comprehension, inference, paraphrase, or meaning-in-context.
 - [ ] All interpretive MCQ `options` are 5 full Globasa sentences wrapped in `{{...}}`, balanced in length, and paraphrased (not copy-pasted from `passage`).
-- [ ] Prompts are globally unique across all concepts in `data/curriculum.js`.
+- [ ] Prompts are globally unique across all concepts in `data/globasa/curriculum.js`.
 - [ ] Concept has exactly 10 exercises (≥3 MCQ, ≥3 production, ≥1 passage MCQ; target 5–6 interpretive MCQs + 2–3 translations + 2 multi-blank fills).
 - [ ] No `{{...}}` markers inside `passage`, `answer`, `accept`, `blanks`, or `examples[0]`.
 - [ ] `read-*` concepts untouched (or verbatim provenance preserved).

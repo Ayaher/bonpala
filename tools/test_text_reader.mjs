@@ -22,7 +22,7 @@ function makeSandbox(initialStore = {}) {
     console
   };
   vm.createContext(sandbox);
-  vm.runInContext(fs.readFileSync(path.join(root, "data/words.js"), "utf8"), sandbox);
+  vm.runInContext(fs.readFileSync(path.join(root, "data/globasa/words.js"), "utf8"), sandbox);
   vm.runInContext(fs.readFileSync(path.join(root, "js/word-lookup.js"), "utf8"), sandbox);
   vm.runInContext(fs.readFileSync(path.join(root, "js/text-reader.js"), "utf8"), sandbox);
   return { sandbox, store };

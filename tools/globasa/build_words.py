@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build data/words.js from the official Globasa word list.
+"""Build data/globasa/words.js from the official Globasa word list.
 
 The app loads this file with a plain <script> tag so it also works from
 file:// without a server or a build step.
@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 SOURCE = ROOT / "resources" / "globasa" / "word-list.csv"
-TARGET = ROOT / "data" / "words.js"
+TARGET = ROOT / "data" / "globasa" / "words.js"
 
 CATEGORY_ALIASES = {
     "dericed": "derived",

@@ -94,7 +94,7 @@ Prose text marks its Globasa with `{{…}}`; the renderer turns each marker into
 
 An answer option that is entirely Globasa is wrapped in a single pair, so the whole option reads as target-language text.
 
-Separate blocks — the correct-answer line, `accept` alternatives, fill-in blanks, passages, and model sentences — are left plain. In `data/grammar.js` and `data/tenses.js` the same job is done with backticks (`` `sen` ``), which render as `<code>` in the same citation face.
+Separate blocks — the correct-answer line, `accept` alternatives, fill-in blanks, passages, and model sentences — are left plain. In `data/globasa/grammar.js` and `data/globasa/tenses.js` the same job is done with backticks (`` `sen` ``), which render as `<code>` in the same citation face.
 
 ### Wrong-translation diff
 
@@ -143,11 +143,11 @@ js/views.js                 Dashboard, lesson, exercise, results, grammar (with 
 js/widget-keyboard.js       Mobile-only compact custom keyboard for the dictionary widget
 js/word-lookup.js           Inline Globasa word lookup popup for exercise prompts and passages
 js/app.js                   Hash router, theme, mobile drawer, event wiring
-data/words.js               Generated compact dictionary (9,527 entries)
-data/curriculum.js          Authored 86-concept, 860-exercise curriculum
-data/grammar.js             Authored standalone grammar summary
-data/tenses.js              Authored verb-tense reference cards and practice links
-tools/build_words.py        Regenerates data/words.js from word-list.csv
+data/globasa/words.js               Generated compact dictionary (9,527 entries)
+data/globasa/curriculum.js          Authored 86-concept, 860-exercise curriculum
+data/globasa/grammar.js             Authored standalone grammar summary
+data/globasa/tenses.js              Authored verb-tense reference cards and practice links
+tools/globasa/build_words.py        Regenerates data/globasa/words.js from word-list.csv
 tools/globasa/validate_curriculum.mjs  Schema/count/content checks and normalization contract
 tools/check_lexicon.mjs     Token-level Globasa lexicon/derivation check for Challenge content
 tools/syntax-lib.mjs        Node ESM wrapper around js/syntax.js (21 Globasa syntax rules)
@@ -175,7 +175,7 @@ resources/globasa/stories/          Thirty Short Stories in Globasa (reading sou
 Regenerate the dictionary after changing `word-list.csv`:
 
 ```bash
-python3 tools/build_words.py
+python3 tools/globasa/build_words.py
 ```
 
 Run the content, normalization and scheduler checks:
@@ -200,7 +200,7 @@ Bonpala is an unofficial practice companion. All language material belongs to th
 
 - **Globasa home** — <https://globasa.net> for the language, community, and learning resources.
 - **Complete Globasa Grammar** — <https://xwexi.globasa.net/eng/gramati>. `resources/globasa/grammar/` mirrors the live per-chapter Markdown from `https://xwexi.globasa.net/eng/gramati` (refreshable via `python3 tools/globasa/sync_grammar.py`), while lesson page references cite the official PDF pagination (correlative table p. 42, relative clauses pp. 68–72, sentence structure pp. 73–81, word classes p. 97).
-- **Official word list** — <https://github.com/Globasa-Team/cdn-files/blob/main/api2/word-list.csv>. `resources/globasa/word-list.csv` (word class, English gloss, source category) generates `data/words.js` and both dictionary views.
+- **Official word list** — <https://github.com/Globasa-Team/cdn-files/blob/main/api2/word-list.csv>. `resources/globasa/word-list.csv` (word class, English gloss, source category) generates `data/globasa/words.js` and both dictionary views.
 - **Menalari** — <https://menalari.globasa.net/eng/> for authoritative word lookups.
 - **Author follow-up notes** — the *Nuances & style* area is built from the language author's own posts on `-ing` forms, number, states and passives, derivation, clause types, style, and the 150 canonical sentences. The mirrored copies live in [`resources/globasa/author-notes/`](./resources/globasa/author-notes).
 - **Thirty Short Stories in Globasa** — the *Reading real Globasa* area quotes short excerpts from the thirty stories by Vanege and the Globasa community, mirrored in [`resources/globasa/stories/`](./resources/globasa/stories). The published English sentence pairs are used as the translation keys.

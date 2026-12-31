@@ -236,9 +236,9 @@ function loadCurriculum() {
   const sandbox = { window: {} };
   vm.createContext(sandbox);
   vm.runInContext(
-    fs.readFileSync(path.join(root, "data/curriculum.js"), "utf8"),
+    fs.readFileSync(path.join(root, "data/globasa/curriculum.js"), "utf8"),
     sandbox,
-    { filename: "data/curriculum.js" }
+    { filename: "data/globasa/curriculum.js" }
   );
   return sandbox.window.GLOBASA_CURRICULUM;
 }

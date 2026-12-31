@@ -10,7 +10,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const sandbox = { window: {} };
 vm.createContext(sandbox);
 
-for (const file of ["data/words.js", "data/curriculum.js", "data/grammar.js", "data/tenses.js", "js/normalize.js"]) {
+for (const file of ["data/globasa/words.js", "data/globasa/curriculum.js", "data/globasa/grammar.js", "data/globasa/tenses.js", "js/normalize.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox, { filename: file });
 }
 

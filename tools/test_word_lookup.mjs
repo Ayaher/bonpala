@@ -21,7 +21,7 @@ function makeSandbox(initialStore = {}) {
     console
   };
   vm.createContext(sandbox);
-  vm.runInContext(fs.readFileSync(path.join(root, "data/words.js"), "utf8"), sandbox);
+  vm.runInContext(fs.readFileSync(path.join(root, "data/globasa/words.js"), "utf8"), sandbox);
   vm.runInContext(fs.readFileSync(path.join(root, "js/storage.js"), "utf8"), sandbox);
   vm.runInContext(fs.readFileSync(path.join(root, "js/word-lookup.js"), "utf8"), sandbox);
   return sandbox;
@@ -250,7 +250,7 @@ function makeAttachHarness() {
   };
 
   vm.createContext(sandbox);
-  vm.runInContext(fs.readFileSync(path.join(root, "data/words.js"), "utf8"), sandbox);
+  vm.runInContext(fs.readFileSync(path.join(root, "data/globasa/words.js"), "utf8"), sandbox);
   vm.runInContext(fs.readFileSync(path.join(root, "js/word-lookup.js"), "utf8"), sandbox);
 
   const lookup = sandbox.window.GlobasaWordLookup.attach({
@@ -458,7 +458,7 @@ function makeReadingAttachHarness(enabledFlag) {
     console
   };
   vm.createContext(sb);
-  vm.runInContext(fs.readFileSync(path.join(root, "data/words.js"), "utf8"), sb);
+  vm.runInContext(fs.readFileSync(path.join(root, "data/globasa/words.js"), "utf8"), sb);
   vm.runInContext(fs.readFileSync(path.join(root, "js/word-lookup.js"), "utf8"), sb);
   const inst = sb.window.GlobasaWordLookup.attach({
     view: viewEl,
@@ -520,7 +520,7 @@ check("view omits has-word-lookup when disabled on reading view", disabledReadin
     console
   };
   vm.createContext(sb);
-  vm.runInContext(fs.readFileSync(path.join(root, "data/words.js"), "utf8"), sb);
+  vm.runInContext(fs.readFileSync(path.join(root, "data/globasa/words.js"), "utf8"), sb);
   vm.runInContext(fs.readFileSync(path.join(root, "js/word-lookup.js"), "utf8"), sb);
 
   const forcedLookup = sb.window.GlobasaWordLookup.attach({
@@ -607,7 +607,7 @@ check("view omits has-word-lookup when disabled on reading view", disabledReadin
     console
   };
   vm.createContext(sb);
-  vm.runInContext(fs.readFileSync(path.join(root, "data/words.js"), "utf8"), sb);
+  vm.runInContext(fs.readFileSync(path.join(root, "data/globasa/words.js"), "utf8"), sb);
   vm.runInContext(fs.readFileSync(path.join(root, "js/word-classes.js"), "utf8"), sb);
   vm.runInContext(fs.readFileSync(path.join(root, "js/word-lookup.js"), "utf8"), sb);
 

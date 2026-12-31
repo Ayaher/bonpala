@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /* Token-level Globasa lexicon check against resources/globasa/word-list.csv.
    Usage:
-     node tools/check_lexicon.mjs                    # checks chal-* concepts in data/curriculum.js
+     node tools/globasa/check_lexicon.mjs                    # checks chal-* concepts in data/globasa/curriculum.js
      node tools/check_lexicon.mjs --concept <id>     # checks specific concept id(s) (repeatable)
      node tools/check_lexicon.mjs --non-reading      # checks all concepts outside the reading area
-     node tools/check_lexicon.mjs --all              # checks every concept in data/curriculum.js
+     node tools/globasa/check_lexicon.mjs --all              # checks every concept in data/globasa/curriculum.js
      node tools/check_lexicon.mjs file.json [...]    # checks concept objects in JSON files
    A token passes if it is an exact word-list entry, a hyphenated compound of valid
    parts, or an official affix derivation (prefix- or suffix-based). */
@@ -198,7 +198,7 @@ function checkConcept(concept) {
 function loadCurriculum() {
   const sandbox = { window: {} };
   vm.createContext(sandbox);
-  vm.runInContext(fs.readFileSync(path.join(root, "data/curriculum.js"), "utf8"), sandbox, { filename: "data/curriculum.js" });
+  vm.runInContext(fs.readFileSync(path.join(root, "data/globasa/curriculum.js"), "utf8"), sandbox, { filename: "data/globasa/curriculum.js" });
   return sandbox.window.GLOBASA_CURRICULUM;
 }
 

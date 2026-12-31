@@ -57,7 +57,7 @@ python3 -m http.server 8000
 Validation and data generation are developer-only commands:
 
 ```bash
-python3 tools/build_words.py        # regenerate data/words.js from word-list.csv
+python3 tools/build_words.py        # regenerate data/globasa/words.js from word-list.csv
 node tools/validate_curriculum.mjs  # schema, counts, exercise/grammar/tense rules, normalization
 node tools/test_normalize.mjs      # focused normalization tests
 node tools/test_review.mjs          # spaced-review scheduler tests
@@ -82,10 +82,10 @@ index.html
   │
   ├── css/styles.css                 design system, layout, light/dark themes
   │
-  ├── data/words.js                  GENERATED dictionary, 9,527 entries
-  ├── data/curriculum.js             AUTHORED curriculum, 86 concepts × 10 exercises
-  ├── data/grammar.js                AUTHORED standalone grammar summary
-  ├── data/tenses.js                 AUTHORED verb-tense reference cards
+  ├── data/globasa/words.js                  GENERATED dictionary, 9,527 entries
+  ├── data/globasa/curriculum.js             AUTHORED curriculum, 86 concepts × 10 exercises
+  ├── data/globasa/grammar.js                AUTHORED standalone grammar summary
+  ├── data/globasa/tenses.js                 AUTHORED verb-tense reference cards
   ├── js/firebase-config.js          Firebase placeholders + auth/firestore service wrapper
   │
   ├── js/normalize.js                exact answer normalization contract
@@ -111,10 +111,10 @@ All scripts are classic scripts, not ES modules. This is deliberate: `file://` p
 Script load order matters. `views.js` and `app.js` assume the globals below already exist. If you add a data file, load it before `views.js`/`app.js`.
 
 ```text
-data/words.js
-data/curriculum.js
-data/grammar.js
-data/tenses.js
+data/globasa/words.js
+data/globasa/curriculum.js
+data/globasa/grammar.js
+data/globasa/tenses.js
 https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js
 https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js
 https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js
@@ -141,10 +141,10 @@ js/app.js
 
 | Global | Created by | Purpose |
 |---|---|---|
-| `window.GLOBASA_WORDS` | `data/words.js` | Compact dictionary payload |
-| `window.GLOBASA_CURRICULUM` | `data/curriculum.js` | Concepts, areas, exercises, `byId`, computed totals |
-| `window.GLOBASA_GRAMMAR` | `data/grammar.js` | Standalone grammar summary sections and core rules |
-| `window.GLOBASA_TENSES` | `data/tenses.js` | Standalone verb-tense cards, tables, and traps |
+| `window.GLOBASA_WORDS` | `data/globasa/words.js` | Compact dictionary payload |
+| `window.GLOBASA_CURRICULUM` | `data/globasa/curriculum.js` | Concepts, areas, exercises, `byId`, computed totals |
+| `window.GLOBASA_GRAMMAR` | `data/globasa/grammar.js` | Standalone grammar summary sections and core rules |
+| `window.GLOBASA_TENSES` | `data/globasa/tenses.js` | Standalone verb-tense cards, tables, and traps |
 | `window.FirebaseService` | `js/firebase-config.js` | Firebase auth + Firestore helpers |
 | `window.GlobasaNormalize` | `js/normalize.js` | Lowercase/punctuation/space normalization |
 | `window.GlobasaDiff` | `js/diff.js` | Word/character diff and closest-answer selection |
@@ -178,10 +178,10 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [globasa.svg](./globasa.svg) | Header logo and SVG favicon | Yes |
 | [globasa-1867x2000.png](./globasa-1867x2000.png) | Legacy high-resolution Globasa emblem PNG | Yes |
 | [css/styles.css](./css/styles.css) | Design tokens, components, responsive rules | Yes |
-| [data/words.js](./data/words.js) | Generated dictionary | **No** — regenerate |
-| [data/curriculum.js](./data/curriculum.js) | Authored concepts and exercises | **Yes** — source of truth |
-| [data/grammar.js](./data/grammar.js) | Authored standalone grammar summary | **Yes** |
-| [data/tenses.js](./data/tenses.js) | Authored verb-tense reference | **Yes** |
+| [data/globasa/words.js](./data/globasa/words.js) | Generated dictionary | **No** — regenerate |
+| [data/globasa/curriculum.js](./data/globasa/curriculum.js) | Authored concepts and exercises | **Yes** — source of truth |
+| [data/globasa/grammar.js](./data/globasa/grammar.js) | Authored standalone grammar summary | **Yes** |
+| [data/globasa/tenses.js](./data/globasa/tenses.js) | Authored verb-tense reference | **Yes** |
 | [js/normalize.js](./js/normalize.js) | Exact answer normalization | Only with tests updated |
 | [js/diff.js](./js/diff.js) | Diff for wrong translations | Yes, with `tools/test_diff.mjs` updated |
 | [js/firebase-config.js](./js/firebase-config.js) | Firebase placeholders and service wrapper | Yes |
@@ -203,10 +203,10 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [data/globasa/pack.js](./data/globasa/pack.js) | Globasa language pack manifest and attribution | Yes |
 | [data/baseyu/words.js](./data/baseyu/words.js) | Generated Baseyu dictionary (11,276 entries) | **No** — regenerate via `tools/baseyu/build_words.py` |
 | [data/baseyu/pack.js](./data/baseyu/pack.js) | Baseyu language pack manifest, attribution, and word-class definitions | Yes, with `tools/baseyu/test_words.mjs` updated |
-| [tools/globasa/build_words.py](./tools/globasa/build_words.py) | Globasa CSV → `data/words.js` | Yes |
+| [tools/globasa/build_words.py](./tools/globasa/build_words.py) | Globasa CSV → `data/globasa/words.js` | Yes |
 | [tools/globasa/validate_curriculum.mjs](./tools/globasa/validate_curriculum.mjs) | Globasa content/schema validator | Yes |
 | [tools/globasa/check_lexicon.mjs](./tools/globasa/check_lexicon.mjs) | Token-level Globasa lexicon/derivation check for Challenge content | Yes |
-| [tools/globasa/syntax-lib.mjs](./tools/globasa/syntax-lib.mjs) | Node ESM wrapper loading `data/words.js` + `js/syntax.js` (single source of truth for Globasa syntax rules) | Yes, with `tools/globasa/test_syntax.mjs` updated |
+| [tools/globasa/syntax-lib.mjs](./tools/globasa/syntax-lib.mjs) | Node ESM wrapper loading `data/globasa/words.js` + `js/syntax.js` (single source of truth for Globasa syntax rules) | Yes, with `tools/globasa/test_syntax.mjs` updated |
 | [tools/globasa/check_syntax.mjs](./tools/globasa/check_syntax.mjs) | Standalone CLI for validating Globasa sentences, JSON drafts, curriculum concepts, and reference corpora | Yes |
 | [tools/globasa/review_challenges.mjs](./tools/globasa/review_challenges.mjs) | Exercise review worksheet and mechanical flag triage (delegates grammar checks to `tools/globasa/syntax-lib.mjs`) | Yes |
 | [tools/globasa/lexicon-lib.mjs](./tools/globasa/lexicon-lib.mjs) | Shared Globasa lexicon loader, closed-class sets, and morphological POS inference (`inferWordInfo`) for Node tools | Yes |
@@ -243,7 +243,7 @@ These files are **not parsed at runtime**. Curriculum content is hand-authored, 
 
 ## 5. Data model
 
-### 5.1 Dictionary: `data/words.js`
+### 5.1 Dictionary: `data/globasa/words.js`
 
 Generated by `tools/build_words.py`. Do not edit it by hand; rerun the generator when `word-list.csv` changes.
 
@@ -276,7 +276,7 @@ About 1,300 glosses carry the CSV's italic markup for disambiguation hints — `
 
 `CLASS_LABELS` in `tools/build_words.py` maps CSV class codes (including `b.oj`, `b.oro.hisi`, `tabel: pn`, etc.) to display labels. Unknown codes fall back to the raw code, so adding a new CSV class does not crash the app, but it will look untranslated until you add a mapping.
 
-### 5.2 Curriculum: `data/curriculum.js`
+### 5.2 Curriculum: `data/globasa/curriculum.js`
 
 This file is a JSON assignment wrapped in JavaScript. It is the authored source of truth for all lessons. It has this shape:
 
@@ -303,7 +303,7 @@ window.GLOBASA_CURRICULUM.totals = {
 
 Do **not** add a static `totals` or `byId` inside the JSON payload. They are computed in the bootstrap at the bottom of the file so adding/removing concepts updates the app automatically.
 
-Edit only the `areas` and `concepts` arrays above the bootstrap block. Keep valid JSON syntax (no comments, no trailing commas inside the JSON object). `node --check data/curriculum.js` catches JavaScript syntax errors.
+Edit only the `areas` and `concepts` arrays above the bootstrap block. Keep valid JSON syntax (no comments, no trailing commas inside the JSON object). `node --check data/globasa/curriculum.js` catches JavaScript syntax errors.
 
 ### 5.3 Area object
 
@@ -477,9 +477,9 @@ The `reading` area is a distinct content layer built from *Thirty Short Stories 
 
 To add a story lesson: add the story to the source file, add a `read-sNN-…` concept with the blueprint above, and run `node tools/validate_curriculum.mjs`. Update the expected concept/exercise totals in the validator and the prose counts in this file and the README.
 
-### 5.8 Grammar summary: `data/grammar.js`
+### 5.8 Grammar summary: `data/globasa/grammar.js`
 
-The grammar section is rendered from a separate authored data file, [data/grammar.js](./data/grammar.js). It is intentionally not part of `curriculum.js`: the grammar pages are reference prose, while concepts and exercises are scored content. `#/grammar` is a chapter index; each chapter has its own page at `#/grammar/:chapterId` (`core`, each `sections[].id`, `tenses`, and `study`). The tense reference from [data/tenses.js](./data/tenses.js) is the `tenses` chapter (see §5.9), so `#/tenses` is only a compatibility alias now.
+The grammar section is rendered from a separate authored data file, [data/globasa/grammar.js](./data/globasa/grammar.js). It is intentionally not part of `curriculum.js`: the grammar pages are reference prose, while concepts and exercises are scored content. `#/grammar` is a chapter index; each chapter has its own page at `#/grammar/:chapterId` (`core`, each `sections[].id`, `tenses`, and `study`). The tense reference from [data/globasa/tenses.js](./data/globasa/tenses.js) is the `tenses` chapter (see §5.9), so `#/tenses` is only a compatibility alias now.
 
 Shape:
 
@@ -527,7 +527,7 @@ Editing rules:
 - The page is not scored and has no localStorage state.
 - The page exposes no print/PDF action. Print styles remain for users who invoke the browser print command directly; keep navigation and the TOC hidden if you edit them.
 
-### 5.9 Verb-tense content: `data/tenses.js`
+### 5.9 Verb-tense content: `data/globasa/tenses.js`
 
 The tense reference is a second authored layer rendered as the `tenses` chapter at `#/grammar/tenses`. It is separate from `curriculum.js` for the same reason as the grammar summary: the page teaches the tense system, while the linked `tenses` concepts provide scored drills. `#/tenses` is kept as a compatibility alias that opens the same chapter.
 
@@ -579,7 +579,7 @@ Editing rules:
 
 - Each card represents **one tense**. Keep `marker`, `formula`, `summary`, `detail`, `examples`, and `watch` populated; the validator rejects incomplete cards.
 - The page is purely a grammar reference with no exercise cross-links or scoring.
-- Use the same inline formatting as `data/grammar.js`: `**bold**` and backtick code only. Do not inject raw HTML.
+- Use the same inline formatting as `data/globasa/grammar.js`: `**bold**` and backtick code only. Do not inject raw HTML.
 - Print styles hide the topbar, TOC, buttons, and footer. Keep `.tense-card` in the print rules when changing the layout, even though the page has no print/PDF button.
 
 ---
@@ -1037,7 +1037,7 @@ They hybrid is why per-exercise answers are stored: the *lesson* decides when to
 A review run reuses the entire exercise pipeline by becoming a synthetic concept:
 
 - `Review.buildConcept(queue)` returns `{id: "__review", review: true, exercises: [...]}`, where each exercise is a shallow copy of the authored one plus `reviewSource` and `reviewSourceTitle`.
-- `app.js` stores it as `session.concept`, and `conceptFor()` / `Views.concept()` resolve `__review` through the session. Nothing is written to `data/curriculum.js`.
+- `app.js` stores it as `session.concept`, and `conceptFor()` / `Views.concept()` resolve `__review` through the session. Nothing is written to `data/globasa/curriculum.js`.
 - `Engine.recordResult` writes the answer under `exercise.reviewSource`, so per-exercise statistics stay with the real lesson.
 - Progress labels ("Exercise 3 of 20") and the progress bar reuse `session.order`, which is the queue order.
 - When every question is answered, `finishRun()` calls `Review.applyResults()` instead of `Storage.finishLesson()`: a lesson passed only if **all** questions asked from it were correct, then the ladder is applied per lesson and the results screen lists one row per lesson.
@@ -1097,7 +1097,7 @@ Exercise ids should use the concept id prefix plus `-1` … `-10`. The validator
 
 ### Step 4 — Insert the concept object
 
-In [data/curriculum.js](./data/curriculum.js), add the concept object to the end of the `concepts` array (or next to related concepts), before the closing `]`. Keep valid JSON syntax.
+In [data/globasa/curriculum.js](./data/globasa/curriculum.js), add the concept object to the end of the `concepts` array (or next to related concepts), before the closing `]`. Keep valid JSON syntax.
 
 Minimal skeleton:
 
@@ -1241,7 +1241,7 @@ Minimal skeleton:
 ### Step 5 — Validate
 
 ```bash
-node --check data/curriculum.js
+node --check data/globasa/curriculum.js
 node tools/validate_curriculum.mjs
 ```
 
@@ -1266,7 +1266,7 @@ Fix all errors. Warnings should be reviewed, not blindly ignored. In particular,
 
 ## 11. Adding a new area
 
-1. Append an area object to `areas` in `data/curriculum.js`:
+1. Append an area object to `areas` in `data/globasa/curriculum.js`:
 
    ```json
    { "id": "pronunciation", "title": "Pronunciation", "blurb": "Sounds, stress, and spelling." }
@@ -1322,7 +1322,7 @@ The order controls the runner sequence. Keep a sensible progression: concept rec
 
 The engine and UI are deliberately small; a new type touches five places.
 
-1. **Schema/content**: define the new fields in `data/curriculum.js`.
+1. **Schema/content**: define the new fields in `data/globasa/curriculum.js`.
 2. **Evaluation**: add a branch to `Engine.evaluate()` in [js/exercise-engine.js](./js/exercise-engine.js) returning `{correct, expected, details}`.
 3. **Rendering**: add a branch to `Views.exercise()` in [js/views.js](./js/views.js) for the input UI.
 4. **Response collection**: add a branch to `submitAnswer()` in [js/app.js](./js/app.js). It must produce the exact response shape your evaluator expects.
@@ -1354,7 +1354,7 @@ What it does:
 3. Maps word-class codes to display labels via `CLASS_LABELS`.
 4. Handles compound codes (`b.oj; il`), `tabel: pn`, `p xfik`, `p jm`, and similar patterns.
 5. Sorts entries case-insensitively.
-6. Writes `window.GLOBASA_WORDS = { count, classes, categories, entries }` to `data/words.js`.
+6. Writes `window.GLOBASA_WORDS = { count, classes, categories, entries }` to `data/globasa/words.js`.
 
 When the CSV changes:
 
@@ -1363,7 +1363,7 @@ python3 tools/build_words.py
 node tools/validate_curriculum.mjs
 ```
 
-Do not hand-edit `data/words.js`; the next generator run will overwrite it. If a new class label is needed, add it to `CLASS_LABELS` and regenerate. If you add a new language gloss later, extend the compact entry shape and update `Views.dictionary()` and the validator's entry checks together.
+Do not hand-edit `data/globasa/words.js`; the next generator run will overwrite it. If a new class label is needed, add it to `CLASS_LABELS` and regenerate. If you add a new language gloss later, extend the compact entry shape and update `Views.dictionary()` and the validator's entry checks together.
 
 The dictionary view intentionally renders only 80 rows at a time. Keep the "Show more" pattern if you add columns or sorting; rendering all 9,527 rows at once is unnecessary work.
 
@@ -1404,7 +1404,7 @@ h1 .gl, h2 .gl, h3 .gl, h4 .gl { font-family: var(--sans); }  /* in serif headin
 ```
 
 - `.gl` was already the class for a standalone Globasa line (model sentences, correlative cells, grammar examples). Those lines keep their roman face; only inline citations are italic.
-- Backticked words in `data/grammar.js` and `data/tenses.js` are Globasa too, so `code` inside `.grammar-section`/`.tense-card` uses the same citation face with a chip background (the `.tense-formula` code block stays sans because it is a structural formula). Headings follow the same contrast rule — `:is(.grammar-section, .tense-card) :is(h1,h2,h3,h4) code` switches back to sans — and `code .gl` inherits, so a markup combination never fights itself.
+- Backticked words in `data/globasa/grammar.js` and `data/globasa/tenses.js` are Globasa too, so `code` inside `.grammar-section`/`.tense-card` uses the same citation face with a chip background (the `.tense-formula` code block stays sans because it is a structural formula). Headings follow the same contrast rule — `:is(.grammar-section, .tense-card) :is(h1,h2,h3,h4) code` switches back to sans — and `code .gl` inherits, so a markup combination never fights itself.
 
 #### Marking is explicit, never detected
 
@@ -1412,13 +1412,13 @@ There is **no runtime language detector**. A dictionary lookup cannot decide the
 
 | Data file | Marker | Rendered as |
 |---|---|---|
-| `data/curriculum.js` | `{{Globasa}}` | `<span class="gl">Globasa</span>` |
-| `data/grammar.js`, `data/tenses.js` | `` `Globasa` `` | `<code>Globasa</code>` in the citation face |
+| `data/globasa/curriculum.js` | `{{Globasa}}` | `<span class="gl">Globasa</span>` |
+| `data/globasa/grammar.js`, `data/globasa/tenses.js` | `` `Globasa` `` | `<code>Globasa</code>` in the citation face |
 
 `Views.prose(value)` (in [js/views.js](./js/views.js)) escapes the string and rewrites `{{…}}` into the span; `Views.inlineFormat(value)` adds `**bold**` and backtick handling on top of it. Both are the only way authored text reaches the DOM:
 
 ```js
-// data/curriculum.js
+// data/globasa/curriculum.js
 notes: [
   "{{Na}} + verb forms an infinitive: {{na lala}} = to sing.",
   "Auxiliaries {{abil, ingay}}, and {{musi}} are followed by {{na}} + verb."
@@ -1522,7 +1522,7 @@ When changing layout, verify:
 ### Automated / static
 
 ```bash
-node --check data/curriculum.js
+node --check data/globasa/curriculum.js
 for f in js/*.js data/*.js; do node --check "$f"; done
 node tools/validate_curriculum.mjs
 node tools/check_lexicon.mjs
@@ -1543,7 +1543,7 @@ node tools/test_dialog.mjs
 
 `validate_curriculum.mjs` is the gate for content changes. It loads the data with Node's `vm`, checks every curriculum invariant, validates the grammar summary sections/tables, validates the tense cards/tables, and exits non-zero on failure. Do not merge content changes that skip it.
 
-`check_lexicon.mjs` is the token-level Globasa gate for the Challenge concepts. It reads `resources/globasa/word-list.csv` and rejects any passage, option, answer, fill prompt, blank answer, or `{{…}}` span whose tokens are not exact word-list entries, hyphenated compounds of valid parts, or official affix derivations. Run it with no arguments (checks the `chal-*` concepts in `data/curriculum.js`) or with one or more concept JSON files. `lookup_words.mjs <word…>` prints the word class and gloss for vocabulary auditing.
+`check_lexicon.mjs` is the token-level Globasa gate for the Challenge concepts. It reads `resources/globasa/word-list.csv` and rejects any passage, option, answer, fill prompt, blank answer, or `{{…}}` span whose tokens are not exact word-list entries, hyphenated compounds of valid parts, or official affix derivations. Run it with no arguments (checks the `chal-*` concepts in `data/globasa/curriculum.js`) or with one or more concept JSON files. `lookup_words.mjs <word…>` prints the word class and gloss for vocabulary auditing.
 
 `syntax-lib.mjs` + `check_syntax.mjs` form the standalone Globasa syntax validation engine (21 rules across verb phrases, noun phrases, clause structure, punctuation, lexical repetition, and optional lexicon checking), powered by morphological POS inference (`inferWordInfo`) in `tools/lexicon-lib.mjs`. It is calibrated against `resources/globasa/doxo/*.md` (official CC0 texts) and `resources/globasa/author-notes/150-canonical-sentences.md`, and consumed by `tools/review_challenges.mjs` for exercise review. Authors and LLM agents can validate standalone sentences (`node tools/check_syntax.mjs "Mi no le yam pingo."`), piped batches (`--stdin`), draft JSON (`--file draft.json`), curriculum concepts (`--concept <id>`, `--chal`, `--non-reading`, `--all`), or list all rules (`--rules`). Add `--json` for machine-readable output, `--strict` to exit non-zero on `S2` warnings, `--poetry` to permit poetic SOV/OSV `el` word order, and `--no-lexicon` to skip unknown-token checks. `test_syntax.mjs` tests every rule ID with positive/negative minimal pairs, POS inference, corpus regressions, and CLI exit codes.
 
@@ -1634,7 +1634,7 @@ The validator is schema-driven. If you add a new field or exercise type, add the
 
 - **Adding an 11th exercise instead of replacing one.** The validator will fail. Exactly 10 is a product requirement.
 - **Changing exercise/concept ids after release.** Stored answers use those ids. Add a migration if history matters.
-- **Hand-editing `data/words.js`.** It is generated. Change the CSV or `build_words.py` and regenerate.
+- **Hand-editing `data/globasa/words.js`.** It is generated. Change the CSV or `build_words.py` and regenerate.
 - **Adding `fetch()` or ES module imports.** These can fail from `file://`; the app is deliberately classic-script based.
 - **Forgetting to escape dictionary text.** Use `Views.esc()` for anything from CSV/user data.
 - **Padding MCQ options with the question.** Write the alternatives as the answer forms (`oto`, `bax`, `maxmo bon`) rather than sentences that echo the prompt ("The pronoun oto refers to…"). Only passage-based items use full-sentence options, and the validator enforces that split.
@@ -1694,12 +1694,12 @@ These are deliberately not implemented; the architecture leaves room for them:
 - [ ] Translation directions are valid; `answer` is a full sentence; `accept` only contains true equivalents.
 - [ ] Fill `___` count equals `blanks.length`; each blank has an answer.
 - [ ] At least one multi-blank fill exists globally.
-- [ ] `node --check data/curriculum.js` passes.
+- [ ] `node --check data/globasa/curriculum.js` passes.
 - [ ] `node tools/validate_curriculum.mjs` passes.
 - [ ] `node tools/test_normalize.mjs` passes.
 - [ ] `node tools/test_render.mjs` passes — it fails on any `{{…}}` or backtick that reaches the markup.
 - [ ] `node tools/test_review.mjs` passes if the scheduler or storage schema changed.
-- [ ] Every Globasa word inside English prose is marked (`{{…}}` in `data/curriculum.js`, backticks in `data/grammar.js`/`data/tenses.js`), and no marker leaks into the UI.
+- [ ] Every Globasa word inside English prose is marked (`{{…}}` in `data/globasa/curriculum.js`, backticks in `data/globasa/grammar.js`/`data/globasa/tenses.js`), and no marker leaks into the UI.
 - [ ] Browser smoke test from `file://` and HTTP passes.
 - [ ] Light/dark, mobile, and keyboard checks pass.
 - [ ] README/doc counts updated if totals or lesson structure changed.

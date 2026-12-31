@@ -52,7 +52,7 @@ function makeSandbox() {
     }
   };
   vm.createContext(sandbox);
-  vm.runInContext(fs.readFileSync(path.join(root, "data/words.js"), "utf8"), sandbox);
+  vm.runInContext(fs.readFileSync(path.join(root, "data/globasa/words.js"), "utf8"), sandbox);
   vm.runInContext(fs.readFileSync(path.join(root, "js/word-classes.js"), "utf8"), sandbox);
   return sandbox;
 }
@@ -61,7 +61,7 @@ const sb = makeSandbox();
 const W = sb.window.GLOBASA_WORDS;
 const WC = sb.window.GlobasaWordClasses;
 
-/* 1. Verify data/words.js mapping fixes */
+/* 1. Verify data/globasa/words.js mapping fixes */
 check("dictionary count stays 9527", W.count, 9527);
 check("no leaked b.oro.harka class label", "b.oro.harka" in W.classes, false);
 check("no leaked f.lin class label", "f.lin" in W.classes, false);

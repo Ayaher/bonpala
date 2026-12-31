@@ -52,10 +52,10 @@ function makeSandbox(files, initialStorage = {}) {
 }
 
 const FULL_FILES = [
-  "data/words.js",
-  "data/curriculum.js",
-  "data/grammar.js",
-  "data/tenses.js",
+  "data/globasa/words.js",
+  "data/globasa/curriculum.js",
+  "data/globasa/grammar.js",
+  "data/globasa/tenses.js",
   "data/baseyu/words.js",
   "js/languages.js",
   "js/normalize.js",
