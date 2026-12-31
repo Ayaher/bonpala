@@ -791,8 +791,10 @@
     syncLanguageChrome();
 
     var currentRoute = parseRoute();
-    var targetRoute = Languages.defaultRouteFor(langId);
-    if (!Languages.routeAllowed(currentRoute.view, langId) && window.location.hash !== targetRoute) {
+    var targetRoute = Languages.routeOnLanguageSwitch
+      ? Languages.routeOnLanguageSwitch(currentRoute, langId)
+      : (!Languages.routeAllowed(currentRoute.view, langId) ? Languages.defaultRouteFor(langId) : null);
+    if (targetRoute && window.location.hash !== targetRoute) {
       State.skipLeaveGuard = true;
       window.location.hash = targetRoute;
     } else {

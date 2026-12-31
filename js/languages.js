@@ -99,6 +99,21 @@
     return false;
   }
 
+  function routeOnLanguageSwitch(route, langId) {
+    var fallback = defaultRouteFor(langId);
+    if (!route || !route.view) return fallback;
+    var view = route.view;
+    if (!routeAllowed(view, langId)) return fallback;
+    if (view === "area" || view === "lesson" || view === "reading" ||
+        view === "exercise" || view === "results" || view === "not-found") {
+      return hasCapability("home", langId) ? "#/" : fallback;
+    }
+    if ((view === "grammar" && route.chapter) || view === "reference") {
+      return hasCapability("grammar", langId) ? "#/grammar" : fallback;
+    }
+    return null;
+  }
+
   function navVisible(navKey, langId) {
     if (navKey === "settings") return true;
     return hasCapability(navKey, langId);
@@ -117,6 +132,7 @@
     hasCapability: hasCapability,
     defaultRouteFor: defaultRouteFor,
     routeAllowed: routeAllowed,
+    routeOnLanguageSwitch: routeOnLanguageSwitch,
     navVisible: navVisible
   };
 })();

@@ -111,6 +111,23 @@ const FULL_FILES = [
   check("baseyu routeAllowed settings is true", L.routeAllowed("settings", "baseyu"), true);
   check("baseyu defaultRoute is #/", L.defaultRouteFor("baseyu"), "#/");
 
+  /* Route transitions when switching languages */
+  check("switch from area redirects to Home", L.routeOnLanguageSwitch({ view: "area", id: "foundations" }, "baseyu"), "#/");
+  check("switch from lesson redirects to Home", L.routeOnLanguageSwitch({ view: "lesson", id: "syn-svo" }, "baseyu"), "#/");
+  check("switch from reading redirects to Home", L.routeOnLanguageSwitch({ view: "reading", id: "read-s01" }, "baseyu"), "#/");
+  check("switch from exercise redirects to Home", L.routeOnLanguageSwitch({ view: "exercise", id: "syn-svo", index: 2 }, "baseyu"), "#/");
+  check("switch from results redirects to Home", L.routeOnLanguageSwitch({ view: "results", id: "syn-svo" }, "baseyu"), "#/");
+  check("switch from not-found redirects to Home", L.routeOnLanguageSwitch({ view: "not-found" }, "baseyu"), "#/");
+  check("switch from Home stays on Home", L.routeOnLanguageSwitch({ view: "dashboard" }, "baseyu"), null);
+  check("switch from Grammar index stays on Grammar", L.routeOnLanguageSwitch({ view: "grammar", chapter: null }, "baseyu"), null);
+  check("switch from Grammar chapter redirects to Grammar index", L.routeOnLanguageSwitch({ view: "grammar", chapter: "correlatives" }, "baseyu"), "#/grammar");
+  check("switch from Tenses chapter redirects to Grammar index", L.routeOnLanguageSwitch({ view: "grammar", chapter: "tenses" }, "baseyu"), "#/grammar");
+  check("switch from Quick reference redirects to Grammar index", L.routeOnLanguageSwitch({ view: "reference" }, "baseyu"), "#/grammar");
+  check("switch from Dictionary stays on Dictionary", L.routeOnLanguageSwitch({ view: "dictionary" }, "baseyu"), null);
+  check("switch from Word classes stays on Word classes", L.routeOnLanguageSwitch({ view: "dictionary-classes" }, "baseyu"), null);
+  check("switch from Reader stays on Reader", L.routeOnLanguageSwitch({ view: "reader" }, "baseyu"), null);
+  check("switch from Settings stays on Settings", L.routeOnLanguageSwitch({ view: "settings" }, "baseyu"), null);
+
   /* Verify capability gating still works for a dictionary-only pack */
   L.register({
     id: "mini",
@@ -126,6 +143,8 @@ const FULL_FILES = [
   check("mini pack routeAllowed dashboard is false", L.routeAllowed("dashboard", "mini"), false);
   check("mini pack routeAllowed grammar is false", L.routeAllowed("grammar", "mini"), false);
   check("mini pack defaultRoute is #/dictionary", L.defaultRouteFor("mini"), "#/dictionary");
+  check("switch to mini pack from grammar chapter falls back to #/dictionary", L.routeOnLanguageSwitch({ view: "grammar", chapter: "core" }, "mini"), "#/dictionary");
+  check("switch to mini pack from lesson falls back to #/dictionary", L.routeOnLanguageSwitch({ view: "lesson", id: "syn-svo" }, "mini"), "#/dictionary");
   L.setActive("mini");
   const miniSettings = Views.settings();
   check("mini pack settings hides Practice panel when home=false", miniSettings.includes("Dynamic questions"), false);
