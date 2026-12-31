@@ -245,7 +245,8 @@ Source material under `resources/` (git-ignored; see `resources/globasa/index.md
 - `resources/globasa/grammar/` — live-synced Markdown mirror of the official *Complete Globasa Grammar* from `xwexi.globasa.net` (refresh via `python3 tools/globasa/sync_grammar.py`).
 - `resources/globasa/author-notes/` — author follow-up posts and official guides.
 - `resources/globasa/stories/` — *Thirty Short Stories in Globasa* (reading source).
-- `resources/globasa/500-maxim-pimpan-genulexi-ji-fikso.csv` — official *500 maxim pimpan genulexi ji fikso* frequency list for vocabulary-area content.
+- `resources/globasa/500-most-common-words.csv` — official *500 maxim pimpan genulexi ji fikso* frequency list for vocabulary-area content.
+- `resources/baseyu/500-most-common-words.csv` — Baseyu equivalents of the Globasa high-frequency list (columns `Word`, `Category`, `Class`, `Label`, `TranslationEng`, `English`, `Globasa`; 467 rows, Globasa entries without a Baseyu counterpart omitted).
 
 These files are **not parsed at runtime**. Curriculum content is hand-authored, and the `refs` fields are human-readable citations back to the source material.
 

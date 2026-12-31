@@ -17,6 +17,11 @@ Local, git-ignored reference corpus consolidated for LLM agents working on Basey
 
 - `word-list.csv` — copied from `Baseyu Word List with root words marked - Word List.csv` (11,282 rows); source for `data/baseyu/words.js` via `python3 tools/baseyu/build_words.py`.
 - Columns used by `build_words.py`: `Word`, `Class`, `TranslationEng`, `Category`, `Tags`. (The CSV also carries `TranslationJap`, `Translation Spanish`, and `Translation Mandarin Chinese Simplified` for potential future localization.)
+- `500-most-common-words.csv` — high-frequency vocabulary list: Baseyu equivalents of `resources/globasa/500-most-common-words.csv` (467 rows; 18 Globasa-only grammatical affixes/particles such as `-cu`, `na`, `ku`, `xor-`, plus the proper noun `Lima`, have no Baseyu counterpart and are omitted). Columns:
+  - `Word`, `Class`, `TranslationEng` — copied verbatim from `word-list.csv` (an entry is identified by `Word` + `Class`).
+  - `Category` / `Label` — derived with `derive_category()` / `class_label()` from `tools/baseyu/build_words.py` (e.g. `root`, `v`).
+  - `English` — the English meaning reused from the Globasa list.
+  - `Globasa` — source Globasa word(s); when several Globasa entries share one Baseyu word, `English` and `Globasa` list them in matching `; `-separated order.
 
 ## Grammar & phrases (`grammar/`)
 

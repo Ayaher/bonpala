@@ -105,7 +105,7 @@ Official CC0 literary, historical, and folktale texts downloaded as Markdown fro
 
 - `word-list.csv` — full official dictionary (9,527 entries); source for `data/globasa/words.js`.
 - `word-list-sample.csv` — small sample excerpt of the dictionary CSV.
-- `500-maxim-pimpan-genulexi-ji-fikso.csv` — high-frequency vocabulary list used to prioritize vocabulary rotation.
+- `500-most-common-words.csv` — high-frequency vocabulary list used to prioritize vocabulary rotation.
 - `bonpala_agent_specification_advanced_globasa_exercise_generation.md` — authoring specification for advanced Globasa Challenge concepts (`chal-*`).
 
 ## Provenance

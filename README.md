@@ -204,7 +204,7 @@ Bonpala is an unofficial practice companion. All language material belongs to th
 - **Menalari** — <https://menalari.globasa.net/eng/> for authoritative word lookups.
 - **Author follow-up notes** — the *Nuances & style* area is built from the language author's own posts on `-ing` forms, number, states and passives, derivation, clause types, style, and the 150 canonical sentences. The mirrored copies live in [`resources/globasa/author-notes/`](./resources/globasa/author-notes).
 - **Thirty Short Stories in Globasa** — the *Reading real Globasa* area quotes short excerpts from the thirty stories by Vanege and the Globasa community, mirrored in [`resources/globasa/stories/`](./resources/globasa/stories). The published English sentence pairs are used as the translation keys.
-- The official *500 maxim pimpan genulexi ji fikso* list (`resources/globasa/500-maxim-pimpan-genulexi-ji-fikso.csv`), used to select high-frequency vocabulary for the vocabulary area.
+- The official *500 maxim pimpan genulexi ji fikso* list (`resources/globasa/500-most-common-words.csv`), used to select high-frequency vocabulary for the vocabulary area.
 
 These URLs also appear in the app footer and next to the content they support (dictionary intro, grammar and tense heroes), so the credits stay visible without a dedicated page.
 

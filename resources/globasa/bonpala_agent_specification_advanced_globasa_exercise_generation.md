@@ -13,7 +13,7 @@ Existing non-reading exercises rely heavily on isolated beginner sentences copie
 1. **Zero Metalinguistic Jargon in Questions:** Do not ask the learner to label parts of speech or clause types (e.g., *"Which word is an adverb?"*, *"Which sentence has an object relative clause?"*). Test those exact structures through **meaning, inference, and usage** instead. Brief grammatical explanations belong in the post-answer `explanation` field, never as the test item itself.
 2. **All-Globasa Interpretive MCQs:** Multiple-choice questions must center on a **short, coherent Globasa passage** (2–4 interconnected sentences, mini-dialogue, note, or micro-narrative) followed by **five full-sentence alternatives written entirely in Globasa** (wrapped in `{{...}}` per Bonpala's markup contract).
 3. **Complex, Natural Globasa Sentences:** Default to **Complexity Level 3 or higher** (see Section 3). Do not write trivial Level 1 sentences (*"Bwaw sen lil."*) unless explicitly authoring an introductory alphabet/noun concept.
-4. **Vocabulary Growth Beyond Textbook Clichés:** Actively cycle high-frequency roots and affixes from `resources/globasa/500-maxim-pimpan-genulexi-ji-fikso.csv` and `resources/globasa/word-list.csv`. Avoid overusing the same handful of beginner nouns (`kitabu`, `pingo`, `bwaw`, `myaw`) across consecutive exercises.
+4. **Vocabulary Growth Beyond Textbook Clichés:** Actively cycle high-frequency roots and affixes from `resources/globasa/500-most-common-words.csv` and `resources/globasa/word-list.csv`. Avoid overusing the same handful of beginner nouns (`kitabu`, `pingo`, `bwaw`, `myaw`) across consecutive exercises.
 5. **Zero Hallucinated Globasa:** Every single Globasa root, affix, word class, and syntactic rule must be verified against the repository's local ground-truth files before writing to `data/globasa/curriculum.js`.
 
 ---
@@ -29,7 +29,7 @@ Always consult these local files before and during authoring:
 | Local File / Directory | Role in Agent Workflow |
 |---|---|
 | `resources/globasa/word-list.csv` | **Authoritative lexicon** (9,527 entries). Must be queried for exact spelling, `WordClass`, and `TranslationEng`. |
-| `resources/globasa/500-maxim-pimpan-genulexi-ji-fikso.csv` | Local high-frequency list used to prioritize vocabulary rotation. |
+| `resources/globasa/500-most-common-words.csv` | Local high-frequency list used to prioritize vocabulary rotation. |
 | `resources/globasa/grammar/` | Live-synced Markdown of the official *Complete Globasa Grammar* from `xwexi.globasa.net` (refresh via `python3 tools/sync_grammar.py`) — authority for syntax, clause structure, tenses, correlatives, and derivation. |
 | `resources/globasa/author-notes/` | Author's follow-up nuance notes (`-ing`, `plu`/number, stative vs. passive, `-gi`/`-cu`, `(fe)ki`, `hu denloka` vs. `denloka hu`, `ji` parsing, 150 canonical sentences). |
 | `data/globasa/grammar.js` & `data/globasa/tenses.js` | Structured, machine-readable summaries of Globasa grammar and all 15 verb tenses already in the repo. |
@@ -42,7 +42,7 @@ Execute these five stages in order for every batch of exercises:
 
 #### Stage 1 — Semantic & Structural Blueprint (English + Pattern Plan)
 Before writing any Globasa:
-1. Pick the target concept, complexity level (L2–L5), MCQ archetype (Section 4), and 3–6 target vocabulary items from `resources/globasa/500-maxim-pimpan-genulexi-ji-fikso.csv` and `resources/globasa/word-list.csv`.
+1. Pick the target concept, complexity level (L2–L5), MCQ archetype (Section 4), and 3–6 target vocabulary items from `resources/globasa/500-most-common-words.csv` and `resources/globasa/word-list.csv`.
 2. Draft the **meaning** of the passage, question, correct answer, and four distractors in English.
 3. Map each sentence to an explicit Globasa structural template from Section 3 (subordination depth, tense/aspect markers, relative/adverbial clauses).
 
@@ -507,7 +507,7 @@ TASK: Upgrade concept "<CONCEPT_ID>" (or author new concept "<CONCEPT_ID>") in d
    - data/globasa/grammar.js, data/globasa/tenses.js, resources/globasa/author-notes/
    - resources/globasa/grammar/*.md (if needed for edge cases)
 2. Select complexity level from Section 3.4 (default: L3–L4; L4–L5 for relatives/vocabulary/nuances).
-3. Select 15–25 distinct target words from resources/globasa/word-list.csv (prioritizing resources/globasa/500-maxim-pimpan-genulexi-ji-fikso.csv) relevant to realistic everyday/work/travel/social scenarios.
+3. Select 15–25 distinct target words from resources/globasa/word-list.csv (prioritizing resources/globasa/500-most-common-words.csv) relevant to realistic everyday/work/travel/social scenarios.
 4. Author exactly 10 exercises:
    - 5–6 all-Globasa interpretive MCQs (each with a 2–4 sentence pure-Globasa `passage`, unique topic-anchored `prompt`, 5 paraphrased full-sentence Globasa `options` wrapped in `{{...}}`, and clear English `explanation` with `{{...}}` citations), using at least 3 distinct archetypes from Section 4.2.
    - 2–3 complex L3–L4 `translate` exercises (mix `gl-en` and `en-gl`).
