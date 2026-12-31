@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-/* Print the word class and English gloss for words from resources/word-list.csv.
-   Usage: node tools/lookup_words.mjs word [word ...] */
+/* Print the word class and English gloss for words from resources/globasa/word-list.csv.
+   Usage: node tools/globasa/lookup_words.mjs word [word ...] */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -27,7 +27,7 @@ function parseCsv(text) {
   return rows;
 }
 
-const rows = parseCsv(fs.readFileSync(path.join(root, "resources/word-list.csv"), "utf8"));
+const rows = parseCsv(fs.readFileSync(path.join(root, "resources/globasa/word-list.csv"), "utf8"));
 const map = new Map();
 for (const row of rows.slice(1)) {
   if (row[0]) map.set(row[0].trim().toLowerCase(), { category: row[1], wordClass: row[2], gloss: row[3] });

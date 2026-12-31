@@ -1,5 +1,5 @@
 /* Shared Globasa lexicon helpers for the repository's Node tools.
-   Loads resources/word-list.csv once and exposes token classification,
+   Loads resources/globasa/word-list.csv once and exposes token classification,
    word-class codes, and the Globasa-token helpers used by the validators. */
 import fs from "node:fs";
 import path from "node:path";
@@ -27,7 +27,7 @@ export function parseCsv(text) {
   return rows;
 }
 
-const csv = parseCsv(fs.readFileSync(path.join(root, "resources/word-list.csv"), "utf8"));
+const csv = parseCsv(fs.readFileSync(path.join(root, "resources/globasa/word-list.csv"), "utf8"));
 export const words = new Set();
 export const prefixes = [];
 export const suffixes = [];

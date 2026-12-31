@@ -11,7 +11,7 @@ Local, git-ignored reference corpus consolidated for LLM agents working on Bonpa
 1. `word-list.csv` — authority for exact spelling, word class, and English glosses.
 2. `grammar/` — primary grammar reference (live *Complete Globasa Grammar* mirrored from <https://xwexi.globasa.net/eng/gramati>).
 3. `author-notes/` — clarifications by the language author from r/Globasa and official guides. If any note conflicts with `grammar/`, prefer `grammar/`.
-4. `doxo/` — official CC0 Globasa texts mirrored from <https://doxo.globasa.net/> (12 Markdown files, ~1,432 sentences / ~15.3k tokens). Primary positive calibration corpus for `tools/syntax-lib.mjs` / `tools/test_syntax.mjs`.
+4. `doxo/` — official CC0 Globasa texts mirrored from <https://doxo.globasa.net/> (12 Markdown files, ~1,432 sentences / ~15.3k tokens). Primary positive calibration corpus for `tools/globasa/syntax-lib.mjs` / `tools/globasa/test_syntax.mjs`.
 5. `stories/` — community-wiki reading material, quoted verbatim by `read-*` concepts in `data/curriculum.js` (read-only provenance source; do not treat as primary syntax authority over `doxo/`).
 
 ## Grammar (`grammar/`)
@@ -32,7 +32,7 @@ Local, git-ignored reference corpus consolidated for LLM agents working on Bonpa
 | `grammar/12-abbreviations.md` | Abbreviations | `kurtogixey` | `2026-07-21` |
 | `grammar/13-word-classes.md` | Word Classes | `lexiklase` | `2026-07-21` |
 
-## Updating `resources/grammar/` from the live site
+## Updating `resources/globasa/grammar/` from the live site
 
 The official Globasa learning site serves clean Markdown directly when `.md` is appended to the grammar index or any chapter URL:
 
@@ -43,16 +43,16 @@ To check for or apply upstream updates:
 
 1. **Preview changes** without modifying local files:
    ```bash
-   python3 tools/sync_grammar.py --diff
+   python3 tools/globasa/sync_grammar.py --diff
    ```
    (Use `--check` for a summary only; both exit `1` if any chapter differs or is missing, `0` if up to date.)
 2. **Apply the sync**:
    ```bash
-   python3 tools/sync_grammar.py
+   python3 tools/globasa/sync_grammar.py
    ```
 3. **What the script automates:** strips the Grav site footer/navigation and duplicate `[](#)#` heading, drops audio (`.mp3`/`.ogg`/`.wav`), dictionary (`menalari.globasa.net`), and Wikipedia/Wikimedia links, rewrites cross-chapter links to local `./NN-*.md` paths, verifies local link targets and single-H1 structure, and preserves each chapter's upstream `title` and `date` in YAML front matter.
-4. **If the script warns about added or removed chapter slugs** on `gramati.md`, update `CHAPTERS` in `tools/sync_grammar.py` and the table above in `resources/index.md`.
-5. **After updating `resources/grammar/`**, review the `--diff` output for substantive grammar changes and check whether `data/grammar.js`, `data/tenses.js`, or `data/curriculum.js` need corresponding updates (and update the `Upstream date` column above).
+4. **If the script warns about added or removed chapter slugs** on `gramati.md`, update `CHAPTERS` in `tools/globasa/sync_grammar.py` and the table above in `resources/globasa/index.md`.
+5. **After updating `resources/globasa/grammar/`**, review the `--diff` output for substantive grammar changes and check whether `data/grammar.js`, `data/tenses.js`, or `data/curriculum.js` need corresponding updates (and update the `Upstream date` column above).
 
 ## Author notes (`author-notes/`)
 
@@ -82,7 +82,7 @@ To check for or apply upstream updates:
 
 ## Doxo corpus (`doxo/`)
 
-Official CC0 literary, historical, and folktale texts downloaded as Markdown from <https://doxo.globasa.net/> (12 files, ~1,432 sentences / ~15,353 cleaned tokens; ~99.55% known lowercase lexicon coverage). Preferred over `stories/` as the positive regression/calibration corpus for `tools/syntax-lib.mjs` (`node tools/check_syntax.mjs --doxo`):
+Official CC0 literary, historical, and folktale texts downloaded as Markdown from <https://doxo.globasa.net/> (12 files, ~1,432 sentences / ~15,353 cleaned tokens; ~99.55% known lowercase lexicon coverage). Preferred over `stories/` as the positive regression/calibration corpus for `tools/globasa/syntax-lib.mjs` (`node tools/globasa/check_syntax.mjs --doxo`):
 
 - `doxo/alo-folklorli-hikaye.md` — *Alo Folklorli Hikaye*
 - `doxo/alo-hikaye.md` — *Alo Hikaye*
@@ -106,7 +106,8 @@ Official CC0 literary, historical, and folktale texts downloaded as Markdown fro
 - `word-list.csv` — full official dictionary (9,527 entries); source for `data/words.js`.
 - `word-list-sample.csv` — small sample excerpt of the dictionary CSV.
 - `500-maxim-pimpan-genulexi-ji-fikso.csv` — high-frequency vocabulary list used to prioritize vocabulary rotation.
+- `bonpala_agent_specification_advanced_globasa_exercise_generation.md` — authoring specification for advanced Globasa Challenge concepts (`chal-*`).
 
 ## Provenance
 
-`grammar/` mirrors the live per-chapter Markdown served directly by `xwexi.globasa.net` (via `tools/sync_grammar.py`), superseding the earlier `ENG_KompletoGramati_mesi8_nyan2026.pdf` snapshot so post-PDF upstream corrections (such as the October 2026 correlative table clarifications) are reflected directly.
+`grammar/` mirrors the live per-chapter Markdown served directly by `xwexi.globasa.net` (via `tools/globasa/sync_grammar.py`), superseding the earlier `ENG_KompletoGramati_mesi8_nyan2026.pdf` snapshot so post-PDF upstream corrections (such as the October 2026 correlative table clarifications) are reflected directly.

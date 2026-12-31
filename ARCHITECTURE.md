@@ -210,8 +210,8 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [tools/globasa/check_syntax.mjs](./tools/globasa/check_syntax.mjs) | Standalone CLI for validating Globasa sentences, JSON drafts, curriculum concepts, and reference corpora | Yes |
 | [tools/globasa/review_challenges.mjs](./tools/globasa/review_challenges.mjs) | Exercise review worksheet and mechanical flag triage (delegates grammar checks to `tools/globasa/syntax-lib.mjs`) | Yes |
 | [tools/globasa/lexicon-lib.mjs](./tools/globasa/lexicon-lib.mjs) | Shared Globasa lexicon loader, closed-class sets, and morphological POS inference (`inferWordInfo`) for Node tools | Yes |
-| [tools/globasa/lookup_words.mjs](./tools/globasa/lookup_words.mjs) | Word-class/gloss lookup against `resources/word-list.csv` | Yes |
-| [tools/globasa/sync_grammar.py](./tools/globasa/sync_grammar.py) | Syncs `resources/grammar/` from live `xwexi.globasa.net` Markdown | Yes |
+| [tools/globasa/lookup_words.mjs](./tools/globasa/lookup_words.mjs) | Word-class/gloss lookup against `resources/globasa/word-list.csv` | Yes |
+| [tools/globasa/sync_grammar.py](./tools/globasa/sync_grammar.py) | Syncs `resources/globasa/grammar/` from live `xwexi.globasa.net` Markdown | Yes |
 | [tools/globasa/test_syntax.mjs](./tools/globasa/test_syntax.mjs) | Syntax engine unit, POS inference, Doxo/canonical regression, and CLI smoke tests | Yes |
 | [tools/baseyu/convert_pdfs.py](./tools/baseyu/convert_pdfs.py) | Converts official Baseyu PDFs (including 2-column `Baseyu phrases.pdf`) and copies CSV into `resources/baseyu/` | Yes |
 | [tools/baseyu/build_words.py](./tools/baseyu/build_words.py) | Baseyu CSV → `data/baseyu/words.js` | Yes |
@@ -229,13 +229,13 @@ Avoid adding more globals unless necessary. A new module can attach one namespac
 | [tools/test_backgrounds.mjs](./tools/test_backgrounds.mjs) | Offline SVG background pattern registry, CSS mask parity, print hiding, and offline guard tests | Yes |
 | [tools/test_dialog.mjs](./tools/test_dialog.mjs) | Confirmation dialog keyword matching, markup escaping, and lifecycle tests | Yes |
 
-Source material under `resources/` (git-ignored; see `resources/index.md`):
+Source material under `resources/` (git-ignored; see `resources/globasa/index.md`):
 
-- `resources/word-list.csv` — official dictionary; input to the generator.
-- `resources/grammar/` — live-synced Markdown mirror of the official *Complete Globasa Grammar* from `xwexi.globasa.net` (refresh via `python3 tools/sync_grammar.py`).
-- `resources/author-notes/` — author follow-up posts and official guides.
-- `resources/stories/` — *Thirty Short Stories in Globasa* (reading source).
-- `resources/500-maxim-pimpan-genulexi-ji-fikso.csv` — official *500 maxim pimpan genulexi ji fikso* frequency list for vocabulary-area content.
+- `resources/globasa/word-list.csv` — official dictionary; input to the generator.
+- `resources/globasa/grammar/` — live-synced Markdown mirror of the official *Complete Globasa Grammar* from `xwexi.globasa.net` (refresh via `python3 tools/globasa/sync_grammar.py`).
+- `resources/globasa/author-notes/` — author follow-up posts and official guides.
+- `resources/globasa/stories/` — *Thirty Short Stories in Globasa* (reading source).
+- `resources/globasa/500-maxim-pimpan-genulexi-ji-fikso.csv` — official *500 maxim pimpan genulexi ji fikso* frequency list for vocabulary-area content.
 
 These files are **not parsed at runtime**. Curriculum content is hand-authored, and the `refs` fields are human-readable citations back to the source material.
 
@@ -463,7 +463,7 @@ If you add a lesson, satisfy all of these before considering it done.
 
 ### 5.7 Reading lessons: *Thirty Short Stories in Globasa*
 
-The `reading` area is a distinct content layer built from *Thirty Short Stories in Globasa* ([resources/stories/thirty-short-stories-in-globasa.md](./resources/stories/thirty-short-stories-in-globasa.md)). The file contains 30 stories plus an author preface, with 930 aligned Globasa/English sentence pairs. The preface (story 0) is not taught.
+The `reading` area is a distinct content layer built from *Thirty Short Stories in Globasa* ([resources/globasa/stories/thirty-short-stories-in-globasa.md](./resources/globasa/stories/thirty-short-stories-in-globasa.md)). The file contains 30 stories plus an author preface, with 930 aligned Globasa/English sentence pairs. The preface (story 0) is not taught.
 
 - **One concept per story**, 30 concepts × 10 exercises = 300 exercises.
 - Concept ids encode the source story: `read-s01-balutajozi`, `read-s22-okonenabil-piu`, …, `read-s11-kacupa-ji-piu`. The **concept order** is difficulty order (short, simple narratives first; long, dialogue-heavy stories last), not story order. `refs[0]` must cite `Thirty Short Stories — Story N`.
@@ -1543,13 +1543,13 @@ node tools/test_dialog.mjs
 
 `validate_curriculum.mjs` is the gate for content changes. It loads the data with Node's `vm`, checks every curriculum invariant, validates the grammar summary sections/tables, validates the tense cards/tables, and exits non-zero on failure. Do not merge content changes that skip it.
 
-`check_lexicon.mjs` is the token-level Globasa gate for the Challenge concepts. It reads `resources/word-list.csv` and rejects any passage, option, answer, fill prompt, blank answer, or `{{…}}` span whose tokens are not exact word-list entries, hyphenated compounds of valid parts, or official affix derivations. Run it with no arguments (checks the `chal-*` concepts in `data/curriculum.js`) or with one or more concept JSON files. `lookup_words.mjs <word…>` prints the word class and gloss for vocabulary auditing.
+`check_lexicon.mjs` is the token-level Globasa gate for the Challenge concepts. It reads `resources/globasa/word-list.csv` and rejects any passage, option, answer, fill prompt, blank answer, or `{{…}}` span whose tokens are not exact word-list entries, hyphenated compounds of valid parts, or official affix derivations. Run it with no arguments (checks the `chal-*` concepts in `data/curriculum.js`) or with one or more concept JSON files. `lookup_words.mjs <word…>` prints the word class and gloss for vocabulary auditing.
 
-`syntax-lib.mjs` + `check_syntax.mjs` form the standalone Globasa syntax validation engine (21 rules across verb phrases, noun phrases, clause structure, punctuation, lexical repetition, and optional lexicon checking), powered by morphological POS inference (`inferWordInfo`) in `tools/lexicon-lib.mjs`. It is calibrated against `resources/doxo/*.md` (official CC0 texts) and `resources/author-notes/150-canonical-sentences.md`, and consumed by `tools/review_challenges.mjs` for exercise review. Authors and LLM agents can validate standalone sentences (`node tools/check_syntax.mjs "Mi no le yam pingo."`), piped batches (`--stdin`), draft JSON (`--file draft.json`), curriculum concepts (`--concept <id>`, `--chal`, `--non-reading`, `--all`), or list all rules (`--rules`). Add `--json` for machine-readable output, `--strict` to exit non-zero on `S2` warnings, `--poetry` to permit poetic SOV/OSV `el` word order, and `--no-lexicon` to skip unknown-token checks. `test_syntax.mjs` tests every rule ID with positive/negative minimal pairs, POS inference, corpus regressions, and CLI exit codes.
+`syntax-lib.mjs` + `check_syntax.mjs` form the standalone Globasa syntax validation engine (21 rules across verb phrases, noun phrases, clause structure, punctuation, lexical repetition, and optional lexicon checking), powered by morphological POS inference (`inferWordInfo`) in `tools/lexicon-lib.mjs`. It is calibrated against `resources/globasa/doxo/*.md` (official CC0 texts) and `resources/globasa/author-notes/150-canonical-sentences.md`, and consumed by `tools/review_challenges.mjs` for exercise review. Authors and LLM agents can validate standalone sentences (`node tools/check_syntax.mjs "Mi no le yam pingo."`), piped batches (`--stdin`), draft JSON (`--file draft.json`), curriculum concepts (`--concept <id>`, `--chal`, `--non-reading`, `--all`), or list all rules (`--rules`). Add `--json` for machine-readable output, `--strict` to exit non-zero on `S2` warnings, `--poetry` to permit poetic SOV/OSV `el` word order, and `--no-lexicon` to skip unknown-token checks. `test_syntax.mjs` tests every rule ID with positive/negative minimal pairs, POS inference, corpus regressions, and CLI exit codes.
 
 ### Syntax Checker Baseline Passage (All 21 Rules)
 
-Adapted from `resources/doxo/alo-hikaye.md` (*Termodo or Nentermodo Fruta*). Paste into `#/reader` (**Check** mode) or pipe into `node tools/check_syntax.mjs --stdin` to smoke-test all **21 rules** (`17` errors / `S1`, `5` warnings / `S2` = `22` diagnostics), all **5 scope checklist badges**, the **Spelling** toggle (`lexical-unknown-token`), and **Poetry mode** (`clause-el-in-svo`). Locked as a regression test in `tools/test_syntax.mjs`.
+Adapted from `resources/globasa/doxo/alo-hikaye.md` (*Termodo or Nentermodo Fruta*). Paste into `#/reader` (**Check** mode) or pipe into `node tools/check_syntax.mjs --stdin` to smoke-test all **21 rules** (`17` errors / `S1`, `5` warnings / `S2` = `22` diagnostics), all **5 scope checklist badges**, the **Spelling** toggle (`lexical-unknown-token`), and **Poetry mode** (`clause-el-in-svo`). Locked as a regression test in `tools/test_syntax.mjs`.
 
 ```text
 Avayar le sen Tamil fempoemayen. Te jiwa fe cennyan 3 LND (lefe nunli daywatumon.
@@ -1666,8 +1666,8 @@ These are deliberately not implemented; the architecture leaves room for them:
 ## 21. Source and content policy
 
 - The curriculum is an original study aid based on the supplied *Complete Globasa Grammar* and *Globasa Lessons for Beginners*.
-- The `nuances` area is built from the author's own follow-up posts, mirrored under `resources/author-notes/`. Lesson sentences taken from those posts are used verbatim; new sentences are original and reuse the same pattern with vocabulary verified against `resources/word-list.csv`.
-- The `reading` area quotes short excerpts from *Thirty Short Stories in Globasa* by Vanege and the Globasa community, mirrored under `resources/stories/`. Passages are one to three sentences, never whole stories; the published English sentence pairs are the translation keys. Every lesson cites its source story in `refs`.
+- The `nuances` area is built from the author's own follow-up posts, mirrored under `resources/globasa/author-notes/`. Lesson sentences taken from those posts are used verbatim; new sentences are original and reuse the same pattern with vocabulary verified against `resources/globasa/word-list.csv`.
+- The `reading` area quotes short excerpts from *Thirty Short Stories in Globasa* by Vanege and the Globasa community, mirrored under `resources/globasa/stories/`. Passages are one to three sentences, never whole stories; the published English sentence pairs are the translation keys. Every lesson cites its source story in `refs`.
 - `refs` for the nuances area cite the note they came from (for example `Author notes: Translating -ing words`) plus the grammar page range that backs it up.
 - Canonical upstream URLs, credited in the app footer and inline where the content lives:
   - Globasa home — <https://globasa.net>

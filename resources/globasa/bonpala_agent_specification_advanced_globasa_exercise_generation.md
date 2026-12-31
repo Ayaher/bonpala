@@ -13,7 +13,7 @@ Existing non-reading exercises rely heavily on isolated beginner sentences copie
 1. **Zero Metalinguistic Jargon in Questions:** Do not ask the learner to label parts of speech or clause types (e.g., *"Which word is an adverb?"*, *"Which sentence has an object relative clause?"*). Test those exact structures through **meaning, inference, and usage** instead. Brief grammatical explanations belong in the post-answer `explanation` field, never as the test item itself.
 2. **All-Globasa Interpretive MCQs:** Multiple-choice questions must center on a **short, coherent Globasa passage** (2–4 interconnected sentences, mini-dialogue, note, or micro-narrative) followed by **five full-sentence alternatives written entirely in Globasa** (wrapped in `{{...}}` per Bonpala's markup contract).
 3. **Complex, Natural Globasa Sentences:** Default to **Complexity Level 3 or higher** (see Section 3). Do not write trivial Level 1 sentences (*"Bwaw sen lil."*) unless explicitly authoring an introductory alphabet/noun concept.
-4. **Vocabulary Growth Beyond Textbook Clichés:** Actively cycle high-frequency roots and affixes from `resources/500-maxim-pimpan-genulexi-ji-fikso.csv` and `resources/word-list.csv`. Avoid overusing the same handful of beginner nouns (`kitabu`, `pingo`, `bwaw`, `myaw`) across consecutive exercises.
+4. **Vocabulary Growth Beyond Textbook Clichés:** Actively cycle high-frequency roots and affixes from `resources/globasa/500-maxim-pimpan-genulexi-ji-fikso.csv` and `resources/globasa/word-list.csv`. Avoid overusing the same handful of beginner nouns (`kitabu`, `pingo`, `bwaw`, `myaw`) across consecutive exercises.
 5. **Zero Hallucinated Globasa:** Every single Globasa root, affix, word class, and syntactic rule must be verified against the repository's local ground-truth files before writing to `data/curriculum.js`.
 
 ---
@@ -28,12 +28,12 @@ Always consult these local files before and during authoring:
 
 | Local File / Directory | Role in Agent Workflow |
 |---|---|
-| `resources/word-list.csv` | **Authoritative lexicon** (9,527 entries). Must be queried for exact spelling, `WordClass`, and `TranslationEng`. |
-| `resources/500-maxim-pimpan-genulexi-ji-fikso.csv` | Local high-frequency list used to prioritize vocabulary rotation. |
-| `resources/grammar/` | Live-synced Markdown of the official *Complete Globasa Grammar* from `xwexi.globasa.net` (refresh via `python3 tools/sync_grammar.py`) — authority for syntax, clause structure, tenses, correlatives, and derivation. |
-| `resources/author-notes/` | Author's follow-up nuance notes (`-ing`, `plu`/number, stative vs. passive, `-gi`/`-cu`, `(fe)ki`, `hu denloka` vs. `denloka hu`, `ji` parsing, 150 canonical sentences). |
+| `resources/globasa/word-list.csv` | **Authoritative lexicon** (9,527 entries). Must be queried for exact spelling, `WordClass`, and `TranslationEng`. |
+| `resources/globasa/500-maxim-pimpan-genulexi-ji-fikso.csv` | Local high-frequency list used to prioritize vocabulary rotation. |
+| `resources/globasa/grammar/` | Live-synced Markdown of the official *Complete Globasa Grammar* from `xwexi.globasa.net` (refresh via `python3 tools/sync_grammar.py`) — authority for syntax, clause structure, tenses, correlatives, and derivation. |
+| `resources/globasa/author-notes/` | Author's follow-up nuance notes (`-ing`, `plu`/number, stative vs. passive, `-gi`/`-cu`, `(fe)ki`, `hu denloka` vs. `denloka hu`, `ji` parsing, 150 canonical sentences). |
 | `data/grammar.js` & `data/tenses.js` | Structured, machine-readable summaries of Globasa grammar and all 15 verb tenses already in the repo. |
-| `resources/stories/thirty-short-stories-in-globasa.md` | **Read-only provenance source** for the `reading` area (`read-*`). Do **not** alter `read-*` exercises with non-verbatim text; `tools/validate_curriculum.mjs` enforces strict verbatim matching on `read-*`. |
+| `resources/globasa/stories/thirty-short-stories-in-globasa.md` | **Read-only provenance source** for the `reading` area (`read-*`). Do **not** alter `read-*` exercises with non-verbatim text; `tools/globasa/validate_curriculum.mjs` enforces strict verbatim matching on `read-*`. |
 | `ARCHITECTURE.md` | Exact app schemas, `{{...}}` marker rules, `dyn` invariants, and test commands. |
 
 ### 2.2 Mandatory 5-Stage Generation Workflow
@@ -42,12 +42,12 @@ Execute these five stages in order for every batch of exercises:
 
 #### Stage 1 — Semantic & Structural Blueprint (English + Pattern Plan)
 Before writing any Globasa:
-1. Pick the target concept, complexity level (L2–L5), MCQ archetype (Section 4), and 3–6 target vocabulary items from `resources/500-maxim-pimpan-genulexi-ji-fikso.csv` and `resources/word-list.csv`.
+1. Pick the target concept, complexity level (L2–L5), MCQ archetype (Section 4), and 3–6 target vocabulary items from `resources/globasa/500-maxim-pimpan-genulexi-ji-fikso.csv` and `resources/globasa/word-list.csv`.
 2. Draft the **meaning** of the passage, question, correct answer, and four distractors in English.
 3. Map each sentence to an explicit Globasa structural template from Section 3 (subordination depth, tense/aspect markers, relative/adverbial clauses).
 
-#### Stage 2 — Mandatory `resources/word-list.csv` Lookup & Word-Class Audit
-Query `resources/word-list.csv` programmatically (via Python or Node) for **every** intended word. Check BOTH the form AND the `WordClass` column:
+#### Stage 2 — Mandatory `resources/globasa/word-list.csv` Lookup & Word-Class Audit
+Query `resources/globasa/word-list.csv` programmatically (via Python or Node) for **every** intended word. Check BOTH the form AND the `WordClass` column:
 
 | CSV Class Code | Meaning | Hard Syntactic Rule |
 |---|---|---|
@@ -61,7 +61,7 @@ Query `resources/word-list.csv` programmatically (via Python or Node) for **ever
 | `p` | Preposition (`prep`) | Introduces a noun phrase or `na`-infinitive (`in`, `fe`, `cel`, `tas`, `ton`, `yon`, `fal`, `wal`, `dur`, `lefe`, `xafe`). |
 | `l` | Conjunction (`conj`) | Joins phrases or clauses (`ji`, `or`, `mas`, `ki`, `hu`, `feki`, `koski`, `durki`, `eger`, `celki`). |
 
-**Productive Derivation Rule:** Prefer words that already appear verbatim in `resources/word-list.csv`. Only form an unlisted derived word if it strictly follows official Globasa affix rules (`-gi`, `-cu`, `-ne`, `-do`, `-pul`, `-kal`, `-ible`, `-yen`, `-li`, `-mo`, `du-`, `be-`, `xor-`, `fin-`, `nen-`, `day-`, `lil-`, `fem-`, `man-`) on a verified CSV root, and log it in your linter allowlist for review.
+**Productive Derivation Rule:** Prefer words that already appear verbatim in `resources/globasa/word-list.csv`. Only form an unlisted derived word if it strictly follows official Globasa affix rules (`-gi`, `-cu`, `-ne`, `-do`, `-pul`, `-kal`, `-ible`, `-yen`, `-li`, `-mo`, `du-`, `be-`, `xor-`, `fin-`, `nen-`, `day-`, `lil-`, `fem-`, `man-`) on a verified CSV root, and log it in your linter allowlist for review.
 
 #### Stage 3 — Globasa Assembly & 15-Point Anti-Interference Audit
 Before accepting any drafted Globasa sentence, verify it against the 15 most frequent LLM failure modes:
@@ -85,10 +85,10 @@ Before accepting any drafted Globasa sentence, verify it against the 15 most fre
 | 15 | Wrong tense in `eger` conditionals | `*Eger mi xa hare pesa, mi ger kari to.` | Counterfactual/hypothetical `eger` clause uses bare verb (or past `le`), main clause uses **`ger`** / **`ger le`**: **`Eger mi hare pesa, mi ger kari to.`** |
 
 #### Stage 4 — Automated Token-Level Lexicon Linter (Required Script Check)
-Before writing exercises to `data/curriculum.js`, run a local token checker against `resources/word-list.csv` on every Globasa string (`passage`, all-Globasa `options`, `answer`, `accept`, completed `fill` sentences).
+Before writing exercises to `data/curriculum.js`, run a local token checker against `resources/globasa/word-list.csv` on every Globasa string (`passage`, all-Globasa `options`, `answer`, `accept`, completed `fill` sentences).
 
 **Verification logic the agent should execute (Node.js or Python):**
-1. Load all `Word` entries (lowercased) from `resources/word-list.csv` into a `Set`.
+1. Load all `Word` entries (lowercased) from `resources/globasa/word-list.csv` into a `Set`.
 2. Extract all Globasa text blocks from candidate exercises (stripping punctuation, digits, and proper character names explicitly declared in a small per-lesson allowlist such as `Ana`, `Sam`, `Bela`, `Tim`).
 3. For each token:
    - Pass immediately if `token` is in `wordListSet`.
@@ -126,7 +126,7 @@ This section adapts multi-dimensional sentence complexity directly to **native G
 
 ### 3.2 Verified Globasa Morphosyntactic Feature Bank
 
-All templates and examples below use verified `resources/word-list.csv` roots and official grammar rules.
+All templates and examples below use verified `resources/globasa/word-list.csv` roots and official grammar rules.
 
 #### A. Relative & Descriptive Clauses
 | Construction | Pattern | Verified Example |
@@ -234,7 +234,7 @@ All templates and examples below use verified `resources/word-list.csv` roots an
 | `word-classes`, `syntax`, `tenses`, `correlatives` | L3–L4 | Force the learner to parse tense-aspect order, transitivity, correlative rows, and SVO boundaries inside full multi-clause texts. |
 | `relatives`, `vocabulary`, `nuances` | L4–L5 | Use rich 3–4 sentence passages with nested clauses, synonym paraphrases, and subtle Globasa traps (`hu denloka` vs. `denloka hu`, `sen X-do` vs. `be-X`, `sesu` vs. `tesu`). |
 | New Advanced / Immersion Areas (optional) | L4–L5 | Full all-Globasa prompts, passages, and options; multi-paragraph micro-texts (up to 4 sentences). |
-| `reading` (`read-*`) | **Do not alter** | Protected by strict verbatim provenance checks in `tools/validate_curriculum.mjs`. |
+| `reading` (`read-*`) | **Do not alter** | Protected by strict verbatim provenance checks in `tools/globasa/validate_curriculum.mjs`. |
 
 ---
 
@@ -277,10 +277,10 @@ Rotate across these eight archetypes inside each lesson so no two consecutive MC
     "{{Te le preata cel baytu de palayen xafe ki barix le esto.}}"
   ],
   "correct": 0,
-  "explanation": "The passage uses {{le xa ata}} (intended to come) contrasted with {{mas}} and {{bala barix le xoru}} (heavy rain started while waiting for the bus), causing the friend to return home ({{ruata cel sesu ogar}}). Note: verify {{desidi}} vs. {{karar}} against resources/word-list.csv before shipping—use {{karar}} if {{desidi}} is not in the CSV."
+  "explanation": "The passage uses {{le xa ata}} (intended to come) contrasted with {{mas}} and {{bala barix le xoru}} (heavy rain started while waiting for the bus), causing the friend to return home ({{ruata cel sesu ogar}}). Note: verify {{desidi}} vs. {{karar}} against resources/globasa/word-list.csv before shipping—use {{karar}} if {{desidi}} is not in the CSV."
 }
 ```
-*(Agent reminder: Notice the note in the explanation! Always verify every synonym like `karar` against `resources/word-list.csv` in Stage 2/4—never guess a Romance cognate!)*
+*(Agent reminder: Notice the note in the explanation! Always verify every synonym like `karar` against `resources/globasa/word-list.csv` in Stage 2/4—never guess a Romance cognate!)*
 
 #### Archetype 2 — True / False Paraphrase Verification
 *Tests precision across multiple facts, temporal order (`lefe ki`/`xafe ki`), and state vs. event without reusing the passage's wording.*
@@ -320,7 +320,7 @@ Rotate across these eight archetypes inside each lesson so no two consecutive MC
     "{{Fe folo, Sam xa idi cel ofisikamer cel na xerca kwanliyen hu da le no awidi.}}"
   ],
   "correct": 0,
-  "explanation": "{{Nun le irsal}} (has sent) confirms the work is finished, and {{daymo pilodo}} (very tired) makes resting early the only coherent continuation. (Verify {{raporti}} against resources/word-list.csv; substitute {{mesaje}} or {{kitabu}} if absent.)"
+  "explanation": "{{Nun le irsal}} (has sent) confirms the work is finished, and {{daymo pilodo}} (very tired) makes resting early the only coherent continuation. (Verify {{raporti}} against resources/globasa/word-list.csv; substitute {{mesaje}} or {{kitabu}} if absent.)"
 }
 ```
 
@@ -475,7 +475,7 @@ While interpretive MCQs drive reading and inference, each 10-exercise concept mu
 Follow these hard technical constraints from `ARCHITECTURE.md` so the app never breaks:
 
 1. **Exact Exercise Count:** Every concept in `data/curriculum.js` **must have exactly 10 exercises**. Replace weak exercises in place rather than adding an 11th.
-2. **Global Prompt Uniqueness:** `tools/validate_curriculum.mjs` rejects any duplicate `prompt` string anywhere in `data/curriculum.js`. When writing Globasa prompts like `"Keto sen sati fol hin texto?"`, always anchor them to the passage topic or character (e.g., `"Keto sen sati fol hin texto tem Ana ji harita?"`).
+2. **Global Prompt Uniqueness:** `tools/globasa/validate_curriculum.mjs` rejects any duplicate `prompt` string anywhere in `data/curriculum.js`. When writing Globasa prompts like `"Keto sen sati fol hin texto?"`, always anchor them to the passage topic or character (e.g., `"Keto sen sati fol hin texto tem Ana ji harita?"`).
 3. **Strict `{{...}}` Marker Contract (`ARCHITECTURE.md` §16.1):**
    - **Use `{{...}}` in:** `notes`, `blurb`, `explanation`, mixed-language `prompt`, and **all-Globasa `options`** (wrapped as one single pair: `"{{...}}"`).
    - **NEVER use `{{...}}` in:** `passage`, `answer`, `accept`, `blanks`, pure-Globasa `fill.prompt`, or `examples[0]`.
@@ -485,13 +485,13 @@ Follow these hard technical constraints from `ARCHITECTURE.md` so the app never 
    - If you replace an existing exercise that has a `"dyn"` block with a new passage-based interpretive MCQ, **remove the `"dyn"` property completely** from that exercise object so stale placeholders or pools do not fail validation.
    - If you keep or author a `"dyn"` block, ensure `pool[0]` reproduces the exact default item and `explanation` uses matching placeholders.
 5. **Protecting `read-*` Provenance:**
-   - Do **not** modify `read-*` concepts with original LLM sentences; the validator parses `resources/stories/thirty-short-stories-in-globasa.md` and requires verbatim matches.
+   - Do **not** modify `read-*` concepts with original LLM sentences; the validator parses `resources/globasa/stories/thirty-short-stories-in-globasa.md` and requires verbatim matches.
    - If adding brand-new concepts or a new advanced area (e.g., `"id": "immersion"`), update:
      - `areas` and `concepts` in `data/curriculum.js` (do NOT hand-edit static `totals` or `byId`—keep the bootstrap at the bottom),
      - optional `.area-<id>` accent color in `css/styles.css` (with `[data-theme="dark"]` override if dark),
-     - the explicit concept/exercise total guard in `tools/validate_curriculum.mjs`,
+     - the explicit concept/exercise total guard in `tools/globasa/validate_curriculum.mjs`,
      - prose counts in `README.md` and `ARCHITECTURE.md`.
-6. **Never Hand-Edit `data/words.js`:** It is generated from `resources/word-list.csv` via `python3 tools/build_words.py`.
+6. **Never Hand-Edit `data/words.js`:** It is generated from `resources/globasa/word-list.csv` via `python3 tools/globasa/build_words.py`.
 7. **Zero External Content Dependencies:** Use only bundled repository sources (`resources/`) for grammar and vocabulary content. Do not pull linguistic content from external sites, APIs, or model memory. This rule is about content provenance, not runtime implementation details.
 
 ---
@@ -504,10 +504,10 @@ When executing a batch upgrade or authoring new concepts inside this repository,
 TASK: Upgrade concept "<CONCEPT_ID>" (or author new concept "<CONCEPT_ID>") in data/curriculum.js.
 
 1. Read the concept's existing notes, refs, and relevant pages/files in:
-   - data/grammar.js, data/tenses.js, resources/author-notes/
-   - resources/grammar/*.md (if needed for edge cases)
+   - data/grammar.js, data/tenses.js, resources/globasa/author-notes/
+   - resources/globasa/grammar/*.md (if needed for edge cases)
 2. Select complexity level from Section 3.4 (default: L3–L4; L4–L5 for relatives/vocabulary/nuances).
-3. Select 15–25 distinct target words from resources/word-list.csv (prioritizing resources/500-maxim-pimpan-genulexi-ji-fikso.csv) relevant to realistic everyday/work/travel/social scenarios.
+3. Select 15–25 distinct target words from resources/globasa/word-list.csv (prioritizing resources/globasa/500-maxim-pimpan-genulexi-ji-fikso.csv) relevant to realistic everyday/work/travel/social scenarios.
 4. Author exactly 10 exercises:
    - 5–6 all-Globasa interpretive MCQs (each with a 2–4 sentence pure-Globasa `passage`, unique topic-anchored `prompt`, 5 paraphrased full-sentence Globasa `options` wrapped in `{{...}}`, and clear English `explanation` with `{{...}}` citations), using at least 3 distinct archetypes from Section 4.2.
    - 2–3 complex L3–L4 `translate` exercises (mix `gl-en` and `en-gl`).
@@ -533,7 +533,7 @@ node tools/check_syntax.mjs --concept <id>   # or --chal / --non-reading / --jso
 node tools/test_syntax.mjs
 
 # 3. Run Bonpala's full automated test suite
-node tools/validate_curriculum.mjs
+node tools/globasa/validate_curriculum.mjs
 node tools/test_normalize.mjs
 node tools/test_render.mjs
 node tools/test_diff.mjs
@@ -542,7 +542,7 @@ node tools/test_review.mjs
 
 ### Final Pre-Commit Quality Checklist
 
-- [ ] Every Globasa word and derivation in new/edited items verified against `resources/word-list.csv` and official grammar.
+- [ ] Every Globasa word and derivation in new/edited items verified against `resources/globasa/word-list.csv` and official grammar.
 - [ ] Passed the 15-Point Anti-Interference Audit (tense-before-negation, resumptive `da`/`dasu`, `sen`, `sesu`/`tesu`, `hu denloka`/`denloka hu`, `sen X-do`/`be-X`, `na` vs. `du-`, `ji` NP→VP).
 - [ ] Zero metalinguistic jargon questions; all MCQs test reading comprehension, inference, paraphrase, or meaning-in-context.
 - [ ] All interpretive MCQ `options` are 5 full Globasa sentences wrapped in `{{...}}`, balanced in length, and paraphrased (not copy-pasted from `passage`).

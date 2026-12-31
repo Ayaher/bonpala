@@ -331,7 +331,7 @@ for (const rule of RULES) {
 
 // 3a. 150 Canonical Sentences: 0 S1 diagnostics
 {
-  const canonicalRaw = fs.readFileSync(path.join(root, "resources/author-notes/150-canonical-sentences.md"), "utf8");
+  const canonicalRaw = fs.readFileSync(path.join(root, "resources/globasa/author-notes/150-canonical-sentences.md"), "utf8");
   const lines = extractCanonicalSentences(canonicalRaw);
   assert.ok(lines.length >= 140, `Expected >=140 canonical sentences, got ${lines.length}`);
   const canonicalErrors = [];
@@ -344,9 +344,9 @@ for (const rule of RULES) {
   assert.equal(canonicalErrors.length, 0, `Canonical sentences S1 errors: ${JSON.stringify(canonicalErrors, null, 2)}`);
 }
 
-// 3b. Doxo corpus (resources/doxo/*.md): strictly 0 S1 diagnostics across all 12 files.
+// 3b. Doxo corpus (resources/globasa/doxo/*.md): strictly 0 S1 diagnostics across all 12 files.
 {
-  const doxoDir = path.join(root, "resources/doxo");
+  const doxoDir = path.join(root, "resources/globasa/doxo");
   const files = fs.readdirSync(doxoDir).filter((f) => f.endsWith(".md")).sort();
   assert.ok(files.length >= 12, `Expected >=12 Doxo files, got ${files.length}`);
 

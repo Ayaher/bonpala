@@ -89,7 +89,7 @@ Usage:
   node tools/check_syntax.mjs --concept <id>                check specific concept(s)
   node tools/check_syntax.mjs --item <id>                   check specific exercise(s)
   node tools/check_syntax.mjs --file <draft.json>           check concept/exercise JSON
-  node tools/check_syntax.mjs --doxo                        calibrate on resources/doxo/*.md
+  node tools/globasa/check_syntax.mjs --doxo                        calibrate on resources/globasa/doxo/*.md
   node tools/check_syntax.mjs --canonical                   calibrate on 150-canonical-sentences.md
   node tools/check_syntax.mjs --rules                       list all syntax rules
 
@@ -280,9 +280,9 @@ if (opts.stdin) {
 
 // 3. Doxo corpus
 if (opts.doxo) {
-  const dir = path.join(root, "resources/doxo");
+  const dir = path.join(root, "resources/globasa/doxo");
   if (!fs.existsSync(dir)) {
-    console.error("resources/doxo directory not found.");
+    console.error("resources/globasa/doxo directory not found.");
     process.exit(2);
   }
   const files = fs.readdirSync(dir).filter((f) => f.endsWith(".md")).sort();
@@ -299,7 +299,7 @@ if (opts.doxo) {
 
 // 4. 150 Canonical Sentences
 if (opts.canonical) {
-  const file = path.join(root, "resources/author-notes/150-canonical-sentences.md");
+  const file = path.join(root, "resources/globasa/author-notes/150-canonical-sentences.md");
   const raw = fs.readFileSync(file, "utf8");
   const lines = extractCanonicalSentences(raw);
   lines.forEach((line, idx) => {

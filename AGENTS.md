@@ -89,9 +89,9 @@ Elements outside `#view` in `index.html` survive route changes:
 - Every concept must have **exactly 10 exercises**, unique concept/exercise IDs, globally unique prompts, ≥2 notes, ≥2 examples, ≥1 ref, ≥3 MCQs, ≥3 production items (translate/fill), and ≥1 passage MCQ (`passage` > 20 chars).
 - Every MCQ has exactly **5 unique options**: full sentences with terminal punctuation for passage items; bare answer forms (no question restatement) for recall items.
 - Use `{{…}}` **only** for Globasa words inside English prose — never in `answer`, `accept`, `blanks`, `passage`, or standalone pure-Globasa lines. Keep `dyn` slot `pool[0]` reproducing the authored default byte-for-byte.
-- Challenge concepts (`chal-*`) must pass `tools/globasa/check_lexicon.mjs` against `resources/word-list.csv`.
-- **Syntax validation for authored Globasa:** Before adding or editing Globasa sentences in `data/curriculum.js`, validate candidate lines with `node tools/globasa/check_syntax.mjs "…"` (or `--stdin` / `--file draft.json`), then re-check every edited concept with `node tools/globasa/check_syntax.mjs --concept <id>` and `node tools/globasa/check_lexicon.mjs --concept <id>`. Use `tools/globasa/check_syntax.mjs --rules` to inspect all 21 rules (calibrated against `resources/doxo/*.md` and `resources/author-notes/150-canonical-sentences.md`).
-- Reading concepts (`read-sNN-*`) must match verbatim excerpts and sentence pairs from `resources/stories/thirty-short-stories-in-globasa.md`.
+- Challenge concepts (`chal-*`) must pass `tools/globasa/check_lexicon.mjs` against `resources/globasa/word-list.csv`.
+- **Syntax validation for authored Globasa:** Before adding or editing Globasa sentences in `data/curriculum.js`, validate candidate lines with `node tools/globasa/check_syntax.mjs "…"` (or `--stdin` / `--file draft.json`), then re-check every edited concept with `node tools/globasa/check_syntax.mjs --concept <id>` and `node tools/globasa/check_lexicon.mjs --concept <id>`. Use `tools/globasa/check_syntax.mjs --rules` to inspect all 21 rules (calibrated against `resources/globasa/doxo/*.md` and `resources/globasa/author-notes/150-canonical-sentences.md`).
+- Reading concepts (`read-sNN-*`) must match verbatim excerpts and sentence pairs from `resources/globasa/stories/thirty-short-stories-in-globasa.md`.
 
 ## Verification
 
@@ -123,7 +123,7 @@ Also smoke-test both light/dark themes and desktop (`> 700px`) / mobile (`<= 700
 ## Deeper References
 
 - [ARCHITECTURE.md](./ARCHITECTURE.md) — full data schemas, extension recipes, and checklists.
-- [bonpala_agent_specification_advanced_globasa_exercise_generation.md](./bonpala_agent_specification_advanced_globasa_exercise_generation.md) — authoring spec for Challenge concepts.
-- [resources/index.md](./resources/index.md) — local (git-ignored) Globasa references: live-synced Complete Globasa Grammar Markdown (update via `python3 tools/globasa/sync_grammar.py`), author notes, stories, lexicon.
+- [resources/globasa/bonpala_agent_specification_advanced_globasa_exercise_generation.md](./resources/globasa/bonpala_agent_specification_advanced_globasa_exercise_generation.md) — authoring spec for Challenge concepts.
+- [resources/globasa/index.md](./resources/globasa/index.md) — local (git-ignored) Globasa references: live-synced Complete Globasa Grammar Markdown (update via `python3 tools/globasa/sync_grammar.py`), author notes, stories, lexicon.
 - [resources/baseyu/index.md](./resources/baseyu/index.md) — local (git-ignored) Baseyu references: Word List CSV and Markdown conversions of official PDFs (update via `python3 tools/baseyu/convert_pdfs.py`).
 - Keep `AGENTS.md`, `.github/copilot-instructions.md`, and `ARCHITECTURE.md` in sync when changing architecture, globals, routes, or invariants.

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Token-level Globasa lexicon check against resources/word-list.csv.
+/* Token-level Globasa lexicon check against resources/globasa/word-list.csv.
    Usage:
      node tools/check_lexicon.mjs                    # checks chal-* concepts in data/curriculum.js
      node tools/check_lexicon.mjs --concept <id>     # checks specific concept id(s) (repeatable)

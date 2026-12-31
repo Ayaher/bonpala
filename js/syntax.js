@@ -2,7 +2,7 @@
    Works in both browsers (window.GlobasaSyntax, powered by window.GLOBASA_WORDS)
    and Node tools (tools/syntax-lib.mjs, tools/check_syntax.mjs, tools/test_syntax.mjs).
    Calibrated against Complete Globasa Grammar (Ch. 7-9, 13), author notes
-   (including 150 Canonical Sentences), and the official Doxo corpus (resources/doxo/). */
+   (including 150 Canonical Sentences), and the official Doxo corpus (resources/globasa/doxo/). */
 (function () {
   "use strict";
 
@@ -224,8 +224,8 @@
       id: "lexical-unknown-token",
       severity: "S2",
       category: "lexicon",
-      description: "Token not recognized in resources/word-list.csv (only when checkLexicon is enabled).",
-      source: "resources/word-list.csv"
+      description: "Token not recognized in resources/globasa/word-list.csv (only when checkLexicon is enabled).",
+      source: "resources/globasa/word-list.csv"
     }
   ];
 

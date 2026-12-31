@@ -58,7 +58,7 @@ function stripMarkers(text) {
 
 /* Reading lessons quote the authored story file verbatim. Parse it once so the
    checks below compare against the same text a learner sees. */
-const READING_SOURCE = path.join(root, "resources/stories/thirty-short-stories-in-globasa.md");
+const READING_SOURCE = path.join(root, "resources/globasa/stories/thirty-short-stories-in-globasa.md");
 const storyCache = new Map();
 
 function storyLoose(text) {

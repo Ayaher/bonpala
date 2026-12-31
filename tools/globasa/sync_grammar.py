@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync resources/grammar/ from live Markdown endpoints on xwexi.globasa.net.
+"""Sync resources/globasa/grammar/ from live Markdown endpoints on xwexi.globasa.net.
 
 The official Globasa learning site serves clean Markdown when `.md` is appended
 to the grammar index or any chapter URL:
@@ -7,10 +7,10 @@ to the grammar index or any chapter URL:
   https://xwexi.globasa.net/eng/gramati/<slug>.md
 
 Usage:
-  python3 tools/sync_grammar.py            # Fetch and write updated chapters
-  python3 tools/sync_grammar.py --check    # Exit 1 if any chapter differs or is missing
-  python3 tools/sync_grammar.py --diff     # Like --check, plus print unified diffs
-  python3 tools/sync_grammar.py --no-index-check
+  python3 tools/globasa/sync_grammar.py            # Fetch and write updated chapters
+  python3 tools/globasa/sync_grammar.py --check    # Exit 1 if any chapter differs or is missing
+  python3 tools/globasa/sync_grammar.py --diff     # Like --check, plus print unified diffs
+  python3 tools/globasa/sync_grammar.py --no-index-check
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ import sys
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
-DST = ROOT / "resources" / "grammar"
+DST = ROOT / "resources" / "globasa" / "grammar"
 
 INDEX_URL = "https://xwexi.globasa.net/eng/gramati.md"
 BASE_URL = "https://xwexi.globasa.net/eng/gramati/"
@@ -170,7 +170,7 @@ def local_date(text: str) -> str | None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Sync resources/grammar/ from live xwexi.globasa.net Markdown."
+        description="Sync resources/globasa/grammar/ from live xwexi.globasa.net Markdown."
     )
     parser.add_argument(
         "--check",
