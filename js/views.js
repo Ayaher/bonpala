@@ -910,6 +910,8 @@
   }
 
   function grammarChapters(G) {
+    var T = window.GLOBASA_TENSES;
+    var tenseInserted = false;
     var chapters = [{
       id: "core",
       kind: "core",
@@ -918,6 +920,16 @@
       href: "#/grammar/core"
     }];
     G.sections.forEach(function (section) {
+      if (T && !tenseInserted && section.id === "verbforms") {
+        chapters.push({
+          id: "tenses",
+          kind: "tenses",
+          title: T.title || "Verb tenses",
+          lead: T.subtitle,
+          href: "#/grammar/tenses"
+        });
+        tenseInserted = true;
+      }
       chapters.push({
         id: section.id,
         kind: "section",
@@ -927,8 +939,7 @@
         section: section
       });
     });
-    var T = window.GLOBASA_TENSES;
-    if (T) {
+    if (T && !tenseInserted) {
       chapters.push({
         id: "tenses",
         kind: "tenses",

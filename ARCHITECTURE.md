@@ -500,7 +500,7 @@ window.GLOBASA_GRAMMAR = {
 };
 ```
 
-Renderer: `Views.grammar(chapterId)` in [js/views.js](./js/views.js). With no id it generates the index: the hero plus one `.grammar-chapter-card` per chapter (core rules, every authored section, and the tense lab). With a chapter id it generates a dedicated page:
+Renderer: `Views.grammar(chapterId)` in [js/views.js](./js/views.js). With no id it generates the index: the hero plus one `.grammar-chapter-card` per chapter (core rules, every authored section, and the `tenses` chapter inserted right before `verbforms`, with `traps` closing the sequence). With a chapter id it generates a dedicated page:
 
 - a chapter header and “All chapters” link,
 - a sticky chapter sidebar, with the active chapter marked `aria-current="page"`,

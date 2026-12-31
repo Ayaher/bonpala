@@ -771,10 +771,198 @@ window.GLOBASA_GRAMMAR = {
       ]
     },
     {
+      "id": "pronouns",
+      "title": "Pronouns and possession",
+      "source": "Grammar pp. 39–42",
+      "lead": "Third-person pronouns do not mark gender. `Te` covers he, she, it, and singular they for animate beings; `to` is for inanimate things. Plural forms are `ete` and `oto`.",
+      "rules": [
+        {
+          "title": "Reflexive and impersonal",
+          "text": "`Se` refers back to the subject for all persons: `Mi oko se`. `Ren` is the impersonal 'one/you' pronoun. `Da` is the relative pronoun used inside `hu` clauses.",
+          "examples": [
+            [
+              "Mi oko se.",
+              "I see myself."
+            ],
+            [
+              "Mi oko se in ayna.",
+              "I see myself in the mirror."
+            ],
+            [
+              "Ren no abil na fale moy xey.",
+              "One cannot do everything."
+            ],
+            [
+              "Nini le xuli sesu yuxitul in somnokamer.",
+              "The child fixed his own toy in the bedroom."
+            ],
+            [
+              "Te sen doste hu mi lubi da koski ren abil na xinloy te moywatu.",
+              "She is the friend whom I love because one can always trust her."
+            ]
+          ]
+        },
+        {
+          "title": "Pronoun possession (`-su` and `te`/`to`)",
+          "text": "Add `-su` to a pronoun for a possessive adjective. Add `(e)te` or `(o)to` (matching whether the possessed noun is animate or inanimate) for the independent possessive pronoun.",
+          "examples": [
+            [
+              "Misu kitabu sen neo.",
+              "My book is new."
+            ],
+            [
+              "Yusu to sen lama.",
+              "Yours is old."
+            ],
+            [
+              "Misu kitabu sen neo; yusu to sen lama.",
+              "My book is new; yours is old."
+            ],
+            [
+              "Misu myaw sen lil, mas etesu te sen daymo day.",
+              "My cat is small, but theirs is very big."
+            ],
+            [
+              "Imisu doste le gibe imisu kitabu tas uyu, ji uyusu to sen per mesa.",
+              "Our friend gave our books to you all, and yours are on the table."
+            ]
+          ]
+        },
+        {
+          "title": "Noun possession (`de` and `su`)",
+          "text": "For possession by a noun, use the preposition `de` after the possessed noun (`Baytu de Maria`) or the separate particle `su` after the possessor (`Maria su baytu`).",
+          "examples": [
+            [
+              "Maria su to sen day.",
+              "Mary's is big."
+            ],
+            [
+              "Maria su baytu sen day.",
+              "Mary's house is big."
+            ],
+            [
+              "Baytu de Maria sen day.",
+              "Mary's house is big."
+            ],
+            [
+              "To de misu doste sen per mesa in kokikamer.",
+              "My friend's is on the table in the kitchen."
+            ],
+            [
+              "Misu alimyen su mobil sen lama, mas mobil de tesu sodar sen daymo neo.",
+              "My teacher's car is old, but his sibling's car is very new."
+            ]
+          ]
+        }
+      ],
+      "tables": [
+        {
+          "title": "Personal pronouns",
+          "head": [
+            "Person",
+            "Singular",
+            "Plural"
+          ],
+          "rows": [
+            [
+              "1st",
+              "`mi` (I, me)",
+              "`imi` (we, us)"
+            ],
+            [
+              "2nd",
+              "`yu` (you)",
+              "`uyu` (you all)"
+            ],
+            [
+              "3rd animate",
+              "`te` (he/she/it/they)",
+              "`ete` (they)"
+            ],
+            [
+              "3rd inanimate",
+              "`to` (it)",
+              "`oto` (they)"
+            ],
+            [
+              "Reflexive",
+              "`se`",
+              "`se`"
+            ],
+            [
+              "Impersonal",
+              "`ren` (one)",
+              "`ren`"
+            ],
+            [
+              "Relative",
+              "`da`",
+              "`da`"
+            ]
+          ]
+        },
+        {
+          "title": "Possession",
+          "head": [
+            "Person",
+            "Adjective (singular)",
+            "Adjective (plural)",
+            "Pronoun (singular)",
+            "Pronoun (plural)"
+          ],
+          "rows": [
+            [
+              "1st",
+              "`misu`",
+              "`imisu`",
+              "`misu te/to`",
+              "`imisu te/to`"
+            ],
+            [
+              "2nd",
+              "`yusu`",
+              "`uyusu`",
+              "`yusu te/to`",
+              "`uyusu te/to`"
+            ],
+            [
+              "3rd animate",
+              "`tesu`",
+              "`etesu`",
+              "`tesu te/to`",
+              "`etesu te/to`"
+            ],
+            [
+              "3rd inanimate",
+              "`tosu`",
+              "`otosu`",
+              "`tosu te/to`",
+              "`otosu te/to`"
+            ],
+            [
+              "Impersonal",
+              "`rensu`",
+              "`rensu`",
+              "`rensu te/to`",
+              "`rensu te/to`"
+            ],
+            [
+              "Reflexive",
+              "`sesu`",
+              "`sesu`",
+              "`sesu te/to`",
+              "`sesu te/to`"
+            ]
+          ],
+          "note": "Use `te`/`to` to match the possessed item (plural: `ete`/`oto`), and prefix `fem-`/`man-` to emphasize gender (`femte`, `mante`). In a relative clause, use `dasu` instead of `tesu/etesu`: `manixu hu dasu sodar kone mi` = the man whose brother knows me."
+        }
+      ]
+    },
+    {
       "id": "function",
       "title": "Conjunctions and prepositions",
       "source": "Grammar pp. 30–35",
-      "lead": "Function words do the grammatical work. Prepositions introduce phrases; conjunctions join words or clauses; particles mark tense, mood, possession, and emphasis; function adverbs mark negation, time, and focus.",
+      "lead": "Prepositions introduce noun or infinitive phrases; conjunctions join words or clauses; function adverbs mark negation, time, focus, and emphasis.",
       "rules": [
         {
           "title": "Conjunctions",
@@ -799,32 +987,6 @@ window.GLOBASA_GRAMMAR = {
             [
               "Eger yu xwexi moydin, yu xa aham ku keseba Globasa sen asan na xwexi.",
               "If you study every day, you will understand why Globasa is easy to learn."
-            ]
-          ]
-        },
-        {
-          "title": "Possession",
-          "text": "Use `de` for possession by a noun (`Baytu de Maria`), the separate particle `su` after a noun (`Maria su baytu`), or the suffix `-su` on pronouns (`misu kitabu`).",
-          "examples": [
-            [
-              "Misu kitabu sen neo.",
-              "My book is new."
-            ],
-            [
-              "Maria su to sen day.",
-              "Mary's is big."
-            ],
-            [
-              "Baytu de Maria sen day.",
-              "Mary's house is big."
-            ],
-            [
-              "To de misu doste sen per mesa in kokikamer.",
-              "My friend's is on the table in the kitchen."
-            ],
-            [
-              "Misu alimyen su mobil sen lama, mas mobil de tesu sodar sen daymo neo.",
-              "My teacher's car is old, but his sibling's car is very new."
             ]
           ]
         },
@@ -971,168 +1133,6 @@ window.GLOBASA_GRAMMAR = {
       "notes": [
         "Prepositions are followed by a noun phrase or `na` + infinitive verb phrase. To introduce a full clause, combine with `ki` (for example `koski`, `durki`, `lefe ki`, `xafe ki`).",
         "`Fe` is a general-purpose preposition; it is optional with many time expressions: (`fe`) `lunadin` = on Monday."
-      ]
-    },
-    {
-      "id": "pronouns",
-      "title": "Pronouns and possession",
-      "source": "Grammar pp. 39–42",
-      "lead": "Third-person pronouns do not mark gender. `Te` covers he, she, it, and singular they for animate beings; `to` is for inanimate things. Plural forms are `ete` and `oto`.",
-      "rules": [
-        {
-          "title": "Reflexive and impersonal",
-          "text": "`Se` refers back to the subject for all persons: `Mi oko se`. `Ren` is the impersonal 'one/you' pronoun. `Da` is the relative pronoun used inside `hu` clauses.",
-          "examples": [
-            [
-              "Mi oko se.",
-              "I see myself."
-            ],
-            [
-              "Mi oko se in ayna.",
-              "I see myself in the mirror."
-            ],
-            [
-              "Ren no abil na fale moy xey.",
-              "One cannot do everything."
-            ],
-            [
-              "Nini le xuli sesu yuxitul in somnokamer.",
-              "The child fixed his own toy in the bedroom."
-            ],
-            [
-              "Te sen doste hu mi lubi da koski ren abil na xinloy te moywatu.",
-              "She is the friend whom I love because one can always trust her."
-            ]
-          ]
-        },
-        {
-          "title": "Possessive adjectives and pronouns",
-          "text": "Add `-su` to a pronoun for a possessive adjective. Add `(e)te` or `(o)to` (matching whether the possessed noun is animate or inanimate) for the independent possessive pronoun. For nouns, use `su` as a separate word or `de` as a preposition.",
-          "examples": [
-            [
-              "Misu kitabu sen neo.",
-              "My book is new."
-            ],
-            [
-              "Maria su baytu sen day.",
-              "Mary's house is big."
-            ],
-            [
-              "Misu kitabu sen neo; yusu to sen lama.",
-              "My book is new; yours is old."
-            ],
-            [
-              "Misu myaw sen lil, mas etesu te sen daymo day.",
-              "My cat is small, but theirs is very big."
-            ],
-            [
-              "Imisu doste le gibe imisu kitabu tas uyu, ji uyusu to sen per mesa.",
-              "Our friend gave our books to you all, and yours are on the table."
-            ]
-          ]
-        }
-      ],
-      "tables": [
-        {
-          "title": "Personal pronouns",
-          "head": [
-            "Person",
-            "Singular",
-            "Plural"
-          ],
-          "rows": [
-            [
-              "1st",
-              "`mi` (I, me)",
-              "`imi` (we, us)"
-            ],
-            [
-              "2nd",
-              "`yu` (you)",
-              "`uyu` (you all)"
-            ],
-            [
-              "3rd animate",
-              "`te` (he/she/it/they)",
-              "`ete` (they)"
-            ],
-            [
-              "3rd inanimate",
-              "`to` (it)",
-              "`oto` (they)"
-            ],
-            [
-              "Reflexive",
-              "`se`",
-              "`se`"
-            ],
-            [
-              "Impersonal",
-              "`ren` (one)",
-              "`ren`"
-            ],
-            [
-              "Relative",
-              "`da`",
-              "`da`"
-            ]
-          ]
-        },
-        {
-          "title": "Possession",
-          "head": [
-            "Person",
-            "Adjective (singular)",
-            "Adjective (plural)",
-            "Pronoun (singular)",
-            "Pronoun (plural)"
-          ],
-          "rows": [
-            [
-              "1st",
-              "`misu`",
-              "`imisu`",
-              "`misu te/to`",
-              "`imisu te/to`"
-            ],
-            [
-              "2nd",
-              "`yusu`",
-              "`uyusu`",
-              "`yusu te/to`",
-              "`uyusu te/to`"
-            ],
-            [
-              "3rd animate",
-              "`tesu`",
-              "`etesu`",
-              "`tesu te/to`",
-              "`etesu te/to`"
-            ],
-            [
-              "3rd inanimate",
-              "`tosu`",
-              "`otosu`",
-              "`tosu te/to`",
-              "`otosu te/to`"
-            ],
-            [
-              "Impersonal",
-              "`rensu`",
-              "`rensu`",
-              "`rensu te/to`",
-              "`rensu te/to`"
-            ],
-            [
-              "Reflexive",
-              "`sesu`",
-              "`sesu`",
-              "`sesu te/to`",
-              "`sesu te/to`"
-            ]
-          ],
-          "note": "Use `te`/`to` to match the possessed item (plural: `ete`/`oto`), and prefix `fem-`/`man-` to emphasize gender (`femte`, `mante`). In a relative clause, use `dasu` instead of `tesu/etesu`: `manixu hu dasu sodar kone mi` = the man whose brother knows me."
-        }
       ]
     },
     {
@@ -1527,62 +1527,10 @@ window.GLOBASA_GRAMMAR = {
     },
     {
       "id": "verbforms",
-      "title": "Tense, aspect, and mood",
+      "title": "Mood, voice, and negation",
       "source": "Grammar pp. 55–63",
-      "lead": "Tense and mood markers open the verb phrase. Compound tenses combine two markers; aspect prefixes add duration or habit. Negation follows the tense marker.",
+      "lead": "Beyond the tense timeline, Globasa marks negation, questions, passive voice, conditional mood, commands, infinitives, and continuing states with invariable particles and prefixes.",
       "rules": [
-        {
-          "title": "Simple tenses and aspect",
-          "text": "The dictionary verb form can express the general present. `Le` marks past, `xa` marks future, and `nun` may explicitly mark present. `Jale` and `jaxa` mark immediate past and future. Prefix `du-` marks durative/habitual aspect; adverb `dupul` marks an action or state continuing from the past into the present.",
-          "examples": [
-            [
-              "Mi (nun) yam pingo.",
-              "I eat / I am eating the apple."
-            ],
-            [
-              "Mi le yam pingo.",
-              "I ate the apple."
-            ],
-            [
-              "Mi xa yam pingo.",
-              "I will eat the apple."
-            ],
-            [
-              "Te jale preata, ji imi jaxa xoru yam.",
-              "She just arrived, and we are about to start eating."
-            ],
-            [
-              "Mi dupul ogar in hin xaher dur des nyan, ji mi xa duogar hinloka.",
-              "I have lived in this city for ten years, and I will keep living here."
-            ]
-          ]
-        },
-        {
-          "title": "Compound tenses",
-          "text": "Combine two markers: `le nun` (past progressive), `nun le` (present perfect), `xa le` (future perfect), `xa nun` (future progressive), `le xa` (past prospective). Context decides whether the combination is natural.",
-          "examples": [
-            [
-              "Mi le nun doxo.",
-              "I was reading."
-            ],
-            [
-              "Te nun le yam pingo.",
-              "She has eaten the apple."
-            ],
-            [
-              "Mi xa le fini ergo.",
-              "I will have finished the work."
-            ],
-            [
-              "Imi le xa idi cel parke, mas barix le xoru.",
-              "We were going to go to the park, but it started raining."
-            ],
-            [
-              "Denwatu hu yu preata jaxadin, mi xa nun koki yam in kokikamer.",
-              "When you arrive tomorrow, I will be cooking a meal in the kitchen."
-            ]
-          ]
-        },
         {
           "title": "Negation and questions",
           "text": "`No` follows the tense/mood marker and precedes the verb and its adverbs. `Kam` opens a yes/no question. `Am no` gives a negative command.",
@@ -1610,8 +1558,60 @@ window.GLOBASA_GRAMMAR = {
           ]
         },
         {
-          "title": "Passive, conditional, imperative, infinitive",
-          "text": "`Be-` marks passive voice; the agent is expressed as a direct object without a preposition. `Ger` marks conditional (`ger le` for conditional past). `Am` marks imperative/jussive. `Na` marks the infinitive.",
+          "title": "Passive voice and continuative aspect",
+          "text": "`Be-` marks passive voice; the agent is expressed as a direct object without a preposition. `Dupul` marks an action or state that began in the past and continues into the present, and formal texts may use `u` for the general present.",
+          "examples": [
+            [
+              "Pingo beyam mi.",
+              "The apple is eaten by me."
+            ],
+            [
+              "Pingo le beyam mi.",
+              "The apple was eaten by me."
+            ],
+            [
+              "Kitabu xa beeskri misu alimyen.",
+              "The book will be written by my teacher."
+            ],
+            [
+              "Piu le no velosi beyam lil myaw in parke.",
+              "The bird was not quickly eaten by the small cat in the park."
+            ],
+            [
+              "Mi dupul ogar in hin xaher dur des nyan, ji mi xa duogar hinloka.",
+              "I have lived in this city for ten years, and I will keep living here."
+            ]
+          ]
+        },
+        {
+          "title": "Conditional mood",
+          "text": "`Ger` marks the conditional mood (\"would\") and `ger le` marks the conditional past (\"would have\"). In conditional sentences, the `eger` clause uses the dictionary verb form; non-conditional `eger` clauses keep tense marking.",
+          "examples": [
+            [
+              "Mi ger yam pingo.",
+              "I would eat the apple."
+            ],
+            [
+              "Mi ger le yam pingo.",
+              "I would have eaten the apple."
+            ],
+            [
+              "Mi ger yam pingo eger mi sen yamkal.",
+              "I would eat the apple if I were hungry."
+            ],
+            [
+              "Te ger no idi cel parti eger te sen pilodo fe axam.",
+              "She would not go to the party if she were tired in the evening."
+            ],
+            [
+              "Eger mi le jixi, mi ger le sahay yu, mas misu doste le no loga tas mi.",
+              "If I had known, I would have helped you, but my friend did not tell me."
+            ]
+          ]
+        },
+        {
+          "title": "Imperative, jussive, and infinitive",
+          "text": "`Am` marks commands (imperative) and exhortations or polite requests (jussive/optative). `Na` marks the infinitive complement after verbs, adjectives, and prepositions.",
           "examples": [
             [
               "Am klosi janela.",
@@ -1622,23 +1622,23 @@ window.GLOBASA_GRAMMAR = {
               "I like to sing."
             ],
             [
-              "Pingo le beyam mi.",
-              "The apple was eaten by me."
+              "Imi am yam in neo restoran!",
+              "Let's eat in the new restaurant!"
             ],
             [
-              "Mi ger yam pingo eger mi sen yamkal.",
-              "I would eat the apple if I were hungry."
+              "Kam yu am sahay mi na xuli hin kursi?",
+              "Could you help me fix this chair?"
             ],
             [
-              "Eger mi le jixi, mi ger le sahay yu, mas misu doste le no loga tas mi.",
-              "If I had known, I would have helped you, but my friend did not tell me."
+              "Mi vole ki te am idi cel baytu lefe ki barix xoru.",
+              "I want him to go home before the rain starts."
             ]
           ]
         }
       ],
       "tables": [
         {
-          "title": "Tense and aspect markers",
+          "title": "Mood, voice, and aspect markers",
           "head": [
             "Form",
             "Marker(s)",
@@ -1646,69 +1646,29 @@ window.GLOBASA_GRAMMAR = {
           ],
           "rows": [
             [
-              "General present",
-              "(`nun`)",
-              "`Mi (nun) yam pingo.`"
+              "Negation",
+              "`no`",
+              "`Mi le no yam pingo.`"
             ],
             [
-              "Past",
-              "`le`",
-              "`Mi le yam pingo.`"
+              "Yes/no question",
+              "`kam`",
+              "`Kam yu suki kafe?`"
             ],
             [
-              "Future",
-              "`xa`",
-              "`Mi xa yam pingo.`"
+              "Passive voice",
+              "`be-`",
+              "`Pingo le beyam mi.`"
             ],
             [
-              "Immediate past",
-              "`jale`",
-              "`Mi jale yam pingo.`"
-            ],
-            [
-              "Immediate future",
-              "`jaxa`",
-              "`Mi jaxa yam pingo.`"
-            ],
-            [
-              "Present progressive",
-              "(`nun`) `nun`",
-              "`Mi nun yam pingo.`"
-            ],
-            [
-              "Present perfect",
-              "`nun le`",
-              "`Mi nun le yam pingo.`"
-            ],
-            [
-              "Past progressive",
-              "`le nun`",
-              "`Mi le nun yam pingo.`"
-            ],
-            [
-              "Past perfect",
-              "`le le`",
-              "`Mi le le yam pingo.`"
-            ],
-            [
-              "Future progressive",
-              "`xa nun`",
-              "`Mi xa nun yam pingo.`"
-            ],
-            [
-              "Future perfect",
-              "`xa le`",
-              "`Mi xa le yam pingo.`"
-            ],
-            [
-              "Habitual/durative",
-              "`du-`",
-              "`Mi le duyam pingo.`"
-            ],
-            [
-              "Continuative",
+              "Continuative aspect",
               "`dupul`",
               "`Mi dupul ogar denloka dur des nyan.`"
+            ],
+            [
+              "Formal general present",
+              "`u`",
+              "`Mi u yam pingo.`"
             ],
             [
               "Conditional",
@@ -1721,14 +1681,14 @@ window.GLOBASA_GRAMMAR = {
               "`Mi ger le yam pingo.`"
             ],
             [
-              "Passive",
-              "`be-`",
-              "`Pingo beyam mi.`"
+              "Imperative",
+              "`am`",
+              "`Am yam!`"
             ],
             [
-              "Imperative/jussive",
-              "`am`",
-              "`Am yam!` / `Te am yam.`"
+              "Jussive / polite request",
+              "`am` / `kam ... am`",
+              "`Te am yam.` / `Kam yu am sahay mi?`"
             ],
             [
               "Infinitive",
@@ -1746,7 +1706,7 @@ window.GLOBASA_GRAMMAR = {
       ],
       "links": [
         {
-          "label": "Open Verb tenses",
+          "label": "Review Verb tenses",
           "href": "#/grammar/tenses"
         }
       ]

@@ -308,6 +308,22 @@ if (tenseHtml.includes("tense-practice") || tenseHtml.includes("Practise this pa
 if (views.grammarChapterTitle("tenses") !== "Verb tenses") {
   failures.push("grammarChapterTitle: tense chapter title is missing or outdated");
 }
+if (views.grammarChapterTitle("verbforms") !== "Mood, voice, and negation") {
+  failures.push("grammarChapterTitle: verbforms title should be Mood, voice, and negation");
+}
+const expectedGrammarOrder = ["core", "sounds", "words", "verbs", "pronouns", "function", "correlatives", "numbers", "tenses", "verbforms", "wordorder", "relatives", "formation", "traps"];
+let prevOrderPos = -1;
+for (const id of expectedGrammarOrder) {
+  const pos = grammarHtml.indexOf(`href="#/grammar/${id}"`);
+  if (pos < 0 || pos <= prevOrderPos) {
+    failures.push(`grammar: chapter "${id}" is missing or out of expected order`);
+  }
+  prevOrderPos = pos;
+}
+const trapsHtml = views.grammar("traps");
+if (!trapsHtml.includes('href="#/grammar/formation">← Word formation</a>') || trapsHtml.includes('aria-label="Chapter navigation"><a class="secondary" href="#/grammar/formation">← Word formation</a><a')) {
+  failures.push("grammar/traps: should be the final chapter with no next link");
+}
 if (!settingsHtml.includes('id="dynamic-toggle"') ||
   !settingsHtml.includes('id="custom-keyboard-toggle"') ||
   !settingsHtml.includes('id="settings-appearance"') ||
