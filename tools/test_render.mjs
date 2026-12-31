@@ -590,6 +590,45 @@ if (readingHintOff.includes("Hover or tap any Globasa word for its definition.")
   failures.push("reading: word-lookup hint shown when disabled");
 }
 
+/* Verify all four lesson-card status pill variants on an area page. */
+const statusAreaId = curriculum.areas[0].id;
+const statusConcepts = curriculum.concepts.filter((c) => c.area === statusAreaId);
+sandbox.window.GlobasaStorage.reset();
+if (statusConcepts.length >= 4) {
+  const [cNew, cProg, cDone, cBest] = statusConcepts;
+  /* cNew: untouched */
+  /* cProg: 1 answered */
+  sandbox.window.GlobasaStorage.recordAnswer(cProg.id, cProg.exercises[0].id, true);
+  /* cDone: all answered, bestScore < 10 */
+  cDone.exercises.forEach((ex, i) => {
+    sandbox.window.GlobasaStorage.recordAnswer(cDone.id, ex.id, i < 9);
+  });
+  sandbox.window.GlobasaStorage.finishLesson(cDone.id, 9, cDone.exercises.length);
+  /* cBest: all answered, bestScore === 10 */
+  cBest.exercises.forEach((ex) => {
+    sandbox.window.GlobasaStorage.recordAnswer(cBest.id, ex.id, true);
+  });
+  sandbox.window.GlobasaStorage.finishLesson(cBest.id, 10, cBest.exercises.length);
+
+  const statusAreaHtml = views.areaPage(statusAreaId);
+  check(`area/${statusAreaId}/statuses`, statusAreaHtml);
+  if (!statusAreaHtml.includes('<span class="status-pill">New</span>')) {
+    failures.push(`area/${statusAreaId}/statuses: missing New status pill`);
+  }
+  if (!/<span class="status-pill progress"><span class="status-pill-dot" aria-hidden="true"><\/span>In progress<\/span>/.test(statusAreaHtml)) {
+    failures.push(`area/${statusAreaId}/statuses: missing In progress status pill with dot`);
+  }
+  if (!/<span class="status-pill done"><svg class="status-pill-icon"[^>]*>.*?<\/svg>Complete<\/span>/.test(statusAreaHtml)) {
+    failures.push(`area/${statusAreaId}/statuses: missing Complete status pill with icon`);
+  }
+  if (!/<span class="status-pill best"><svg class="status-pill-icon"[^>]*>.*?<\/svg>Mastered<\/span>/.test(statusAreaHtml)) {
+    failures.push(`area/${statusAreaId}/statuses: missing Mastered status pill with icon`);
+  }
+} else {
+  failures.push(`area/${statusAreaId}/statuses: expected at least 4 concepts`);
+}
+sandbox.window.GlobasaStorage.reset();
+
 if (failures.length) {
   console.error(`Render tests failed (${failures.length}):`);
   failures.slice(0, 25).forEach((line) => console.error("  " + line));

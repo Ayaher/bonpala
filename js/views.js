@@ -204,6 +204,9 @@
     );
   }
 
+  var STATUS_STAR_ICON = '<svg class="status-pill-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 1.3l1.95 4.28 4.68.54-3.47 3.19.93 4.62L8 11.62l-4.09 2.31.93-4.62L1.37 6.12l4.68-.54L8 1.3z"/></svg>';
+  var STATUS_CHECK_ICON = '<svg class="status-pill-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8"/></svg>';
+
   function conceptCard(item) {
     var record = recordFor(item.id);
     var count = answeredCount(record);
@@ -212,9 +215,10 @@
     var pct = Math.round((count / item.exercises.length) * 100);
     var cardReview = window.GlobasaReview.dueLabel(record);
     var challenge = isChallenge(item);
-    var status = masteredCard ? '<span class="status-pill best">Mastered</span>' :
-      complete ? '<span class="status-pill done">Complete</span>' :
-      count ? '<span class="status-pill">In progress</span>' : '<span class="status-pill">New</span>';
+    var status = masteredCard ? '<span class="status-pill best">' + STATUS_STAR_ICON + 'Mastered</span>' :
+      complete ? '<span class="status-pill done">' + STATUS_CHECK_ICON + 'Complete</span>' :
+      count ? '<span class="status-pill progress"><span class="status-pill-dot" aria-hidden="true"></span>In progress</span>' :
+      '<span class="status-pill">New</span>';
     return (
       '<a class="concept-card area-' + esc(item.area) + (challenge ? " is-challenge" : "") + (complete ? " is-complete" : "") + (masteredCard ? " is-mastered" : "") + '" href="#/lesson/' + esc(item.id) + '">' +
         '<div class="concept-top">' +

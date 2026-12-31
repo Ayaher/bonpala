@@ -1502,6 +1502,7 @@ h3 {
 .status-pill {
   display: inline-flex;
   align-items: center;
+  gap: 4px;
   font-size: 11px;
   line-height: 1;
   font-weight: 700;
@@ -1511,17 +1512,45 @@ h3 {
   color: var(--muted);
   border: 1px solid var(--line);
   white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.status-pill-icon {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  display: block;
+}
+
+.status-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.status-pill.progress {
+  background: color-mix(in srgb, var(--accent-soft) 50%, var(--card));
+  color: var(--accent-strong);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
 }
 
 .status-pill.done {
-  background: var(--success-soft);
+  background: color-mix(in srgb, var(--success-soft) 32%, var(--card));
   color: var(--success);
-  border-color: transparent;
+  border-color: color-mix(in srgb, var(--success) 45%, var(--line));
 }
 
 .status-pill.best {
-  background: var(--gold-soft);
-  color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 80%, #2b1900);
+  color: var(--on-accent);
+  border-color: transparent;
+}
+
+[data-color-scheme="dark"] .status-pill.best {
+  background: var(--gold);
+  color: var(--on-accent);
   border-color: transparent;
 }
 
