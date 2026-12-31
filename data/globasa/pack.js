@@ -9,6 +9,7 @@
   window.AppLanguages.register({
     id: "globasa",
     name: "Globasa",
+    logo: "globasa.svg",
     tagline: "Globasa practice",
     summary: "Course · Grammar · Dictionary · Reader",
     defaultRoute: "#/",

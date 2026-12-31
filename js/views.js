@@ -1975,12 +1975,15 @@
     var packs = window.AppLanguages.list();
     return packs.map(function (pack) {
       var isSelected = pack.id === activeId;
+      var logoHtml = pack.logo
+        ? '<span class="lang-option-logo" aria-hidden="true"><img src="' + esc(pack.logo) + '" alt=""></span>'
+        : "";
       var checkIcon = '<svg class="lang-option-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"></path></svg>';
       return (
         '<button class="lang-option' + (compact ? " is-compact" : "") + (isSelected ? " is-active" : "") + '" type="button" data-action="select-language" data-lang-id="' + esc(pack.id) + '" aria-pressed="' + (isSelected ? "true" : "false") + '">' +
+          logoHtml +
           '<span class="lang-option-body">' +
             '<span class="lang-option-name">' + esc(pack.name) + '</span>' +
-            (pack.summary ? '<span class="lang-option-summary">' + esc(pack.summary) + '</span>' : "") +
           '</span>' +
           (isSelected ? checkIcon : "") +
         '</button>'

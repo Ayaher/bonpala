@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>Bonpala — Globasa practice</title>
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="globasa.svg" type="image/svg+xml">
+  <link rel="icon" id="favicon-link" href="globasa.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -19,7 +19,7 @@
     <div class="shell topbar-inner">
       <div class="topbar-head">
         <a class="brand" id="brand-link" href="#/" aria-label="Bonpala home">
-          <span class="brand-mark" aria-hidden="true"><img src="globasa.svg" alt=""></span>
+          <span class="brand-mark" aria-hidden="true"><img id="brand-logo" src="globasa.svg" alt=""></span>
           <span class="brand-text">Bon<em>pala</em></span>
         </a>
         <button class="lang-indicator" id="lang-toggle" type="button" aria-label="Learning language: Globasa" title="Switch language" aria-expanded="false" aria-controls="lang-picker" aria-haspopup="dialog" hidden>
@@ -63,7 +63,7 @@
 
   <div class="shell mobile-lang-bar" id="mobile-lang-bar" hidden>
     <a class="mobile-brand" id="mobile-brand-link" href="#/" aria-label="Bonpala home">
-      <span class="brand-mark" aria-hidden="true"><img src="globasa.svg" alt=""></span>
+      <span class="brand-mark" aria-hidden="true"><img id="mobile-brand-logo" src="globasa.svg" alt=""></span>
       <span class="brand-text">Bon<em>pala</em></span>
     </a>
     <button class="lang-indicator" id="mobile-lang-toggle" type="button" aria-label="Learning language: Globasa" title="Switch language" aria-expanded="false" aria-controls="lang-picker" aria-haspopup="dialog">

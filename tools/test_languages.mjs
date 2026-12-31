@@ -87,6 +87,7 @@ const FULL_FILES = [
   const Views = win.GlobasaViews;
 
   check("two languages registered", L.list().map((p) => p.id), ["globasa", "baseyu"]);
+  check("language logos registered", L.list().map((p) => p.logo), ["globasa.svg", "baseyu.svg"]);
   check("hasMultiple is true", L.hasMultiple(), true);
   check("defaultId is globasa", L.defaultId(), "globasa");
   check("isValid globasa", L.isValid("globasa"), true);
@@ -161,6 +162,12 @@ const FULL_FILES = [
   check("globasa dictionary has word-list.csv link", glDict.includes("word-list.csv"), true);
   const glSettings = Views.settings();
   check("globasa settings has Language panel", glSettings.includes('id="settings-language"'), true);
+  check("globasa settings renders Globasa and Baseyu logos",
+    glSettings.includes('<span class="lang-option-logo" aria-hidden="true"><img src="globasa.svg" alt=""></span>') &&
+    glSettings.includes('<span class="lang-option-logo" aria-hidden="true"><img src="baseyu.svg" alt=""></span>'),
+    true
+  );
+  check("globasa settings omits language feature summary", glSettings.includes("lang-option-summary"), false);
   check("globasa settings has Practice panel", glSettings.includes("Dynamic questions"), true);
   check("globasa settings has Reset Globasa progress", glSettings.includes("Reset Globasa progress"), true);
   const glFooter = Views.footerNote();
@@ -205,6 +212,11 @@ const FULL_FILES = [
   check("baseyu reader check mode shows Orthography & interference scope", byReaderCheck.includes("Orthography &amp; interference"), true);
   const pickerHtml = Views.languagePicker();
   check("languagePicker lists Globasa and Baseyu", pickerHtml.includes('data-lang-id="globasa"') && pickerHtml.includes('data-lang-id="baseyu"'), true);
+  check("languagePicker renders Globasa and Baseyu logos",
+    pickerHtml.includes('src="globasa.svg"') && pickerHtml.includes('src="baseyu.svg"'),
+    true
+  );
+  check("languagePicker omits language feature summary", pickerHtml.includes("lang-option-summary"), false);
 }
 
 /* 2. Legacy v1 localStorage migration */

@@ -86,7 +86,10 @@
   var mobileLangToggleLabelEl = document.getElementById("mobile-lang-toggle-label");
   var langPickerEl = document.getElementById("lang-picker");
   var brandLinkEl = document.getElementById("brand-link");
+  var brandLogoEl = document.getElementById("brand-logo");
   var mobileBrandLinkEl = document.getElementById("mobile-brand-link");
+  var mobileBrandLogoEl = document.getElementById("mobile-brand-logo");
+  var faviconEl = document.getElementById("favicon-link");
   var footerNoteEl = document.getElementById("footer-note");
   var themeColorMeta = document.getElementById("theme-color-meta");
   var toastEl = document.getElementById("toast");
@@ -697,6 +700,7 @@
     var multi = Boolean(Languages && Languages.hasMultiple());
     var signedIn = Boolean(State.user);
     var defaultHref = (pack && pack.defaultRoute) ? pack.defaultRoute : "#/";
+    var logoSrc = (pack && pack.logo) ? pack.logo : "globasa.svg";
     var words = activeWords();
 
     document.documentElement.setAttribute("data-lang", langId);
@@ -705,9 +709,18 @@
       brandLinkEl.setAttribute("href", defaultHref);
       brandLinkEl.setAttribute("aria-label", "Bonpala — " + langName);
     }
+    if (brandLogoEl && brandLogoEl.getAttribute("src") !== logoSrc) {
+      brandLogoEl.setAttribute("src", logoSrc);
+    }
     if (mobileBrandLinkEl) {
       mobileBrandLinkEl.setAttribute("href", defaultHref);
       mobileBrandLinkEl.setAttribute("aria-label", "Bonpala — " + langName);
+    }
+    if (mobileBrandLogoEl && mobileBrandLogoEl.getAttribute("src") !== logoSrc) {
+      mobileBrandLogoEl.setAttribute("src", logoSrc);
+    }
+    if (faviconEl && faviconEl.getAttribute("href") !== logoSrc) {
+      faviconEl.setAttribute("href", logoSrc);
     }
 
     if (langToggleEl) langToggleEl.hidden = !(multi && signedIn);

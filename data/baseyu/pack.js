@@ -170,6 +170,7 @@
   window.AppLanguages.register({
     id: "baseyu",
     name: "Baseyu",
+    logo: "baseyu.svg",
     tagline: "Baseyu practice",
     summary: "Course · Grammar · Dictionary · Reader",
     defaultRoute: "#/",
