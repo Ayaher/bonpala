@@ -389,16 +389,16 @@
     var nextLabel = done >= concepts.length ? "Revisit" : "Next";
 
     return (
-      '<section class="hero">' +
+      '<header class="page-header hero">' +
         '<div class="hero-copy">' +
-          '<h1>Practise <em>Globasa</em></h1>' +
+          '<h1>Practise Globasa</h1>' +
           '<p class="lead">Ten-question lessons in grammar, vocabulary, and short stories. Read passages, translate both ways, and complete sentences.</p>' +
         '</div>' +
         '<div class="hero-side">' +
           '<a class="primary" href="#/lesson/' + esc(startConcept.id) + '">' + (answered ? "Continue learning" : "Start learning") + '</a>' +
           '<span class="hero-next">' + esc(nextLabel) + ': <strong>' + esc(startConcept.title) + '</strong></span>' +
         '</div>' +
-      '</section>' +
+      '</header>' +
       '<section class="stats-grid" aria-label="Progress summary">' +
         statCard({ label: "Lessons complete", value: done, total: concepts.length, tone: "lessons", icon: "book" }) +
         statCard({ label: "Exercises answered", value: answered, total: C.totals.exercises, tone: "exercises", icon: "check" }) +
@@ -969,15 +969,13 @@
       );
     }).join("");
     return (
-      '<div class="grammar-hero" id="g-grammar-top">' +
-        '<h1>Globasa <em>Grammar</em></h1>' +
-        '<p class="lead">' + esc(G.subtitle) + '</p>' +
-        '<p class="grammar-intro">' + inlineFormat(G.intro) + '</p>' +
-        '<p class="grammar-credit">Source: <a href="https://xwexi.globasa.net/eng/gramati" target="_blank" rel="noopener noreferrer">Complete Globasa Grammar</a></p>' +
-        '<div class="button-row" style="margin-top:16px">' +
+      '<header class="page-header grammar-hero" id="g-grammar-top">' +
+        '<h1>Grammar</h1>' +
+        '<p class="lead">' + esc(G.subtitle) + ' Summarised from the <a href="https://xwexi.globasa.net/eng/gramati" target="_blank" rel="noopener noreferrer">Complete Globasa Grammar</a>.</p>' +
+        '<div class="button-row">' +
           '<a class="secondary" href="#/reference">Quick reference tables</a>' +
         '</div>' +
-      '</div>' +
+      '</header>' +
       '<section class="grammar-chapter-index" aria-labelledby="grammar-chapters-heading">' +
         '<div class="section-head"><div><h2 id="grammar-chapters-heading">Chapters</h2><p>Pick a chapter to read.</p></div></div>' +
         '<div class="grammar-index">' + cards + '</div>' +
@@ -1013,7 +1011,7 @@
 
     return (
       '<div class="crumbs"><a href="#/grammar">Grammar</a><span class="sep">/</span><span>' + inlineFormat(chapter.title) + '</span></div>' +
-      '<header class="grammar-chapter-head">' +
+      '<header class="page-header grammar-chapter-head">' +
         '<h1>' + inlineFormat(chapter.title) + '</h1>' +
         '<p class="lead">' + inlineFormat(chapter.lead) + '</p>' +
         '<div class="button-row"><a class="secondary btn-back" href="#/grammar">' + BACK_ICON + 'All chapters</a></div>' +
@@ -1153,10 +1151,10 @@
     }).join("");
 
     return (
-      '<header class="dictionary-header">' +
+      '<header class="page-header dictionary-header">' +
         '<h1>Dictionary</h1>' +
-        '<p class="reference-intro">Search in Globasa or English. Entries come from the official <a href="https://github.com/Globasa-Team/cdn-files/blob/main/api2/word-list.csv" target="_blank" rel="noopener noreferrer"><code>word-list.csv</code></a>.</p>' +
-        '<div class="button-row" style="margin-top:14px">' +
+        '<p class="lead">Search in Globasa or English. Entries come from the official <a href="https://github.com/Globasa-Team/cdn-files/blob/main/api2/word-list.csv" target="_blank" rel="noopener noreferrer"><code>word-list.csv</code></a>.</p>' +
+        '<div class="button-row">' +
           '<a class="secondary" href="#/dictionary/classes">Word classes guide</a>' +
         '</div>' +
       '</header>' +
@@ -1234,10 +1232,10 @@
     var q = state && state.dict ? (state.dict.classesQuery || "") : "";
     return (
       '<div class="crumbs"><a href="#/dictionary">Dictionary</a><span class="sep">/</span><span>Word classes</span></div>' +
-      '<header class="dictionary-classes-header">' +
+      '<header class="page-header dictionary-classes-header">' +
         '<h1>Word classes</h1>' +
-        '<p class="reference-intro">Bonpala maps the raw class codes from <a href="https://github.com/Globasa-Team/cdn-files/blob/main/api2/word-list.csv" target="_blank" rel="noopener noreferrer"><code>word-list.csv</code></a> into clear dictionary labels and full grammatical names. Each row below shows the short class code (with its raw CSV code), its full name, and how it works in Globasa.</p>' +
-        '<div class="button-row" style="margin-top:14px">' +
+        '<p class="lead">Bonpala maps the raw class codes from <a href="https://github.com/Globasa-Team/cdn-files/blob/main/api2/word-list.csv" target="_blank" rel="noopener noreferrer"><code>word-list.csv</code></a> into clear dictionary labels and full grammatical names. Each row below shows the short class code (with its raw CSV code), its full name, and how it works in Globasa.</p>' +
+        '<div class="button-row">' +
           '<a class="secondary btn-back" href="#/dictionary">' + BACK_ICON + 'Back to Dictionary</a>' +
         '</div>' +
       '</header>' +
@@ -1421,10 +1419,10 @@
 
     return (
       '<div class="crumbs"><a href="#/grammar">Grammar</a><span class="sep">/</span><span>Quick reference</span></div>' +
-      '<header class="reference-header">' +
+      '<header class="page-header reference-header">' +
         '<h1>Quick reference</h1>' +
-        '<p class="reference-intro">Correlatives, relative clauses, and basic word order in one place.</p>' +
-        '<div class="button-row" style="margin-top:14px"><a class="secondary btn-back" href="#/grammar">' + BACK_ICON + 'Back to Grammar</a></div>' +
+        '<p class="lead">Correlatives, relative clauses, and basic word order in one place.</p>' +
+        '<div class="button-row"><a class="secondary btn-back" href="#/grammar">' + BACK_ICON + 'Back to Grammar</a></div>' +
       '</header>' +
       '<h2 style="font-size:25px;margin:22px 0 10px">Table of correlatives</h2>' +
       '<div class="corr-wrap"><table class="corr-table"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
@@ -1620,8 +1618,8 @@
     }
 
     return (
-      '<header class="reader-header">' +
-        '<h1>Globasa <em>Reader</em></h1>' +
+      '<header class="page-header reader-header">' +
+        '<h1>Reader</h1>' +
         '<p class="lead">Paste or write Globasa text to look up words as you read, or check grammar and spelling.</p>' +
       '</header>' +
       '<section class="exercise-card reader-card">' +
@@ -1831,7 +1829,7 @@
     var activeBg = window.GlobasaStorage.getBackground ? window.GlobasaStorage.getBackground() : "empty";
     var appearanceDefault = isDefaultAppearance(activeThemeSetting, activeFont, customFont, activeBg);
     return (
-      '<header class="lesson-header settings-header">' +
+      '<header class="page-header settings-header">' +
         '<h1>Settings</h1>' +
         '<p class="lead">Customise how you practise, personalise the look of the app, and manage your account.</p>' +
       '</header>' +

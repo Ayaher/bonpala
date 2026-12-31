@@ -217,18 +217,49 @@ function assertNoGrammarPageRef(label, html) {
   }
 }
 
-for (const [label, rootHtml] of [
-  ["dashboard", dashboardHtml],
-  ["grammar", grammarHtml],
-  ["dictionary", dictionaryHtml],
-  ["reader/edit", readerEditHtml],
-  ["reader/read", readerReadHtml],
-  ["reader/check", readerCheckHtml],
-  ["settings", settingsHtml]
+for (const [label, rootHtml, heading] of [
+  ["dashboard", dashboardHtml, "Practise Globasa"],
+  ["grammar", grammarHtml, "Grammar"],
+  ["dictionary", dictionaryHtml, "Dictionary"],
+  ["reader/edit", readerEditHtml, "Reader"],
+  ["reader/read", readerReadHtml, "Reader"],
+  ["reader/check", readerCheckHtml, "Reader"],
+  ["settings", settingsHtml, "Settings"]
 ]) {
   assertNoDashboardLabel(label, rootHtml);
   if (rootHtml.includes('class="crumbs"')) {
     failures.push(`${label}: root section must not render breadcrumbs`);
+  }
+  if (!/<header class="page-header\b/.test(rootHtml)) {
+    failures.push(`${label}: root section should render <header class="page-header ...">`);
+  }
+  if (!rootHtml.includes(`<h1>${heading}</h1>`)) {
+    failures.push(`${label}: expected plain <h1>${heading}</h1> without <em>`);
+  }
+}
+if (settingsHtml.includes("lesson-header")) {
+  failures.push("settings: should use open .page-header instead of .lesson-header card");
+}
+if (!/<p class="lead">[^]*https:\/\/xwexi\.globasa\.net\/eng\/gramati[^]*<\/p>/.test(grammarHtml)) {
+  failures.push("grammar: lead paragraph should include link to Complete Globasa Grammar");
+}
+if (grammarHtml.includes('class="grammar-intro"') || grammarHtml.includes('class="grammar-credit"')) {
+  failures.push("grammar: should not render removed grammar-intro or grammar-credit blocks");
+}
+for (const [label, subHtml] of [
+  ["dictionary", dictionaryHtml],
+  ["dictionary-classes", dictionaryClassesHtml],
+  ["reference", referenceHtml],
+  ["grammar/core", views.grammar("core")]
+]) {
+  if (!/<header class="page-header\b/.test(subHtml)) {
+    failures.push(`${label}: should render <header class="page-header ...">`);
+  }
+  if (!subHtml.includes('<p class="lead">')) {
+    failures.push(`${label}: header subtitle should use .lead`);
+  }
+  if (subHtml.includes("reference-intro")) {
+    failures.push(`${label}: should not use removed .reference-intro class`);
   }
 }
 

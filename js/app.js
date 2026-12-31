@@ -905,7 +905,7 @@
     } else if (route.view === "grammar") {
       html = Views.grammar(route.chapter);
       var chapterTitle = route.chapter ? Views.grammarChapterTitle(route.chapter) : null;
-      title = chapterTitle ? chapterTitle + " · Grammar · Bonpala" : (route.chapter ? "Not found · Bonpala" : "Grammar in Brief · Bonpala");
+      title = chapterTitle ? chapterTitle + " · Grammar · Bonpala" : (route.chapter ? "Not found · Bonpala" : "Grammar · Bonpala");
     } else if (route.view === "dictionary") {
       html = Views.dictionary(State);
       title = "Dictionary · Bonpala";

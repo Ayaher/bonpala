@@ -727,35 +727,50 @@ h3 {
   color: var(--muted);
 }
 
+.page-header {
+  padding: 0 0 22px;
+  margin: 0 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-header h1 {
+  font-size: var(--page-title-size);
+  margin: 0 0 10px;
+}
+
+.page-header .lead {
+  color: var(--muted);
+  font-size: clamp(15.5px, 1.3vw, 17px);
+  max-width: 72ch;
+}
+
+.page-header .lead a {
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+.page-header .lead code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+
+.page-header .button-row {
+  margin-top: 16px;
+}
+
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 18px 36px;
   align-items: end;
-  padding: 0 0 26px;
-  margin-top: 0;
-  margin-bottom: 16px;
-  border-bottom: 1px solid var(--line);
 }
 
 .hero-copy {
   min-width: 0;
 }
 
-.hero h1 {
-  font-size: var(--page-title-size);
-  margin: 0 0 10px;
-}
-
-.hero h1 em {
-  color: var(--accent);
-  font-style: italic;
-}
-
 .hero .lead {
   max-width: 58ch;
-  color: var(--muted);
-  font-size: clamp(15.5px, 1.4vw, 17.5px);
 }
 
 .hero-side {
@@ -2559,23 +2574,6 @@ textarea:focus,
   color: inherit;
 }
 
-.dictionary-header {
-  margin: 0;
-  padding: 0;
-}
-
-.reference-header {
-  margin: 0;
-  padding: 0;
-}
-
-.dictionary-header h1,
-.dictionary-classes-header h1,
-.reference-header h1 {
-  font-size: var(--page-title-size);
-  margin: 0 0 8px;
-}
-
 .dictionary-toolbar {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 240px 160px;
@@ -2783,10 +2781,6 @@ textarea:focus,
 }
 
 /* Dictionary word-class guide (#/dictionary/classes) */
-.dictionary-classes-header {
-  margin-top: 8px;
-}
-
 .class-guide-toolbar {
   margin: 18px 0 14px;
   max-width: 520px;
@@ -2888,12 +2882,6 @@ textarea:focus,
 .cg-meaning em {
   font-style: italic;
   color: var(--ink);
-}
-
-.reference-intro {
-  max-width: 72ch;
-  color: var(--muted);
-  margin: 10px 0 22px;
 }
 
 .corr-wrap {
@@ -3920,27 +3908,6 @@ body.has-exercise-kb .footer {
 }
 
 /* Reader view (#/reader) */
-.reader-header {
-  margin: 0 0 20px;
-  padding: 0;
-}
-
-.reader-header h1 {
-  font-size: var(--page-title-size);
-  margin: 0 0 8px;
-}
-
-.reader-header h1 em {
-  color: var(--accent);
-  font-style: italic;
-}
-
-.reader-header .lead {
-  color: var(--muted);
-  font-size: 16px;
-  max-width: 62ch;
-}
-
 .reader-card {
   display: block;
 }
@@ -4629,53 +4596,6 @@ body.has-exercise-kb .footer {
 /* ------------------------------------------------------------------ */
 /* Grammar summary                                                    */
 /* ------------------------------------------------------------------ */
-.grammar-hero {
-  padding: 0 0 24px;
-  border-bottom: 1px solid var(--line);
-  margin: 0 0 26px;
-}
-
-.grammar-hero h1 {
-  font-size: var(--page-title-size);
-  max-width: 920px;
-  margin: 0 0 14px;
-}
-
-.grammar-hero h1 em {
-  color: var(--accent);
-  font-style: italic;
-}
-
-.grammar-hero .lead {
-  color: var(--muted);
-  font-size: clamp(16px, 1.4vw, 18px);
-  max-width: 78ch;
-}
-
-.grammar-intro {
-  color: var(--muted);
-  font-size: 14px;
-  max-width: 82ch;
-  margin-top: 10px;
-}
-
-.grammar-intro a,
-.reference-intro a {
-  color: var(--accent-strong);
-  font-weight: 600;
-}
-
-.grammar-credit {
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 12.5px;
-}
-
-.grammar-credit a {
-  color: var(--accent-strong);
-  font-weight: 600;
-}
-
 .grammar-index {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4716,28 +4636,6 @@ body.has-exercise-kb .footer {
   color: var(--accent-strong);
   font-size: 12px;
   font-weight: 700;
-}
-
-.grammar-chapter-head {
-  padding: 22px 0 20px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 22px;
-}
-
-.grammar-chapter-head h1 {
-  font-size: var(--page-title-size);
-  max-width: 900px;
-  margin: 7px 0 10px;
-}
-
-.grammar-chapter-head .lead {
-  color: var(--muted);
-  font-size: 16px;
-  max-width: 82ch;
-}
-
-.grammar-chapter-head .button-row {
-  margin-top: 12px;
 }
 
 .grammar-layout {
@@ -5995,8 +5893,8 @@ body.is-dialog-open {
     padding: 0;
   }
 
-  .grammar-hero {
-    padding-top: 0;
+  .page-header {
+    padding: 0 0 12px;
     margin-bottom: 14px;
   }
 
@@ -6045,7 +5943,7 @@ body.is-dialog-open {
     font-size: 10.5px;
   }
 
-  .grammar-hero h1 {
+  .page-header h1 {
     font-size: 30px;
   }
 
@@ -6053,7 +5951,7 @@ body.is-dialog-open {
     font-size: 22px;
   }
 
-  .grammar-hero *,
+  .page-header *,
   .grammar-content * {
     color: #000 !important;
   }
