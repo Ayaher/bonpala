@@ -1471,27 +1471,66 @@ h3 {
 }
 
 .concept-card.is-challenge {
-  border-color: color-mix(in srgb, var(--gold) 52%, var(--line));
-  background: linear-gradient(158deg, color-mix(in srgb, var(--gold-soft) 82%, var(--card)), var(--card) 72%);
+  border-color: color-mix(in srgb, var(--gold) 58%, var(--line));
+  background: linear-gradient(148deg,
+    color-mix(in srgb, var(--gold-soft) 92%, var(--card)) 0%,
+    var(--card) 58%,
+    color-mix(in srgb, var(--gold-soft) 48%, var(--card)) 100%);
+}
+
+[data-color-scheme="dark"] .concept-card.is-challenge {
+  background: linear-gradient(148deg,
+    color-mix(in srgb, var(--gold-soft) 88%, var(--card)) 0%,
+    var(--card) 60%,
+    color-mix(in srgb, var(--gold-soft) 42%, var(--card)) 100%);
 }
 
 .concept-card.is-challenge:hover {
   border-color: var(--gold);
 }
 
-.concept-card.is-challenge .area-dot {
+.challenge-dot {
+  width: 14px;
+  height: 14px;
+  margin-top: 4px;
+  flex: none;
+  color: var(--gold);
+  display: block;
+}
+
+.concept-card.is-challenge .progress-track {
+  background: color-mix(in srgb, var(--gold) 18%, var(--line));
+}
+
+.concept-card.is-challenge .progress-bar,
+.concept-card.is-challenge.is-complete .progress-bar {
   background: var(--gold);
 }
 
 .challenge-watermark {
   position: absolute;
-  right: -6px;
-  bottom: -24px;
+  right: -12px;
+  bottom: 6px;
   z-index: 0;
-  font-size: 74px;
-  line-height: 1;
-  color: color-mix(in srgb, var(--gold) 15%, transparent);
+  width: 112px;
+  height: 112px;
+  fill: color-mix(in srgb, var(--gold) 8%, transparent);
+  stroke: color-mix(in srgb, var(--gold) 20%, transparent);
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
   pointer-events: none;
+  transform: rotate(-14deg);
+  transition: transform 0.22s ease;
+}
+
+.concept-card.is-challenge:hover .challenge-watermark {
+  transform: rotate(-8deg) scale(1.05);
+}
+
+[data-color-scheme="dark"] .challenge-watermark {
+  fill: color-mix(in srgb, var(--gold) 8%, transparent);
+  stroke: color-mix(in srgb, var(--gold) 18%, transparent);
 }
 
 .concept-card.is-challenge>*:not(.challenge-watermark) {

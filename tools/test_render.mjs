@@ -437,6 +437,9 @@ if (views.isChallenge(curriculum.byId["read-s14-tyojan-de-bwaw"])) {
 if (!/class="concept-card [^"]*is-challenge/.test(foundationArea)) {
   failures.push("area/foundations: challenge card styling is missing");
 }
+if (!foundationArea.includes('<svg class="challenge-watermark"') || !foundationArea.includes('<svg class="challenge-dot"')) {
+  failures.push("area/foundations: challenge SVG star watermark or header dot is missing");
+}
 if (!foundationArea.includes('class="secondary btn-back" href="#/"') || !foundationArea.includes('btn-back-icon')) {
   failures.push("area/foundations: standalone back button should use secondary btn-back with icon");
 }

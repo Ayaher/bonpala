@@ -206,6 +206,8 @@
 
   var STATUS_STAR_ICON = '<svg class="status-pill-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 1.3l1.95 4.28 4.68.54-3.47 3.19.93 4.62L8 11.62l-4.09 2.31.93-4.62L1.37 6.12l4.68-.54L8 1.3z"/></svg>';
   var STATUS_CHECK_ICON = '<svg class="status-pill-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3.1 3.1 6.5-6.8"/></svg>';
+  var CHALLENGE_DOT_ICON = '<svg class="challenge-dot" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 1.3l1.95 4.28 4.68.54-3.47 3.19.93 4.62L8 11.62l-4.09 2.31.93-4.62L1.37 6.12l4.68-.54L8 1.3z"/></svg>';
+  var CHALLENGE_WATERMARK_ICON = '<svg class="challenge-watermark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + STAT_ICONS.star + '</svg>';
 
   function conceptCard(item) {
     var record = recordFor(item.id);
@@ -222,7 +224,7 @@
     return (
       '<a class="concept-card area-' + esc(item.area) + (challenge ? " is-challenge" : "") + (complete ? " is-complete" : "") + (masteredCard ? " is-mastered" : "") + '" href="#/lesson/' + esc(item.id) + '">' +
         '<div class="concept-top">' +
-          '<span class="area-dot" aria-hidden="true"></span>' +
+          (challenge ? CHALLENGE_DOT_ICON : '<span class="area-dot" aria-hidden="true"></span>') +
           '<h3>' + esc(item.title) + '</h3>' +
           status +
         '</div>' +
@@ -232,7 +234,7 @@
           '<div class="progress-meta"><span>' + count + ' of 10 answered</span><span class="progress-score' + (masteredCard ? " is-perfect" : "") + '">' + esc(scoreLabel(record)) + '</span></div>' +
           '<div class="progress-track"><div class="progress-bar" style="width:' + pct + '%"></div></div>' +
         '</div>' +
-        (challenge ? '<span class="challenge-watermark" aria-hidden="true">★</span>' : "") +
+        (challenge ? CHALLENGE_WATERMARK_ICON : "") +
       '</a>'
     );
   }
