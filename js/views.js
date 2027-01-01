@@ -646,6 +646,7 @@
       var options = order.map(function (optionIndex, displayIndex) {
         var option = current.options[optionIndex];
         var classes = "option";
+        var targetOnly = /^\s*\{\{[^{}]+\}\}[.!?]?\s*$/.test(String(option || ""));
         var checked = submitted && Number(response) === optionIndex ? " checked" : "";
         if (submitted) {
           if (optionIndex === current.correct) classes += " is-correct";
@@ -655,7 +656,7 @@
           '<label class="' + classes + '" ' + (submitted ? 'aria-disabled="true"' : "") + '>' +
             '<input type="radio" name="option" value="' + optionIndex + '" aria-keyshortcuts="' + (displayIndex + 1) + '"' + checked + (submitted ? " disabled" : "") + '>' +
             '<span class="option-key" aria-hidden="true">' + (displayIndex + 1) + '</span>' +
-            '<span class="option-text">' + prose(option) + '</span>' +
+            '<span class="option-text' + (targetOnly ? " is-target-only" : "") + '">' + prose(option) + '</span>' +
           '</label>'
         );
       }).join("");

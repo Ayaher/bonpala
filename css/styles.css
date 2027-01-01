@@ -2031,7 +2031,8 @@ h4 .gl {
 /* Full Globasa lines are already set apart, so they stay roman. */
 .example .gl,
 .grammar-example .gl,
-.corr-table .gl {
+.corr-table .gl,
+.option-text.is-target-only .gl {
   font-style: normal;
 }
 

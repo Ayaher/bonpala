@@ -792,6 +792,18 @@ sandbox.window.GlobasaStorage.reset();
       check(`baseyu/feedback/${exercise.id}`, byViews.exercise(concept.id, index, session));
     });
   }
+  const pureTargetGlHtml = views.exercise("bas-nouns", 0, engine.createSession(curriculum.byId["bas-nouns"], 0));
+  if (!pureTargetGlHtml.includes('class="option-text is-target-only"')) {
+    failures.push("bas-nouns-1: pure Globasa MCQ options should carry .is-target-only");
+  }
+  const mixedByHtml = byViews.exercise("by-alphabet", 3, byEngine.createSession(byC.byId["by-alphabet"], 3));
+  if (mixedByHtml.includes('class="option-text is-target-only"')) {
+    failures.push("by-alphabet-4: mixed English + Baseyu MCQ options must not carry .is-target-only");
+  }
+  const pureByHtml = byViews.exercise("by-alphabet", 0, byEngine.createSession(byC.byId["by-alphabet"], 0));
+  if (!pureByHtml.includes('class="option-text is-target-only"')) {
+    failures.push("by-alphabet-1: pure Baseyu MCQ options should carry .is-target-only");
+  }
 }
 
 if (failures.length) {
