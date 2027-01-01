@@ -1,5 +1,5 @@
-/* Verifies offline font presets, custom font sanitization, storage validation,
-   CSS token parity, and the zero-external-font constraint. */
+/* Verifies font presets, Google Fonts on-demand URLs & DOM loader,
+   custom font sanitization, storage validation/migration, and CSS token parity. */
 import fs from "node:fs";
 import vm from "node:vm";
 
@@ -14,7 +14,51 @@ function check(name, condition, detail) {
   }
 }
 
-function makeSandbox(seed = {}) {
+function makeFakeDocument() {
+  const headChildren = [];
+  function matches(el, selector) {
+    if (!el || el.tagName !== "LINK") return false;
+    if (selector === "link[data-font-sheet]") {
+      return el.attrs["data-font-sheet"] !== undefined;
+    }
+    const attrMatch = selector.match(/^link\[([a-z-]+)="([^"]+)"\]$/);
+    if (attrMatch) {
+      return el.attrs[attrMatch[1]] === attrMatch[2];
+    }
+    return false;
+  }
+  const head = {
+    children: headChildren,
+    appendChild(el) {
+      headChildren.push(el);
+      return el;
+    },
+    insertBefore(el, ref) {
+      const idx = headChildren.indexOf(ref);
+      if (idx === -1) headChildren.push(el);
+      else headChildren.splice(idx, 0, el);
+      return el;
+    },
+    querySelector(selector) {
+      return headChildren.find((el) => matches(el, selector)) || null;
+    }
+  };
+  return {
+    head,
+    createElement(tag) {
+      return {
+        tagName: String(tag).toUpperCase(),
+        rel: "",
+        href: "",
+        attrs: {},
+        setAttribute(k, v) { this.attrs[k] = String(v); },
+        getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; }
+      };
+    }
+  };
+}
+
+function makeSandbox(seed = {}, options = {}) {
   const store = { ...seed };
   const localStorage = {
     getItem: (key) => (key in store ? store[key] : null),
@@ -22,6 +66,10 @@ function makeSandbox(seed = {}) {
     removeItem: (key) => { delete store[key]; }
   };
   const sandbox = { window: { localStorage }, localStorage, console };
+  if (options.withDocument) {
+    sandbox.document = makeFakeDocument();
+    sandbox.window.document = sandbox.document;
+  }
   const context = vm.createContext(sandbox);
   for (const file of ["js/storage.js", "js/fonts.js"]) {
     vm.runInContext(fs.readFileSync(file, "utf8"), context, { filename: file });
@@ -42,8 +90,8 @@ function parseTokenBlock(css, selectorPattern) {
   return vars;
 }
 
-/* 1. Registry integrity */
-const win = makeSandbox();
+/* 1. Registry integrity & Google Fonts specs */
+const win = makeSandbox({}, { withDocument: true });
 const Fonts = win.GlobasaFonts;
 const Storage = win.GlobasaStorage;
 
@@ -59,8 +107,55 @@ for (const font of Fonts.FONTS) {
   ids.add(font.id);
   check(`non-empty name: ${font.id}`, typeof font.name === "string" && font.name.trim().length > 0);
   check(`non-empty previewStack: ${font.id}`, typeof font.previewStack === "string" && font.previewStack.trim().length > 0);
+  check(`non-empty googleSpec: ${font.id}`, typeof font.googleSpec === "string" && font.googleSpec.trim().length > 0);
+  check(`non-empty previewSpec: ${font.id}`, typeof font.previewSpec === "string" && font.previewSpec.trim().length > 0);
+
+  const primaryGoogleFamily = font.googleSpec.split(":")[0].replace(/\+/g, " ");
+  const expectedPrefix = `"${primaryGoogleFamily}",`;
+  check(
+    `previewStack starts with Google family: ${font.id}`,
+    font.previewStack.startsWith(expectedPrefix),
+    `expected prefix ${expectedPrefix}, got ${font.previewStack}`
+  );
+
+  const url = Fonts.stylesheetUrl(font.id);
+  check(
+    `stylesheetUrl valid: ${font.id}`,
+    url === `https://fonts.googleapis.com/css2?family=${font.googleSpec}&display=swap`,
+    `got ${url}`
+  );
 }
 
+check("stylesheetUrl empty for custom", Fonts.stylesheetUrl("custom") === "");
+check("stylesheetUrl empty for unknown", Fonts.stylesheetUrl("nope") === "");
+
+const previewUrl = Fonts.previewStylesheetUrl();
+check("previewStylesheetUrl starts with Google Fonts CSS2", previewUrl.startsWith("https://fonts.googleapis.com/css2?"));
+check("previewStylesheetUrl includes display=swap", previewUrl.endsWith("&display=swap"));
+check("previewStylesheetUrl includes text= subset", previewUrl.includes("&text="));
+for (const font of Fonts.FONTS) {
+  check(`previewStylesheetUrl includes ${font.id}`, previewUrl.includes(`family=${font.previewSpec}`));
+}
+
+/* 2. On-demand DOM loader & cascade order */
+check("loadFont default returns true", Fonts.loadFont("default") === true);
+check("loadFont default is idempotent", Fonts.loadFont("default") === true && win.document.head.children.length === 1);
+check("loadPreviews injects before full-font sheet", Fonts.loadPreviews() === true && win.document.head.children.length === 2);
+check(
+  "preview sheet precedes full-font sheet in head",
+  win.document.head.children[0].getAttribute("data-font-previews") === "true" &&
+    win.document.head.children[1].getAttribute("data-font-sheet") === "default"
+);
+check("loadPreviews is idempotent", Fonts.loadPreviews() === true && win.document.head.children.length === 2);
+check("loadFont mono appends after preview sheet", Fonts.loadFont("mono") === true && win.document.head.children.length === 3);
+check(
+  "mono sheet appended at end",
+  win.document.head.children[2].getAttribute("data-font-sheet") === "mono" &&
+    win.document.head.children[2].href === Fonts.stylesheetUrl("mono")
+);
+check("loadFont custom is no-op", Fonts.loadFont("custom") === false && win.document.head.children.length === 3);
+
+/* 3. Validation, sanitization, and resolution */
 check("isValid default", Fonts.isValid("default") === true);
 check("isValid mono", Fonts.isValid("mono") === true);
 check("isValid custom", Fonts.isValid("custom") === true);
@@ -87,7 +182,7 @@ check("resolve custom unified sans/serif stack", customResolved.sans === customR
 check("resolve custom empty falls back to default", Fonts.resolve("custom", "   ").id === "default");
 check("resolve custom malicious-only falls back to default", Fonts.resolve("custom", "\";{}<>").id === "default");
 
-/* 2. Storage round-trip and validation */
+/* 4. Storage round-trip and validation */
 check("storage default font is default", Storage.getFont() === "default");
 check("storage default customFont is empty", Storage.getCustomFont() === "");
 for (const font of Fonts.FONTS) {
@@ -123,7 +218,7 @@ const readingSansMigrationWin = makeSandbox({
 });
 check("legacy reading-sans migrates to default", readingSansMigrationWin.GlobasaStorage.getFont() === "default", `got ${readingSansMigrationWin.GlobasaStorage.getFont()}`);
 
-/* 3. CSS parity & single-font consistency */
+/* 5. CSS parity & single-font consistency */
 const css = fs.readFileSync("css/styles.css", "utf8");
 const rootTokens = parseTokenBlock(css, /(?:^|\n):root\s*\{([^}]*)\}/);
 check(":root defines --sans", Boolean(rootTokens && rootTokens["--sans"]));
@@ -143,18 +238,13 @@ for (const font of Fonts.FONTS) {
   check(`CSS --sans matches previewStack in ${font.id}`, tokens["--sans"] === font.previewStack);
 }
 
-/* 4. Offline / zero external font guard */
+/* 6. HTML preconnect & lazy-loading hygiene */
 const html = fs.readFileSync("index.html", "utf8");
-const forbidden = [
-  ["fonts.googleapis.com in index.html", html.includes("fonts.googleapis.com")],
-  ["fonts.gstatic.com in index.html", html.includes("fonts.gstatic.com")],
-  ["fonts.googleapis.com in styles.css", css.includes("fonts.googleapis.com")],
-  ["fonts.gstatic.com in styles.css", css.includes("fonts.gstatic.com")],
-  ["@font-face remote url in styles.css", /@font-face\s*\{[^}]*https?:\/\//i.test(css)]
-];
-for (const [label, found] of forbidden) {
-  check(`no ${label}`, !found);
-}
+check("index.html preconnects fonts.googleapis.com", html.includes('rel="preconnect" href="https://fonts.googleapis.com"'));
+check("index.html preconnects fonts.gstatic.com", html.includes('rel="preconnect" href="https://fonts.gstatic.com" crossorigin'));
+check("index.html does not eagerly load Google Fonts CSS", !html.includes("fonts.googleapis.com/css"));
+check("styles.css does not @import Google Fonts", !css.includes("fonts.googleapis.com"));
+check("styles.css has no remote @font-face", !/@font-face\s*\{[^}]*https?:\/\//i.test(css));
 
 if (failures.length) {
   console.error(`FAIL (${failures.length} failure${failures.length === 1 ? "" : "s"}, ${passed} passed):`);

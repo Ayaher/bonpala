@@ -1,88 +1,123 @@
-/* Font registry: single source of truth for offline typography presets, validation, and resolution.
+/* Font registry: single source of truth for typography presets, Google Fonts
+ * on-demand loading, validation, and resolution.
  *
- * All presets use curated cross-platform local/system font stacks — zero external font requests.
+ * Each preset loads its primary typeface on demand from Google Fonts CSS2 API
+ * (relying on native HTTP caching for `.woff2` files) and falls back cleanly to
+ * cross-platform local/system fonts while loading or when offline.
+ *
  * Adding a new preset takes two steps:
- *   1. Add a `[data-font="<id>"]` block in `css/styles.css` overriding `--sans` and `--serif`
- *      (and optionally `--mono` for monospace presets).
- *   2. Add a matching entry to `FONTS` below with `id`, `name`, and `previewStack`.
+ *   1. Add a `[data-font="<id>"]` block in `css/styles.css` setting `--sans` and `--serif`
+ *      to the same stack (and `--mono` for monospace presets).
+ *   2. Add a matching entry to `FONTS` below with `id`, `name`, `googleSpec`,
+ *      `previewSpec`, and `previewStack`.
  *
- * Then run `node tools/test_fonts.mjs` to verify registry integrity, CSS parity, and offline rules.
+ * Then run `node tools/test_fonts.mjs` to verify registry integrity, CSS parity,
+ * Google Fonts specs, and DOM loader behavior.
  */
 (function () {
   "use strict";
 
   var DEFAULT_FONT = "default";
+  var GOOGLE_FONTS_BASE = "https://fonts.googleapis.com/css2?";
 
   var FONTS = [
     {
       id: "default",
       name: "Reading Sans",
-      previewStack: 'Lexend, "Lexend Deca", "Source Sans 3", "Source Sans Pro", "Open Sans", Verdana, Geneva, "DejaVu Sans", sans-serif'
+      googleSpec: "Lexend:wght@400..700",
+      previewSpec: "Lexend:wght@600",
+      previewStack: '"Lexend", "Lexend Deca", "Source Sans 3", "Source Sans Pro", "Open Sans", Verdana, Geneva, "DejaVu Sans", sans-serif'
     },
     {
       id: "sans",
       name: "Clean Sans",
+      googleSpec: "Inter:ital,wght@0,400..700;1,400..700",
+      previewSpec: "Inter:wght@600",
       previewStack: '"Inter", "Helvetica Neue", Helvetica, "Liberation Sans", Arial, sans-serif'
     },
     {
       id: "modern-sans",
       name: "Modern Sans",
+      googleSpec: "IBM+Plex+Sans:ital,wght@0,400..700;1,400..700",
+      previewSpec: "IBM+Plex+Sans:wght@600",
       previewStack: '"IBM Plex Sans", "Space Grotesk", Roboto, Lato, "Nimbus Sans", "DejaVu Sans", sans-serif'
     },
     {
       id: "classic-sans",
       name: "Classic Sans",
-      previewStack: '"Gill Sans", "Gill Sans MT", Optima, Candara, Montserrat, "Trebuchet MS", "Noto Sans", sans-serif'
+      googleSpec: "Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700",
+      previewSpec: "Plus+Jakarta+Sans:wght@600",
+      previewStack: '"Plus Jakarta Sans", "Gill Sans", "Gill Sans MT", Optima, Candara, "Trebuchet MS", "Noto Sans", sans-serif'
     },
     {
       id: "humanist",
       name: "Humanist",
-      previewStack: '"Atkinson Hyperlegible", "Segoe UI", Ubuntu, Cantarell, "Noto Sans", Verdana, "DejaVu Sans", sans-serif'
+      googleSpec: "Atkinson+Hyperlegible+Next:ital,wght@0,400..700;1,400..700",
+      previewSpec: "Atkinson+Hyperlegible+Next:wght@600",
+      previewStack: '"Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "Segoe UI", Ubuntu, Cantarell, "Noto Sans", Verdana, "DejaVu Sans", sans-serif'
     },
     {
       id: "rounded",
       name: "Rounded",
-      previewStack: 'ui-rounded, "SF Pro Rounded", Nunito, Comfortaa, Quicksand, "Hiragino Maru Gothic ProN", "Trebuchet MS", sans-serif'
+      googleSpec: "Nunito:ital,wght@0,400..700;1,400..700",
+      previewSpec: "Nunito:wght@600",
+      previewStack: '"Nunito", ui-rounded, "SF Pro Rounded", Comfortaa, Quicksand, "Hiragino Maru Gothic ProN", "Trebuchet MS", sans-serif'
     },
     {
       id: "geometric",
       name: "Geometric",
-      previewStack: '"Avenir Next", Avenir, "Century Gothic", Futura, "URW Gothic", "Trebuchet MS", sans-serif'
+      googleSpec: "Jost:ital,wght@0,400..700;1,400..700",
+      previewSpec: "Jost:wght@600",
+      previewStack: '"Jost", "Avenir Next", Avenir, "Century Gothic", Futura, "URW Gothic", "Trebuchet MS", sans-serif'
     },
     {
       id: "editorial",
       name: "Editorial Serif",
-      previewStack: '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif'
+      googleSpec: "Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700",
+      previewSpec: "Newsreader:opsz,wght@6..72,600",
+      previewStack: '"Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif'
     },
     {
       id: "book",
       name: "Book Serif",
-      previewStack: 'Georgia, Charter, "Bitstream Charter", Cambria, "Noto Serif", "Liberation Serif", serif'
+      googleSpec: "Lora:ital,wght@0,400..700;1,400..700",
+      previewSpec: "Lora:wght@600",
+      previewStack: '"Lora", Georgia, Charter, "Bitstream Charter", Cambria, "Noto Serif", "Liberation Serif", serif'
     },
     {
       id: "reading-serif",
       name: "Reading Serif",
-      previewStack: 'Literata, "Source Serif 4", "Source Serif Pro", Bookerly, "Sitka Text", "Palatino Linotype", Palatino, "URW Palladio L", "DejaVu Serif", serif'
+      googleSpec: "Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700",
+      previewSpec: "Literata:opsz,wght@7..72,600",
+      previewStack: '"Literata", "Source Serif 4", "Source Serif Pro", Bookerly, "Sitka Text", "Palatino Linotype", Palatino, "URW Palladio L", "DejaVu Serif", serif'
     },
     {
       id: "old-style",
       name: "Old Style",
+      googleSpec: "EB+Garamond:ital,wght@0,400..700;1,400..700",
+      previewSpec: "EB+Garamond:wght@600",
       previewStack: '"EB Garamond", Garamond, "Apple Garamond", Baskerville, "Baskerville Old Face", "Hoefler Text", "URW Bookman", "Nimbus Roman", "Times New Roman", serif'
     },
     {
       id: "slab",
       name: "Slab Serif",
+      googleSpec: "Roboto+Slab:wght@400..700",
+      previewSpec: "Roboto+Slab:wght@600",
       previewStack: '"Roboto Slab", Bitter, "Zilla Slab", Arvo, Rockwell, "Rockwell Nova", "DejaVu Serif", "Liberation Serif", serif'
     },
     {
       id: "mono",
       name: "Code Mono",
+      googleSpec: "JetBrains+Mono:ital,wght@0,400..700;1,400..700",
+      previewSpec: "JetBrains+Mono:wght@600",
       previewStack: '"JetBrains Mono", "Fira Code", "Cascadia Mono", "Roboto Mono", "Ubuntu Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace'
     },
     {
       id: "typewriter",
       name: "Typewriter",
-      previewStack: '"Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace'
+      googleSpec: "Courier+Prime:ital,wght@0,400;0,700;1,400;1,700",
+      previewSpec: "Courier+Prime:wght@700",
+      previewStack: '"Courier Prime", "Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace'
     }
   ];
 
@@ -90,6 +125,9 @@
   for (var i = 0; i < FONTS.length; i++) {
     BY_ID[FONTS[i].id] = FONTS[i];
   }
+
+  var loadedSheets = {};
+  var previewsLoaded = false;
 
   function get(id) {
     if (typeof id !== "string") return null;
@@ -127,12 +165,99 @@
     return match || get(DEFAULT_FONT);
   }
 
+  function stylesheetUrl(id) {
+    var font = get(id);
+    if (!font || !font.googleSpec) return "";
+    return GOOGLE_FONTS_BASE + "family=" + font.googleSpec + "&display=swap";
+  }
+
+  function previewTextChars() {
+    var seen = {};
+    var chars = [];
+    for (var idx = 0; idx < FONTS.length; idx++) {
+      var label = FONTS[idx].name;
+      for (var c = 0; c < label.length; c++) {
+        var ch = label.charAt(c);
+        if (!seen[ch]) {
+          seen[ch] = true;
+          chars.push(ch);
+        }
+      }
+    }
+    chars.sort();
+    return chars.join("");
+  }
+
+  function previewStylesheetUrl() {
+    var params = [];
+    for (var idx = 0; idx < FONTS.length; idx++) {
+      if (FONTS[idx].previewSpec) {
+        params.push("family=" + FONTS[idx].previewSpec);
+      }
+    }
+    if (!params.length) return "";
+    return (
+      GOOGLE_FONTS_BASE +
+      params.join("&") +
+      "&text=" + encodeURIComponent(previewTextChars()) +
+      "&display=swap"
+    );
+  }
+
+  function loadFont(id) {
+    var url = stylesheetUrl(id);
+    if (!url) return false;
+    if (typeof document === "undefined" || !document.head) return false;
+    if (loadedSheets[id]) return true;
+    var existing = document.head.querySelector && document.head.querySelector('link[data-font-sheet="' + id + '"]');
+    if (existing) {
+      loadedSheets[id] = true;
+      return true;
+    }
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = url;
+    link.setAttribute("data-font-sheet", id);
+    document.head.appendChild(link);
+    loadedSheets[id] = true;
+    return true;
+  }
+
+  function loadPreviews() {
+    var url = previewStylesheetUrl();
+    if (!url) return false;
+    if (typeof document === "undefined" || !document.head) return false;
+    if (previewsLoaded) return true;
+    var existing = document.head.querySelector && document.head.querySelector('link[data-font-previews="true"]');
+    if (existing) {
+      previewsLoaded = true;
+      return true;
+    }
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = url;
+    link.setAttribute("data-font-previews", "true");
+    /* Insert before any full-font sheet so full @font-face rules always win cascade order. */
+    var firstFull = document.head.querySelector && document.head.querySelector("link[data-font-sheet]");
+    if (firstFull && document.head.insertBefore) {
+      document.head.insertBefore(link, firstFull);
+    } else {
+      document.head.appendChild(link);
+    }
+    previewsLoaded = true;
+    return true;
+  }
+
   window.GlobasaFonts = {
     FONTS: FONTS,
     DEFAULT_FONT: DEFAULT_FONT,
     get: get,
     isValid: isValid,
     sanitizeCustomName: sanitizeCustomName,
-    resolve: resolve
+    resolve: resolve,
+    stylesheetUrl: stylesheetUrl,
+    previewStylesheetUrl: previewStylesheetUrl,
+    loadFont: loadFont,
+    loadPreviews: loadPreviews
   };
 })();

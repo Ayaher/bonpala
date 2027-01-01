@@ -29,8 +29,8 @@
   --shadow-lg: 0 24px 60px rgba(30, 40, 37, 0.12);
   --radius: 16px;
   --radius-sm: 10px;
-  --serif: Lexend, "Lexend Deca", "Source Sans 3", "Source Sans Pro", "Open Sans", Verdana, Geneva, "DejaVu Sans", sans-serif;
-  --sans: Lexend, "Lexend Deca", "Source Sans 3", "Source Sans Pro", "Open Sans", Verdana, Geneva, "DejaVu Sans", sans-serif;
+  --serif: "Lexend", "Lexend Deca", "Source Sans 3", "Source Sans Pro", "Open Sans", Verdana, Geneva, "DejaVu Sans", sans-serif;
+  --sans: "Lexend", "Lexend Deca", "Source Sans 3", "Source Sans Pro", "Open Sans", Verdana, Geneva, "DejaVu Sans", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --bg-pattern-mask: none;
   --bg-pattern-size: auto;
@@ -320,7 +320,8 @@
   --shadow-lg: 0 24px 60px rgba(8, 25, 21, 0.5);
 }
 
-/* Offline font presets (`js/fonts.js` / `window.GlobasaFonts`).
+/* Typography presets (`js/fonts.js` / `window.GlobasaFonts`).
+ * Primary typefaces load on demand from Google Fonts with local fallbacks.
  * Base `:root` defines the unified "default" (Reading Sans) stack. */
 :root:not([data-font]) body,
 [data-font="default"] body {
@@ -338,38 +339,38 @@
 }
 
 [data-font="classic-sans"] {
-  --sans: "Gill Sans", "Gill Sans MT", Optima, Candara, Montserrat, "Trebuchet MS", "Noto Sans", sans-serif;
-  --serif: "Gill Sans", "Gill Sans MT", Optima, Candara, Montserrat, "Trebuchet MS", "Noto Sans", sans-serif;
+  --sans: "Plus Jakarta Sans", "Gill Sans", "Gill Sans MT", Optima, Candara, "Trebuchet MS", "Noto Sans", sans-serif;
+  --serif: "Plus Jakarta Sans", "Gill Sans", "Gill Sans MT", Optima, Candara, "Trebuchet MS", "Noto Sans", sans-serif;
 }
 
 [data-font="humanist"] {
-  --sans: "Atkinson Hyperlegible", "Segoe UI", Ubuntu, Cantarell, "Noto Sans", Verdana, "DejaVu Sans", sans-serif;
-  --serif: "Atkinson Hyperlegible", "Segoe UI", Ubuntu, Cantarell, "Noto Sans", Verdana, "DejaVu Sans", sans-serif;
+  --sans: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "Segoe UI", Ubuntu, Cantarell, "Noto Sans", Verdana, "DejaVu Sans", sans-serif;
+  --serif: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "Segoe UI", Ubuntu, Cantarell, "Noto Sans", Verdana, "DejaVu Sans", sans-serif;
 }
 
 [data-font="rounded"] {
-  --sans: ui-rounded, "SF Pro Rounded", Nunito, Comfortaa, Quicksand, "Hiragino Maru Gothic ProN", "Trebuchet MS", sans-serif;
-  --serif: ui-rounded, "SF Pro Rounded", Nunito, Comfortaa, Quicksand, "Hiragino Maru Gothic ProN", "Trebuchet MS", sans-serif;
+  --sans: "Nunito", ui-rounded, "SF Pro Rounded", Comfortaa, Quicksand, "Hiragino Maru Gothic ProN", "Trebuchet MS", sans-serif;
+  --serif: "Nunito", ui-rounded, "SF Pro Rounded", Comfortaa, Quicksand, "Hiragino Maru Gothic ProN", "Trebuchet MS", sans-serif;
 }
 
 [data-font="geometric"] {
-  --sans: "Avenir Next", Avenir, "Century Gothic", Futura, "URW Gothic", "Trebuchet MS", sans-serif;
-  --serif: "Avenir Next", Avenir, "Century Gothic", Futura, "URW Gothic", "Trebuchet MS", sans-serif;
+  --sans: "Jost", "Avenir Next", Avenir, "Century Gothic", Futura, "URW Gothic", "Trebuchet MS", sans-serif;
+  --serif: "Jost", "Avenir Next", Avenir, "Century Gothic", Futura, "URW Gothic", "Trebuchet MS", sans-serif;
 }
 
 [data-font="editorial"] {
-  --sans: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 }
 
 [data-font="book"] {
-  --sans: Georgia, Charter, "Bitstream Charter", Cambria, "Noto Serif", "Liberation Serif", serif;
-  --serif: Georgia, Charter, "Bitstream Charter", Cambria, "Noto Serif", "Liberation Serif", serif;
+  --sans: "Lora", Georgia, Charter, "Bitstream Charter", Cambria, "Noto Serif", "Liberation Serif", serif;
+  --serif: "Lora", Georgia, Charter, "Bitstream Charter", Cambria, "Noto Serif", "Liberation Serif", serif;
 }
 
 [data-font="reading-serif"] {
-  --sans: Literata, "Source Serif 4", "Source Serif Pro", Bookerly, "Sitka Text", "Palatino Linotype", Palatino, "URW Palladio L", "DejaVu Serif", serif;
-  --serif: Literata, "Source Serif 4", "Source Serif Pro", Bookerly, "Sitka Text", "Palatino Linotype", Palatino, "URW Palladio L", "DejaVu Serif", serif;
+  --sans: "Literata", "Source Serif 4", "Source Serif Pro", Bookerly, "Sitka Text", "Palatino Linotype", Palatino, "URW Palladio L", "DejaVu Serif", serif;
+  --serif: "Literata", "Source Serif 4", "Source Serif Pro", Bookerly, "Sitka Text", "Palatino Linotype", Palatino, "URW Palladio L", "DejaVu Serif", serif;
 }
 
 [data-font="old-style"] {
@@ -389,9 +390,9 @@
 }
 
 [data-font="typewriter"] {
-  --sans: "Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace;
-  --serif: "Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace;
-  --mono: "Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace;
+  --sans: "Courier Prime", "Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace;
+  --serif: "Courier Prime", "Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace;
+  --mono: "Courier Prime", "Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace;
 }
 
 /* Background SVG patterns (`js/backgrounds.js` / `window.GlobasaBackgrounds`).

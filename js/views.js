@@ -1960,7 +1960,7 @@
         '</div>' +
         '<button class="secondary font-custom-apply" type="submit">Use local</button>' +
       '</form>' +
-      '<p class="font-custom-note">Uses any font already installed on this device (stays 100% offline).</p>'
+      '<p class="font-custom-note">Uses any font already installed on this device.</p>'
     );
 
     return (

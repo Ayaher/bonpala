@@ -408,6 +408,9 @@
 
   function renderThemePicker() {
     if (!themePickerEl || !State.themePickerOpen) return;
+    if (State.themePickerTab === "font" && Fonts && Fonts.loadPreviews) {
+      Fonts.loadPreviews();
+    }
     var themeInfo = currentThemeInfo();
     var fontInfo = currentFontInfo();
     var bgInfo = currentBackgroundInfo();
@@ -551,6 +554,7 @@
     } else {
       document.documentElement.style.removeProperty("--sans");
       document.documentElement.style.removeProperty("--serif");
+      if (Fonts.loadFont) Fonts.loadFont(info.resolved.id);
     }
     syncFontUI(info);
   }
@@ -1187,6 +1191,7 @@
       html = Views.reference();
       title = "Quick reference · Globayu";
     } else if (route.view === "settings") {
+      if (Fonts && Fonts.loadPreviews) Fonts.loadPreviews();
       html = Views.settings();
       title = "Settings · Globayu";
     } else {
