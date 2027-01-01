@@ -24,9 +24,9 @@
     {
       id: "default",
       name: "Reading Sans",
-      googleSpec: "Lexend:wght@400..700",
-      previewSpec: "Lexend:wght@600",
-      previewStack: '"Lexend", "Lexend Deca", "Source Sans 3", "Source Sans Pro", "Open Sans", Verdana, Geneva, "DejaVu Sans", sans-serif'
+      googleSpec: "Source+Sans+3:ital,wght@0,400..700;1,400..700",
+      previewSpec: "Source+Sans+3:wght@600",
+      previewStack: '"Source Sans 3", "Source Sans Pro", "Open Sans", Verdana, Geneva, "DejaVu Sans", sans-serif'
     },
     {
       id: "sans",
@@ -45,13 +45,13 @@
     {
       id: "classic-sans",
       name: "Classic Sans",
-      googleSpec: "Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700",
-      previewSpec: "Plus+Jakarta+Sans:wght@600",
-      previewStack: '"Plus Jakarta Sans", "Gill Sans", "Gill Sans MT", Optima, Candara, "Trebuchet MS", "Noto Sans", sans-serif'
+      googleSpec: "Cabin:ital,wght@0,400..700;1,400..700",
+      previewSpec: "Cabin:wght@600",
+      previewStack: '"Cabin", "Gill Sans", "Gill Sans MT", Optima, Candara, "Trebuchet MS", "Noto Sans", sans-serif'
     },
     {
       id: "humanist",
-      name: "Humanist",
+      name: "Hyperlegible",
       googleSpec: "Atkinson+Hyperlegible+Next:ital,wght@0,400..700;1,400..700",
       previewSpec: "Atkinson+Hyperlegible+Next:wght@600",
       previewStack: '"Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "Segoe UI", Ubuntu, Cantarell, "Noto Sans", Verdana, "DejaVu Sans", sans-serif'
@@ -74,36 +74,36 @@
       id: "editorial",
       name: "Editorial Serif",
       googleSpec: "Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700",
-      previewSpec: "Newsreader:opsz,wght@6..72,600",
+      previewSpec: "Newsreader:opsz,wght@14,600",
       previewStack: '"Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif'
     },
     {
       id: "book",
       name: "Book Serif",
-      googleSpec: "Lora:ital,wght@0,400..700;1,400..700",
-      previewSpec: "Lora:wght@600",
-      previewStack: '"Lora", Georgia, Charter, "Bitstream Charter", Cambria, "Noto Serif", "Liberation Serif", serif'
+      googleSpec: "Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700",
+      previewSpec: "Source+Serif+4:opsz,wght@14,600",
+      previewStack: '"Source Serif 4", Georgia, Charter, "Bitstream Charter", Cambria, "Noto Serif", "Liberation Serif", serif'
     },
     {
       id: "reading-serif",
       name: "Reading Serif",
       googleSpec: "Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700",
-      previewSpec: "Literata:opsz,wght@7..72,600",
+      previewSpec: "Literata:opsz,wght@14,600",
       previewStack: '"Literata", "Source Serif 4", "Source Serif Pro", Bookerly, "Sitka Text", "Palatino Linotype", Palatino, "URW Palladio L", "DejaVu Serif", serif'
     },
     {
       id: "old-style",
       name: "Old Style",
-      googleSpec: "EB+Garamond:ital,wght@0,400..700;1,400..700",
-      previewSpec: "EB+Garamond:wght@600",
-      previewStack: '"EB Garamond", Garamond, "Apple Garamond", Baskerville, "Baskerville Old Face", "Hoefler Text", "URW Bookman", "Nimbus Roman", "Times New Roman", serif'
+      googleSpec: "Vollkorn:ital,wght@0,400..700;1,400..700",
+      previewSpec: "Vollkorn:wght@600",
+      previewStack: '"Vollkorn", Garamond, "Apple Garamond", Baskerville, "Baskerville Old Face", "Hoefler Text", "URW Bookman", "Nimbus Roman", "Times New Roman", serif'
     },
     {
       id: "slab",
       name: "Slab Serif",
-      googleSpec: "Roboto+Slab:wght@400..700",
-      previewSpec: "Roboto+Slab:wght@600",
-      previewStack: '"Roboto Slab", Bitter, "Zilla Slab", Arvo, Rockwell, "Rockwell Nova", "DejaVu Serif", "Liberation Serif", serif'
+      googleSpec: "Bitter:ital,wght@0,400..700;1,400..700",
+      previewSpec: "Bitter:wght@600",
+      previewStack: '"Bitter", "Roboto Slab", "Zilla Slab", Arvo, Rockwell, "Rockwell Nova", "DejaVu Serif", "Liberation Serif", serif'
     },
     {
       id: "mono",
@@ -114,10 +114,10 @@
     },
     {
       id: "typewriter",
-      name: "Typewriter",
-      googleSpec: "Courier+Prime:ital,wght@0,400;0,700;1,400;1,700",
-      previewSpec: "Courier+Prime:wght@700",
-      previewStack: '"Courier Prime", "Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace'
+      name: "Editorial Mono",
+      googleSpec: "IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700",
+      previewSpec: "IBM+Plex+Mono:wght@600",
+      previewStack: '"IBM Plex Mono", "Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace'
     }
   ];
 

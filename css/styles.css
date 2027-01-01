@@ -29,8 +29,8 @@
   --shadow-lg: 0 24px 60px rgba(30, 40, 37, 0.12);
   --radius: 16px;
   --radius-sm: 10px;
-  --serif: "Lexend", "Lexend Deca", "Source Sans 3", "Source Sans Pro", "Open Sans", Verdana, Geneva, "DejaVu Sans", sans-serif;
-  --sans: "Lexend", "Lexend Deca", "Source Sans 3", "Source Sans Pro", "Open Sans", Verdana, Geneva, "DejaVu Sans", sans-serif;
+  --serif: "Source Sans 3", "Source Sans Pro", "Open Sans", Verdana, Geneva, "DejaVu Sans", sans-serif;
+  --sans: "Source Sans 3", "Source Sans Pro", "Open Sans", Verdana, Geneva, "DejaVu Sans", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --bg-pattern-mask: none;
   --bg-pattern-size: auto;
@@ -322,15 +322,11 @@
 
 /* Typography presets (`js/fonts.js` / `window.GlobasaFonts`).
  * Primary typefaces load on demand from Google Fonts with local fallbacks.
- * Base `:root` defines the unified "default" (Reading Sans) stack. */
-:root:not([data-font]) body,
-[data-font="default"] body {
-  letter-spacing: 0.012em;
-}
-
+ * Base `:root` defines the unified "default" (Reading Sans / Source Sans 3) stack. */
 [data-font="sans"] {
   --sans: "Inter", "Helvetica Neue", Helvetica, "Liberation Sans", Arial, sans-serif;
   --serif: "Inter", "Helvetica Neue", Helvetica, "Liberation Sans", Arial, sans-serif;
+  font-feature-settings: "cv05" 1;
 }
 
 [data-font="modern-sans"] {
@@ -339,8 +335,8 @@
 }
 
 [data-font="classic-sans"] {
-  --sans: "Plus Jakarta Sans", "Gill Sans", "Gill Sans MT", Optima, Candara, "Trebuchet MS", "Noto Sans", sans-serif;
-  --serif: "Plus Jakarta Sans", "Gill Sans", "Gill Sans MT", Optima, Candara, "Trebuchet MS", "Noto Sans", sans-serif;
+  --sans: "Cabin", "Gill Sans", "Gill Sans MT", Optima, Candara, "Trebuchet MS", "Noto Sans", sans-serif;
+  --serif: "Cabin", "Gill Sans", "Gill Sans MT", Optima, Candara, "Trebuchet MS", "Noto Sans", sans-serif;
 }
 
 [data-font="humanist"] {
@@ -364,8 +360,8 @@
 }
 
 [data-font="book"] {
-  --sans: "Lora", Georgia, Charter, "Bitstream Charter", Cambria, "Noto Serif", "Liberation Serif", serif;
-  --serif: "Lora", Georgia, Charter, "Bitstream Charter", Cambria, "Noto Serif", "Liberation Serif", serif;
+  --sans: "Source Serif 4", Georgia, Charter, "Bitstream Charter", Cambria, "Noto Serif", "Liberation Serif", serif;
+  --serif: "Source Serif 4", Georgia, Charter, "Bitstream Charter", Cambria, "Noto Serif", "Liberation Serif", serif;
 }
 
 [data-font="reading-serif"] {
@@ -374,25 +370,26 @@
 }
 
 [data-font="old-style"] {
-  --sans: "EB Garamond", Garamond, "Apple Garamond", Baskerville, "Baskerville Old Face", "Hoefler Text", "URW Bookman", "Nimbus Roman", "Times New Roman", serif;
-  --serif: "EB Garamond", Garamond, "Apple Garamond", Baskerville, "Baskerville Old Face", "Hoefler Text", "URW Bookman", "Nimbus Roman", "Times New Roman", serif;
+  --sans: "Vollkorn", Garamond, "Apple Garamond", Baskerville, "Baskerville Old Face", "Hoefler Text", "URW Bookman", "Nimbus Roman", "Times New Roman", serif;
+  --serif: "Vollkorn", Garamond, "Apple Garamond", Baskerville, "Baskerville Old Face", "Hoefler Text", "URW Bookman", "Nimbus Roman", "Times New Roman", serif;
 }
 
 [data-font="slab"] {
-  --sans: "Roboto Slab", Bitter, "Zilla Slab", Arvo, Rockwell, "Rockwell Nova", "DejaVu Serif", "Liberation Serif", serif;
-  --serif: "Roboto Slab", Bitter, "Zilla Slab", Arvo, Rockwell, "Rockwell Nova", "DejaVu Serif", "Liberation Serif", serif;
+  --sans: "Bitter", "Roboto Slab", "Zilla Slab", Arvo, Rockwell, "Rockwell Nova", "DejaVu Serif", "Liberation Serif", serif;
+  --serif: "Bitter", "Roboto Slab", "Zilla Slab", Arvo, Rockwell, "Rockwell Nova", "DejaVu Serif", "Liberation Serif", serif;
 }
 
 [data-font="mono"] {
   --sans: "JetBrains Mono", "Fira Code", "Cascadia Mono", "Roboto Mono", "Ubuntu Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --serif: "JetBrains Mono", "Fira Code", "Cascadia Mono", "Roboto Mono", "Ubuntu Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --mono: "JetBrains Mono", "Fira Code", "Cascadia Mono", "Roboto Mono", "Ubuntu Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-variant-ligatures: none;
 }
 
 [data-font="typewriter"] {
-  --sans: "Courier Prime", "Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace;
-  --serif: "Courier Prime", "Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace;
-  --mono: "Courier Prime", "Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace;
+  --sans: "IBM Plex Mono", "Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace;
+  --serif: "IBM Plex Mono", "Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace;
+  --mono: "IBM Plex Mono", "Courier New", Courier, "Nimbus Mono PS", "Liberation Mono", monospace;
 }
 
 /* Background SVG patterns (`js/backgrounds.js` / `window.GlobasaBackgrounds`).
@@ -1885,7 +1882,7 @@ h3 {
   align-items: center;
   gap: 8px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14.5px;
   margin-bottom: 14px;
 }
 
@@ -1991,7 +1988,8 @@ h3 {
   margin: 0;
   padding-left: 18px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15.5px;
+  line-height: 1.6;
 }
 
 .notes li {
@@ -2114,7 +2112,7 @@ h4 .gl {
 
 .exercise-top .meta {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 600;
 }
 
@@ -2243,13 +2241,13 @@ h4 .gl {
   place-items: center;
   width: 24px;
   height: 24px;
-  margin-top: 1px;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
   background: var(--card);
   color: var(--muted);
   font-size: 12px;
   font-weight: 800;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
   transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
 }
@@ -2265,8 +2263,9 @@ h4 .gl {
 }
 
 .option-text {
-  font-size: 14.5px;
+  font-size: 16px;
   line-height: 1.5;
+  padding-top: max(0px, calc((24px - 1.5em) / 2));
 }
 
 .option.is-selected {

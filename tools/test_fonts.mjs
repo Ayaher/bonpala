@@ -108,7 +108,10 @@ for (const font of Fonts.FONTS) {
   check(`non-empty name: ${font.id}`, typeof font.name === "string" && font.name.trim().length > 0);
   check(`non-empty previewStack: ${font.id}`, typeof font.previewStack === "string" && font.previewStack.trim().length > 0);
   check(`non-empty googleSpec: ${font.id}`, typeof font.googleSpec === "string" && font.googleSpec.trim().length > 0);
+  check(`googleSpec includes native italic: ${font.id}`, font.googleSpec.includes(":ital,"), font.googleSpec);
   check(`non-empty previewSpec: ${font.id}`, typeof font.previewSpec === "string" && font.previewSpec.trim().length > 0);
+  check(`previewSpec avoids variable axis ranges: ${font.id}`, !font.previewSpec.includes(".."), font.previewSpec);
+  check(`previewSpec uses uniform weight 600: ${font.id}`, font.previewSpec.endsWith("600"), font.previewSpec);
 
   const primaryGoogleFamily = font.googleSpec.split(":")[0].replace(/\+/g, " ");
   const expectedPrefix = `"${primaryGoogleFamily}",`;
@@ -237,6 +240,11 @@ for (const font of Fonts.FONTS) {
   check(`CSS unified --sans/--serif in ${font.id}`, tokens["--sans"] === tokens["--serif"]);
   check(`CSS --sans matches previewStack in ${font.id}`, tokens["--sans"] === font.previewStack);
 }
+
+const interBlock = css.match(/\[data-font="sans"\]\s*\{([^}]*)\}/);
+check('Inter enables cv05 lowercase-l tail', Boolean(interBlock && /font-feature-settings\s*:\s*"cv05"\s+1\s*;/.test(interBlock[1])));
+const monoBlock = css.match(/\[data-font="mono"\]\s*\{([^}]*)\}/);
+check('JetBrains Mono disables code ligatures', Boolean(monoBlock && /font-variant-ligatures\s*:\s*none\s*;/.test(monoBlock[1])));
 
 /* 6. HTML preconnect & lazy-loading hygiene */
 const html = fs.readFileSync("index.html", "utf8");
