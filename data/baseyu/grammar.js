@@ -1830,7 +1830,7 @@ window.BASEYU_GRAMMAR = {
     },
     {
       "id": "questions",
-      "title": "Yes/no, confirmation & wh-questions",
+      "title": "Yes-no, confirmation & wh-questions",
       "source": "Grammar Ch. 10",
       "lead": "Baseyu never inverts subjects and verbs to ask a question: add `ma` or `ba` at the end, or front an interrogative word.",
       "rules": [

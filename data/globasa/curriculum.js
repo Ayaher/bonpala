@@ -2557,7 +2557,7 @@ window.GLOBASA_CURRICULUM = {
     {
       "id": "wc-noun-verb",
       "area": "word-classes",
-      "title": "Noun/verb words",
+      "title": "Noun-verb words",
       "blurb": "Many Globasa words are both nouns and verbs without changing form. Context decides the role.",
       "refs": [
         "Grammar p. 97",
@@ -4482,7 +4482,7 @@ window.GLOBASA_CURRICULUM = {
     {
       "id": "syn-tense",
       "area": "syntax",
-      "title": "Tense/aspect order",
+      "title": "Tense and aspect order",
       "blurb": "Tense and mood particles open the verb phrase; negation and adverbs follow them in a fixed order.",
       "refs": [
         "Grammar pp. 55–59, 65–66",
@@ -9275,7 +9275,7 @@ window.GLOBASA_CURRICULUM = {
     {
       "id": "nuance-derivation",
       "area": "nuances",
-      "title": "Causatives, -gi/-cu, and echo verbs",
+      "title": "Causatives, -gi, -cu, and echo verbs",
       "blurb": "How {{-gi}} and {{-cu}} change who acts, and why {{lilhaha}} still counts as transitive.",
       "refs": [
         "Author notes: -gi and -cu with ambitransitive verbs",

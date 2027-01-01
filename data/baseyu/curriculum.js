@@ -3163,7 +3163,7 @@ window.BASEYU_CURRICULUM = {
     {
       "id": "by-passive",
       "area": "verbs",
-      "title": "Passive voice (be) & causatives -(i)za/-(i)zan",
+      "title": "Passive voice (be) & causatives -(i)za, -(i)zan",
       "blurb": "Promote the patient to subject with passive {{be}} + agent {{dara}}, and build causative verbs {{-(i)za}} and result nouns {{-(i)zan}}.",
       "refs": [
         "Grammar Ch. 6 (Passive Voice; Verbing & Nominalization)",
@@ -3707,7 +3707,7 @@ window.BASEYU_CURRICULUM = {
     {
       "id": "by-questions-yn",
       "area": "clauses",
-      "title": "Yes/no & confirmation questions: ma & ba",
+      "title": "Yes-no & confirmation questions: ma & ba",
       "blurb": "Turn any statement into a yes/no question with sentence-final {{ma}} + {{?}}, answer with {{Ya}} or {{No}}, and soften requests or seek confirmation with {{ba}}.",
       "refs": [
         "Grammar Ch. 10 (Questions: Yes/No Questions)",
@@ -4427,7 +4427,7 @@ window.BASEYU_CURRICULUM = {
     {
       "id": "by-rel-adv-content",
       "area": "clauses",
-      "title": "Relative adverbs & content clauses (cewa/dat)",
+      "title": "Relative adverbs & content clauses (cewa, dat)",
       "blurb": "Link places and times with relative adverbs {{kahan}} and {{kiwan}}, and introduce reported speech, thoughts, and facts with {{cewa}} and {{dat}}.",
       "refs": [
         "Grammar Ch. 5 (Interrogative and Relative Adverbs)",
