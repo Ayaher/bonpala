@@ -693,13 +693,10 @@
           inputs.push('<input class="' + blankClasses + '" data-blank="' + i + '" data-globasa-input="true" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="Blank ' + (i + 1) + '" value="' + esc(blankValue) + '"' + (submitted ? " disabled" : "") + '>');
         }
       }
-      var fillHint = current.gloss ?
-        "Complete the sentence so that it means the English line above." :
-        "Type the missing word or phrase into each blank.";
       var fillLookup = current.gloss ? "all" : "inline";
       body = (current.gloss ? '<div class="fill-gloss"><span class="fill-gloss-label">English</span><span>' + prose(current.gloss) + '</span></div>' : "") +
         (!submitted ? exerciseKbInlineToggleHtml("exercise-kb-inline-toggle--fill") : "") +
-        '<div class="fill-line" data-gl-lookup="' + fillLookup + '">' + inputs.join("") + '</div><p class="instruction">' + fillHint + '</p>';
+        '<div class="fill-line" data-gl-lookup="' + fillLookup + '">' + inputs.join("") + '</div>';
     }
 
     var promptLookup = (challenge && current.type === "mcq") || (current.type === "fill" && Boolean(current.gloss)) ? "all" : "inline";
@@ -730,6 +727,11 @@
       (challenge ? ' · Challenge' : "") +
       (current.reviewSourceTitle ? ' · from ' + esc(current.reviewSourceTitle) : "");
 
+    var promptText = current.type === "mcq" ? "Choose the best answer." :
+      current.type === "translate" ? "Write your translation." :
+      current.gloss ? "Complete the sentence to match the English meaning below." :
+      "Complete the sentence with the missing word or phrase.";
+
     return (
       '<div class="exercise-wrap' + (challenge ? " is-challenge" : "") + '">' +
         '<div class="exercise-top">' +
@@ -740,7 +742,7 @@
         '<form class="exercise-card' + (challenge ? " is-challenge" : "") + '" id="answer-form" novalidate>' +
           '<h1 data-gl-lookup="' + promptLookup + '">' + prose(current.prompt) + '</h1>' +
           passage +
-          '<div class="prompt">' + (current.type === "mcq" ? "Choose the best answer." : current.type === "translate" ? "Write your translation." : "Complete the sentence.") + '</div>' +
+          '<div class="prompt">' + promptText + '</div>' +
           body +
           actions +
           feedbackHtml(current, session.feedback, response) +
