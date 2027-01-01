@@ -16,8 +16,8 @@
   var FONTS = [
     {
       id: "default",
-      name: "Editorial",
-      previewStack: '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif'
+      name: "Reading Sans",
+      previewStack: 'Lexend, "Lexend Deca", "Source Sans 3", "Source Sans Pro", "Open Sans", Verdana, Geneva, "DejaVu Sans", sans-serif'
     },
     {
       id: "sans",
@@ -40,11 +40,6 @@
       previewStack: '"Atkinson Hyperlegible", "Segoe UI", Ubuntu, Cantarell, "Noto Sans", Verdana, "DejaVu Sans", sans-serif'
     },
     {
-      id: "reading-sans",
-      name: "Reading Sans",
-      previewStack: 'Lexend, "Lexend Deca", "Source Sans 3", "Source Sans Pro", "Open Sans", Verdana, Geneva, "DejaVu Sans", sans-serif'
-    },
-    {
       id: "rounded",
       name: "Rounded",
       previewStack: 'ui-rounded, "SF Pro Rounded", Nunito, Comfortaa, Quicksand, "Hiragino Maru Gothic ProN", "Trebuchet MS", sans-serif'
@@ -53,6 +48,11 @@
       id: "geometric",
       name: "Geometric",
       previewStack: '"Avenir Next", Avenir, "Century Gothic", Futura, "URW Gothic", "Trebuchet MS", sans-serif'
+    },
+    {
+      id: "editorial",
+      name: "Editorial Serif",
+      previewStack: '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif'
     },
     {
       id: "book",
@@ -112,12 +112,13 @@
     if (setting === "custom") {
       var clean = sanitizeCustomName(customName);
       if (clean) {
+        var customStack = '"' + clean + '", ui-sans-serif, system-ui, -apple-system, sans-serif';
         return {
           id: "custom",
           name: clean,
           customName: clean,
-          sans: '"' + clean + '", ui-sans-serif, system-ui, -apple-system, sans-serif',
-          serif: '"' + clean + '", Georgia, serif'
+          sans: customStack,
+          serif: customStack
         };
       }
       return get(DEFAULT_FONT);

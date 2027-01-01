@@ -108,6 +108,9 @@
     if (!value || typeof value !== "object") return emptyState();
     var state = emptyState();
     state.settings = Object.assign(state.settings, value.settings || {});
+    if (state.settings.font === "reading-sans") {
+      state.settings.font = "default";
+    }
     if (typeof state.settings.language !== "string" || !state.settings.language.trim()) {
       state.settings.language = defaultLangId();
     }

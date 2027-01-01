@@ -1408,15 +1408,15 @@ All styling is in [css/styles.css](./css/styles.css). There are no external font
 - Grammar and tense components: `.grammar-hero`, `.grammar-layout`, `.grammar-toc`, `.grammar-section`, `.grammar-core-card`, `.grammar-rules-grid`, `.grammar-rule`, `.grammar-table`, `.tense-grid`, `.tense-card`, `.tense-marker`. The print block hides navigation and the TOC.
 - Each area defines one `--area-accent` token (`.area-word-classes`, `.area-syntax`, …). It tints the concept-card background gradient, the card border (stronger on hover), and the `.area-dot`. Dark-theme overrides exist for the four areas whose accent is a dark hex (`tenses`, `foundations`, `vocabulary`, `nuances`). Without a custom rule the `--accent` fallback applies.
 - Concept-card titles are centred (`.concept-card h3 { flex: 1; text-align: center }`) so single-line and wrapped titles share one alignment; the area dot sits at the far left and the status pill at the far right.
-- The responsive design favours readable serif headings, system sans body text, and high-contrast feedback.
+- The responsive design uses a unified single font per preset across headings, prose, and controls (with `--mono` reserved for technical elements like Reader line numbers and diagnostic codes), paired with high-contrast feedback.
 
 ### 16.1 Globasa inside English prose
 
-Globasa words are set in a different face wherever they appear next to English. The rule is *contrast*, because the app uses both families already:
+Globasa words are set in italics wherever they appear inline next to English prose or inside headings:
 
 ```css
-.gl { font-family: var(--serif); font-style: italic; }        /* in sans prose */
-h1 .gl, h2 .gl, h3 .gl, h4 .gl { font-family: var(--sans); }  /* in serif headings */
+.gl { font-family: var(--serif); font-style: italic; }        /* inline citation */
+h1 .gl, h2 .gl, h3 .gl, h4 .gl { font-family: var(--sans); letter-spacing: 0; }
 .example .gl, .grammar-example .gl, .corr-table .gl { font-style: normal; }
 ```
 
@@ -1493,7 +1493,7 @@ Separating palette from polarity means adding a new light or dark theme automati
 
 ### 16.3 Font presets & local fonts
 
-Globayu stays 100% offline with zero external fonts. Users can switch between 14 curated cross-platform system font presets (`default`/Editorial, `sans`, `modern-sans`, `classic-sans`, `humanist`, `reading-sans`, `rounded`, `geometric`, `book`, `reading-serif`, `old-style`, `slab`, `mono`, `typewriter`) or apply any font installed locally on their device.
+Globayu stays 100% offline with zero external fonts. Users can switch between 14 curated cross-platform system font presets (`default`/Reading Sans, `sans`, `modern-sans`, `classic-sans`, `humanist`, `rounded`, `geometric`, `editorial`/Editorial Serif, `book`, `reading-serif`, `old-style`, `slab`, `mono`, `typewriter`) or apply any font installed locally on their device. Every preset — including `default` and `"custom"` — assigns the same typeface stack to both `--sans` and `--serif` for consistent typography across the entire UI (keeping `--mono` for technical elements such as Reader gutters and diagnostic codes, except in monospace presets).
 
 - **Single source of truth:** [js/fonts.js](./js/fonts.js) (`window.GlobasaFonts`) defines `FONTS`, `DEFAULT_FONT`, `get()`, `isValid()`, `sanitizeCustomName()`, and `resolve()`.
 - **Shared UI:** `Views.fontGrid(activeFontId, customFontName)` renders the preset pill grid and custom local font form inside both the **Font** tab of `#theme-picker` and **Settings → Appearance** (`#settings-font-host`).
@@ -1650,7 +1650,7 @@ Simba le viza Mausa, i tu faham Baseyu ma.
 
 `test_themes.mjs` checks the `window.GlobasaThemes` registry (12 presets: 6 light, 6 dark), `Storage.setTheme()` validation, CSS token completeness in `:root` and every `[data-theme="<id>"]` block, `metaColor`/`preview` parity with `css/styles.css`, automated WCAG contrast ratios across all 12 themes, and polarity-selector hygiene (no structural `[data-theme="dark"]` overrides, `@media print` resets `:root, [data-theme]` and hides `.theme-picker`).
 
-`test_fonts.mjs` checks the `window.GlobasaFonts` registry (14 offline presets), `sanitizeCustomName()` hardening, `Storage` round-trip/validation and legacy defaults, CSS `--sans`/`--serif`/`--mono` parity across `:root` and every `[data-font="<id>"]` block, and ensures zero external font URLs appear in `index.html` or `css/styles.css`.
+`test_fonts.mjs` checks the `window.GlobasaFonts` registry (14 offline presets, with `default` = Reading Sans and `editorial` = Editorial Serif), `sanitizeCustomName()` hardening, `Storage` round-trip/validation and legacy defaults/migrations (`reading-sans` → `default`), CSS `--sans`/`--serif`/`--mono` parity and single-font consistency (`--sans === --serif`, matching `previewStack`) across `:root` and every `[data-font="<id>"]` block, and ensures zero external font URLs appear in `index.html` or `css/styles.css`.
 
 `test_backgrounds.mjs` checks the `window.GlobasaBackgrounds` registry (9 presets: `empty`, `squares`, `hexagons`, `hideout`, `anchors-away`, `brick-wall`, `overlapping-circles`, `plus`, `leaf`), `Storage.setBackground()` validation and legacy defaults, CSS `--bg-pattern-*` parity across `:root`, `[data-color-scheme="dark"]`, and `[data-bg="<id>"]`, `body::after` masking, `@media print` hiding, and the offline SVG data URI constraint.
 

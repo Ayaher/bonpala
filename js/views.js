@@ -1925,6 +1925,8 @@
     var Fonts = window.GlobasaFonts;
     if (!Fonts) return "";
     var active = Fonts.resolve(activeFontId, customFontName);
+    var defaultFontObj = Fonts.get(Fonts.DEFAULT_FONT);
+    var defaultFontName = defaultFontObj ? defaultFontObj.name : "Reading Sans";
     var isCustom = active.id === "custom";
     var summary = isCustom ? "Local: " + active.name : "Active: " + active.name;
     var presetButtons = Fonts.FONTS.map(function (font) {
@@ -1939,11 +1941,11 @@
             ' readonly aria-readonly="true"' +
             ' aria-label="Active local font">' +
           '<button class="font-custom-clear" type="button" data-action="clear-custom-font"' +
-            ' aria-label="Clear local font and restore Editorial"' +
-            ' title="Clear local font (restores Editorial)">×</button>' +
+            ' aria-label="Clear local font and restore ' + esc(defaultFontName) + '"' +
+            ' title="Clear local font (restores ' + esc(defaultFontName) + ')">×</button>' +
         '</div>' +
       '</form>' +
-      '<p class="font-custom-note">Using a local font from this device. Clear it to return to Editorial.</p>'
+      '<p class="font-custom-note">Using a local font from this device. Clear it to return to ' + esc(defaultFontName) + '.</p>'
     ) : (
       '<form class="font-custom-form" data-form="custom-font">' +
         '<div class="font-custom-field">' +

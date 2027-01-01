@@ -482,10 +482,12 @@
       resetAppearance(fromPicker);
       return;
     }
+    var defaultFontObj = Fonts && Fonts.get ? Fonts.get(Fonts.DEFAULT_FONT) : null;
+    var defaultFontName = defaultFontObj ? defaultFontObj.name : "Reading Sans";
     confirmDialog.confirm({
       tone: "info",
       title: "Reset appearance?",
-      message: "Your theme will return to your device default, the font will switch back to Editorial, and the background pattern will be cleared.",
+      message: "Your theme will return to your device default, the font will switch back to " + defaultFontName + ", and the background pattern will be cleared.",
       confirmLabel: "Reset appearance",
       cancelLabel: "Cancel",
       onConfirm: function () { resetAppearance(fromPicker); }
@@ -607,7 +609,8 @@
     if (Storage.getFont() === "custom" || (wasCustom && Storage.getFont() !== Fonts.DEFAULT_FONT)) {
       Storage.setFont(Fonts.DEFAULT_FONT);
       applyFont();
-      toast("Restored Editorial font.");
+      var defaultFont = Fonts.get(Fonts.DEFAULT_FONT);
+      toast("Restored " + (defaultFont ? defaultFont.name : "Reading Sans") + " font.");
     } else if (focusContainer) {
       var draftInput = focusContainer.querySelector(".font-custom-input");
       if (draftInput) draftInput.value = "";
@@ -629,7 +632,8 @@
       Storage.setCustomFont("");
       Storage.setFont(Fonts.DEFAULT_FONT);
       applyFont();
-      toast("Restored Editorial font.");
+      var fallbackFont = Fonts.get(Fonts.DEFAULT_FONT);
+      toast("Restored " + (fallbackFont ? fallbackFont.name : "Reading Sans") + " font.");
       if (focusContainer) {
         var emptyInput = focusContainer.querySelector(".font-custom-input");
         if (emptyInput) {

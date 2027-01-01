@@ -29,8 +29,8 @@
   --shadow-lg: 0 24px 60px rgba(30, 40, 37, 0.12);
   --radius: 16px;
   --radius-sm: 10px;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --serif: Lexend, "Lexend Deca", "Source Sans 3", "Source Sans Pro", "Open Sans", Verdana, Geneva, "DejaVu Sans", sans-serif;
+  --sans: Lexend, "Lexend Deca", "Source Sans 3", "Source Sans Pro", "Open Sans", Verdana, Geneva, "DejaVu Sans", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --bg-pattern-mask: none;
   --bg-pattern-size: auto;
@@ -321,7 +321,12 @@
 }
 
 /* Offline font presets (`js/fonts.js` / `window.GlobasaFonts`).
- * Base `:root` defines the "default" (Editorial) pairing. */
+ * Base `:root` defines the unified "default" (Reading Sans) stack. */
+:root:not([data-font]) body,
+[data-font="default"] body {
+  letter-spacing: 0.012em;
+}
+
 [data-font="sans"] {
   --sans: "Inter", "Helvetica Neue", Helvetica, "Liberation Sans", Arial, sans-serif;
   --serif: "Inter", "Helvetica Neue", Helvetica, "Liberation Sans", Arial, sans-serif;
@@ -342,15 +347,6 @@
   --serif: "Atkinson Hyperlegible", "Segoe UI", Ubuntu, Cantarell, "Noto Sans", Verdana, "DejaVu Sans", sans-serif;
 }
 
-[data-font="reading-sans"] {
-  --sans: Lexend, "Lexend Deca", "Source Sans 3", "Source Sans Pro", "Open Sans", Verdana, Geneva, "DejaVu Sans", sans-serif;
-  --serif: Lexend, "Lexend Deca", "Source Sans 3", "Source Sans Pro", "Open Sans", Verdana, Geneva, "DejaVu Sans", sans-serif;
-}
-
-[data-font="reading-sans"] body {
-  letter-spacing: 0.012em;
-}
-
 [data-font="rounded"] {
   --sans: ui-rounded, "SF Pro Rounded", Nunito, Comfortaa, Quicksand, "Hiragino Maru Gothic ProN", "Trebuchet MS", sans-serif;
   --serif: ui-rounded, "SF Pro Rounded", Nunito, Comfortaa, Quicksand, "Hiragino Maru Gothic ProN", "Trebuchet MS", sans-serif;
@@ -359,6 +355,11 @@
 [data-font="geometric"] {
   --sans: "Avenir Next", Avenir, "Century Gothic", Futura, "URW Gothic", "Trebuchet MS", sans-serif;
   --serif: "Avenir Next", Avenir, "Century Gothic", Futura, "URW Gothic", "Trebuchet MS", sans-serif;
+}
+
+[data-font="editorial"] {
+  --sans: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 }
 
 [data-font="book"] {
@@ -2014,8 +2015,7 @@ h3 {
   background: var(--bg-elevated);
 }
 
-/* Globasa words carry the citation face: serif italic inside sans prose, and
-   sans italic inside serif headings, so the switch stays visible either way. */
+/* Target-language citations stay italic inside prose and headings. */
 .gl {
   font-family: var(--serif);
   font-style: italic;
@@ -2026,7 +2026,6 @@ h2 .gl,
 h3 .gl,
 h4 .gl {
   font-family: var(--sans);
-  font-size: 0.93em;
   letter-spacing: 0;
 }
 

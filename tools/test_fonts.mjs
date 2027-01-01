@@ -50,6 +50,8 @@ const Storage = win.GlobasaStorage;
 check("fonts global exists", Boolean(Fonts && Array.isArray(Fonts.FONTS)));
 check("14 font presets", Fonts.FONTS.length === 14, `got ${Fonts.FONTS.length}`);
 check("DEFAULT_FONT registered", Boolean(Fonts.get(Fonts.DEFAULT_FONT)));
+check("DEFAULT_FONT is Reading Sans", Fonts.get(Fonts.DEFAULT_FONT)?.name === "Reading Sans", `got ${Fonts.get(Fonts.DEFAULT_FONT)?.name}`);
+check("editorial preset is Editorial Serif", Fonts.get("editorial")?.name === "Editorial Serif", `got ${Fonts.get("editorial")?.name}`);
 
 const ids = new Set();
 for (const font of Fonts.FONTS) {
@@ -81,6 +83,7 @@ const customResolved = Fonts.resolve("custom", "Roboto Mono");
 check("resolve custom valid", customResolved.id === "custom" && customResolved.customName === "Roboto Mono");
 check("resolve custom sans quoted", customResolved.sans.startsWith('"Roboto Mono",'));
 check("resolve custom serif quoted", customResolved.serif.startsWith('"Roboto Mono",'));
+check("resolve custom unified sans/serif stack", customResolved.sans === customResolved.serif);
 check("resolve custom empty falls back to default", Fonts.resolve("custom", "   ").id === "default");
 check("resolve custom malicious-only falls back to default", Fonts.resolve("custom", "\";{}<>").id === "default");
 
@@ -111,12 +114,23 @@ const legacyWin = makeSandbox({
 check("legacy state defaults font to default", legacyWin.GlobasaStorage.getFont() === "default");
 check("legacy state defaults customFont to empty", legacyWin.GlobasaStorage.getCustomFont() === "");
 
-/* 3. CSS parity */
+const readingSansMigrationWin = makeSandbox({
+  "globasa.progress.v1": JSON.stringify({
+    version: 2,
+    languages: { globasa: { concepts: {}, lastConcept: null } },
+    settings: { font: "reading-sans" }
+  })
+});
+check("legacy reading-sans migrates to default", readingSansMigrationWin.GlobasaStorage.getFont() === "default", `got ${readingSansMigrationWin.GlobasaStorage.getFont()}`);
+
+/* 3. CSS parity & single-font consistency */
 const css = fs.readFileSync("css/styles.css", "utf8");
 const rootTokens = parseTokenBlock(css, /(?:^|\n):root\s*\{([^}]*)\}/);
 check(":root defines --sans", Boolean(rootTokens && rootTokens["--sans"]));
 check(":root defines --serif", Boolean(rootTokens && rootTokens["--serif"]));
 check(":root defines --mono", Boolean(rootTokens && rootTokens["--mono"]));
+check(":root uses unified --sans/--serif", Boolean(rootTokens && rootTokens["--sans"] === rootTokens["--serif"]));
+check(":root matches default previewStack", Boolean(rootTokens && rootTokens["--sans"] === Fonts.get("default").previewStack));
 
 for (const font of Fonts.FONTS) {
   if (font.id === "default") continue;
@@ -125,6 +139,8 @@ for (const font of Fonts.FONTS) {
   if (!tokens) continue;
   check(`CSS --sans in ${font.id}`, Boolean(tokens["--sans"]), "missing");
   check(`CSS --serif in ${font.id}`, Boolean(tokens["--serif"]), "missing");
+  check(`CSS unified --sans/--serif in ${font.id}`, tokens["--sans"] === tokens["--serif"]);
+  check(`CSS --sans matches previewStack in ${font.id}`, tokens["--sans"] === font.previewStack);
 }
 
 /* 4. Offline / zero external font guard */
