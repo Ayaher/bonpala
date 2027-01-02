@@ -53,13 +53,13 @@ window.GLOBASA_CURRICULUM = {
       "id": "bas-alphabet",
       "area": "foundations",
       "title": "Alphabet and sounds",
-      "blurb": "Twenty-four letters, five vowels, and a small set of pronunciation rules.",
+      "blurb": "Twenty-five letters, five vowels, and a small set of pronunciation rules.",
       "refs": [
         "Grammar pp. 2–11",
         "Lesson 1"
       ],
       "notes": [
-        "The alphabet has 24 letters: a b c d e f g h i j k l m n o p r s t u v w x y z. There is no q.",
+        "The alphabet has 25 letters: a b c d e f g h i j k l m n o p r s t u v w x y z. There is no q.",
         "C is always /t͡ʃʰ/ as in chair; it is never [k] or [s].",
         "X is /ʃ/ as in shop and is never [ks]. J is /d͡ʒ/ as in jazz.",
         "S is always voiceless [s]; vowels are pronounced as in Spanish or Italian."
@@ -569,7 +569,7 @@ window.GLOBASA_CURRICULUM = {
           "type": "mcq",
           "prompt": "What is the most natural next step for Bela at the shop?",
           "options": [
-            "{{Bela maydo un lao kitabu ji idi cel somnokamer.}}",
+            "{{Bela maydo un lama kitabu ji idi cel somnokamer.}}",
             "{{Bela idi ex dukan ji kari nil kalamu nundin.}}",
             "{{Bela kari un pingo ji idi cel parke ton bwaw.}}",
             "{{Bela kari plu neo kalamu ji plasi oto in bao.}}",
@@ -585,7 +585,9 @@ window.GLOBASA_CURRICULUM = {
           "direction": "en-gl",
           "prompt": "Translate into Globasa: The children are in the house.",
           "answer": "Nini sen in baytu.",
-          "accept": [],
+          "accept": [
+            "Plu nini sen in baytu."
+          ],
           "explanation": "{{Nini}} is unmarked for plural; {{sen}} links it to the location phrase."
         },
         {
@@ -641,7 +643,7 @@ window.GLOBASA_CURRICULUM = {
                 ],
                 [
                   "aunt",
-                  "tia"
+                  "femtie"
                 ]
               ]
             }
@@ -701,10 +703,10 @@ window.GLOBASA_CURRICULUM = {
           "type": "mcq",
           "prompt": "Who does Musa see when he looks in the mirror?",
           "options": [
-            "{{In ayna, Musa oko Musa, mas Tom oko Musa pia.}}",
-            "{{In ayna, Musa oko Tom, mas Tom oko Musa pia.}}",
-            "{{In ayna, Musa oko Tom, mas Tom oko Tom pia.}}",
-            "{{In ayna, Musa oko nilte, mas Tom oko Musa pia.}}",
+            "{{In ayna, Musa oko Musa, mas pia Tom oko Musa.}}",
+            "{{In ayna, Musa oko Tom, mas pia Tom oko Musa.}}",
+            "{{In ayna, Musa oko Tom, mas pia Tom oko Tom.}}",
+            "{{In ayna, Musa oko nilte, mas pia Tom oko Musa.}}",
             "{{In ayna, Musa oko moyte, mas Tom oko nilte.}}"
           ],
           "correct": 0,
@@ -905,7 +907,9 @@ window.GLOBASA_CURRICULUM = {
           "direction": "en-gl",
           "prompt": "Translate into Globasa: They love their child.",
           "answer": "Ete lubi etesu bete.",
-          "accept": [],
+          "accept": [
+            "Ete lubi sesu bete."
+          ],
           "explanation": "{{Ete}} is animate plural 'they'; {{etesu}} is 'their'."
         },
         {
@@ -935,7 +939,9 @@ window.GLOBASA_CURRICULUM = {
           "blanks": [
             {
               "answer": "{subj:possg}",
-              "accept": []
+              "accept": [
+                "sesu"
+              ]
             }
           ],
           "explanation": "The word {subj:possg} is the possessive adjective '{subj:poss}'.",
@@ -1202,9 +1208,9 @@ window.GLOBASA_CURRICULUM = {
                 "{{-ple}} multiplies: {{tigaple}} = triple."
               ],
               [
-                "'a third'",
+                "'trio'",
                 "tigayen",
-                "{{-yen}} marks a share: {{tigayen}} = a third."
+                "Collectives add {{-yen}} (beings) or {{-xey}} (things): {{tigayen}} = trio."
               ],
               [
                 "'fourth'",
@@ -1315,7 +1321,9 @@ window.GLOBASA_CURRICULUM = {
           "direction": "en-gl",
           "prompt": "Translate into Globasa: My birthday is in May.",
           "answer": "Misu xencudin sen fe mesi lima.",
-          "accept": [],
+          "accept": [
+            "Misu xencudin sen fe mesi 5."
+          ],
           "explanation": "Months use {{mesi}} + number; May is {{mesi lima}}."
         },
         {
@@ -1452,8 +1460,8 @@ window.GLOBASA_CURRICULUM = {
             "{{No, mi somno in somnokamer fe noce ton misu myaw.}}"
           ],
           "correct": 0,
-          "explanation": "Sam asks where Omar is going ({{keloka}}) and guesses {{cel eskol}}. Saying {{No}} and giving a new destination with {{cel}} ({{mi idi cel kitabudom}}) correctly answers a destination question, unlike {{in}} (location) or {{ex}} (out of).",
-          "passage": "Sam: \"Omar, yu idi keloka nundin fe soba? Kam yu idi cel eskol?\" — Omar: \"___\""
+          "explanation": "Sam asks where Omar is going ({{cel keloka}}) and guesses {{cel eskol}}. Saying {{No}} and giving a new destination with {{cel}} ({{mi idi cel kitabudom}}) correctly answers a destination question, unlike {{in}} (location) or {{ex}} (out of).",
+          "passage": "Sam: \"Omar, yu idi cel keloka nundin fe soba? Kam yu idi cel eskol?\" — Omar: \"___\""
         },
         {
           "id": "bas-prepositions-4",
@@ -1500,7 +1508,9 @@ window.GLOBASA_CURRICULUM = {
           "direction": "en-gl",
           "prompt": "Translate into Globasa: He is walking with his friend.",
           "answer": "Te anda ton tesu doste.",
-          "accept": [],
+          "accept": [
+            "Te anda ton sesu doste."
+          ],
           "explanation": "{{Ton}} means 'together with'."
         },
         {
@@ -1650,7 +1660,7 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "Which reply from Bela accurately answers both of Omar's questions?",
           "options": [
             "{{No, mi lala minmo bon kom yu, mas mi xa danse ton yu fe parti.}}",
-            "{{Si, mi lala maxmo bon kom yu, ji mi daymo suki na danse denloka.}}",
+            "{{Si, mi lala maxmo bon kom yu, ji mi multi suki na danse denloka.}}",
             "{{No, mi lala denmo bon kom yu, ji mi no vole na danse fe parti.}}",
             "{{No, mi lala minmo bon, mas mi suki na danse in parti ton yu.}}",
             "{{Si, mi abil na lala maxmo bon, mas mi no vole na danse denloka.}}"
@@ -1665,13 +1675,13 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "Which statement accurately compares Sam's house and Tim's house?",
           "options": [
             "{{Baytu de Sam sen maxmo day kom baytu de Tim, ji Tim hare min kamer.}}",
-            "{{Tim hare max kamer kom Sam, mas dua baytu hare sama dayya.}}",
+            "{{Tim hare max kamer kom Sam, mas dua baytu hare sama dayje.}}",
             "{{Baytu de Tim sen minmo day kom baytu de Sam, ji Sam hare max kamer.}}",
             "{{Sam ji Tim hare samanumer kamer, mas baytu de Sam sen minmo day.}}",
             "{{Sam hare max kamer kom Tim, mas baytu de Tim sen maxmo day.}}"
           ],
           "correct": 1,
-          "explanation": "{{Denmo day kom}} states that both houses are equally big ({{sama dayya}}), while {{Sam hare min kamer kom Tim}} reverses to {{Tim hare max kamer kom Sam}}.",
+          "explanation": "{{Denmo day kom}} states that both houses are equally big ({{sama dayje}}), while {{Sam hare min kamer kom Tim}} reverses to {{Tim hare max kamer kom Sam}}.",
           "passage": "Baytu de Sam sen denmo day kom baytu de Tim, mas Sam hare min kamer kom Tim. Tim ogar ton day famil in sesu baytu, fe folo te haja max kamer."
         },
         {
@@ -1890,9 +1900,9 @@ window.GLOBASA_CURRICULUM = {
                 null
               ],
               [
-                "xormuhim",
-                "It means 'becoming important'.",
-                "{{Xor-}} marks becoming: {{xormuhim}} = becoming important."
+                "nenible",
+                "It means 'impossible'.",
+                "{{Nen-}} negates: {{ible}} (possible) → {{nenible}} (impossible)."
               ]
             ]
           }
@@ -1955,13 +1965,13 @@ window.GLOBASA_CURRICULUM = {
           "options": [
             "{{Nini le hahagi Musa yon humorpul hikaye, ji Musa le no xorsomno.}}",
             "{{Musa le xorsomno in kursi, mas Nini le no haha koski to sen nenmuhim.}}",
-            "{{Nini le xorsomno in kursi, koski Musa le pala bur hikaye.}}",
+            "{{Nini le xorsomno in kursi, koski Musa le loga bur hikaye.}}",
             "{{Musa le sen daymo pilodo, ji Nini le vole na hahagi Musa in baytu.}}",
             "{{Nini le haha kos hikaye de Musa, fe folo Nini le no xorsomno.}}"
           ],
           "correct": 4,
           "explanation": "The causative suffix {{-gi}} in {{hahagi}} means \"make someone laugh\": Musa told a funny story so Nini laughed ({{Nini le haha}}). The prefix {{xor-}} in {{xorsomno}} means \"fall asleep\", and {{le no xorsomno}} tells us Nini stayed awake.",
-          "passage": "Fe axam, Nini le sen daymo pilodo in kursi. Musa le vole na hahagi Nini, fe folo Musa le pala un lil humorpul hikaye. Nini le haha multi, ji te le no xorsomno."
+          "passage": "Fe axam, Nini le sen daymo pilodo in kursi. Musa le vole na hahagi Nini, fe folo Musa le loga un lil humorpul hikaye. Nini le haha multi, ji te le no xorsomno."
         },
         {
           "id": "bas-word-formation-6",
@@ -2153,14 +2163,14 @@ window.GLOBASA_CURRICULUM = {
           "type": "mcq",
           "prompt": "What is the most likely next step for Sam and Nini?",
           "options": [
-            "{{Nini xa peti Sam na alim te, koski Nini no abil na koki supa.}}",
+            "{{Nini xa peti tas Sam na alim te, koski Nini no abil na koki supa.}}",
             "{{Sam xa karar na no koki to, koski te no suki na yam taze supa.}}",
             "{{Sam ji Nini no hare watu fe zuhuradin, fe folo ete xa resta.}}",
             "{{Sam xa alim Nini na koki supa in kokikamer fe zuhuradin.}}",
-            "{{Sam xa peti Nini na sahay te na koki supa fe zuhuradin.}}"
+            "{{Sam xa peti tas Nini na sahay te na koki supa fe zuhuradin.}}"
           ],
           "correct": 4,
-          "explanation": "Because Sam wants to learn to cook ({{vole na xwexi na koki}}) but cannot cook well yet ({{no abil na bon koki to nun}}), asking the good cook Nini for help on Friday ({{peti Nini na sahay te na koki supa}}) is the only natural continuation.",
+          "explanation": "Because Sam wants to learn to cook ({{vole na xwexi na koki}}) but cannot cook well yet ({{no abil na bon koki to nun}}), asking the good cook Nini for help on Friday ({{peti tas Nini na sahay te na koki supa}}) is the only natural continuation.",
           "passage": "Sam vole na xwexi na koki taze supa, mas te no abil na bon koki to nun. Nini sen bon kokiyen, ji te hare watu fe zuhuradin."
         },
         {
@@ -2280,7 +2290,7 @@ window.GLOBASA_CURRICULUM = {
           ],
           "correct": 0,
           "explanation": "{{Imi am}} expresses a joint exhortation (\"Let's ...\"), matching the question about what both Oliver and Ana should do. The other replies use a solo command ({{am}}), a negative command ({{am no}}), a solo plan ({{mi xa}}), or a polite request ({{kam yu am}}).",
-          "passage": "Oliver sen yamkal, ji Ana pia le no yam fe soba. Oliver: \"Ana, imi no hare kufi yam in baytu. Keto imi ingay na fale?\" — Ana: \"___\""
+          "passage": "Oliver sen yamkal, ji Ana pia le no yam fe soba. Oliver: \"Ana, imi no hare kufi yam in baytu. Imi ingay na fale keto?\" — Ana: \"___\""
         },
         {
           "id": "bas-imperative-3",
@@ -2310,7 +2320,7 @@ window.GLOBASA_CURRICULUM = {
           ],
           "correct": 4,
           "explanation": "{{Kam yu am sahay mi ...?}} pairs {{kam}} with {{am}} to form a polite request (\"Could you help me ...?\"). Bela is asking Musa to help carry the heavy boxes together with her.",
-          "passage": "Bela hare dua day wazenpul sanduku, ji te no abil na porta oto sol. Te oko Musa ner fe dwer ji te swal: \"Kam yu am sahay mi cel na porta hin sanduku?\""
+          "passage": "Bela hare dua day wazenpul sanduku, ji te no abil na porta oto solo. Te oko Musa ner fe dwer ji te swal: \"Kam yu am sahay mi cel na porta hin sanduku?\""
         },
         {
           "id": "bas-imperative-5",
@@ -2395,7 +2405,7 @@ window.GLOBASA_CURRICULUM = {
       "id": "chal-foundations",
       "area": "foundations",
       "title": "Challenge",
-      "blurb": "Fe hin darsu, imi xwexi na loga kwanti xey, na fale multi jumle, ji na pala maxmo bon.",
+      "blurb": "Fe hin darsu, imi xwexi na hesabu xey, na fale multi jumle, ji na pala maxmo bon.",
       "refs": [
         "Grammar pp. 67–68",
         "Grammar pp. 20–22, 48–50"
@@ -2420,7 +2430,7 @@ window.GLOBASA_CURRICULUM = {
           "id": "chal-foundations-1",
           "type": "mcq",
           "passage": "Jaledin Ana le awidi ex dukan ton tiga sanduku. Per dolo, te le gibe un sanduku tas Beni ji te le porta dua sanduku cel eskol. Fe axam, Beni le buka sesu sanduku in ogar ji te le ewreka sol kitabu in to.",
-          "prompt": "Kwanti sanduku Ana le porta cel eskol jaledin, ji kete le ewreka kitabu xafe ki te le buka sanduku?",
+          "prompt": "Ana le porta kenumer sanduku cel eskol jaledin, ji kete le ewreka kitabu xafe ki te le buka sanduku?",
           "options": [
             "{{Beni le porta dua sanduku cel eskol, ji Ana le ewreka kitabu in sesu sanduku.}}",
             "{{Ana le gibe dua sanduku tas Beni, ji Beni le ewreka kitabu fe soba in dukan.}}",
@@ -2434,11 +2444,11 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "chal-foundations-2",
           "type": "mcq",
-          "passage": "Misu darsukamer hare caredes kitabu. Darsukamer de Bela hare max kitabu kom misu to, ji darsukamer de Sam hare min kitabu kom misu to: sol duades. Tim le loga ki te vole na hare sama numer de kitabu kom darsukamer de Bela.",
+          "passage": "Misu darsukamer hare caredes kitabu. Darsukamer de Bela hare max kitabu kom misu to, ji darsukamer de Sam hare min kitabu kom misu to: sol duades. Tim le loga ki te vole na hare sama numer fe kitabu kom darsukamer de Bela.",
           "prompt": "Keto sen sati tem kitabu in darsukamer de Sam?",
           "options": [
             "{{Darsukamer de Sam hare max kitabu kom darsukamer de Bela, mas min kom misu to.}}",
-            "{{Moy darsukamer hare sama numer de kitabu, ji den numer sen duades.}}",
+            "{{Moy darsukamer hare sama numer fe kitabu, ji den numer sen duades.}}",
             "{{Darsukamer de Bela hare min kitabu kom darsukamer de Sam, mas max kom misu to.}}",
             "{{Misu darsukamer hare duades kitabu, ji darsukamer de Sam hare caredes.}}",
             "{{Kitabu in darsukamer de Sam sen min kom misu caredes kitabu.}}"
@@ -2449,17 +2459,17 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "chal-foundations-3",
           "type": "mcq",
-          "passage": "Fe soba, janela de kokikamer le bukacu yon se. Vento bardi le ata in kamer, ji Bela le klosi janela fori koski te le ganjon bardi. Matre de Bela le loga: \"Am buka to dur lima minuto.\" Xafe ki Bela le fale to, janela le sen bukado haji, mas kamer le resta bardi.",
+          "passage": "Fe soba, janela de kokikamer le awtobukacu. Bardipul vento le ata in kamer, ji Bela le klosi janela fori koski te le hisi bardipul. Matre de Bela le loga: \"Am buka to dur lima minuto.\" Xafe ki Bela le fale to, janela le haji sen bukado, mas kamer le resta bardipul.",
           "prompt": "Keseba Bela le klosi janela de kokikamer, ji keto le sen sati xafe lima minuto?",
           "options": [
-            "{{Te le klosi to koski te le ganjon bardi, ji xafe ki te le ribuka to, kamer le resta bardi.}}",
-            "{{Te le klosi to koski termo le sen day in kamer, ji xafe to vento bardi le awidi ex kamer.}}",
-            "{{Janela le bukacu yon se lefe ki Bela le klosi to, ji matre le no loga he ban lexi tem to.}}",
+            "{{Te le klosi to koski te le hisi bardipul, ji xafe ki te le ribuka to, kamer le resta bardipul.}}",
+            "{{Te le klosi to koski termo le sen day in kamer, ji xafe to bardipul vento le awidi ex kamer.}}",
+            "{{Janela le awtobukacu lefe ki Bela le klosi to, ji matre le no loga he ban lexi tem to.}}",
             "{{Matre de Bela le klosi janela, ji Bela le loga ki te am buka to dur lima minuto.}}",
-            "{{Bela le buka janela koski te le ganjon bardi, ji te le no klosi to xafe to.}}"
+            "{{Bela le buka janela koski te le hisi bardipul, ji te le no klosi to xafe to.}}"
           ],
           "correct": 0,
-          "explanation": "{{Bukacu yon se}} with the -cu suffix ('become') reports the window opening by itself; {{bebuka}} would be a passive event ('be opened' by someone), not a state. {{Koski te le ganjon bardi}} supplies Bela's reason for closing it, the mother's {{Am buka to dur lima minuto}} is an imperative plus a duration, and the final {{sen bukado}} is the resulting state rather than a passive event."
+          "explanation": "{{Awtobukacu}} combines awto- ('by itself') with the -cu suffix ('become') to report the window opening on its own; {{bebuka}} would be a passive event ('be opened' by someone), not a state. {{Koski te le hisi bardipul}} supplies Bela's reason for closing it, the mother's {{Am buka to dur lima minuto}} is an imperative plus a duration, and {{haji sen bukado}} / {{resta bardipul}} express the resulting states with the adjective {{bardipul}}."
         },
         {
           "id": "chal-foundations-4",
@@ -2467,20 +2477,20 @@ window.GLOBASA_CURRICULUM = {
           "passage": "Jaxadin sen xencudin de Nini. Te le invita lima doste cel ogar fe satu care, ji te vole na gibe tas ete cay ton roti ji pingo. Mas te hare sol dua pingo in kamer. Fori, te le irsal mesaje tas Beni.",
           "prompt": "Ke jumle maxim bon duregi hin hikaye tem xencudin de Nini?",
           "options": [
-            "{{Nini xa fini total cay lefe ki doste ata, ji te no haja pingo.}}",
+            "{{Nini xa fini total cay lefe ki doste xa ata, ji te no haja pingo.}}",
             "{{Doste xa ata fe satu lima, fe folo Nini hare multi watu.}}",
             "{{Nini le no invita doste koski te hare sol dua pingo in kamer.}}",
-            "{{Beni xa porta max pingo kom dua, celki Nini abil na gibe tas moy doste.}}",
+            "{{Beni xa porta max kom dua pingo, celki Nini abil na gibe pingo tas moy doste.}}",
             "{{Beni le koki supa tas Nini fe soba, mas te le no yam to.}}"
           ],
           "correct": 3,
-          "explanation": "{{Na gibe tas ete}} is the infinitive ({{na}} + verb) with the recipient in {{tas}}, and it is what Nini plans at {{satu care}}. With only {{dua pingo}} for {{lima}} friends she is short of fruit, so asking Beni for more apples ({{max ... kom dua}}) is the only continuation that follows; {{celki}} adds the purpose 'so that'."
+          "explanation": "{{Na gibe tas ete}} is the infinitive ({{na}} + verb) with the recipient in {{tas}}, and it is what Nini plans at {{satu care}}. With only {{dua pingo}} for {{lima}} friends she is short of fruit, so asking Beni for more than two apples ({{max kom dua pingo}}) is the only continuation that follows; {{celki}} adds the purpose 'so that'."
         },
         {
           "id": "chal-foundations-5",
           "type": "mcq",
-          "passage": "Sam ergo in lil dukan per dolo de misu baytu. Te sen maxmo juni kom Johan, mas te fale day ergo moy din. Paya de Sam sen min kom paya de Johan, fe hataya ki te ergo max satu. Koski to, Sam le karar na xwexi neo profesi in axam.",
-          "prompt": "Keseba Sam le karar na xwexi neo profesi in axam?",
+          "passage": "Sam ergo in lil dukan per dolo de misu baytu. Te sen maxmo juni kom Johan, mas te fale day ergo moy din. Paya de Sam sen min kom paya de Johan, fe hataya ki te ergo max satu. Kos to, Sam le karar na xwexi neo profesi fe axam.",
+          "prompt": "Keseba Sam le karar na xwexi neo profesi fe axam?",
           "options": [
             "{{Te sen maxmo lao kom Johan, fe folo te haja na resta in dukan dur total din.}}",
             "{{Te cudu min pesa kom Johan fe hataya ki te fale max ergo, fe folo te vole neo profesi.}}",
@@ -2489,7 +2499,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Paya in dukan de Sam le sen maxmo day kom paya in alo dukan, fe folo te le resta dur lungo watu.}}"
           ],
           "correct": 1,
-          "explanation": "{{Fe hataya ki}} concedes ('although') and {{koski to}} draws the conclusion: Sam works more hours ({{max satu}}) for less money ({{min ... kom}}), so he decides to learn a new profession. Note that {{ergo}} changes class by position: {{te ergo}} is the verb 'he works', {{day ergo}} is the noun 'hard work'."
+          "explanation": "{{Fe hataya ki}} concedes ('although') and {{kos to}} draws the conclusion: Sam works more hours ({{max satu}}) for less money ({{min ... kom}}), so he decides to learn a new profession. Note that {{ergo}} changes class by position: {{te ergo}} is the verb 'he works', {{day ergo}} is the noun 'hard work'."
         },
         {
           "id": "chal-foundations-6",
@@ -2513,9 +2523,12 @@ window.GLOBASA_CURRICULUM = {
           "id": "chal-foundations-8",
           "type": "translate",
           "direction": "gl-en",
-          "prompt": "Translate into English: {{Lefe ki imi le xoru darsu, alimyen le loga ki imi musi na fale max ergo ton min watu.}}",
-          "answer": "Before we started the lesson, the teacher said that we must do more work with less time.",
-          "accept": [],
+          "prompt": "Translate into English: {{Lefe ki imi le xoru darsu, alimyen le loga ki imi musi na fale max ergo in min watu.}}",
+          "answer": "Before we started the lesson, the teacher said that we must do more work in less time.",
+          "accept": [
+            "Before we started the lesson, the teacher said we had to do more work in less time.",
+            "Before we started the lesson, the teacher said that we had to do more work in less time."
+          ],
           "explanation": "{{Lefe ki}} places the starting of the lesson before the teacher's statement, {{ki}} opens the reported clause, and {{max ergo}} / {{min watu}} compare the nouns {{ergo}} and {{watu}} inside prepositional phrases."
         },
         {
@@ -2578,7 +2591,7 @@ window.GLOBASA_CURRICULUM = {
           "Reading is good."
         ],
         [
-          "Yam sen bon, mas mi no vole yam nun.",
+          "Yam sen bon, mas mi no vole na yam nun.",
           "The food is good, but I don't want to eat now."
         ]
       ],
@@ -2596,7 +2609,7 @@ window.GLOBASA_CURRICULUM = {
           ],
           "correct": 2,
           "explanation": "Ana asks what Beni did after dinner and whether he likes reading ({{doxo}}) in the evening. Because Beni just finished a short book ({{le fini kurto kitabu}}), only his reply confirming he read a short book ({{le doxo kurto kitabu}}) and that reading before sleep is good ({{doxo lefe somno sen daymo bon}}) answers both questions.",
-          "passage": "Beni le fini kurto kitabu xafe axamyam. Ana swal te: \"Beni, keto yu le fale xafe axamyam? Kam yu suki doxo fe axam?\" — Beni: \"___\""
+          "passage": "Beni le fini kurto kitabu xafe axamyam. Ana swal tas te: \"Beni, yu le fale keto xafe axamyam? Kam yu suki doxo fe axam?\" — Beni: \"___\""
         },
         {
           "id": "wc-noun-verb-2",
@@ -2656,7 +2669,7 @@ window.GLOBASA_CURRICULUM = {
           ],
           "correct": 3,
           "explanation": "Bela enjoys dancing ({{suki na danse}}), practiced all week for the big dance event ({{day danse in parke}}), and was invited by her friend. Going to the park on Saturday to dance with her friend ({{na danse ton sesu doste}}) is the only logical continuation.",
-          "passage": "Bela daymo suki na danse ton doste. Fe xanidin, hay day danse in parke ner fe baytu de Bela. Doste de Bela le invita te, ji Bela le abyasa to dur moy safta."
+          "passage": "Bela multi suki na danse ton doste. Fe xanidin, hay day danse in parke ner fe baytu de Bela. Doste de Bela le invita te, ji Bela le abyasa to dur total safta."
         },
         {
           "id": "wc-noun-verb-6",
@@ -2760,7 +2773,7 @@ window.GLOBASA_CURRICULUM = {
       ],
       "examples": [
         [
-          "Daymo lama alimyen doxo neo kitabu.",
+          "Daymo lao alimyen doxo neo kitabu.",
           "The very old teacher reads a new book."
         ],
         [
@@ -2785,7 +2798,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Kamisa le sen meli, ji Nini le lala fe meli maner tas moyte.}}"
           ],
           "correct": 4,
-          "explanation": "The passage uses {{meli}} before a noun to describe the shirt ({{meli blue kamisa}}) and after the verb to describe how Nini sang ({{le lala meli}}). That matches both the shirt being pretty and Nini singing in a beautiful way ({{lala in meli maner}}).",
+          "explanation": "The passage uses {{meli}} before a noun to describe the shirt ({{meli blue kamisa}}) and after the verb to describe how Nini sang ({{le lala meli}}). That matches both the shirt being pretty and Nini singing in a beautiful way ({{lala fe meli maner}}).",
           "passage": "Johan le kari meli blue kamisa ji te le gibe to tas Nini. Fe xencudin de Nini, Nini le labas den kamisa ji te le lala meli tas moy doste."
         },
         {
@@ -2831,7 +2844,7 @@ window.GLOBASA_CURRICULUM = {
           ],
           "correct": 3,
           "explanation": "Sam notes that Beni often cooks rice at home ({{pimpan koki risi in baytu}}) and asks whether he also goes to restaurants often. Replying that he rarely eats at a restaurant and often cooks at home ({{nadir yam in restoran; mi pimpan koki risi in baytu}}) is the only consistent answer.",
-          "passage": "Sam: \"Beni, yu le loga ki yu pimpan koki risi in baytu. Kam yu pimpan idi cel restoran pia?\" — Beni: \"___\""
+          "passage": "Sam: \"Beni, yu le loga ki yu pimpan koki risi in baytu. Kam yu pimpan idi pia cel restoran?\" — Beni: \"___\""
         },
         {
           "id": "wc-adjective-adverb-5",
@@ -2842,7 +2855,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Kamer no hare multi bursoti, ji Tom bon fini sesu ogarkadya.}}",
             "{{Tom ore sotipul musika dur xwexi, koski to sahay te.}}",
             "{{Tom hanman eskri darsu in baytu, mas te no fini ogarkadya.}}",
-            "{{Kitabudom sen daymo sotikal, mas Tom no suki na xwexi to.}}"
+            "{{Kitabudom sen daymo sotikal, mas Tom no suki na xwexi denloka.}}"
           ],
           "correct": 1,
           "explanation": "{{Sotikal}} describes a room with little noise ({{no hare multi bursoti}}), which fits why Tom avoids loud music that bothers him ({{lawfen te}}). The adverbs {{hanman}}, {{juipul}}, and {{bon}} show that he writes carefully and finishes his homework well.",
@@ -2853,9 +2866,11 @@ window.GLOBASA_CURRICULUM = {
           "type": "translate",
           "direction": "en-gl",
           "prompt": "Translate into Globasa: The very old teacher reads a new book.",
-          "answer": "Daymo lama alimyen doxo neo kitabu.",
-          "accept": [],
-          "explanation": "{{Daymo}} modifies {{lama}}; both adjectives precede {{alimyen}}. {{Neo kitabu}} is the object."
+          "answer": "Daymo lao alimyen doxo neo kitabu.",
+          "accept": [
+            "Daymo lama alimyen doxo neo kitabu."
+          ],
+          "explanation": "{{Daymo}} modifies {{lao}}; both precede {{alimyen}}. {{Neo kitabu}} is the object."
         },
         {
           "id": "wc-adjective-adverb-7",
@@ -2960,11 +2975,11 @@ window.GLOBASA_CURRICULUM = {
             "{{Mi le koki axamyam jaledin, fe folo yu no musi na koki to nundin.}}",
             "{{No, mi le no idi cel dukan, koski mi le xorwala misu bao.}}",
             "{{Mi le kari ovo, milko, ji taze pingo in dukan cel soba.}}",
-            "{{Ana, keto yu le maydo in dukan fe xanidin ton yusu doste?}}"
+            "{{Ana, yu le maydo keto in dukan fe xanidin ton yusu doste?}}"
           ],
           "correct": 3,
-          "explanation": "Ana asks what Oliver bought ({{keto yu le kari}}), using {{kari}} with {{keto}} as its direct object. Only Oliver's answer listing what he purchased ({{le kari ovo, milko, ji taze pingo}}) replies directly.",
-          "passage": "Oliver ata cel baytu ton day bao. Ana swal te: \"Oliver, keto yu le kari in dukan cel sobayam fe jaxadin?\" — Oliver: \"___\""
+          "explanation": "Ana asks what Oliver bought ({{yu le kari keto}}), using {{kari}} with {{keto}} as its direct object. Only Oliver's answer listing what he purchased ({{le kari ovo, milko, ji taze pingo}}) replies directly.",
+          "passage": "Oliver ata cel baytu ton day bao. Ana swal tas te: \"Oliver, yu le kari keto in dukan cel sobayam fe jaxadin?\" — Oliver: \"___\""
         },
         {
           "id": "wc-transitive-3",
@@ -2987,14 +3002,14 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "What is the most natural next sentence about Omar in the morning?",
           "options": [
             "{{Fe soba, Omar le no somno bon, fe folo te haji sen pilodo.}}",
-            "{{Omar le ergo in patyo dur moy noce, ji te le no yam axamyam.}}",
+            "{{Omar le ergo in patyo dur total noce, ji te le no yam axamyam.}}",
             "{{Nini le somno lungo somno, mas Omar le resta in patyo.}}",
             "{{Omar le wanji na idi cel bistar, fe folo te sen hazuni.}}",
             "{{Fe soba, Omar sen energipul ji jumbi na sahay Nini nundin.}}"
           ],
           "correct": 4,
           "explanation": "The echo-object phrase {{somno lungo somno}} shows that Omar slept a long sleep until morning after a tiring day. Feeling energetic and ready to help Nini ({{energipul ji jumbi na sahay Nini}}) is the only natural continuation.",
-          "passage": "Jaledin, Omar le ergo dur moy din in patyo ji te le sencu daymo pilodo. Xafe termopul axamyam, te le idi jaldi cel bistar ji te le somno lungo somno finfe soba."
+          "passage": "Jaledin, Omar le ergo dur total din in patyo ji te le sencu daymo pilodo. Xafe termopul axamyam, te le idi jaldi cel bistar ji te le somno lungo somno finfe soba."
         },
         {
           "id": "wc-transitive-5",
@@ -3127,12 +3142,12 @@ window.GLOBASA_CURRICULUM = {
           "options": [
             "{{No, mi le idi cel dukan ton misu doste, ji imi le resta denloka.}}",
             "{{Si, mi le resta in ofisikamer dur hin soba cel na eskri mesaje.}}",
-            "{{Si, mi le preata in dukan, ji fe xafesoba mi le ruata cel ofisikamer.}}",
+            "{{Si, mi le preata cel dukan, ji fe xafesoba mi le ruata cel ofisikamer.}}",
             "{{No, mi le side in ofisikamer fe soba, koski dukan le sen klosido.}}",
             "{{Si, mi le xorsomno in somnokamer, fe folo mi le no preata cel dukan.}}"
           ],
           "correct": 2,
-          "explanation": "Ana asks whether Beni went to the store ({{idi cel dukan}}) because she did not see him in the office. Only the reply confirming that he arrived at the store ({{preata in dukan}}) and returned to the office ({{ruata cel ofisikamer}}) matches both facts.",
+          "explanation": "Ana asks whether Beni went to the store ({{idi cel dukan}}) because she did not see him in the office. Only the reply confirming that he arrived at the store ({{preata cel dukan}}) and returned to the office ({{ruata cel ofisikamer}}) matches both facts.",
           "passage": "Ana: \"Beni, kam yu le idi cel dukan fe soba? Mi le no oko yu in ofisikamer.\" — Beni: \"___\""
         },
         {
@@ -3172,9 +3187,9 @@ window.GLOBASA_CURRICULUM = {
           "options": [
             "{{Bela le ruidi cel baytu lefe satu sabe cel na somno.}}",
             "{{Fe folo, Omar le intizar Bela in trendom finki te le preata.}}",
-            "{{Bela le preata in trendom lefe satu sabe ton Omar.}}",
+            "{{Bela le preata cel trendom lefe satu sabe ton Omar.}}",
             "{{Omar le awidi ex trendom fe satu sisa, leki bus le esto.}}",
-            "{{Bela le resta in bus dur moy din, ji Omar le idi cel eskol.}}"
+            "{{Bela le resta in bus dur total din, ji Omar le idi cel eskol.}}"
           ],
           "correct": 1,
           "explanation": "Bela left home ({{xoridi ex baytu}}) to meet with Omar ({{tonata ton Omar}}), but arrived an hour after the bus stopped. Waiting at the station until Bela arrived ({{finki te le preata}}) is the only natural continuation.",
@@ -3250,7 +3265,7 @@ window.GLOBASA_CURRICULUM = {
                 ],
                 [
                   "returned",
-                  "preata"
+                  "ruidi"
                 ]
               ]
             }
@@ -3295,7 +3310,7 @@ window.GLOBASA_CURRICULUM = {
         "Grammar p. 97"
       ],
       "notes": [
-        "Class b.oro marks patientive ambitransitive verbs; subtypes include feeling ({{hisi}}), state, non-agentive, and motion ({{jotay}}).",
+        "Class b.oro marks patientive ambitransitive verbs; subtypes include feeling ({{hisi}}), state ({{jotay}}), non-agentive, and motion ({{harka}}).",
         "Transitive: {{Filme le interes mi}}. Intransitive: {{Mi interes tem filme}}.",
         "The intransitive meaning can also be expressed with {{sen}} + root-do: {{Mi sen interesdo tem filme}}.",
         "For some verbs the intransitive form uses {{-cu}}: {{Dwer le bukacu}} (the door opened)."
@@ -3366,7 +3381,7 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "Why did Oliver heat the soup before Bela ate?",
           "options": [
             "{{Supa le sen godomo termopul, fe folo Oliver le bardi to.}}",
-            "{{Bela le bardi supa per mesa leki te le preata in baytu.}}",
+            "{{Bela le bardi supa per mesa leki te le preata cel baytu.}}",
             "{{Supa le termocu dur un satu, fe folo Bela le no vole to.}}",
             "{{Supa le sen bardipul, koski Bela le no preata jaldi.}}",
             "{{Oliver le wanji na koki supa, fe folo pyale le sen kal.}}"
@@ -3417,7 +3432,9 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "Translate into English: {{Dwer le bukacu, ji nini le idi cel kamer}}.",
           "answer": "The door opened, and the child went into the room.",
           "accept": [
-            "The door opened, and the children went into the room."
+            "The door opened, and the children went into the room.",
+            "The door opened, and the child went to the room.",
+            "The door opened, and the children went to the room."
           ],
           "explanation": "{{Bukacu}} is intransitive 'became open'; {{idi cel}} marks movement into the room."
         },
@@ -3445,7 +3462,7 @@ window.GLOBASA_CURRICULUM = {
             }
           ],
           "explanation": "{{Pilo}} is transitive: 'His long work tired him.'",
-          "gloss": "Their long work tired him."
+          "gloss": "His long work tired him."
         }
       ]
     },
@@ -3560,7 +3577,9 @@ window.GLOBASA_CURRICULUM = {
           "direction": "en-gl",
           "prompt": "Translate into Globasa: We will go to the city with my brother.",
           "answer": "Imi xa idi cel xaher ton misu sodar.",
-          "accept": [],
+          "accept": [
+            "Imi xa idi cel xaher ton misu mansodar."
+          ],
           "explanation": "{{Imi}} is the pronoun, {{xa}} marks future, {{cel}} marks destination, and {{ton}} means 'together with'."
         },
         {
@@ -3617,7 +3636,7 @@ window.GLOBASA_CURRICULUM = {
       "id": "chal-word-classes",
       "area": "word-classes",
       "title": "Challenge",
-      "blurb": "Klase de falelexi ji plasi de ojeto sen muhim cel sati mena, fe folo na jixi ete sen bon cel na doxo ji na eskri.",
+      "blurb": "Klase de falelexi ji plasi de ojeto sen muhim cel sati mena, fe folo na jixi oto sen bon cel na doxo ji na eskri.",
       "refs": [
         "Grammar pp. 16–17",
         "Grammar pp. 17–19"
@@ -3641,12 +3660,12 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "chal-word-classes-1",
           "type": "mcq",
-          "passage": "Jaledin fe axam, Beni le oko filme tem lama xaher. Filme le interes te godo, fe folo te le idi cel baytu de sesu sodar cel na diskusi tem to. Mas tesu sodar le loga ki filme le no interes te.",
+          "passage": "Jaledin fe axam, Beni le oko filme tem lama xaher. Filme le multi interes te, fe folo te le idi cel baytu de sesu sodar cel na diskusi tem to. Mas tesu sodar le loga ki filme le no interes te.",
           "prompt": "In the passage, how did Beni and his brother each respond to the film about the old city?",
           "options": [
             "{{Beni le ganjon day interes tem filme, mas tesu sodar le no hare interes tem to.}}",
             "{{Filme le gibe interes tas tesu sodar, mas Beni le no vole na diskusi tem to.}}",
-            "{{Beni le interes sesu sodar godo, fe folo ete le diskusi filme dur lungo watu.}}",
+            "{{Beni le multi interes sesu sodar, fe folo ete le diskusi filme dur lungo watu.}}",
             "{{Tesu sodar le ganjon interes tem filme, fe kompara ki Beni le no suki to.}}",
             "{{Beni le no suki filme, mas te le idi cel baytu de sesu sodar cel na oko to un mara.}}"
           ],
@@ -3671,13 +3690,13 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "chal-word-classes-3",
           "type": "mcq",
-          "passage": "Fe noce, kamer le bardi daymo. Ana le klosi janela, mas kamer le haji bardi. Fe folo te le porta day koberi cel bistar ji te le somno lungo.",
+          "passage": "Fe noce, kamer le multi bardi. Ana le klosi janela, mas kamer le haji bardi. Fe folo te le porta day koberi cel bistar ji te le somno lungo.",
           "prompt": "Ke jumle hare sama mena kom hin texto tem noce de Ana?",
           "options": [
             "{{Ana le buka janela cel na termo kamer, mas kamer le haji bardi.}}",
             "{{Na klosi janela le no termo kamer, fe folo Ana le somno bax day koberi.}}",
             "{{Kamer le bardi koski Ana le klosi janela, fe folo te le buka to.}}",
-            "{{Ana le termo kamer yon klosi janela, fe folo te le no haja koberi.}}",
+            "{{Ana le termo kamer yon na klosi janela, fe folo te le no haja koberi.}}",
             "{{Janela le resta bukado, fe folo kamer le sencu termopul fe soba.}}"
           ],
           "correct": 1,
@@ -3701,14 +3720,14 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "chal-word-classes-5",
           "type": "mcq",
-          "passage": "Dur darsu, vento le buka janela bala, ji paper le fley cel geo. Alimyen Bela le klosi janela, mas xafe dua minuto janela le bukacu un mara.",
+          "passage": "Dur darsu, vento le bala buka janela, ji paper le fley cel geo. Alimyen Bela le klosi janela, mas xafe dua minuto janela le bukacu fe rimara.",
           "prompt": "Ke jumle maxim bon duregi hin hikaye tem Bela ji janela?",
           "options": [
             "{{Fe folo, Bela le buka janela maxmo day koski kamer le sen termopul.}}",
             "{{Estudiyen le klosi janela, fe hataya ki Bela le buka to.}}",
-            "{{Janela le no bukacu un mara, fe folo nilte le klosi to.}}",
-            "{{Bela le klosi janela, fe folo nilte le bukacu to dur darsu.}}",
-            "{{Bela le klosi janela ji le loga ki nilte am buka to finki darsu fini.}}"
+            "{{Janela le no bukacu fe rimara, fe folo nilte le klosi to.}}",
+            "{{Bela le klosi janela, fe folo nilte le buka to dur darsu.}}",
+            "{{Bela le klosi janela ji le loga ki nilte am buka to finki darsu xa fini.}}"
           ],
           "correct": 4,
           "explanation": "The wind first acts on the window ({{vento le buka janela}}), then the window opens by itself ({{janela le bukacu}}). Since one closing attempt failed, closing it again and forbidding anyone to open it until the class ends is the only continuation that fits both the story and the {{am}} mandate."
@@ -3739,7 +3758,7 @@ window.GLOBASA_CURRICULUM = {
           "id": "chal-word-classes-8",
           "type": "translate",
           "direction": "gl-en",
-          "prompt": "Translate into English: {{Filme le interes Bela godo, fe folo te le xerca neo filme de sama tipo, mas tesu sodar le no interes tem filme.}}",
+          "prompt": "Translate into English: {{Filme le multi interes Bela, fe folo te le xerca neo filme de sama tipo, mas tesu sodar le no interes tem filme.}}",
           "answer": "The film interested Bela a lot, so she looked for a new film of the same type, but her brother was not interested in films.",
           "accept": [
             "The film interested Bela a lot, so she looked for a new film of the same kind, but her brother was not interested in films."
@@ -3760,13 +3779,13 @@ window.GLOBASA_CURRICULUM = {
               "accept": []
             }
           ],
-          "gloss": "After class the students went to the library and stayed in the reading room for three hours.",
+          "gloss": "After class, Nini and Beni went to the library, and they stayed in the reading room for three hours.",
           "explanation": "{{idi}} is intransitive, so its destination needs {{cel}}. {{resta}} is also intransitive and cannot take a bare object, so the place where the students stayed takes {{in}}."
         },
         {
           "id": "chal-word-classes-10",
           "type": "fill",
-          "prompt": "Beni le xidu na ___ dwer koski kamer le termo daymo, mas dwer le no ___.",
+          "prompt": "Beni le xidu na ___ dwer koski kamer le multi termo, mas dwer le no ___.",
           "blanks": [
             {
               "answer": "buka",
@@ -3855,7 +3874,7 @@ window.GLOBASA_CURRICULUM = {
           ],
           "correct": 0,
           "explanation": "Lena asks {{kete le gibe neo daftari tas alimyen}} (who gave the notebook to the teacher). Only {{Bela le gibe daftari tas alimyen}} keeps the right subject, direct object, and {{tas}}-marked recipient while matching Tom holding the pen.",
-          "passage": "Lena: \"Nini, kete le gibe neo daftari tas alimyen in darsukamer? Mi le oko Tom ton kalamu, mas mi le no oko daftari.\" — Nini: \"___\""
+          "passage": "Lena: \"Nini, kete le gibe neo daftari tas alimyen in darsukamer? Mi le oko Tom har kalamu, mas mi le no oko daftari.\" — Nini: \"___\""
         },
         {
           "id": "syn-svo-4",
@@ -4444,7 +4463,7 @@ window.GLOBASA_CURRICULUM = {
           "id": "syn-copula-verbs-8",
           "type": "translate",
           "direction": "gl-en",
-          "prompt": "Translate into English: {{Din xorsen bardi, ji imi xa idi cel ogar}}.",
+          "prompt": "Translate into English: {{Din xorsen bardipul, ji imi xa idi cel ogar}}.",
           "answer": "The day is getting cold, and we will go home.",
           "accept": [
             "The day is turning cold, and we will go home."
@@ -4492,7 +4511,7 @@ window.GLOBASA_CURRICULUM = {
         "Verb-phrase order: tense/mood marker → affirmation/negation → modifying adverb → adverb → passive → durative → verb.",
         "Simple tenses: {{le}} (past), {{xa}} (future), {{nun}} (present), {{jale}} (just), {{jaxa}} (about to).",
         "Compound tenses combine two: {{le nun}} (past progressive), {{nun le}} (present perfect), {{xa le}} (future perfect).",
-        "{{Du-}} marks habitual/durative aspect: {{Mi le}} duyam {{pingo}} = I used to eat apples."
+        "{{Du-}} marks habitual/durative aspect: {{Mi le duyam pingo}} = I used to eat apples."
       ],
       "examples": [
         [
@@ -4599,7 +4618,11 @@ window.GLOBASA_CURRICULUM = {
           "direction": "en-gl",
           "prompt": "Translate into Globasa: I will be cooking soup when you arrive.",
           "answer": "Mi xa nun koki supa, denwatu hu yu xa ata.",
-          "accept": [],
+          "accept": [
+            "Mi xa nun koki supa, denwatu hu yu xa preata.",
+            "Denwatu hu yu xa ata, mi xa nun koki supa.",
+            "Denwatu hu yu xa preata, mi xa nun koki supa."
+          ],
           "explanation": "{{Xa nun}} marks future progressive; {{denwatu hu}} introduces the time clause."
         },
         {
@@ -4725,7 +4748,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Nini ingay na velosi glu kafe nundin, koski to xa sencu bardipul.}}",
             "{{Nini ingay na plasi kafe in blue fenjan, fe folo to xa sencu tami.}}",
             "{{Musa xa glu kafe of roso fenjan nundin, koski te suki termopul glu.}}",
-            "{{Nini ingay na no glu kafe nilwatu, koski to sen godomo namakepul.}}"
+            "{{Nini ingay na nilwatu glu kafe, koski to sen godomo namakepul.}}"
           ],
           "correct": 0,
           "explanation": "{{Am no glu}} is a negative command telling Nini not to drink the coffee right now because it is too hot; since it will cool enough in five minutes, Nini should wait before drinking it.",
@@ -4737,7 +4760,7 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "How did Bela evaluate Johan's dancing?",
           "options": [
             "{{Bela le fikir ki Johan danse godomo bur, fe folo nilte le oko te.}}",
-            "{{Bela le loga ki Johan no abil na danse nilwatu in parke fe axam.}}",
+            "{{Bela le loga ki Johan nilwatu abil na danse in parke fe axam.}}",
             "{{Bela le loga ki Johan danse maxmo bur fe axam, koski te sen pilodo.}}",
             "{{Bela le fikir ki danse de Johan no sen godomo bur; to sen kufimo bon.}}",
             "{{Johan le loga ki Bela danse no godomo bur, mas Ana le no suki to.}}"
@@ -4807,7 +4830,7 @@ window.GLOBASA_CURRICULUM = {
       "id": "chal-syntax",
       "area": "syntax",
       "title": "Challenge",
-      "blurb": "Hin darsu gibe multi misal de bon jumle tas yu, ji yu xa abil na eskri sesu jumle.",
+      "blurb": "Hin darsu gibe multi misal fe bon jumle tas yu, ji yu xa abil na eskri sesu jumle.",
       "refs": [
         "Grammar pp. 73–74",
         "Lessons 4–8"
@@ -4847,13 +4870,13 @@ window.GLOBASA_CURRICULUM = {
           "id": "chal-syntax-2",
           "type": "mcq",
           "passage": "Jaledin, Sam le xa irsal informe tas kwanliyen fe soba. Mas komputer le kasiru, ji te le no abil na fini to. Fe folo, te le loga ki te xa no irsal to nundin.",
-          "prompt": "Keto le fale tem informe de Sam xafe ki komputer le kasiru?",
+          "prompt": "Keto le okur tem informe de Sam xafe ki komputer le kasiru?",
           "options": [
             "{{Kwanliyen le irsal informe tas Sam fe soba, mas Sam le no abil na doxo to.}}",
             "{{Sam le no abil na fini informe koski komputer le kasiru, denseba te le no irsal to.}}",
             "{{Sam le irsal informe tas kwanliyen fe soba jaledin lefe ki komputer le kasiru.}}",
             "{{Sam le fini total informe jaledin, mas te le karar na no irsal to nundin.}}",
-            "{{Sam xa irsal informe tas kwanliyen nundin koski komputer de te no haji kasiru.}}"
+            "{{Sam xa irsal informe tas kwanliyen nundin koski tesu komputer no haji kasiru.}}"
           ],
           "correct": 1,
           "explanation": "{{Le xa irsal}} states only a past intention, so the report never left; {{komputer le kasiru}} causes {{te le no abil na fini to}}, and the closing {{xa no irsal}} keeps it unsent today. Both negations keep the tense marker first: {{le no abil}} and {{xa no irsal}}."
@@ -4861,23 +4884,23 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "chal-syntax-3",
           "type": "mcq",
-          "passage": "Nini le koki termopul supa ji te le gibe to tas famil. Xafe ki ete le yam total supa, ete le loga ki supa le sen daymo bon. Nini le haha ji te le loga ki te xa koki to mara dua.",
+          "passage": "Nini le koki termopul supa ji te le gibe to tas famil. Xafe ki ete le yam total supa, ete le loga ki supa le sen daymo bon. Nini le haha ji te le loga ki te xa koki to fe duayum mara.",
           "prompt": "Keseba Nini le haha xafe ki famil le yam supa?",
           "options": [
-            "{{Famil le suki supa, fe folo Nini le ganjon hox ji te le vole na koki to mara dua.}}",
-            "{{Nini le yam total supa, fe folo te le haha ji te le no vole na koki to mara dua.}}",
-            "{{Famil le loga ki supa le sen bardi, fe folo Nini le sen hazuni ji te le awidi ex kamer.}}",
+            "{{Famil le suki supa, fe folo Nini le ganjon hox ji te le vole na koki to fe duayum mara.}}",
+            "{{Nini le yam total supa, fe folo te le haha ji te le no vole na koki to fe duayum mara.}}",
+            "{{Famil le loga ki supa le sen bardipul, fe folo Nini le sen hazuni ji te le awidi ex kamer.}}",
             "{{Nini le no koki supa, mas famil le koki to ji ete le gibe to tas te.}}",
-            "{{Nini le xa koki supa tas famil, mas ete le no yam to koski to le sen bardi.}}"
+            "{{Nini le xa koki supa tas famil, mas ete le no yam to koski to le sen bardipul.}}"
           ],
           "correct": 0,
-          "explanation": "The family ate all of the soup and praised it, so Nini laughed and announced a second cooking: {{Nini le haha ji te le loga ki te xa koki to mara dua}}. After the object {{to}}, the conjunction {{ji}} takes {{te le}} to mark the new verb phrase; a bare {{koki}} there would read as another noun phrase."
+          "explanation": "The family ate all of the soup and praised it, so Nini laughed and announced a second cooking: {{Nini le haha ji te le loga ki te xa koki to fe duayum mara}}. After the object {{to}}, the conjunction {{ji}} takes {{te le}} to mark the new verb phrase; a bare {{koki}} there would read as another noun phrase."
         },
         {
           "id": "chal-syntax-4",
           "type": "mcq",
           "passage": "Bela le swal tas Tim: “Kam tren cel xaher awidi fe soba?” Tim le gibe jawabu ki te no jixi, mas te le loga ki te le swal ku tren awidi kewatu, ji kwanliyen le loga ki to awidi fe satu care fe axam.",
-          "prompt": "Keto Tim le jixi tem tren cel xaher xafe ki te le swal kwanliyen?",
+          "prompt": "Tim le jixi keto tem tren cel xaher xafe ki te le swal tas kwanliyen?",
           "options": [
             "{{Tim jixi ku tren awidi keloka, fe folo te le no swal tas kwanliyen.}}",
             "{{Tren awidi fe soba, mas to no awidi fe satu care fe axam.}}",
@@ -4891,26 +4914,27 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "chal-syntax-5",
           "type": "mcq",
-          "passage": "Supa de Ana le sen daymo termopul denwatu hu imi le xoru na yam to. Mas xafe ban minuto, to le sencu bardi. Fe folo, Bela le loga ki imi ingay na yam to fori.",
+          "passage": "Supa de Ana le sen daymo termopul denwatu hu imi le xoru na yam to. Mas xafe ban minuto, to le sencu bardipul. Fe folo, Bela le loga ki imi ingay na yam to fori.",
           "prompt": "Ke jumle hare sama mena kom hin texto tem supa de Ana?",
           "options": [
-            "{{To le xencu bardi xafe ban minuto, fe folo Bela le no vole na yam to.}}",
-            "{{To le sen termopul fe xoru, mas to le sencu bardi xafe ban minuto.}}",
-            "{{To le sen bardi fe xoru, mas to le sencu termopul xafe ban minuto.}}",
+            "{{To le xencu bardipul xafe ban minuto, fe folo Bela le no vole na yam to.}}",
+            "{{To le sen termopul fe xoru, mas to le sencu bardipul xafe ban minuto.}}",
+            "{{To le sen bardipul fe xoru, mas to le sencu termopul xafe ban minuto.}}",
             "{{To le resta termopul dur total din, fe folo nilte le vole na yam to.}}",
-            "{{Ana le koki bardi supa koski te le vole na yam to fori.}}"
+            "{{Ana le koki bardipul supa koski te le vole na yam to fori.}}"
           ],
           "correct": 1,
-          "explanation": "{{Sen}} names a quality ({{supa le sen termopul}}), while {{sencu}} marks the change into a new state ({{to le sencu bardi}}). {{Xencu}} means 'be born', so it cannot describe cooling soup, and the order in the passage is hot first, cold after {{ban minuto}}."
+          "explanation": "{{Sen}} names a quality ({{supa le sen termopul}}), while {{sencu}} marks the change into a new state ({{to le sencu bardipul}}). {{Xencu}} means 'be born', so it cannot describe cooling soup, and the order in the passage is hot first, cold after {{ban minuto}}."
         },
         {
           "id": "chal-syntax-6",
           "type": "translate",
           "direction": "en-gl",
           "prompt": "Translate into Globasa: Beni did not buy the old black car because it was too small for his family.",
-          "answer": "Beni le no kari lama syahe mobil koski to le sen godomo lil tas famil de te.",
+          "answer": "Beni le no kari lama syahe mobil koski to le sen godomo lil tas tesu famil.",
           "accept": [
-            "Beni le no kari lama syahe mobil koski to le sen godomo lil tas famil de Beni."
+            "Beni le no kari lama syahe mobil koski to le sen godomo lil tas famil de Beni.",
+            "Beni le no kari lama syahe mobil koski to le sen godomo lil tas famil de te."
           ],
           "explanation": "Keep subject, verb, object: {{Beni le no kari lama syahe mobil}}. The tense marker comes before {{no}}, both adjectives precede {{mobil}}, and {{koski}} introduces a reason clause that still needs {{sen}} before {{godomo lil}}."
         },
@@ -4939,7 +4963,7 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "chal-syntax-9",
           "type": "fill",
-          "prompt": "Supa de Bela le ___ termopul, mas to ___ sencu bardi xafe ban minuto.",
+          "prompt": "Supa de Bela le ___ termopul, mas to ___ sencu bardipul xafe ban minuto.",
           "blanks": [
             {
               "answer": "sen",
@@ -4950,7 +4974,7 @@ window.GLOBASA_CURRICULUM = {
               "accept": []
             }
           ],
-          "explanation": "{{Sen}} is obligatory before the adjective predicate {{termopul}}, and the second clause keeps its own tense marker before the verb: {{mas to le sencu bardi}}.",
+          "explanation": "{{Sen}} is obligatory before the adjective predicate {{termopul}}, and the second clause keeps its own tense marker before the verb: {{mas to le sencu bardipul}}.",
           "gloss": "Bela's soup was hot, but it became cold after a few minutes."
         },
         {
@@ -5026,7 +5050,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Bela le kari roti ji supa jaledin, ji Sam le uje preata cel baytu fe satu tiga.}}",
             "{{Sam xa no visita Bela jaxadin, koski Bela le no koki yam nundin fe axam.}}",
             "{{Bela xa koki supa nundin fe axam, mas te xa no kari roti fe soba jaxadin.}}",
-            "{{Bela le koki yam nundin fe axam, mas te xa kari supa xafe ki Sam preata.}}",
+            "{{Bela le koki yam nundin fe axam, mas te xa kari supa xafe ki Sam xa preata.}}",
             "{{Bela le no koki yam nundin; fe soba te xa kari supa ji roti lefe satu tiga.}}"
           ],
           "correct": 4,
@@ -5069,14 +5093,14 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "Which sentence most naturally continues Tom and Musa's story?",
           "options": [
             "{{Fe axam, Musa le oko parke ji bazar ton Tom, fe folo te le no haja harita.}}",
-            "{{Fe axam, Tom ji Musa xa visita parke ji bazar, fe folo Musa xa jixi xaher.}}",
+            "{{Fe axam, Tom ji Musa xa visita parke ji bazar, fe folo Musa xa kone xaher.}}",
             "{{Fe folo, Tom xa no onexa bazar tas Musa koski Musa le preata cel xaher jaledin.}}",
-            "{{Jaledin, Musa le onexa parke ji bazar tas Tom koski Tom no jixi hin xaher.}}",
+            "{{Jaledin, Musa le onexa parke ji bazar tas Tom koski Tom no kone hin xaher.}}",
             "{{Nundin fe soba, Tom ji Musa nun xwexi Globasa in alo eskol teli fe hin xaher.}}"
           ],
           "correct": 1,
-          "explanation": "The passage sets present study ({{nun xwexi}}), past arrival ({{le preata}}), and Tom's future plan tonight ({{xa onexa ... nundin fe axam}}). Because Musa does not know many places yet, visiting the park and market tonight with {{xa}} is the natural continuation.",
-          "passage": "Tom ji Musa nun xwexi Globasa in sama eskol. Musa le preata cel hin xaher jaledin, ji Tom xa onexa parke ji bazar tas te nundin fe axam. Musa no jixi multi loka in hin xaher."
+          "explanation": "The passage sets present study ({{nun xwexi}}), past arrival ({{le preata}}), and Tom's future plan tonight ({{xa onexa ... nundin fe axam}}). Because Musa is not yet familiar with many places ({{no kone multi loka}}), visiting the park and market tonight with {{xa}} is the natural continuation.",
+          "passage": "Tom ji Musa nun xwexi Globasa in sama eskol. Musa le preata cel hin xaher jaledin, ji Tom xa onexa parke ji bazar tas te nundin fe axam. Musa no kone multi loka in hin xaher."
         },
         {
           "id": "tense-simple-6",
@@ -5146,7 +5170,7 @@ window.GLOBASA_CURRICULUM = {
         "Lessons 6–10"
       ],
       "notes": [
-        "{{Du-}} attaches to the verb for habitual or durative aspect: duyam, {{dudoxo, dudanse}}.",
+        "{{Du-}} attaches to the verb for habitual or durative aspect: {{duyam, dudoxo, dudanse}}.",
         "{{Jale}} marks the immediate past and {{jaxa}} marks the immediate future.",
         "{{Nun}} stresses an ongoing present; {{nun le}} is present perfective, not a simple present."
       ],
@@ -5202,7 +5226,7 @@ window.GLOBASA_CURRICULUM = {
           "options": [
             "{{Beni le le fini na safegi kokikamer lefe ki Nini le ata fe soba.}}",
             "{{Nini jaxa burgi mesa ji fenjan, fe folo Beni xa idi cel bazar.}}",
-            "{{Beni fori xoru na safegi mesa ji fenjan leki Nini preata cel baytu.}}",
+            "{{Beni fori xoru na safegi mesa ji fenjan leki Nini xa preata cel baytu.}}",
             "{{Beni nun karar na safegi kokikamer jaxadin, fe folo te nun somno in kamer.}}",
             "{{Beni le duergo in kokikamer moy axam, mas nundin te no vole na ergo.}}"
           ],
@@ -5334,19 +5358,19 @@ window.GLOBASA_CURRICULUM = {
             "{{Lefe ki Lena le preata, Tom le uje fini supa, ji te le haji glu cay.}}",
             "{{Tom le nun yam sesu supa, ji te le no uje glu cay fe den watu.}}",
             "{{Tom le le glu cay leki te le xoru na yam sesu supa in restoran.}}",
-            "{{Tom le xa fini sesu supa, mas Lena le awidi of restoran fe fori mara.}}",
+            "{{Tom le xa fini sesu supa, mas Lena le awidi of restoran fori.}}",
             "{{Lena le le fini sesu supa leki Tom le preata cel restoran ton doste.}}"
           ],
           "correct": 0,
           "explanation": "{{Le le fini}} is past perfective (had already finished the soup before Lena arrived), while {{le nun glu}} is past progressive (was drinking tea at that moment). Together they match already having finished soup and still drinking tea.",
-          "passage": "Denwatu hu Lena le preata in restoran, Tom le le fini sesu supa ji te le nun glu cay. Fe folo, Tom le abil na fori glu cay ton Lena."
+          "passage": "Denwatu hu Lena le preata cel restoran, Tom le le fini sesu supa ji te le nun glu cay. Fe folo, Tom le abil na fori glu cay ton Lena."
         },
         {
           "id": "tense-compound-2",
           "type": "mcq",
           "prompt": "How does Musa's progress on the message compare with Sam's earlier action?",
           "options": [
-            "{{Moydua Musa ji Sam nun le fini sesu mesaje lefe ki Musa le swal tas Sam.}}",
+            "{{Iji Musa ji Sam nun le fini sesu mesaje lefe ki Musa le swal tas Sam.}}",
             "{{Musa nun eskri mesaje nundin, mas Sam le le fini mesaje lefe satu dua.}}",
             "{{Sam le le fini sesu mesaje leki Musa le swal tas Sam in ofisikamer.}}",
             "{{Musa nun le fini mesaje, mas Sam le no haji fini sesu mesaje denwatu.}}",
@@ -5464,7 +5488,7 @@ window.GLOBASA_CURRICULUM = {
       "id": "chal-tenses",
       "area": "tenses",
       "title": "Challenge",
-      "blurb": "Le, nun ji xa no sen sama; ordenu de ete in jumle sen muhim.",
+      "blurb": "Le, nun ji xa no sen sama; otosu ordenu in jumle sen muhim.",
       "refs": [
         "Grammar pp. 55–58",
         "Lessons 8–10"
@@ -5523,9 +5547,9 @@ window.GLOBASA_CURRICULUM = {
           "options": [
             "{{Johan ji kwanliyen le nun diskusi neo plani denwatu hu Nini le preata.}}",
             "{{Johan le le fini plani lefe ki Nini le awidi ex baytu.}}",
-            "{{Johan le xoru diskusi plani xafe ki Nini le preata cel ofisikamer.}}",
+            "{{Johan le xoru na diskusi plani xafe ki Nini le preata cel ofisikamer.}}",
             "{{Nini le nun diskusi plani ton Johan dur total soba.}}",
-            "{{Johan nun le fini diskusi plani lefe ki Nini le preata.}}"
+            "{{Johan nun le fini na diskusi plani lefe ki Nini le preata.}}"
           ],
           "correct": 0,
           "explanation": "{{Le nun diskusi}} is past progressive: the discussion was already in progress at the moment of arrival. {{Le le xoru}} puts the start before Nini left home, and {{nun le fini}} says it is complete only now, so at her arrival the talk was still running."
@@ -5536,11 +5560,11 @@ window.GLOBASA_CURRICULUM = {
           "passage": "Denwatu hu Johan le sen juni, te le dudoxo gazeta ton sesu patre moy soba. Nundin te no haji doxo to, mas te jale doxo un lungo reporti tem deha de sesu patre. To le sen daymo interesne.",
           "prompt": "Keto sen sati tem Johan ji dudoxo de gazeta ton patre?",
           "options": [
-            "{{Te haji doxo gazeta moy soba ton patre, fe hataya ki te le dudoxo to fe juni.}}",
+            "{{Te haji doxo gazeta moy soba ton patre, fe hataya ki te le dudoxo to fe sesu juniya.}}",
             "{{Te le nilwatu doxo gazeta, mas te jale doxo reporti.}}",
             "{{Patre jale doxo reporti tem deha de sesu atre ton te.}}",
-            "{{Te le dudoxo gazeta ton patre fe juni, mas nun te no haji fale dento.}}",
-            "{{Te xa dudoxo gazeta ton patre xafe ki te fini reporti.}}"
+            "{{Te le dudoxo gazeta ton patre fe sesu juniya, mas nun te no haji fale dento.}}",
+            "{{Te xa dudoxo gazeta ton patre xafe ki te xa fini reporti.}}"
           ],
           "correct": 3,
           "explanation": "{{Le dudoxo}} is habitual past, so the daily reading with his father belongs to childhood. {{No haji doxo}} states that the habit has ended, and {{jale doxo}} only reports one report read just now. The distractor with {{haji doxo}} reverses the ending, and the one with {{xa dudoxo}} moves the habit into the future."
@@ -5548,17 +5572,17 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "chal-tenses-5",
           "type": "mcq",
-          "passage": "Sam le loga ki te xa le fini total reporti lefe ki kwanliyen ruata of xaher fe axam. Mas fe satu lima, te le no haji hare watu. Te jale telifon kwanliyen ji le loga ki te xa le fini to jaxadin fe soba.",
+          "passage": "Sam le loga ki te xa le fini total reporti lefe ki kwanliyen xa ruata of xaher fe axam. Mas fe satu lima, te le no haji hare watu. Te jale telifon kwanliyen ji le loga ki te xa le fini to jaxadin fe soba.",
           "prompt": "Ke jumle maxim bon duregi hin hikaye tem Sam ji reporti?",
           "options": [
-            "{{Sam le fini reporti fe satu lima, ji te le telifon kwanliyen koski to.}}",
+            "{{Sam le fini reporti fe satu lima, ji te le telifon kwanliyen kos to.}}",
             "{{Kwanliyen le ruata of xaher fe soba, fe folo Sam le hare total watu.}}",
             "{{Sam jale fini total reporti, ji te le telifon kwanliyen xafe dento.}}",
-            "{{Sam xa le fini reporti fe axam, lefe ki kwanliyen ruata cel ofisikamer.}}",
-            "{{Sam xa le no fini reporti lefe ki kwanliyen ruata, mas te le loga ki to xa fini jaxadin.}}"
+            "{{Sam xa le fini reporti fe axam, lefe ki kwanliyen xa ruata cel ofisikamer.}}",
+            "{{Sam xa le no fini to fe axam lefe ki kwanliyen xa preata, mas te xa fini to jaxadin.}}"
           ],
           "correct": 4,
-          "explanation": "{{Xa le fini}} is a future perfect promise with a deadline in {{lefe ki kwanliyen ruata}}. At five o'clock {{te le no haji hare watu}}, so the deadline cannot be met; the promise moves to tomorrow morning, which is what the correct option with {{xa le no fini}} reports."
+          "explanation": "{{Xa le fini}} is a future perfect promise with a deadline in {{lefe ki kwanliyen xa ruata}}. At five o'clock {{te le no haji hare watu}}, so the deadline cannot be met; the promise moves to tomorrow morning, which is what the correct option with {{xa le no fini}} reports."
         },
         {
           "id": "chal-tenses-6",
@@ -5894,12 +5918,12 @@ window.GLOBASA_CURRICULUM = {
             "{{Musa xa eskri neo poema tas Beni in blue bao fe dyernuru.}}",
             "{{Beni xa doxo poema hu Musa le irsal da tas Beni in blue bao.}}",
             "{{Musa xa buka blue bao xafe ergo cel na doxo poema de Beni.}}",
-            "{{Musa xa maydo blue bao in bazar lefe ki te fini sesu ergo.}}",
+            "{{Musa xa maydo blue bao in bazar lefe ki te xa fini sesu ergo.}}",
             "{{Beni xa plasi poema hu Musa le eskri da bax mesa in ofisikamer.}}"
           ],
           "correct": 2,
           "explanation": "{{Poema hu mi le eskri da tas yu}} identifies Beni as the writer and Musa as the recipient. Because Beni tells Musa to read it after finishing work, opening the blue bag after work to read Beni's poem is the only logical next action.",
-          "passage": "Beni: \"Musa, poema hu mi le eskri da tas yu sen in blue bao per mesa. Am doxo to xafe ki yu fini yusu ergo.\""
+          "passage": "Beni: \"Musa, poema hu mi le eskri da tas yu sen in blue bao per mesa. Am doxo to xafe ki yu xa fini yusu ergo.\""
         },
         {
           "id": "rel-object-6",
@@ -5996,14 +6020,14 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "Which statement correctly describes the family ties Johan mentioned to Ana?",
           "options": [
             "{{Mansodar de Ana kone manixu, ji bete de manixu xwexi basa in eskol.}}",
-            "{{Manixu kone Johan, ji bete de Ana le invita mansodar de Johan tas yam.}}",
-            "{{Mansodar de Johan kone Ana, ji bete de manixu le invita Johan tas yam.}}",
+            "{{Manixu kone Johan, ji bete de Ana le invita mansodar de Johan cel yam.}}",
+            "{{Mansodar de Johan kone Ana, ji bete de manixu le invita Johan cel yam.}}",
             "{{Mansodar de manixu kone Ana, ji mansodar de Johan le invita manixu.}}",
             "{{Bete de Johan kone Ana, ji mansodar de manixu xwexi basa in eskol.}}"
           ],
           "correct": 3,
           "explanation": "Each {{dasu}} attaches to the noun immediately before {{hu}}: {{manixu hu dasu mansodar kone Ana}} means the man's brother knows Ana, and {{mansodar de Johan, hu dasu bete xwexi ...}} means Johan's brother (whose child attends the small school) invited the man to dinner.",
-          "passage": "Johan le randevu manixu hu dasu mansodar kone Ana fe lunadin. Mansodar de Johan, hu dasu bete xwexi basa in lil eskol, le invita manixu tas yam."
+          "passage": "Johan le randevu manixu hu dasu mansodar kone Ana fe lunadin. Mansodar de Johan, hu dasu bete xwexi basa in lil eskol, le invita manixu cel yam."
         },
         {
           "id": "rel-possessive-2",
@@ -6029,7 +6053,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Femixu ergo kom kokiyen in restoran, ji gami de manixu le visita Tom.}}",
             "{{Gami de manixu lala meli, ji gami de femixu sen kokiyen in restoran.}}",
             "{{Gami de manixu ergo in restoran, ji gami de femixu lala daymo meli.}}",
-            "{{Bela le ore femixu lala meli, ji Tom le randevu manixu in restoran.}}"
+            "{{Bela le ore femixu na lala meli, ji Tom le randevu manixu in restoran.}}"
           ],
           "correct": 2,
           "explanation": "In {{manixu hu dasu gami lala daymo meli}}, {{dasu gami}} is the man's spouse who sings beautifully. In {{femixu hu dasu gami ergo kom kokiyen}}, {{dasu gami}} is the woman's spouse who works as a cook. Distractors swap the spouses' activities or drop the possessor link.",
@@ -6040,11 +6064,11 @@ window.GLOBASA_CURRICULUM = {
           "type": "mcq",
           "prompt": "Who owns the bicycle that Sam fixed yesterday?",
           "options": [
-            "{{Duacalun sen de femsodar de Sam, ji bwaw le bujo jara in parke.}}",
-            "{{Duacalun sen de bwaw, mas femsodar de jara le xuli to tas Sam.}}",
-            "{{Duacalun sen de femsodar de jara, ji Sam le bujo bimar bwaw.}}",
-            "{{Duacalun sen de Sam, mas jara le xuli duacalun jaledin.}}",
-            "{{Duacalun sen de jara, ji femsodar de jara le bujo bimar bwaw.}}"
+            "{{Duacalun sen to de femsodar de Sam, ji bwaw le bujo jara in parke.}}",
+            "{{Duacalun sen to de bwaw, mas femsodar de jara le xuli to tas Sam.}}",
+            "{{Duacalun sen to de femsodar de jara, ji Sam le bujo bimar bwaw.}}",
+            "{{Duacalun sen to de Sam, mas jara le xuli duacalun jaledin.}}",
+            "{{Duacalun sen to de jara, ji femsodar de jara le bujo bimar bwaw.}}"
           ],
           "correct": 4,
           "explanation": "{{Duacalun de jara hu dasu femsodar le bujo bimar bwaw}} uses {{dasu}} to refer back to the neighbor ({{jara}}): the neighbor owns the bicycle, and the neighbor's sister caught the sick dog. Distractors shift ownership to Sam's sister, the neighbor's sister, or Sam himself.",
@@ -6055,23 +6079,25 @@ window.GLOBASA_CURRICULUM = {
           "type": "mcq",
           "prompt": "What will Tim most likely ask after hearing Omar's message about the doctor?",
           "options": [
-            "{{Tim xa swal Omar ku kam medisyen le doxo kitabu de Tim jaledin.}}",
-            "{{Tim xa swal Omar ku fe ke satu medisyen xa preata cel baytu.}}",
-            "{{Tim xa swal Omar ku keseba Omar le maydo kitabu de medisyen.}}",
+            "{{Tim xa swal tas Omar ku kam medisyen le doxo kitabu de Tim jaledin.}}",
+            "{{Tim xa swal tas Omar ku medisyen xa preata cel baytu fe ke satu.}}",
+            "{{Tim xa swal tas Omar ku Omar le maydo kitabu de medisyen keseba.}}",
             "{{Tim xa loga tas Omar ki te no kone medisyen hu dasu baytu sen ner.}}",
-            "{{Tim xa irsal kitabu de Omar tas dukan lefe ki medisyen preata.}}"
+            "{{Tim xa irsal kitabu de Omar tas dukan lefe ki medisyen xa preata.}}"
           ],
           "correct": 1,
-          "explanation": "{{Medisyen hu yu le doxo dasu kitabu}} places {{dasu kitabu}} in its normal object position inside the relative clause (with no extra {{da}}): the doctor whose book Tim read is coming to their house this evening. Because Tim is happy about the visit, asking what time the doctor will arrive ({{ku fe ke satu}}) is the natural follow-up.",
+          "explanation": "{{Medisyen hu yu le doxo dasu kitabu}} places {{dasu kitabu}} in its normal object position inside the relative clause (with no extra {{da}}): the doctor whose book Tim read is coming to their house this evening. Because Tim is happy about the visit, asking what time the doctor will arrive ({{ku ... fe ke satu}}) is the natural follow-up.",
           "passage": "Omar: \"Tim, medisyen hu yu le doxo dasu kitabu jaledin xa ata cel imisu baytu fe axam.\" Tim le sen daymo hox fe hin mesaje."
         },
         {
           "id": "rel-possessive-6",
           "type": "translate",
           "direction": "en-gl",
-          "prompt": "Translate into Globasa: He is the {{man}} whose brother knows me.",
+          "prompt": "Translate into Globasa: He is the man whose brother knows me.",
           "answer": "Te sen manixu hu dasu sodar kone mi.",
-          "accept": [],
+          "accept": [
+            "Te sen manixu hu dasu mansodar kone mi."
+          ],
           "explanation": "{{Dasu sodar}} is 'whose brother'; {{kone mi}} is the relative clause."
         },
         {
@@ -6103,7 +6129,7 @@ window.GLOBASA_CURRICULUM = {
             }
           ],
           "explanation": "The relative possessive {{dasu}} is required.",
-          "gloss": "He is the {{man}} whose brother knows me."
+          "gloss": "He is the man whose brother knows me."
         },
         {
           "id": "rel-possessive-10",
@@ -6186,7 +6212,7 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "Which next sentence fits Tom's plan for the day his brother arrives?",
           "options": [
             "{{Fe folo, Tom xa idi cel trendom fe lunadin cel na intizar mansodar.}}",
-            "{{Fe bududin, Tom xa koki bon yam lefe ki mansodar xa preata in baytu.}}",
+            "{{Fe bududin, Tom xa koki bon yam lefe ki mansodar xa preata cel baytu.}}",
             "{{Mansodar de Tom le uje awidi ex baytu fe bududin fe soba.}}",
             "{{Tom xa no visita trendom fe bududin, koski te le wanji din.}}",
             "{{Mansodar de Tom xa preata fe soladin, fe folo Tom xa koki roti.}}"
@@ -6201,7 +6227,7 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "Which statement correctly reflects Oliver's two sentences about places?",
           "options": [
             "{{Ren lala in dukan, ji Bela ogar in dinidom ner fe bazar.}}",
-            "{{Bela ogar in multi dinidom, ji ren lala solo in xosu dukan.}}",
+            "{{Bela ogar in multi dinidom, ji ren lala sol in xosu dukan.}}",
             "{{Hay multi dukan in dinidom, ji nilte lala denloka hu Bela ogar.}}",
             "{{Ren lala in dinidom, ji Bela ogar in loka har xosu dukan.}}",
             "{{Multi dinidom loka teli fe Bela, mas ren lala in baytu de Oliver.}}"
@@ -6231,7 +6257,11 @@ window.GLOBASA_CURRICULUM = {
           "direction": "en-gl",
           "prompt": "Translate into Globasa: The library where I study is big.",
           "answer": "Kitabudom hu mi xwexi denloka sen day.",
-          "accept": [],
+          "accept": [
+            "Kitabudom hu denloka mi xwexi sen day.",
+            "Kitabudom hu mi xwexi in da sen day.",
+            "Kitabudom hu in da mi xwexi sen day."
+          ],
           "explanation": "{{Denloka}} is the resumptive place adverb; {{sen day}} is the main predicate."
         },
         {
@@ -6240,7 +6270,11 @@ window.GLOBASA_CURRICULUM = {
           "direction": "en-gl",
           "prompt": "Translate into Globasa: The day when I will arrive is Monday.",
           "answer": "Din hu mi xa preata denwatu sen lunadin.",
-          "accept": [],
+          "accept": [
+            "Din hu denwatu mi xa preata sen lunadin.",
+            "Din hu mi xa preata fe da sen lunadin.",
+            "Din hu fe da mi xa preata sen lunadin."
+          ],
           "explanation": "{{Xa}} marks future; {{denwatu}} resumes the time noun {{din}}."
         },
         {
@@ -6349,13 +6383,13 @@ window.GLOBASA_CURRICULUM = {
           "options": [
             "{{Beni xa no yam supa de Johan, koski te no suki maner de Johan.}}",
             "{{Johan xa wanji supa in kokikamer fe folo te xa idi cel bazar.}}",
-            "{{Beni xa idi in kokikamer cel na oko ku kemaner Johan koki supa.}}",
-            "{{Beni xa maydo supa in dukan lefe ki Johan xwexi neo maner.}}",
+            "{{Beni xa idi cel kokikamer cel na oko ku Johan koki supa kemaner.}}",
+            "{{Beni xa maydo supa in dukan lefe ki Johan xa xwexi neo maner.}}",
             "{{Johan xa xwexi maner feki Beni koki supa in kokikamer.}}"
           ],
           "correct": 2,
-          "explanation": "{{Maner feki Johan koki supa}} means 'the way Johan cooks soup', and {{to hu Johan fale da}} means 'what Johan does'. Because Beni wants to learn Johan's method, going into the kitchen to watch how Johan cooks ({{ku kemaner}}) is the logical next step — not reversing teacher and learner.",
-          "passage": "Beni daymo suki maner feki Johan koki supa fe soladin. Beni le loga ki te vole na xwexi to hu Johan fale da in kokikamer."
+          "explanation": "{{Maner feki Johan koki supa}} means 'the way Johan cooks soup', and {{to hu Johan fale da}} means 'what Johan does'. Because Beni wants to learn Johan's method, going to the kitchen to watch how Johan cooks ({{ku ... kemaner}}) is the logical next step — not reversing teacher and learner.",
+          "passage": "Beni multi suki maner feki Johan koki supa fe soladin. Beni le loga ki te vole na xwexi to hu Johan fale da in kokikamer."
         },
         {
           "id": "rel-feki-4",
@@ -6470,25 +6504,25 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "chal-relatives-1",
           "type": "mcq",
-          "passage": "Sam ergo in kafedom hu denloka ren abil na ewreka multi kafe tipo. Denloka hu te ergo, hay day parke ji lil hosu. Moy soba, te pawbu cel ergo pas parke, ji te pimpan preata dyer.",
-          "prompt": "Keto Sam fale denwatu hu te idi cel ergo moy soba?",
+          "passage": "Sam ergo in kafedom hu denloka ren abil na ewreka multi tipo fe kafe. Denloka hu te ergo, hay day parke ji lil hosu. Moy soba, te pawbu cel ergo pas parke, ji te pimpan preata dyer.",
+          "prompt": "Sam fale keto denwatu hu te idi cel ergo moy soba?",
           "options": [
             "{{Te pawbu in parke xafe ki te fini ergo, lefe ki te idi cel baytu.}}",
-            "{{Kafedom de Sam hare min kafe tipo kom alo kafedom, ji te pimpan preata fori.}}",
+            "{{Kafedom de Sam hare min tipo fe kafe kom alo kafedom, ji te pimpan preata fori.}}",
             "{{Te pawbu pas day parke cel kafedom hu denloka te ergo.}}",
             "{{Day parke ji lil hosu sen in kafedom hu denloka Sam ergo.}}",
             "{{Denloka hu Sam ergo, nil hosu hay, ji te pimpan preata fori.}}"
           ],
           "correct": 2,
-          "explanation": "The passage states {{Moy soba, te pawbu cel ergo pas parke}}. The {{denloka hu}} clause only says that a park and a lake are in the place where he works; the distractor with {{in kafedom hu denloka Sam ergo}} wrongly puts the park inside the café, and the {{min kafe tipo}} / {{fori}} options invert the passage facts."
+          "explanation": "The passage states {{Moy soba, te pawbu cel ergo pas parke}}. The {{denloka hu}} clause only says that a park and a lake are in the place where he works; the distractor with {{in kafedom hu denloka Sam ergo}} wrongly puts the park inside the café, and the {{min tipo fe kafe}} / {{fori}} options invert the passage facts."
         },
         {
           "id": "chal-relatives-2",
           "type": "mcq",
-          "passage": "Ana le xa idi cel kitabudom jaledin, mas te le no awidi ex baytu koski te le nun xerca harita hu da le sen in kaxa. Denwatu hu te le fini xerca, kitabudom le le klosi. Fe folo, te le resta in ogar ji te le doxo kitabu hu te le kari da lefe ki to.",
+          "passage": "Ana le xa idi cel kitabudom jaledin, mas te le no awidi ex baytu koski te le nun xerca harita hu da le sen in kaxa. Denwatu hu te le fini na xerca, kitabudom le le klosi. Fe folo, te le resta in ogar ji te le doxo kitabu hu te le kari da lefe to.",
           "prompt": "Keseba Ana le resta in ogar jaledin?",
           "options": [
-            "{{Kitabudom le le klosi xafe ki te le fini xerca, denseba te le resta in ogar.}}",
+            "{{Kitabudom le le klosi lefe ki te le fini na xerca, denseba te le resta in ogar.}}",
             "{{Te le awidi ex baytu ji te le preata cel kitabudom fe soba.}}",
             "{{Kitabudom le klosi lefe ki te le xoru na xerca harita, fe folo te le no hare watu.}}",
             "{{Te le ewreka harita fori, fe folo te le hare watu na idi cel kitabudom.}}",
@@ -6506,7 +6540,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Bela ergo in misu klase, ji tesu bete xwexi in day medisdom.}}",
             "{{Bela le loga ki neo medis no abil na sahay bimaryen.}}",
             "{{Estudiyen le awidi lefe ki to le fini, fe folo ete le no diskusi neo medis.}}",
-            "{{Bela no ergo in misu klase, mas tesu bete xwexi in denloka.}}",
+            "{{Bela no ergo in misu klase, mas tesu bete xwexi denloka.}}",
             "{{Bela le visita imi koski tesu bete le no xwexi in misu klase.}}"
           ],
           "correct": 3,
@@ -6519,7 +6553,7 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "Ke jumle maxim bon duregi hin hikaye tem Tim?",
           "options": [
             "{{Te xa resta in hin dukan dur multi nyan koski te le xwexi name de kliente.}}",
-            "{{Nun te musi na xerca alo ergo lefe ki dukan le klosi.}}",
+            "{{Nun te musi na xerca alo ergo lefe ki dukan xa klosi.}}",
             "{{Te le karar na klosi dukan koski te le sen pilodo dur lungo watu.}}",
             "{{Dukan le klosi lefe ki Tim le xoru na ergo denloka.}}",
             "{{Tim le no xwexi he name, mas te pimpan preata dyer.}}"
@@ -6530,7 +6564,7 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "chal-relatives-5",
           "type": "mcq",
-          "passage": "Ana le ewreka ki sesu kitabu no sen in kaxa. Ana: \"Kam yu kone manixu hu dasu bete le cudu misu kitabu jaledin?\" — Beni: \"Mi no kone te, mas misu sodar le loga ki bete hu da le cudu to xwexi in sama eskol kom misu bete.\"",
+          "passage": "Ana le ewreka ki tesu kitabu no sen in kaxa. Ana: \"Kam yu kone manixu hu dasu bete le cudu misu kitabu jaledin?\" — Beni: \"Mi no kone te, mas misu sodar le loga ki bete hu da le cudu to xwexi in sama eskol kom misu bete.\"",
           "prompt": "Ke jawabu de Ana sen maxim bon duregi hin intrepala tem kitabu?",
           "options": [
             "{{Fe folo, mi xa swal tas manixu hu dasu bete le cudu misu kitabu, koski Beni kone te.}}",
@@ -6548,7 +6582,13 @@ window.GLOBASA_CURRICULUM = {
           "direction": "en-gl",
           "prompt": "Translate into Globasa: The café where my brother works has a big table near the window.",
           "answer": "Kafedom hu denloka misu sodar ergo hare day mesa ner fe janela.",
-          "accept": [],
+          "accept": [
+            "Kafedom hu misu sodar ergo denloka hare day mesa ner fe janela.",
+            "Kafedom hu denloka misu mansodar ergo hare day mesa ner fe janela.",
+            "Kafedom hu misu mansodar ergo denloka hare day mesa ner fe janela.",
+            "Kafedom feki misu sodar ergo hare day mesa ner fe janela.",
+            "Kafedom feki misu mansodar ergo hare day mesa ner fe janela."
+          ],
           "explanation": "{{Hu denloka}} modifies {{kafedom}} because the clause describes the café itself; {{ner fe janela}} places the table, and {{hare}} takes {{day mesa}} as a direct object without a preposition."
         },
         {
@@ -6556,15 +6596,19 @@ window.GLOBASA_CURRICULUM = {
           "type": "translate",
           "direction": "en-gl",
           "prompt": "Translate into Globasa: Bela, whose child studies in my class, told me that the shop where she works will close in June.",
-          "answer": "Bela, hu dasu bete xwexi in misu klase, le loga tas mi ki dukan hu denloka te ergo xa klosi fe mesi juni.",
-          "accept": [],
+          "answer": "Bela, hu dasu bete xwexi in misu klase, le loga tas mi ki dukan hu denloka te ergo xa klosi fe mesi sisa.",
+          "accept": [
+            "Bela, hu dasu bete xwexi in misu klase, le loga tas mi ki dukan hu denloka te ergo xa klosi fe mesi 6.",
+            "Bela, hu dasu bete xwexi in misu klase, le loga tas mi ki dukan hu te ergo denloka xa klosi fe mesi sisa.",
+            "Bela, hu dasu bete xwexi in misu klase, le loga tas mi ki dukan hu te ergo denloka xa klosi fe mesi 6."
+          ],
           "explanation": "The non-restrictive relative takes {{hu dasu bete}}, because {{dasu}} resumes Bela as possessor inside the clause; the complement clause uses {{ki}}, and {{hu denloka}} keeps the shop as the modified noun."
         },
         {
           "id": "chal-relatives-8",
           "type": "translate",
           "direction": "gl-en",
-          "prompt": "Translate into English: {{Femixu hu mi le gibe harita tas da, hu da ergo in kitabudom hu denloka misu sodar xwexi, le loga ki te xa visita imi fe mesi juni}}.",
+          "prompt": "Translate into English: {{Femixu hu mi le gibe harita tas da, hu da ergo in kitabudom hu denloka misu sodar xwexi, le loga ki te xa visita imi fe mesi sisa}}.",
           "answer": "The woman I gave the map to, who works in the library where my brother studies, said that she will visit us in June.",
           "accept": [
             "The woman to whom I gave the map, who works in the library where my brother studies, said that she will visit us in June.",
@@ -6662,7 +6706,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Yu hare kekwanti tiketo?}}",
             "{{Yu hare kepul tiketo?}}",
             "{{Yu hare kemo tiketo?}}",
-            "{{Yu hare keloka tiketo?}}"
+            "{{Yu hare tiketo keloka?}}"
           ],
           "correct": 0,
           "explanation": "{{Kenumer}} asks 'how many' and precedes the counted noun.",
@@ -6693,7 +6737,7 @@ window.GLOBASA_CURRICULUM = {
               ],
               [
                 "Where do you have the ticket?",
-                "Yu hare keloka tiketo?",
+                "Yu hare tiketo keloka?",
                 "{{Keloka}} asks for a place."
               ],
               [
@@ -6712,7 +6756,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Am gibe tas mi bankwanti sui; mi no sen daymo suikal.}}",
             "{{Am gibe tas mi kopa de sui xafe satu dua fe dyernuru.}}",
             "{{Am gibe tas mi tiga neo botela, koski mi le wanji misu to.}}",
-            "{{Am gibe tas mi bardi sui, no termopul sui.}}",
+            "{{Am gibe tas mi bardipul sui, no termopul sui.}}",
             "{{Am gibe tas mi sui koski mi le velosi pawbu in parke.}}"
           ],
           "correct": 0,
@@ -6727,7 +6771,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Mi le xwexi na lala in eskol, ji mi le abyasa to fe axam.}}",
             "{{Mi le xwexi na lala koski mi lubi musika, ji mi le abyasa to moy din.}}",
             "{{Mi le abyasa to lima satu moy safta ton misu alimyen in ofisi.}}",
-            "{{Mi le xwexi na lala ton misu femsodar, ji ete le gibe tas mi kitabu.}}",
+            "{{Mi le xwexi na lala ton misu femsodar, ji te le gibe tas mi kitabu.}}",
             "{{Mi lala kufimo bon hinwatu, ji mi le abyasa to ton koro moy din.}}"
           ],
           "correct": 4,
@@ -6739,7 +6783,7 @@ window.GLOBASA_CURRICULUM = {
           "type": "mcq",
           "prompt": "Which reply from Bela answers Musa's question about the bottle?",
           "options": [
-            "{{To le sen per mesa fe soba, mas nilte le oko to in dyernuru.}}",
+            "{{To le sen per mesa fe soba, mas nilte le oko to fe dyernuru.}}",
             "{{To sen botela de Oliver; te le wanji to hinloka jaledin.}}",
             "{{To sen kancali blue botela, no roso botela.}}",
             "{{Hay dua botela in kokikamer, mas oto sen kal.}}",
@@ -6858,7 +6902,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Hinte sen misu neo doste, hu da ergo in bazar.}}",
             "{{Dente le ata fe soba, mas te jale awidi cel baytu.}}",
             "{{Hinloka hay day drevo, mas to no hare pingo hinwatu.}}",
-            "{{Hinwatu mi no hare pesa na kari neo topi in bazar.}}"
+            "{{Hinwatu mi no hare pesa cel na kari neo topi in bazar.}}"
           ],
           "correct": 0,
           "explanation": "Ana asks about an object far from her using {{dento}} ('that thing'). Holding it close, Tom answers with the inanimate near pronoun {{hinto}} ('this thing') followed by {{sen basketo}}. {{Hinte}}/{{dente}} refer to animate beings, not a basket.",
@@ -7007,7 +7051,7 @@ window.GLOBASA_CURRICULUM = {
       "notes": [
         "Determiners {{ban, moy}}, and {{nil}} require a following noun: {{ban nini, moy nini, nil nini}}.",
         "Pronouns end in -to (thing) or {{-te}} (animate): {{banto, bante}}; {{nilto, nilte}}.",
-        "{{Moyun}} means 'each (one)' and is distinct from {{moy}} 'all'.",
+        "{{Moyun}} is a determiner meaning 'each' (followed by a noun or {{te}}/{{to}}), distinct from {{moy}} 'every/all'.",
         "{{Nil-}} also combines with time, place, manner, and reason: {{nilwatu, nilloka, nilmaner, nilseba}}."
       ],
       "examples": [
@@ -7122,7 +7166,7 @@ window.GLOBASA_CURRICULUM = {
           "id": "cor-ban-moy-nil-8",
           "type": "translate",
           "direction": "gl-en",
-          "prompt": "Translate into English: {{Moywatu mi le vole na xwexi}} Globasa.",
+          "prompt": "Translate into English: {{Moywatu mi le vole na xwexi Globasa}}.",
           "answer": "I always wanted to learn Globasa.",
           "accept": [],
           "explanation": "{{Moywatu}} = always; {{na xwexi}} is the infinitive complement."
@@ -7205,7 +7249,7 @@ window.GLOBASA_CURRICULUM = {
           "type": "mcq",
           "prompt": "Which reply from Beni fits Ana's question about the photo?",
           "options": [
-            "{{Yu le gibe tas mi sama foto in kokikamer fe soba, no irsal to.}}",
+            "{{Yu le gibe tas mi sama foto in kokikamer fe soba; yu le no irsal to.}}",
             "{{Alote le gibe tas mi sama foto ner fe bazar fe soba.}}",
             "{{Mi le irsal alo foto tas Oliver of misu ofisi.}}",
             "{{Den foto le sokutu in sui, fe folo to sen kotor.}}",
@@ -7368,7 +7412,9 @@ window.GLOBASA_CURRICULUM = {
           "direction": "en-gl",
           "prompt": "Translate into Globasa: We are in the same place.",
           "answer": "Imi sen samaloka.",
-          "accept": [],
+          "accept": [
+            "Imi sen in sama loka."
+          ],
           "explanation": "{{Samaloka}} is the place correlative 'in the same place'; {{sen}} links {{imi}} to it."
         },
         {
@@ -7542,7 +7588,7 @@ window.GLOBASA_CURRICULUM = {
                 "Nil- + maner."
               ],
               [
-                "'to no extent'",
+                "'no amount (of)'",
                 "nilkwanti",
                 "{{Nil-}} + {{kwanti}} 'amount'."
               ],
@@ -7588,7 +7634,7 @@ window.GLOBASA_CURRICULUM = {
                 "{{Ban-}} + the suffix {{-pul}}."
               ],
               [
-                "'some extent'",
+                "'to a certain degree'",
                 "banmo",
                 "{{Ban-}} + {{-mo}} 'degree'."
               ],
@@ -7613,7 +7659,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Roso pingo le loka sol in ban bage, mas flura le loka in moy bage.}}",
             "{{Moyloka le hay roso pingo, mas flura le loka sol in ban bage.}}",
             "{{Musa le ewreka nil pingo in parke, mas te le oko multi drevo.}}",
-            "{{Flura le loka nilloka in parke, koski barix le sen godomo bardi.}}",
+            "{{Flura le loka nilloka in parke, koski barix le sen godomo bardipul.}}",
             "{{Banloka Musa le oko flura, mas te le no ewreka pingo.}}"
           ],
           "correct": 0,
@@ -7641,7 +7687,9 @@ window.GLOBASA_CURRICULUM = {
           "direction": "en-gl",
           "prompt": "Translate into Globasa: I did it for the same reason.",
           "answer": "Mi le fale to samaseba.",
-          "accept": [],
+          "accept": [
+            "Mi le fale to kos sama seba."
+          ],
           "explanation": "{{Sama-}} + {{seba}} gives {{samaseba}}, \"for the same reason\"."
         },
         {
@@ -7693,7 +7741,7 @@ window.GLOBASA_CURRICULUM = {
         "{{Ke, hin, den, ban, moy, nil, alo}}, and {{sama}} must always be followed by a noun; use {{-to}}/{{-te}} pronouns when standing alone.",
         "Comparisons with {{-pul, -mo, -kwanti}}, and {{-numer}} use {{kom}}: {{denpul kom mi, denmo day kom misu to}}.",
         "{{Daydenpul}} introduces exclamations: {{Daydenpul din}}! = What a day!",
-        "{{Moyun}} distinguishes 'each one' from {{moy}} 'all'."
+        "{{Moyun}} (followed by a noun or {{te}}/{{to}}) distinguishes 'each' from {{moy}} 'every/all'."
       ],
       "examples": [
         [
@@ -7719,7 +7767,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Nini swal ku kam Tom le uje doxo lama mesaje de jaledin.}}",
             "{{Nini swal ku kete le irsal neo mesaje tas Tom fe soba.}}",
             "{{Nini loga ki Tom no haja na doxo moy dua mesaje.}}",
-            "{{Nini swal ku keloka Tom le plasi sesu lama mesaje.}}"
+            "{{Nini swal ku Tom le plasi sesu lama mesaje keloka.}}"
           ],
           "correct": 1,
           "explanation": "{{Den mesaje}} uses the determiner {{den}} before the noun {{mesaje}}. Nini then replaces that phrase with the standalone pronoun {{dento}} ('that one'), asking whether Tom has already read the older message.",
@@ -7748,7 +7796,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Tim koki yam alopul kom Bela, fe folo nilte suki tesu yam.}}",
             "{{Tim nilwatu koki yam, koski Bela moywatu koki yam tas famil.}}",
             "{{Bela koki yam sol fe soba, mas Tim koki yam sol fe axam.}}",
-            "{{Tim koki yam denmaner kom Bela, ji total famil suki etesu yam.}}",
+            "{{Tim koki yam sim kom Bela, ji total famil suki etesu yam.}}",
             "{{Yam de Tim sen daymo kotor, mas yam de Bela sen safe.}}"
           ],
           "correct": 3,
@@ -7800,7 +7848,11 @@ window.GLOBASA_CURRICULUM = {
           "direction": "en-gl",
           "prompt": "Translate into Globasa: Some people like coffee, others like tea.",
           "answer": "Ban yen suki kafe, alo yen suki cay.",
-          "accept": [],
+          "accept": [
+            "Ban insan suki kafe, aloete suki cay.",
+            "Ban insan suki kafe, alo insan suki cay.",
+            "Banete suki kafe, aloete suki cay."
+          ],
           "explanation": "{{Ban yen}} and {{alo yen}} are determiner + noun phrases."
         },
         {
@@ -7852,7 +7904,7 @@ window.GLOBASA_CURRICULUM = {
       "notes": [
         "The stems {{ke, hin, den, ban, moy, nil, alo, sama}} carry the reference and the suffix picks the row: {{-to}} thing, {{-te}} person, {{-su}} possession, {{-loka}} place, {{-watu}} time, {{-seba}} reason, {{-maner}} manner, {{-kwanti}} amount, {{-numer}} count.",
         "Determiners keep their noun ({{den mesa}}, {{moy nini}}), while pronoun forms stand alone ({{dento}}, {{moyte}}). {{Hin-}} points to what is near the speaker or writer, while {{den-}} points to what is farther away in space, in time, or in the text just read.",
-        "Inside a longer text, {{ku}} opens a reported content question ({{Mi le swal ku te le idi keloka.}}) and {{kam}} opens a reported yes/no question ({{Te le swal kam dukan xa buka.}}); {{denseba}}, {{denwatu}}, and {{samawatu}} tie a new sentence to the one before it without repeating the whole event."
+        "Inside a longer text, {{ku}} opens a reported content question ({{Mi le swal ku te le idi keloka.}}) and {{ku kam}} (or {{kama}}) opens a reported yes/no question ({{Te le swal ku kam dukan xa buka.}}); {{denseba}}, {{denwatu}}, and {{samawatu}} tie a new sentence to the one before it without repeating the whole event."
       ],
       "examples": [
         [
@@ -7860,7 +7912,7 @@ window.GLOBASA_CURRICULUM = {
           "I asked what Beni bought at the market, but he answered only that he bought something."
         ],
         [
-          "Denwatu hu imi le preata, nilte le sen denloka, denseba imi le resta in kafe ner fe trendom.",
+          "Denwatu hu imi le preata, nilte le sen denloka, denseba imi le resta in kafedom ner fe trendom.",
           "When we arrived, nobody was there, so we stayed in the café near the station."
         ]
       ],
@@ -7868,11 +7920,11 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "chal-correlatives-1",
           "type": "mcq",
-          "passage": "Ana ji Beni le plani na randevu in parke fe satu nue. Denwatu hu Ana le preata, nilte le sen in parke. Te le intizar dur un satu, xafe to te le irsal mesaje cel Beni ji le swal ku te sen keloka. Beni le jawabu ki tesu matre le haja sahay, denseba te le musi na idi cel baytu de sesu matre.",
+          "passage": "Ana ji Beni le plani na randevu in parke fe satu nue. Denwatu hu Ana le preata, nilte le sen in parke. Te le intizar dur un satu, xafe to te le irsal mesaje tas Beni ji le swal ku te sen keloka. Beni le jawabu ki tesu matre le haja sahay, denseba te le musi na idi cel baytu de sesu matre.",
           "prompt": "Keseba randevu de Ana ji Beni le no okur in parke?",
           "options": [
             "{{Ana le intizar Beni dur dua satu, mas te le no irsal he ban mesaje.}}",
-            "{{Beni le irsal mesaje cel Ana lefe ki te le xoru intizar in parke.}}",
+            "{{Beni le irsal mesaje tas Ana lefe ki te le xoru na intizar in parke.}}",
             "{{Beni le no abil na preata koski te le musi na sahay sesu matre.}}",
             "{{Ana le preata cel parke fe satu oco ji te le intizar Beni dur un satu.}}",
             "{{Beni le no haja na idi cel baytu de sesu matre koski te le sen in parke.}}"
@@ -7883,7 +7935,7 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "chal-correlatives-2",
           "type": "mcq",
-          "passage": "In bazar fe soba, Sam le swal tas maydoyen: 'Kete le krea hin basketo?' Maydoyen le jawabu ki femyen of deha krea ete, ji ki moy un sen alopul. Sam le kari dua basketo ji le swal ku kima de ete sen kekwanti. Maydoyen le loga: 'Un basketo kima lima pesa, mas aloto kima oco, koski to sen maxmo day.'",
+          "passage": "In bazar fe soba, Sam le swal tas maydoyen: 'Kete le krea hin basketo?' Maydoyen le jawabu ki femyen of deha krea oto, ji ki moyun to sen alopul. Sam le kari dua basketo ji le swal ku otosu kima sen kekwanti. Maydoyen le loga: 'Un basketo kima lima pesa, mas aloto kima oco, koski to sen maxmo day.'",
           "prompt": "Keseba maydoyen le loga ki aloto kima max pesa?",
           "options": [
             "{{Koski aloto sen maxmo day, denseba kima de to sen max pesa.}}",
@@ -7893,7 +7945,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Koski Sam le swal tem kima, denseba maydoyen le loga ki aloto kima max pesa.}}"
           ],
           "correct": 0,
-          "explanation": "The seller gives the reason directly: {{koski to sen maxmo day}}, so the bigger basket ({{aloto}}) costs {{oco}} instead of {{lima pesa}}. {{Moyun sen alopul}} says only that the baskets differ in kind, never that one is old or made of finer material, and neither Sam's morning arrival nor his question about the price ({{swal tem kima}}) causes the difference."
+          "explanation": "The seller gives the reason directly: {{koski to sen maxmo day}}, so the bigger basket ({{aloto}}) costs {{oco}} instead of {{lima pesa}}. {{Moyun to sen alopul}} says only that the baskets differ in kind, never that one is old or made of finer material, and neither Sam's morning arrival nor his question about the price ({{swal tem kima}}) causes the difference."
         },
         {
           "id": "chal-correlatives-3",
@@ -7904,7 +7956,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Bela buka dwer fe satu sabe ji te klosi to fe dyernuru, koski te vole na resta solo.}}",
             "{{Bela ordenu neo kitabu per mesa ner fe dwer, lefe ki te buka kitabudom fe soba.}}",
             "{{Bela no suki hin loka koski estudiyen pimpan ata denloka cel na diskusi ton te.}}",
-            "{{Fe dyernuru, kitabudom sen pul de estudiyen hu da preata denloka cel na doxo.}}",
+            "{{Fe dyernuru, kitabudom sen pul fe estudiyen hu da preata denloka cel na doxo.}}",
             "{{Kitabudom sen day ji to sen ner fe day bazar, denloka hu multi insan ergo.}}"
           ],
           "correct": 3,
@@ -7913,12 +7965,12 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "chal-correlatives-4",
           "type": "mcq",
-          "passage": "Johan ji Tim le idi yon sama tren cel bahari, mas ete le esto in aloloka trendom. Johan le nilwatu oko bahari, denseba te le resta denloka dur lungo watu denwatu hu te le oko sui. Tim pimpan idi cel bahari moy nyan, ji te jixi hin loka maxmo bon kom Johan.",
+          "passage": "Johan ji Tim le idi yon sama tren cel bahari, mas ete le esto in aloloka trendom. Johan le nilwatu oko bahari, denseba te le resta denloka dur lungo watu denwatu hu te le oko sui. Tim pimpan idi cel bahari moy nyan, ji te kone hin loka maxmo bon kom Johan.",
           "prompt": "Ke jumle hare sama mena kom hin texto tem Johan ji Tim?",
           "options": [
             "{{Johan le idi yon un tren ji Tim yon alo tren, mas ete le esto in sama trendom.}}",
-            "{{Johan le nilwatu idi yon tren cel bahari, fe hataya ki Tim le idi denloka moy nyan.}}",
-            "{{Tim le oko bahari lefe ki Johan, denseba te le resta denloka dur lungo watu.}}",
+            "{{Johan le nilwatu idi yon tren cel bahari, fe hataya ki Tim le idi cel denloka moy nyan.}}",
+            "{{Tim le oko bahari lefe Johan, denseba te le resta denloka dur lungo watu.}}",
             "{{Johan le preata cel bahari moy nyan, mas Tim le nilwatu oko sui de bahari.}}",
             "{{Ete le sen in sama tren, mas ete le exidi in aloloka trendom.}}"
           ],
@@ -7928,17 +7980,17 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "chal-correlatives-5",
           "type": "mcq",
-          "passage": "Nini le xwexi dur total din lefe eksame. Fe din de eksame, te le preata fori ji le doxo moy swal dua mara. Fe hataya ki te le fale hinto, te le no abil na jawabu multi swal. Xafe ki te le fini eksame, te le loga tas sesu doste: 'Mi le no jixi nilto tem swal hu da le sen fe fini.'",
+          "passage": "Nini le xwexi dur total din lefe eksame. Fe din de eksame, te le preata fori ji le doxo moy swal dua mara. Fe hataya ki te le fale hinto, te le no abil na jawabu multi swal. Xafe ki te le fini eksame, te le loga tas sesu doste: 'Mi le jixi nilto tem swal hu da le sen fe fini.'",
           "prompt": "Ke jumle maxim bon duregi hin hikaye tem Nini?",
           "options": [
             "{{Fe folo, te le karar na no haji doxo koski kitabu le no sahay te.}}",
-            "{{Denseba, te le karar na xwexi maxmo multi lefe ki alo eksame.}}",
-            "{{Denseba, te le gibe tas alimyen total kitabu hu da te le doxo.}}",
+            "{{Denseba, te le karar na xwexi maxmo multi lefe alo eksame.}}",
+            "{{Denseba, te le gibe tas alimyen total kitabu hu te le doxo da.}}",
             "{{Fe folo, te le loga ki eksame le sen asan ji ki te le jixi moyto.}}",
             "{{Denwatu, te le xerca neo doste in kamer de eksame lefe ki te le idi cel baytu.}}"
           ],
           "correct": 1,
-          "explanation": "She studied all day before the exam and still {{te le no abil na jawabu multi swal}}, and her own words are {{Mi le no jixi nilto}}. {{Fe hataya ki}} concedes the effort but not the result, so the only coherent next sentence is a decision about {{alo eksame}}, while the other options contradict her effort or her admission."
+          "explanation": "She studied all day before the exam and still {{te le no abil na jawabu multi swal}}, and her own words are {{Mi le jixi nilto}}. {{Fe hataya ki}} concedes the effort but not the result, so the only coherent next sentence is a decision about {{alo eksame}}, while the other options contradict her effort or her admission."
         },
         {
           "id": "chal-correlatives-6",
@@ -7954,15 +8006,18 @@ window.GLOBASA_CURRICULUM = {
           "type": "translate",
           "direction": "en-gl",
           "prompt": "Translate into Globasa: Everyone who came to the discussion said that nobody knew the reason.",
-          "answer": "Moyte hu da le ata cel diskusi le loga ki nilte le jixi seba de to.",
-          "accept": [],
-          "explanation": "{{Moyte}} is the universal pronoun and keeps resumptive {{da}} as subject of {{le ata}}. The reported statement uses {{ki}} with {{nilte}} as its own subject, and {{seba de to}} means 'the reason for it'."
+          "answer": "Moyte hu da le ata cel diskusi le loga ki nilte le jixi tosu seba.",
+          "accept": [
+            "Moyte hu da le ata cel diskusi le loga ki nilte le jixi seba.",
+            "Moyte hu da le ata cel diskusi le loga ki nilte le jixi seba fe to."
+          ],
+          "explanation": "{{Moyte}} is the universal pronoun and keeps resumptive {{da}} as subject of {{le ata}}. The reported statement uses {{ki}} with {{nilte}} as its own subject, and {{tosu seba}} (or bare {{seba}}) expresses 'its reason / the reason'."
         },
         {
           "id": "chal-correlatives-8",
           "type": "translate",
           "direction": "gl-en",
-          "prompt": "Translate into English: {{Mi le swal ku Beni xa preata kewatu, ji te le jawabu ki te xa ata denloka samawatu kom mi.}}",
+          "prompt": "Translate into English: {{Mi le swal ku Beni xa preata kewatu, ji te le jawabu ki te xa ata cel denloka samawatu kom mi.}}",
           "answer": "I asked when Beni would arrive, and he answered that he would come there at the same time as me.",
           "accept": [],
           "explanation": "{{Ku ... kewatu}} reports the content question about time, {{denloka}} points back to the meeting place already known to both speakers, and {{samawatu kom mi}} adds the comparison 'at the same time as me'."
@@ -7998,7 +8053,7 @@ window.GLOBASA_CURRICULUM = {
               "accept": []
             }
           ],
-          "gloss": "Ana bought another book in the shop in the morning, not the same book that Beni recommended, because she wanted to give it to her brother.",
+          "gloss": "Ana bought another book in the shop in the morning, not the same book that Beni recommended, because she wanted to give it to her sibling.",
           "explanation": "{{Alo}} marks a different item and {{sama}} the identical one, and both are determiners that keep their noun {{kitabu}}. In the object relative, {{da}} resumes the book as the object of {{rekomenda}}."
         }
       ]
@@ -8028,7 +8083,7 @@ window.GLOBASA_CURRICULUM = {
         ],
         [
           "Te ore musika fe noce.",
-          "He or she listens to music in the evening."
+          "He or she listens to music at night."
         ]
       ],
       "exercises": [
@@ -8038,13 +8093,13 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "What will Lena do after reading Omar's message?",
           "options": [
             "{{Lena le irsal jawabu tas Omar fe soba lefe ki Omar le eskri mesaje.}}",
-            "{{Omar xa jawabu tas Lena fe satu lima xafe ki te fini sesu ergo.}}",
+            "{{Omar xa jawabu tas Lena fe satu lima xafe ki te xa fini sesu ergo.}}",
             "{{Lena xa irsal jawabu tas Omar xafe ki te xa fini sesu ergo.}}",
             "{{Lena le no doxo mesaje de Omar koski te le wanji to in ofisikamer.}}",
             "{{Omar ji Lena le diskusi etesu total plani fe midinuru in kafedom.}}"
           ],
           "correct": 2,
-          "explanation": "Omar sent the message ({{eskri mesaje tas Lena}}); Lena read it at lunch ({{doxo mesaje fe midiyam}}) and postponed replying because she was working. She will send her reply ({{jawabu}}) after finishing work at five.",
+          "explanation": "Omar sent the message ({{eskri mesaje tas Lena}}); Lena read it at midday ({{doxo mesaje fe midinuru}}) and postponed replying because she was working. She will send her reply ({{jawabu}}) after finishing work at five.",
           "passage": "Fe soba, Omar le eskri mesaje tas Lena tem etesu plani cel axam. Lena le doxo mesaje fe midinuru, mas te le no jawabu to fori koski te le nun ergo. Te xa jawabu to xafe ki te xa fini ergo fe satu lima."
         },
         {
@@ -8083,7 +8138,7 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "What is true about Nini's evening routine?",
           "options": [
             "{{Nini koki supa fe noce ji te ore musika in kokikamer moy soba.}}",
-            "{{Fe noce, Nini ore musika lefe somno cel na ganjon rahatu.}}",
+            "{{Fe noce, Nini ore musika lefe somno cel na rahatu.}}",
             "{{Nini nilwatu ore musika fe noce koski to sen godomo sotipul.}}",
             "{{Fe soba, Nini glu cay in parke ji te doxo kitabu dur dua satu.}}",
             "{{Nini no suki supa or musika, fe folo te idi cel restoran moy din.}}"
@@ -8098,7 +8153,7 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "What are Johan and his sister doing together at home?",
           "options": [
             "{{Johan nun glu jusu in parke, mas Ana nun koki supa in kokikamer.}}",
-            "{{Moydua ete nun ergo in ofisikamer cel na fini projeto jaxadin.}}",
+            "{{Iji Johan ji Ana nun ergo in ofisikamer cel na fini projeto jaxadin.}}",
             "{{Johan ji Ana le kari roti in dukan, mas ete le no ata cel baytu.}}",
             "{{Johan nun ore musika in somnokamer, mas Ana nun doxo neo kitabu.}}",
             "{{Johan nun koki yam, ji Ana nun glu jusu ji ore musika in baytu.}}"
@@ -8222,7 +8277,7 @@ window.GLOBASA_CURRICULUM = {
           "My card is in the box."
         ],
         [
-          "Mi le kari botela jusu.",
+          "Mi le kari botela de jusu.",
           "I bought a bottle of juice."
         ],
         [
@@ -8251,7 +8306,7 @@ window.GLOBASA_CURRICULUM = {
           "type": "mcq",
           "prompt": "Which reply from Bela helps Sam find the map?",
           "options": [
-            "{{Harita sen in sama kaxa, fe folo am xerca to in kaxa mara dua.}}",
+            "{{Harita sen in sama kaxa, fe folo am xerca to in kaxa fe rimara.}}",
             "{{Si, harita sen per mesa in kokikamer, ner fe botela de jusu.}}",
             "{{No, mi le kari taze roti in bazar, mas mi no hare yusu tiketo.}}",
             "{{Misu jaketa sen per kursi, mas mi le no oko yusu foto nundin.}}",
@@ -8274,7 +8329,7 @@ window.GLOBASA_CURRICULUM = {
           ],
           "correct": 3,
           "explanation": "Omar bought a large bottle of juice ({{botela de jusu}}) and put it in the basket, but when he arrived home it was no longer there ({{le no sen denloka}}).",
-          "passage": "Fe soba, Omar le kari day botela de jusu in dukan ner fe parke. Te le plasi botela in basketo, mas denwatu hu te le preata in baytu, te le ewreka ki botela le no sen denloka."
+          "passage": "Fe soba, Omar le kari day botela de jusu in dukan ner fe parke. Te le plasi botela in basketo, mas denwatu hu te le preata cel baytu, te le ewreka ki botela le no sen denloka."
         },
         {
           "id": "vocab-objects-4",
@@ -8285,7 +8340,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Lena le oko neo karta in kaxa, mas Nini le porta foto ex baytu.}}",
             "{{Kaxa le sen daymo kotor ji nil foto le sen in to fe axam.}}",
             "{{Lena le plasi botela de jusu in kaxa, mas te le no buka to.}}",
-            "{{Dua foto ji neo karta moyoto le resta in kaxa xafe satu sabe.}}"
+            "{{Iji dua foto ji neo karta le resta in kaxa xafe satu sabe.}}"
           ],
           "correct": 0,
           "explanation": "Although Nini put both {{neo karta}} and {{dua foto}} into the box ({{kaxa}}), when Lena opened it she saw only the family photos and no new card.",
@@ -8433,7 +8488,7 @@ window.GLOBASA_CURRICULUM = {
           "I start work in the morning."
         ],
         [
-          "Imi xa randevu in kafe fe noce.",
+          "Imi xa randevu in kafedom fe axam.",
           "We will meet at the cafe in the evening."
         ],
         [
@@ -8462,7 +8517,7 @@ window.GLOBASA_CURRICULUM = {
           "type": "mcq",
           "prompt": "Where and when will Ana and Johan meet?",
           "options": [
-            "{{Ete xa randevu in kitabudom fe soba, lefe ki darsu de Johan xoru.}}",
+            "{{Ete xa randevu in kitabudom fe soba, lefe ki darsu de Johan xa xoru.}}",
             "{{Johan le no abil na randevu Ana koski te hare darsu fe axam.}}",
             "{{Ana xa intizar Johan in baytu fe satu care, no in kafedom.}}",
             "{{Ana le no irsal he ban mesaje, fe folo Johan le idi cel parke.}}",
@@ -8494,7 +8549,7 @@ window.GLOBASA_CURRICULUM = {
           "options": [
             "{{Lena idi cel dukan cel na maydo neo supa ji taze roti tas jara.}}",
             "{{Famil de Lena le kari dua neo botela in bazar fe soba jaledin.}}",
-            "{{Lena haja neo botela koski botela de te le kasiru in baytu.}}",
+            "{{Lena haja neo botela koski tesu botela le kasiru in baytu.}}",
             "{{Lena no vole na idi cel dukan koski te le no fini sesu ergo.}}",
             "{{Lama botela de Lena resta safe in kokikamer, fe folo te no haja neo to.}}"
           ],
@@ -8509,13 +8564,13 @@ window.GLOBASA_CURRICULUM = {
           "options": [
             "{{Fe folo, ete karar na side in parke cel na ore musika dur dua satu.}}",
             "{{Fe folo, ete karar na idi cel ner kafedom cel na glu termopul cay.}}",
-            "{{Ete le kari neo jaketa in parke, fe folo ete no ganjon bardi.}}",
+            "{{Ete le kari neo jaketa in parke, fe folo ete no hisi bardipul.}}",
             "{{Bus le preata lefe duades minuto, fe folo ete nun sen in baytu.}}",
             "{{Sola brila termopul in blue asman, fe folo ete le buka janela.}}"
           ],
           "correct": 1,
           "explanation": "Waiting twenty minutes ({{intizar bus}}) under a dark sky in cold wind without jackets makes going into a nearby café for hot tea ({{glu termopul cay}}) the only logical continuation.",
-          "passage": "Sam ji Musa intizar bus ner fe parke dur duades minuto. Asman sen syahe ji bardi vento xoru. Ete no hare jaketa."
+          "passage": "Sam ji Musa intizar bus ner fe parke dur duades minuto. Asman sen syahe ji bardipul vento xoru. Ete no hare jaketa."
         },
         {
           "id": "vocab-routines-6",
@@ -8547,7 +8602,7 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "vocab-routines-9",
           "type": "fill",
-          "prompt": "Complete with the verb for {v:label}: {{Imi xa}} ___ {{in kafe fe noce}}.",
+          "prompt": "Complete with the verb for {v:label}: {{Imi xa}} ___ {{in kafedom fe axam}}.",
           "blanks": [
             {
               "answer": "{v:g}",
@@ -8642,8 +8697,8 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "chal-vocabulary-1",
           "type": "mcq",
-          "passage": "Lefe ki tren le awidi, Ana le xerca sesu tiketo in total dudaokaxa, mas te le no ewreka to. Te le karar ki te le le sonxi to in hotel, fe folo te le kari neo tiketo in dukan ner fe trendom. Xafe to, te le resta in trendom dur dua satu ji le ruata cel ogar ton alo tren.",
-          "prompt": "Keseba Ana le kari neo tiketo lefe ki te le ruata cel ogar ton alo tren?",
+          "passage": "Lefe ki tren le awidi, Ana le xerca sesu tiketo in total dudaokaxa, mas te le no ewreka to. Te le karar ki te le le sonxi to in hotel, fe folo te le kari neo tiketo in dukan ner fe trendom. Xafe to, te le resta in trendom dur dua satu ji le ruata cel ogar yon alo tren.",
+          "prompt": "Keseba Ana le kari neo tiketo lefe ki te le ruata cel ogar yon alo tren?",
           "options": [
             "{{Te le ewreka to in hotel, mas te le kari alo tiketo koski te le vole na hare neo to.}}",
             "{{Tren le awidi lefe ki Ana le preata cel trendom, fe folo te le kari tiketo in hotel.}}",
@@ -8663,7 +8718,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Te le resta in xaher dur dua din koski te le hifazi mesaje de matre.}}",
             "{{Te le sonxi mesaje de matre denwatu hu te le idi na ogar in alo xaher.}}",
             "{{Te le irsal mesaje de matre tas sesu doste lefe ki te le ruata cel ergo.}}",
-            "{{Te le swal sesu doste kama te abil na hifazi mesaje in kaxa de metal.}}",
+            "{{Te le swal tas sesu doste kama te abil na hifazi mesaje in kaxa de metal.}}",
             "{{Te le hifazi mesaje de matre in kaxa, mas te le no resta in xaher dur dua din.}}"
           ],
           "correct": 4,
@@ -8688,7 +8743,7 @@ window.GLOBASA_CURRICULUM = {
           "id": "chal-vocabulary-4",
           "type": "mcq",
           "passage": "Bela: \"Mi le xerca tiketo de tren cel xaher de matre in total dukan, mas nilte le hare to. Kam yu jixi ku mi abil na ewreka to keloka?\" — Tim: \"___\"",
-          "prompt": "Ke jawabu de Tim sen maxim bon in hin pala tem tiketo de tren?",
+          "prompt": "Ke jawabu de Tim sen maxim bon in hin diskusi tem tiketo de tren?",
           "options": [
             "{{Mi le kari tiketo jaledin in hotel, mas mi no haji hifazi to.}}",
             "{{Trendom hare kaxa de tiketo hu da resta bukado finfe satu 8 fe axam.}}",
@@ -8702,14 +8757,14 @@ window.GLOBASA_CURRICULUM = {
         {
           "id": "chal-vocabulary-5",
           "type": "mcq",
-          "passage": "Dur total safta, Tim le xerca neo ergo in xaher teli. Fe axam fe jaxadin, te le preata cel un ofisikamer ji le loga ton kwanliyen dur dua satu. Kwanliyen le loga ki te xa jawabu xafe un safta.",
+          "passage": "Dur total safta, Tim le xerca neo ergo in teli xaher. Fe axam fe jaledin, te le preata cel un ofisikamer ji le pala ton kwanliyen dur dua satu. Kwanliyen le loga ki te xa jawabu xafe un safta.",
           "prompt": "Ke jumle maxim bon duregi hin hikaye tem Tim ji tesu ergo in ofisikamer?",
           "options": [
             "{{Fe folo, Tim le karar na resta in ofisikamer dur total nyan.}}",
             "{{Fe folo, Tim xa xerca alo ofisikamer koski te le no preata cel hinto.}}",
             "{{Fe folo, Tim le sonxi adresu de ofisikamer ji le ruata cel ogar.}}",
-            "{{Fe folo, Tim musi na intizar jawabu de kwanliyen lefe ki te xoru ergo.}}",
-            "{{Fe folo, Tim le wanji ki te le loga ton kwanliyen dur dua satu.}}"
+            "{{Fe folo, Tim musi na intizar jawabu de kwanliyen lefe ki te xa xoru ergo.}}",
+            "{{Fe folo, Tim le wanji ki te le pala ton kwanliyen dur dua satu.}}"
           ],
           "correct": 3,
           "explanation": "The manager promised an answer after a week ({{xa jawabu xafe un safta}}), so the only coherent next step is to wait for that answer ({{intizar jawabu}}) before starting the job. The distractors claiming he did not arrive ({{no preata}}) or forgot the two-hour talk ({{le wanji}}) contradict the passage, and the one with {{dur total nyan}} turns a single visit into a whole year."
@@ -8729,7 +8784,9 @@ window.GLOBASA_CURRICULUM = {
           "direction": "en-gl",
           "prompt": "Translate into Globasa: Nini searched for her passport for half an hour, but since she did not find it, she left home without it.",
           "answer": "Nini le xerca sesu pasadoku dur ofdua satu, mas koski te le no ewreka to, te le awidi ex ogar wal to.",
-          "accept": [],
+          "accept": [
+            "Nini le xerca sesu pasadoku dur un ofdua fe satu, mas koski te le no ewreka to, te le awidi ex ogar wal to."
+          ],
           "explanation": "{{Xerca}} is the search and {{ewreka}} the result; the negation follows the tense ({{le no ewreka}}), and {{wal to}} means 'without it'."
         },
         {
@@ -8791,7 +8848,7 @@ window.GLOBASA_CURRICULUM = {
       "notes": [
         "{{du-}} plus a root makes a gerund noun: {{Dudanse ji dulala sen amusane}}. When the action is a count noun, the bare root can stand alone: {{Doxo sen interesne}}.",
         "Only the infinitive works when the -ing word keeps a direct object: {{Na lala meli lala sen amusane}}, never {{Dulala meli lala}}.",
-        "{{-ne}} makes an active adjective ({{dansene femwangu}}), while a compound or {{-li}} makes a 'for doing X' adjective: {{somnobao or somnoli bao}}, glusui or gluli {{sui}}.",
+        "{{-ne}} makes an active adjective ({{dansene femwangu}}), while a compound or {{-li}} makes a 'for doing X' adjective: {{somnobao}} or {{somnoli bao}}, glusui or {{gluli sui}}.",
         "An -ing phrase attached to the main verb uses {{fe na}} plus a predicate, and {{fe na le}} for a completed action: {{Te le sungay janu fe na danse}}."
       ],
       "examples": [
@@ -8822,7 +8879,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Doxo de Omar le sen daymo lungo ji to le xoru fe satu sabe.}}",
             "{{Ana lubi na doxo in kitabudom, ji Omar le gibe kurto interesne doxo.}}",
             "{{Ana le no idi cel kitabudom jaledin koski Omar le sen bimar.}}",
-            "{{Omar le no pala hikaye dur doxo, fe folo Ana le ruidi cel baytu jaldi.}}"
+            "{{Omar le no loga hikaye dur doxo, fe folo Ana le ruidi cel baytu jaldi.}}"
           ],
           "correct": 2,
           "explanation": "{{dudoxo}} names the general act of reading, while the bare root {{doxo}} names a single countable reading event. Ana loves reading in the library, and Omar gave a short, interesting reading ({{kurto interesne doxo}}) yesterday.",
@@ -8856,7 +8913,7 @@ window.GLOBASA_CURRICULUM = {
           ],
           "correct": 4,
           "explanation": "Compounds {{jujwegomi}} and {{somnobao}} name purpose ('gum for chewing' and 'bag for sleeping'), while {{-ne}} in {{somnone myaw}} describes an active state: a cat that is currently sleeping ({{myaw nun somno}}) near their chair.",
-          "passage": "Tom ji Lena jumbi cel na kampi in jabal. Lena le plasi jujwegomi ji somnobao in bao. Ner fe etesu kursi, somnone myaw le loka per termokumax."
+          "passage": "Tom ji Lena sen jumbi cel na kampi in jabal. Lena le plasi jujwegomi ji somnobao in bao. Ner fe etesu kursi, somnone myaw le loka per termokumax."
         },
         {
           "id": "nuance-ing-4",
@@ -8871,7 +8928,7 @@ window.GLOBASA_CURRICULUM = {
           ],
           "correct": 1,
           "explanation": "Sam uses {{dudanse}} for dancing in general with no object. Nini answers with {{na lala meli lala}}, using the infinitive {{na}} because 'beautiful songs' ({{meli lala}}) is a direct object.",
-          "passage": "Sam: \"Nini, yu suki na fale keto fe axam? Mi daymo suki dudanse in parke.\" — Nini: \"___\""
+          "passage": "Sam: \"Nini, yu suki na fale keto fe axam? Mi multi suki dudanse in parke.\" — Nini: \"___\""
         },
         {
           "id": "nuance-ing-5",
@@ -8908,7 +8965,7 @@ window.GLOBASA_CURRICULUM = {
           "id": "nuance-ing-8",
           "type": "translate",
           "direction": "gl-en",
-          "prompt": "Translate into English: {{Te sen}} yampul {{fe na le yam total pitza}}.",
+          "prompt": "Translate into English: {{Te sen yampul fe na le yam total pitza}}.",
           "answer": "She is full, having eaten a whole pizza.",
           "accept": [
             "She is full because she ate a whole pizza."
@@ -9005,7 +9062,7 @@ window.GLOBASA_CURRICULUM = {
           ],
           "correct": 0,
           "explanation": "Bare {{historili novela}} names the whole genre in general, whereas {{plu historili novela}} marks several specific books Oliver bought ({{bannumer novela}}). {{un novela}} singles out one of them as a gift for Beni.",
-          "passage": "Beni daymo suki historili novela, mas te no kari kitabu pimpan. Jaledin, Oliver le kari plu historili novela in bazar. Te xa gibe un novela tas Beni."
+          "passage": "Beni multi suki historili novela, mas te no kari kitabu pimpan. Jaledin, Oliver le kari plu historili novela in bazar. Te xa gibe un novela tas Beni."
         },
         {
           "id": "nuance-number-3",
@@ -9028,14 +9085,14 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "Which sentence most naturally continues what Bela did with the books?",
           "options": [
             "{{Bela le oko nil kitabu koski oto le sen godomo kotor.}}",
-            "{{Musa le porta moy kitabu cel kitabudom lefe Bela le oko oto.}}",
+            "{{Musa le porta moy kitabu cel kitabudom lefe ki Bela le oko oto.}}",
             "{{Te le plasi alo kitabu per mesa cel na doxo oto xafe dento.}}",
-            "{{Bela le sonxi moy kitabu in bazar lefe te le ruata cel baytu.}}",
-            "{{Nilte le preporta kitabu cel kamer de Bela fe he sama din.}}"
+            "{{Bela le sonxi moy kitabu in bazar lefe ki te le ruata cel baytu.}}",
+            "{{Nilte le preporta kitabu cel kamer de Bela fe sama din.}}"
           ],
           "correct": 2,
           "explanation": "Because Bela began reading only one of the books ({{un kitabu}}), the most natural continuation is placing the other books ({{alo kitabu}}) on the table to read afterward.",
-          "passage": "Musa le preporta plu kitabu cel kamer de Bela. Kitabu le sen lao, mas oto le sen interesne. Bela le xoru na doxo un kitabu fori."
+          "passage": "Musa le preporta plu kitabu cel kamer de Bela. Kitabu le sen lama, mas oto le sen interesne. Bela le xoru na doxo un kitabu fori."
         },
         {
           "id": "nuance-number-5",
@@ -9117,9 +9174,9 @@ window.GLOBASA_CURRICULUM = {
         "Grammar pp. 16–19"
       ],
       "notes": [
-        "{{sen}} plus X-do is a state, be-X is the passive event: {{Dwer le sen klosido fe satu}} 7 means it was in a closed state, while {{Dwer le beklosi fe satu}} 7 means somebody closed it.",
-        "Two tests find the passive: if English 'got' fits, or if an agent with {{fal}} can be added, use {{be-}}. {{Dwer le beklosi fal kwanliyen}}.",
-        "X-do means 'which has been X-ed' ({{yongudo mobil}}); be-X-ne means 'which is being X-ed' ({{mobil}} beyongune {{fal misu gami}}).",
+        "{{sen}} plus X-do is a state, be-X is the passive event: {{Dwer le sen klosido fe satu 7}} means it was in a closed state, while {{Dwer le beklosi fe satu 7}} means somebody closed it.",
+        "Two English tests find the passive: if 'got' fits or an English 'by…' agent can be added, use {{be-}} (whose agent in Globasa follows directly with no preposition: {{Dwer le beklosi kwanliyen}}).",
+        "X-do means 'which has been X-ed' ({{yongudo mobil}}); be-X-ne means 'which is being X-ed' ({{mobil beyongune fal misu gami}}).",
         "Verbs of state behave like verbs of feeling: {{Mi pilo}} equals {{Mi sen pilopul}}, and {{To xorbardi}} equals {{To sencu bardipul}}. {{-pul}} is a state with no stated cause, {{-do}} a state caused by something."
       ],
       "examples": [
@@ -9177,10 +9234,10 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "What is true about the two cars mentioned?",
           "options": [
             "{{Kwanliyen nun yongu neo mobil, ji Johan le kari yongudo mobil.}}",
-            "{{Mobil de Johan sen lao, ji to loka ner fe dwer de dukan.}}",
+            "{{Mobil de Johan sen lama, ji to loka ner fe dwer de dukan.}}",
             "{{Mobil in dukan le uje beyongu, mas mobil de Johan sen neo.}}",
             "{{Oliver le kari neo mobil de Johan of kwanliyen fe nundin.}}",
-            "{{Nil mobil in dukan sen yongudo, mas Johan yongu lao mobil.}}"
+            "{{Nil mobil in dukan sen yongudo, mas Johan yongu lama mobil.}}"
           ],
           "correct": 2,
           "explanation": "{{yongudo mobil}} means a car that has already been used ({{le uje beyongu}}), whereas {{mobil beyongune fal Johan}} describes the car currently being used by Johan, which is new.",
@@ -9208,18 +9265,18 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "Translate into Globasa: The door was closed at 7 o'clock (passive).",
           "answer": "Dwer le beklosi fe satu 7.",
           "accept": [],
-          "explanation": "An agent could be added with {{fal}}, so this is the passive {{be-}} form."
+          "explanation": "English 'got closed' or 'by someone' fits here, so Globasa uses the passive event form {{beklosi}} rather than stative {{sen klosido}}."
         },
         {
           "id": "nuance-state-6",
           "type": "translate",
           "direction": "gl-en",
-          "prompt": "Translate into English: {{Mobil}} beyongune {{fal misu gami sen neo}}.",
+          "prompt": "Translate into English: {{Mobil beyongune fal misu gami sen neo}}.",
           "answer": "The car used by my wife is new.",
           "accept": [
             "The car being used by my wife is new."
           ],
-          "explanation": "beyongune is 'which is used or being used', with {{fal}} introducing the agent."
+          "explanation": "{{beyongune}} is 'which is used or being used', with {{fal}} introducing the agent."
         },
         {
           "id": "nuance-state-7",
@@ -9229,9 +9286,11 @@ window.GLOBASA_CURRICULUM = {
           "answer": "To xorbardi.",
           "accept": [
             "To sencu bardipul.",
-            "To xorsen bardipul."
+            "To xorsen bardipul.",
+            "To bardicu.",
+            "To bardipulcu."
           ],
-          "explanation": "Becoming cold is {{xor-}} or sen-cu plus the state adjective; the root {{bardi}} alone would mean 'be cold'."
+          "explanation": "Becoming cold is {{xor-}} (or {{-cu}}) on the state verb or {{sencu}} plus the state adjective; bare {{bardi}} alone means 'is cold'."
         },
         {
           "id": "nuance-state-8",
@@ -9240,6 +9299,8 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "Translate into English: {{Te cinon}}.",
           "answer": "He is intelligent.",
           "accept": [
+            "She is intelligent.",
+            "They are intelligent.",
             "He has intelligence."
           ],
           "explanation": "Verbs of state work like verbs of feeling: {{Te cinon}} equals {{Te sen cinonpul}}."
@@ -9283,7 +9344,7 @@ window.GLOBASA_CURRICULUM = {
       ],
       "notes": [
         "With non-agentive and motion verbs, {{-gi}} makes the meaning causative: {{kasiru}} (to break) versus {{kasirugi}} (to cause to break).",
-        "Noun-only roots need {{-gi}} and {{-cu}} for 'turn into X' and 'become X': teogi and teocu, {{fosilgi}} and {{fosilcu}}.",
+        "Noun-only roots need {{-gi}} and {{-cu}} for 'turn into X' and 'become X': {{teogi}} and {{teocu}}, {{fosilgi}} and {{fosilcu}}.",
         "Placement keeps the preposition and adds {{-gi or -cu}}: {{inbotelagi}} (to bottle), {{inlabascu}} (to get dressed), {{pergeocu}} (to land), {{exdexagi}} (to exile).",
         "Echo-object verbs repeat a qualifying noun or root in the object slot and stay transitive: {{na lala lala, daypawbu}} (sprint), {{lilhaha}} (giggle), {{innafasu}} (inhale). Prefixes of direction such as {{fron-}} and {{xor-}} make the verb intransitive instead: {{fronkadam, xorfley}}."
       ],
@@ -9315,11 +9376,11 @@ window.GLOBASA_CURRICULUM = {
             "{{Ana le vole na kasiru glasu, mas Tom le harka mesa fe xigo.}}",
             "{{Iji Tom ji Ana le kasiru glasu fe xigo dur na harka mesa.}}",
             "{{Glasu le no kasiru fe xigo, mas sanduku le sen xulido fal Ana.}}",
-            "{{Ana le kasiru lao sanduku de Tom cel na ewreka glasu de sui.}}"
+            "{{Ana le kasiru lama sanduku de Tom cel na ewreka glasu de sui.}}"
           ],
           "correct": 0,
           "explanation": "Tom broke the old box directly to take out a book ({{kasiru}}), whereas Ana accidentally bumped the table and caused the glass to break ({{kasirugi glasu fe xigo}}).",
-          "passage": "Tom le kasiru lao sanduku cel na exsandukugi kitabu. Fe sama din, Ana le harka mesa fe xigo, ji te le kasirugi glasu de sui."
+          "passage": "Tom le kasiru lama sanduku cel na exsandukugi kitabu. Fe sama din, Ana le harka mesa fe xigo, ji te le kasirugi glasu de sui."
         },
         {
           "id": "nuance-derivation-2",
@@ -9383,7 +9444,8 @@ window.GLOBASA_CURRICULUM = {
           "answer": "He got dressed.",
           "accept": [
             "He dressed himself.",
-            "She got dressed."
+            "She got dressed.",
+            "They got dressed."
           ],
           "explanation": "The {{-cu}} form marks 'get into' clothing, the intransitive side of the placement verb."
         },
@@ -9403,7 +9465,9 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "Translate into English: {{Te le kasirugi janela}}.",
           "answer": "He caused the window to break.",
           "accept": [
-            "He made the window break."
+            "He made the window break.",
+            "She caused the window to break.",
+            "They caused the window to break."
           ],
           "explanation": "{{kasirugi}} is the causative derivation of {{kasiru}}."
         },
@@ -9482,7 +9546,7 @@ window.GLOBASA_CURRICULUM = {
           ],
           "correct": 2,
           "explanation": "{{ki}} introduces the fact Johan knows (that Beni never gets sick, {{nilwatu sencu bimar}}), while relative {{hu}} with resumptive {{da}} identifies Beni as the student who sprints every morning.",
-          "passage": "Johan jixi ki Beni nilwatu bimarcu. Beni sen estudiyen hu da daypawbu moy soba in parke. Etesu alimyen daymo suki Beni."
+          "passage": "Johan jixi ki Beni nilwatu bimarcu. Beni sen estudiyen hu da daypawbu moy soba in parke. Etesu alimyen multi suki Beni."
         },
         {
           "id": "nuance-that-2",
@@ -9508,7 +9572,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Oliver le ore haberi feki bus xa no ata cel parke nundin.}}",
             "{{Ana no suki idey feki ete xa yongu bus cel baytu in barix.}}",
             "{{Kitabudom xa klosi jaldi, ji Oliver nefra na anda in barix.}}",
-            "{{Ete le karar na restagi baytu koski barix le uje fini in parke.}}"
+            "{{Ete le karar na resta in baytu koski barix le uje fini in parke.}}"
           ],
           "correct": 3,
           "explanation": "Appositive {{feki}} spells out the content of both nouns: {{haberi feki}} states that the library will close early, and {{idey feki}} states the plan Oliver dislikes (walking home in the rain).",
@@ -9546,7 +9610,9 @@ window.GLOBASA_CURRICULUM = {
           "answer": "He's the boy who never gets sick.",
           "accept": [
             "He is the boy who never gets sick.",
-            "He's the boy that never gets sick."
+            "He's the boy that never gets sick.",
+            "He is the child who never gets sick.",
+            "She is the child who never gets sick."
           ],
           "explanation": "{{hu}} plus resumptive {{da}} marks the relative clause describing {{nini}}."
         },
@@ -9806,14 +9872,14 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "What did Lena and Bela actually do in the evening?",
           "options": [
             "{{Lena le pentu imaje de danse; Bela le koki kitabu in supa.}}",
-            "{{Lena le fale pentu ji danse; Bela le koki supa ji doxo kitabu.}}",
+            "{{Lena le fale pentu ji le danse; Bela le koki supa ji le doxo kitabu.}}",
             "{{Lena le doxo kitabu in kamer; Bela le pentu imaje ji danse.}}",
             "{{Lena le danse ner fe janela; Bela le no koki he supa fe axam.}}",
             "{{Lena le pentu ji koki supa; Bela le doxo imaje ji danse.}}"
           ],
           "correct": 1,
-          "explanation": "After the noun phrases {{day imaje}} and {{tami supa}}, {{te le}} and repeated {{le}} clearly mark {{danse}} and {{doxo}} as new verb phrases. So Lena both painted and danced, while Bela both cooked soup and read a book.",
-          "passage": "Fe axam, Lena le pentu day imaje ji te le danse in kamer. Bela le koki tami supa ji le doxo neo kitabu ner fe janela."
+          "explanation": "After the noun phrases {{day imaje}} and {{taze supa}}, {{te le}} and repeated {{le}} clearly mark {{danse}} and {{doxo}} as new verb phrases. So Lena both painted and danced, while Bela both cooked soup and read a book.",
+          "passage": "Fe axam, Lena le pentu day imaje ji te le danse in kamer. Bela le koki taze supa ji le doxo neo kitabu ner fe janela."
         },
         {
           "id": "nuance-ji-2",
@@ -9992,7 +10058,7 @@ window.GLOBASA_CURRICULUM = {
           ],
           "correct": 1,
           "explanation": "{{kanan comen}} is the right-hand side and {{suo comen}} is the left-hand side. Musa corrects Lena: Johan was on his right, and Beni was on his left.",
-          "passage": "Lena: \"Musa, fe foto de saftafini, Beni le estay fe yusu kanan comen?\" — Musa: \"No! Beni le estay fe misu suo comen; Johan le sen fe misu kanan comen.\" — Lena: \"___\""
+          "passage": "Lena: \"Musa, fe foto de saftafini, kam Beni le estay fe yusu kanan comen?\" — Musa: \"No! Beni le estay fe misu suo comen; Johan le sen fe misu kanan comen.\" — Lena: \"___\""
         },
         {
           "id": "nuance-space-3",
@@ -10102,7 +10168,7 @@ window.GLOBASA_CURRICULUM = {
         "Grammar pp. 55–63"
       ],
       "notes": [
-        "{{lefe}} points to a time before the reference point and {{xafe}} to a time after it: To {{le okur lefe dento}}. To {{le okur xafe dento}}.",
+        "{{lefe}} points to a time before the reference point and {{xafe}} to a time after it: {{To le okur lefe dento}}. {{To le okur xafe dento}}.",
         "{{denwatu hu}} opens a when-clause, while {{denwatu}} alone means 'at that time': {{Denwatu hu moyte somno, mi le fale to}}.",
         "{{dur}} plus a quantity marks duration: {{Te le fikir tem to dur lungo watu}}. {{Kacupa jiwa dur lungo watu}}.",
         "Time adverbs such as {{jaledin, jaxadin, telileli}}, and {{jaleli}} need no preposition: {{Te le awidi jaledin}}."
@@ -10139,7 +10205,7 @@ window.GLOBASA_CURRICULUM = {
           ],
           "correct": 2,
           "explanation": "{{lefe dento}} places Bela's arrival before Tim's arrival yesterday, and {{denwatu hu Tim le buka dwer}} shows that by the time Tim arrived, Bela had already cooked soup ({{le uje koki}}).",
-          "passage": "Tim le xorata cel xaher jaledin, mas Bela le xorata lefe dento. Denwatu hu Tim le buka dwer de baytu, Bela le uje koki tami supa in kokikamer."
+          "passage": "Tim le xorata cel xaher jaledin, mas Bela le xorata lefe dento. Denwatu hu Tim le buka dwer de baytu, Bela le uje koki taze supa in kokikamer."
         },
         {
           "id": "nuance-time-2",
@@ -10161,7 +10227,7 @@ window.GLOBASA_CURRICULUM = {
           "type": "mcq",
           "prompt": "When did Ana write the reply to Musa?",
           "options": [
-            "{{Te le eskri to lefe fikir tem problema, fe soba ton Musa.}}",
+            "{{Te le eskri to lefe na fikir tem problema, fe soba ton Musa.}}",
             "{{Te le eskri to xafe lungo fikir, dur somno de moy insan.}}",
             "{{Te le eskri to telileli, denwatu hu te le sen lil nini.}}",
             "{{Te le eskri to samawatu, denwatu hu moyte le yam axamyam.}}",
@@ -10202,8 +10268,8 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "Translate into English: {{Te le fikir tem to dur lungo watu}}.",
           "answer": "She thought about it for a long time.",
           "accept": [
-            "She thought about it for a long time.",
-            "He thought about it for a long time."
+            "He thought about it for a long time.",
+            "They thought about it for a long time."
           ],
           "explanation": "{{dur}} marks how long the state or action lasted."
         },
@@ -10347,7 +10413,7 @@ window.GLOBASA_CURRICULUM = {
           ],
           "correct": 1,
           "explanation": "{{Ible}} means 'maybe/perhaps', showing Musa is not yet sure whether there is more tea ({{max cay}}) until checking the kitchen beforehand.",
-          "passage": "Johan le glu un fenjan de tami cay, mas te le vole un max fenjan. Te le swal Musa: \"Kam hay max cay?\" — Musa le jawabu: \"Ible, mas mi musi na oko to in kokikamer unyum.\""
+          "passage": "Johan le glu un fenjan de tami cay, mas te le vole un max fenjan. Te le swal tas Musa: \"Kam hay max cay?\" — Musa le jawabu: \"Ible, mas mi musi na oko to in kokikamer unyum.\""
         },
         {
           "id": "nuance-manner-5",
@@ -10452,7 +10518,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Janela le beklosi Ana lefe ki te le preata cel darsukamer fe soba.}}",
             "{{Janela le sen bukado dur total soba, fe hataya ki kamer le sen termopul.}}",
             "{{Vento le buka janela, fe folo kamer le termocu maxmo velosi xafe un minuto.}}",
-            "{{Ana le ewreka janela bukado, mas te le klosi to koski vento le sen bardi.}}"
+            "{{Ana le ewreka ki janela sen bukado, mas te le klosi to koski vento le sen bardipul.}}"
           ],
           "correct": 0,
           "explanation": "The passage separates three shapes. {{Janela le sen klosido}} is a state: on arrival the window was in a closed state. {{To le beklosi vento}} is a passive event with {{to}} (the window) as patient subject and {{vento}} as agent object (no preposition), so the wind did the closing. Ana's own act is {{te le buka}}, in that order. The distractor with {{beklosi Ana}} makes Ana the agent of the passive, the one with {{Vento le buka}} lets the wind open the window, and {{sen bukado}} would mean the window was standing open, which contradicts {{kamer le sen godomo termopul}}. Note also {{bardicu}} and {{termocu}}: the -cu forms name a change (become cold, become hot), not a state."
@@ -10482,7 +10548,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Sodar de Tim le wanji kitabu hu Nini le ewreka da, no Tim.}}",
             "{{Nini le wanji kitabu hu Tim le ewreka da, ji te le irsal to tas tesu sodar.}}",
             "{{Nini le jixi ku kete le wanji kitabu, fe folo te le irsal to tas Tim.}}",
-            "{{Nini le wanji kitabu tas sodar de Tim jaledin, fe folo Tim le ewreka to.}}"
+            "{{Nini le wanji kitabu in baytu de sodar de Tim jaledin, fe folo Tim le ewreka to.}}"
           ],
           "correct": 1,
           "explanation": "In {{kitabu hu yu le wanji da}} the resumptive {{da}} fills the object slot, so Tim is only the forgetter whom Nini assumed. Tim's {{ki}}-clause cancels that assumption and names {{tesu sodar}} as the forgetter. {{Tesu}} points to Tim, who is outside that clause, while {{sesu}} in the last sentence points back to Nini herself. Options that make Tim the forgetter, make Nini the forgetter, or credit Nini with knowing the forgetter all misread the dialogue."
@@ -10500,7 +10566,7 @@ window.GLOBASA_CURRICULUM = {
             "{{Fe folo, te xa somno fori koski te le sencu daymo pilodo.}}"
           ],
           "correct": 4,
-          "explanation": "{{Te le sencu daymo pilodo}} reports a result state produced by the long day, so sleeping earlier than usual is the coherent next step. {{Pilopul}} would describe an inherent quality without a stated cause, so the option that says he was {{pilopul}} all day misstates the result. The option with {{finigi}} puts the finishing before the sleep and then invents a daily restart, which contradicts the passage. The distractors claiming {{le no fini to}} or {{le no fini reporti}} deny the finished report outright. The object relative {{reporti hu da le sen muhim}} keeps {{da}} in the subject slot."
+          "explanation": "{{Te le sencu daymo pilodo}} reports a result state produced by the long day, so sleeping earlier than usual is the coherent next step. {{Pilopul}} would describe an inherent quality without a stated cause, so the option that says he was {{pilopul}} all day misstates the result. The option with {{finigi}} puts the finishing before the sleep and then invents a daily restart, which contradicts the passage. The distractors claiming {{le no fini to}} or {{le no fini reporti}} deny the finished report outright. The subject relative {{reporti hu da le sen muhim}} keeps {{da}} in the subject slot."
         },
         {
           "id": "chal-nuances-5",
@@ -10510,7 +10576,7 @@ window.GLOBASA_CURRICULUM = {
           "options": [
             "{{Te le intizar fe dwer finfe ki dukan le buka, ji xafe to te le kari kafe.}}",
             "{{Te le no kari kafe hin din, koski moy dukan in xaher le sen klosido.}}",
-            "{{Te le ewreka dukan hu te pimpan yongu da klosido, fe folo te le kari kafe in alo dukan ner fe parke.}}",
+            "{{Te le ewreka ki dukan hu te pimpan yongu da le sen klosido, denseba te le kari kafe in alo dukan.}}",
             "{{Te le kari kafe in dukan hu denloka te pimpan kari kafe, fe hataya ki to le sen klosido.}}",
             "{{Te le no abil na kari kafe, koski dukan ner fe parke le sen klosido.}}"
           ],
@@ -10545,7 +10611,11 @@ window.GLOBASA_CURRICULUM = {
           "direction": "en-gl",
           "prompt": "Translate into Globasa: The three students said that they had read the book the teacher gave them, but nobody could explain what it meant.",
           "answer": "Tiga estudiyen le loga ki ete le doxo kitabu hu alimyen le gibe da tas ete, mas nilte le abil na loga ku to mena keto.",
-          "accept": [],
+          "accept": [
+            "Tiga estudiyen le loga ki ete le le doxo kitabu hu alimyen le gibe da tas ete, mas nilte le abil na loga ku to mena keto.",
+            "Tiga estudiyen le loga ki ete le doxo kitabu hu alimyen le gibe da tas ete, mas nilte le abil na xomin ku to mena keto.",
+            "Tiga estudiyen le loga ki ete le le doxo kitabu hu alimyen le gibe da tas ete, mas nilte le abil na xomin ku to mena keto."
+          ],
           "explanation": "{{ki}} introduces the content clause, {{hu ... da}} keeps the resumptive pronoun in the object slot after {{gibe}}, and the content question stays inside a {{ku}} clause: {{ku to mena keto}}. {{Tiga estudiyen}} needs no plural marker, and {{nilte}} supplies 'nobody'."
         },
         {
@@ -11113,7 +11183,7 @@ window.GLOBASA_CURRICULUM = {
               "accept": []
             }
           ],
-          "explanation": "The missing word is {{ore}}. {{abil na}} + verb expresses ability; here it is negated."
+          "explanation": "The missing word is {{ore}}. {{ore}} means 'hear, listen to'."
         },
         {
           "id": "read-s22-okonenabil-piu-10",
@@ -11271,7 +11341,7 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "Translate into English: {{Har ganjon fe ilhamu, Flafi karar na levita supra maxpul loka.}}",
           "answer": "Feeling inspired, Flafi decided to drift over more places.",
           "accept": [],
-          "explanation": "The sentence reads {{Har ganjon fe ilhamu, Flafi karar na levita supra maxpul loka.}} — 'Feeling inspired, Flafi decided to drift over more places.' {{har ganjon fe ilhamu}} is a participial phrase: 'feeling inspired'."
+          "explanation": "The sentence reads {{Har ganjon fe ilhamu, Flafi karar na levita supra maxpul loka.}} — 'Feeling inspired, Flafi decided to drift over more places.' {{har ganjon fe ilhamu}} literally means 'with a feeling of inspiration' ('feeling inspired')."
         },
         {
           "id": "read-s02-bursolo-lil-megu-8",
@@ -11458,7 +11528,7 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "Translate into English: {{Te ogar in globa fe xanti ji sotikalya.}}",
           "answer": "He lives in a world of peace and quiet.",
           "accept": [],
-          "explanation": "The sentence reads {{Te ogar in globa fe xanti ji sotikalya.}} — 'He lives in a world of peace and quiet.' {{globa}} is 'world', and {{xanti}} means 'peaceful'."
+          "explanation": "The sentence reads {{Te ogar in globa fe xanti ji sotikalya.}} — 'He lives in a world of peace and quiet.' {{globa}} is 'world', and {{xanti}} means 'peace'."
         },
         {
           "id": "read-s26-xansebon-orenenabil-maymun-8",
@@ -11867,7 +11937,7 @@ window.GLOBASA_CURRICULUM = {
               "accept": []
             }
           ],
-          "explanation": "The missing words are {{nun}}, {{xoridi}}. {{nun}} marks the immediate present; {{xoridi}} is 'return'."
+          "explanation": "The missing words are {{nun}}, {{xoridi}}. {{nun}} marks the present ('now'); {{xoridi}} means 'set off, head out'."
         }
       ]
     },
@@ -12047,7 +12117,7 @@ window.GLOBASA_CURRICULUM = {
               "accept": []
             }
           ],
-          "explanation": "The missing words are {{juinegi}}, {{esto}}. {{juinegi}} is 'alert'; {{esto}} is 'stop'."
+          "explanation": "The missing words are {{juinegi}}, {{esto}}. {{juinegi}} is 'make alert'; {{esto}} is 'stop'."
         }
       ]
     },
@@ -12062,7 +12132,7 @@ window.GLOBASA_CURRICULUM = {
       ],
       "notes": [
         "{{kompletogi}} means 'complete (a collection)'; {{-gi}} adds a causative sense to {{kompleto}}.",
-        "The story uses {{le}} for completed past events and {{nun}} for the present situation: {{Walis le sencu pesakal}}."
+        "The story uses {{le}} for completed past events and {{fe nunya}} ('now') for the present situation: {{Walis le sencu pesakal}}."
       ],
       "examples": [
         [
@@ -12408,7 +12478,7 @@ window.GLOBASA_CURRICULUM = {
               "accept": []
             }
           ],
-          "explanation": "The missing words are {{moywatu}}, {{jui}}. {{moywatu}} is 'always'; {{jui}} is 'listen to'."
+          "explanation": "The missing words are {{moywatu}}, {{jui}}. {{moywatu}} is 'always'; {{jui}} means 'pay attention to' (rendered here as 'listen to')."
         }
       ]
     },
@@ -13348,7 +13418,7 @@ window.GLOBASA_CURRICULUM = {
               "accept": []
             }
           ],
-          "explanation": "The missing words are {{feki}}, {{belubi}}. {{feki}} introduces a non-specific time clause; {{belubi}} is the passive 'were loved'."
+          "explanation": "The missing words are {{feki}}, {{belubi}}. {{feki}} introduces an appositive clause specifying {{watu}}; {{belubi}} is the passive 'were loved' (followed directly by its agent {{nini}})."
         }
       ]
     },
@@ -13363,7 +13433,7 @@ window.GLOBASA_CURRICULUM = {
       ],
       "notes": [
         "{{no abil na}} + verb expresses inability, and {{hinto sengi}} introduces a result: {{Hinto sengi Drako hazuni}}.",
-        "The passive-like {{na sen alopul}} names a state: {{Na sen alopul no sen bur}} 'being different is not bad'."
+        "The infinitive phrase {{na sen alopul}} acts as a subject naming a state: {{Na sen alopul no sen bur}} 'being different is not bad'."
       ],
       "examples": [
         [
@@ -13483,7 +13553,7 @@ window.GLOBASA_CURRICULUM = {
             "to hide"
           ],
           "correct": 0,
-          "explanation": "{{exhawa}} means 'to breathe'. The story says {{Te no abil na exhawa atex.}} — 'He cannot breathe fire.'",
+          "explanation": "{{exhawa}} literally means 'to blow out air, exhale' (used in {{exhawa atex}} 'to breathe fire'). The story says {{Te no abil na exhawa atex.}} — 'He cannot breathe fire.'",
           "passage": null
         },
         {
@@ -13943,7 +14013,7 @@ window.GLOBASA_CURRICULUM = {
         "Reading practice"
       ],
       "notes": [
-        "{{kam}} introduces an embedded yes/no question: {{Te jixivole ku kam to sen sati}}.",
+        "{{ku kam}} introduces an embedded yes/no question: {{Te jixivole ku kam to sen sati}}.",
         "The story quotes direct speech, but the reporting clauses stay outside the quotation marks."
       ],
       "examples": [
@@ -14324,7 +14394,7 @@ window.GLOBASA_CURRICULUM = {
               "accept": []
             }
           ],
-          "explanation": "The missing words are {{bursotipul}}, {{estresne}}. {{bursotipul}} is 'busy'; {{estresne}} is 'stressful'."
+          "explanation": "The missing words are {{bursotipul}}, {{estresne}}. {{bursotipul}} literally means 'noisy' (rendering 'busy' here); {{estresne}} is 'stressful'."
         }
       ]
     },
@@ -14472,7 +14542,7 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "Translate into English: {{Johan walaganjon na yuxi ton doste.}}",
           "answer": "Johan misses playing with friends.",
           "accept": [],
-          "explanation": "The sentence reads {{Johan walaganjon na yuxi ton doste.}} — 'Johan misses playing with friends.' {{walaganjon}} is 'miss'; the verb follows {{na yuxi}}."
+          "explanation": "The sentence reads {{Johan walaganjon na yuxi ton doste.}} — 'Johan misses playing with friends.' {{walaganjon}} is 'miss', followed by the infinitive complement {{na yuxi}}."
         },
         {
           "id": "read-s19-bursolo-yuxiyen-7",
@@ -14535,7 +14605,7 @@ window.GLOBASA_CURRICULUM = {
       ],
       "notes": [
         "{{te no esto}} means 'she does not give up'; {{esto}} can mean 'stop' or 'quit'.",
-        "The passive-like {{ahamible}} 'understandable' uses {{-ible}}, and {{linkudo}} 'connected' uses {{-do}}."
+        "The potential adjective {{ahamible}} 'understandable' uses {{-ible}}, and {{linkudo}} 'connected' uses {{-do}}."
       ],
       "examples": [
         [
@@ -14867,7 +14937,7 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "Translate into English: {{Ana yolyu.}}",
           "answer": "Ana is worried.",
           "accept": [],
-          "explanation": "The sentence reads {{Ana yolyu.}} — 'Ana is worried.' {{yolyu}} means 'worried'."
+          "explanation": "The sentence reads {{Ana yolyu.}} — 'Ana is worried.' {{yolyu}} is the state/feeling verb 'worry, be worried'."
         },
         {
           "id": "read-s08-sonxido-tiketo-7",
@@ -15254,7 +15324,7 @@ window.GLOBASA_CURRICULUM = {
             "to cheer"
           ],
           "correct": 0,
-          "explanation": "{{krasi}} means 'to conquer'. The story says {{Te roya tem na krasi globa.}} — 'He dreams of conquering the world.'",
+          "explanation": "{{krasi}} means 'to rule, govern, control' (translated in the story as 'to conquer'). The story says {{Te roya tem na krasi globa.}} — 'He dreams of conquering the world.'",
           "passage": null
         },
         {
@@ -15481,7 +15551,7 @@ window.GLOBASA_CURRICULUM = {
           "prompt": "Translate into Globasa: Each fruit is the best in its own way.",
           "answer": "Moyun fruta sen maxim bon fe sesu suli maner.",
           "accept": [],
-          "explanation": "The sentence reads {{Moyun fruta sen maxim bon fe sesu suli maner.}} — 'Each fruit is the best in its own way.' {{maxim bon fe}} is 'the best at'."
+          "explanation": "The sentence reads {{Moyun fruta sen maxim bon fe sesu suli maner.}} — 'Each fruit is the best in its own way.' {{maxim bon}} is 'the best', and {{fe sesu suli maner}} is 'in its own way'."
         },
         {
           "id": "read-s20-maxim-bon-fruta-9",
@@ -16127,7 +16197,7 @@ window.GLOBASA_CURRICULUM = {
               "accept": []
             }
           ],
-          "explanation": "The missing words are {{esto}}, {{daydenmo}}. {{esto na}} is 'stop'; {{daydenmo}} is 'so much'."
+          "explanation": "The missing words are {{esto}}, {{daydenmo}}. {{esto na}} is 'stop'; {{daydenmo}} is 'so' ({{daydenmo multi}} = 'so much')."
         }
       ]
     },
